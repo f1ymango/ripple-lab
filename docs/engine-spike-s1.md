@@ -136,7 +136,9 @@ project stalls. This moves Ripple Lab from PyTorch to JAX.
    *Done 29 Nov 2026; S1 now runs through it with the same results.*
 2. Implement the LTM capacity drop after van der Gun et al. (2017), and check
    it against our CTM on E1 (target: the 4,532 / 7,028 baselines, no ghost
-   queues).
+   queues). *Done 29 Nov 2026 as S2 ([write-up](ltm-capacity-drop-s2.md)): no
+   ghost queue, within 4% and 1% of those baselines, and the gap turned out to
+   be the CTM's cell-size dependence, so the target itself was off.*
 3. Open an upstream issue proposing supported time-varying link and node
    capacities (meters, incidents, signals), offering a pull request.
 4. Then E2 on a small network with route choice.

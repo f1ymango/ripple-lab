@@ -26,6 +26,7 @@ python -m experiments.e1_metering
 python -m experiments.e1b_mainstream   # ~10 minutes: four LP solves
 python -m experiments.p0_scenarios     # draws the scenario files
 python -m experiments.s1_unsim_spike   # about 1 minute on a laptop CPU
+python -m experiments.s2_ltm_capacity_drop   # about 2 minutes
 ```
 
 UNsim is pinned because its API is young and the adapter uses a few of its
@@ -241,12 +242,48 @@ options:** [`docs/engine-spike-s1.md`](docs/engine-spike-s1.md). **Output:**
    moved. Lesson for every lever: parametrise it so it always acts.
 4. **Capacity drop needs a proper LTM model.** Our CTM rule, bolted on,
    creates a ghost queue after the lane drop; van der Gun et al. (2017) give
-   the LTM version.
+   the LTM version (done in S2).
 
 **Decision (29 Nov 2026):** build Phase 1 on UNsim (moving the lab from
 PyTorch to JAX), behind one adapter
 ([`engine_unsim.py`](ripple_lab/engine_unsim.py)), with our CTM kept as the
 reference engine.
+
+## S2: capacity drop in the LTM
+
+**Question:** can a capacity drop built for the link transmission model replace
+the bolted-on CTM rule? **Write-up:**
+[`docs/ltm-capacity-drop-s2.md`](docs/ltm-capacity-drop-s2.md). **Output:**
+[`results/s2/`](results/s2/) from
+[`experiments/s2_ltm_capacity_drop.py`](experiments/s2_ltm_capacity_drop.py),
+with a [playback](results/s2/s2_playback.html).
+
+We implemented the node rules of van der Gun, Pel and van Arem (2017): a link
+that cannot send its demand drops to its discharge rate until its exit queue
+clears, and an overloaded link accepts at most its merging discharge rate.
+
+| Delay (vehicle-hours), 10% drop | CTM | LTM + CTM rule | LTM + van der Gun |
+|---|---:|---:|---:|
+| Normal, no control | 4,532 | 4,686 | 4,704 |
+| Normal, ALINEA | 4,335 | 4,482 | 4,497 |
+| Incident, no control | 7,028 | 7,080 | 7,091 |
+| Incident, ALINEA | 6,760 | 6,813 | 6,824 |
+
+**Findings:**
+
+1. **No ghost queue**: the piece after the lane drop stays at 20 veh/km/lane,
+   as in the CTM.
+2. **The remaining gap is the CTM's discretisation.** The LTM breaks down as
+   soon as demand exceeds capacity; the CTM waits about five minutes for a
+   cell to fill. As cells shrink from 0.5 to 0.125 km, the CTM's delay rises
+   toward the LTM's (4,530 → 4,613; incident 7,002 → 7,098), while the LTM's
+   stays at 4,700 and 7,092–7,094. E1's CTM delays with a drop are
+   optimistic by up to 4%.
+3. **Gradient metering with the drop settles about 10% below ALINEA** (normal
+   ≈ 4,050 vs 4,497; incident ≈ 6,075 vs 6,824), and passes plans at 3,073
+   that it cannot hold: breakdowns make total time spent jump, and the
+   gradient does not see the jumps. Next: an optimiser that sees breakdowns
+   (literature first).
 
 ## Tracker
 
@@ -262,16 +299,25 @@ reference engine.
 | Scenario specification v0.1 (GMNS-based) | Done | [spec](docs/scenario-spec.md), [scenarios](scenarios/), [tests](tests/test_scenario.py), [figure](results/p0/fig_scenarios.png) |
 | Tool and literature survey | Done | [tool-survey.md](docs/tool-survey.md) |
 | **Phase 0** | **Closed 29 Nov 2026** | exit test met: E0 passed; E1/E1b show ≈63% avoidable delay |
-| Phase 1 first step: S1 engine spike (UNsim) | Done: matches CTM; gradient descent reaches the LP bound; drop missing | [write-up](docs/engine-spike-s1.md), [results](results/s1/), [tests](tests/test_s1_unsim.py) |
+| Phase 1 first step: S1 engine spike (UNsim) | Done: matches CTM; gradient descent reaches the LP bound; drop missing | [write-up](docs/engine-spike-s1.md), [results](results/s1/), [tests](tests/test_engine_unsim.py) |
 | Phase 1 engine decision | Decided: build on UNsim (JAX) | [options](docs/engine-spike-s1.md#options-for-the-phase-1-engine), [roadmap decision 6](../docs/next-phase-scope-and-roadmap-2026-11-28.md#decisions-28-nov-2026) |
 | UNsim adapter reading scenario files | Done | [engine_unsim.py](ripple_lab/engine_unsim.py), [tests](tests/test_engine_unsim.py) |
-| LTM capacity drop (van der Gun et al., 2017) | Next | [spike finding 5](docs/engine-spike-s1.md#findings) |
+| S2: LTM capacity drop (van der Gun et al., 2017) | Done: no ghost queue; grid-independent; CTM gap explained | [write-up](docs/ltm-capacity-drop-s2.md), [results](results/s2/), [tests](tests/test_engine_unsim.py) |
+| Metering optimiser that sees breakdowns (drop in the model) | Next (literature first) | [S2 finding 4](docs/ltm-capacity-drop-s2.md#findings) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs Master's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-29** — S2: capacity drop in the LTM after van der Gun et al.
+  (2017), in our own JAX step around UNsim's demand, supply and node
+  functions. No ghost queue; delays within 4% (normal) and 1% (incident) of
+  the CTM, and the gap is the CTM's cell-size dependence (the LTM gives the
+  same delay at 0.5, 0.25 and 0.125 km). Gradient metering with the drop beats
+  ALINEA by about 10% but cannot hold its best plans yet
+  ([write-up](docs/ltm-capacity-drop-s2.md)).
 
 - **2026-11-29** — Phase 1 opened with the S1 engine spike. UNsim reproduces
   our corridor engine without capacity drop, its gradients are correct, and

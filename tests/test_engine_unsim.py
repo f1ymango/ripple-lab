@@ -121,7 +121,64 @@ def test_fraction_gradient_matches_finite_difference():
 
 def test_ctm_drop_rule_adds_delay():
     engine = Engine(_load())
-    assert _tts(engine.run(ctm_drop=0.1)) > _tts(engine.run())
+    assert _tts(engine.run(drop="ctm")) > _tts(engine.run())
+
+
+def _no_drop(raw=SMALL):
+    raw = copy.deepcopy(raw)
+    raw["physics"]["capacity_drop"] = 0.0
+    return raw
+
+
+@pytest.mark.parametrize("variant", [None, "incident"])
+def test_ltm_drop_of_zero_is_unsim(variant):
+    # the JAX step with its drop logic, run in chunks with ALINEA in the loop,
+    # equals UNsim's own Python model when the drop is zero
+    sc = _load(variant, _no_drop())
+    engine = Engine(sc)
+    cs = spec.to_corridor(sc)
+    assert _tts(engine.run(drop="ltm")) == pytest.approx(_tts(engine.run()), rel=1e-9)
+    with_alinea = [_tts(engine.run(CorridorBridge(engine, cs).controller(Alinea()), drop=d)) for d in (None, "ltm")]
+    assert with_alinea[0] == pytest.approx(with_alinea[1], rel=1e-9)
+
+
+def test_ltm_drop_breaks_down_at_the_bottleneck_without_a_ghost_queue():
+    engine = Engine(_load())
+    run = engine.run(drop="ltm")
+    assert _tts(run) > _tts(engine.run()) * 1.01  # the drop costs time
+    feeding = engine.index["M3#3"]  # last piece before the lane drop
+    assert run.dropped[feeding].any() and not run.dropped[feeding, -1]  # onset, then release
+    after = engine.index["M4#0"]  # first piece after the lane drop stays in free flow
+    density = run.occupancy[after] / 0.5 / 2
+    assert density.max() <= 2000 / 100 + 1e-6
+    # the bottleneck discharges at (1 - drop) of its capacity while the queue stands
+    flow = np.diff(run.arr[after]) / engine.dt * 3600
+    assert flow[run.dropped[feeding]].max() == pytest.approx(0.9 * 4000, rel=1e-6)
+
+
+def test_ltm_drop_does_not_depend_on_cell_size():
+    delays = []
+    for cell in (0.5, 0.25):
+        raw = copy.deepcopy(SMALL)
+        raw["physics"]["cell_length"] = cell
+        engine = Engine(_load(raw=raw), dt_s=4.0)
+        delays.append(_tts(engine.run(drop="ltm")) - _tts(engine.free_flow().run()))
+    assert delays[0] == pytest.approx(delays[1], rel=0.005)
+
+
+def test_ltm_drop_jax_model_matches_stepped_run_and_has_gradients():
+    engine = Engine(_load("incident"))
+    stepped = _tts(engine.run(drop="ltm"))
+    frac = engine.jax("fraction", drop=True)
+    assert float(frac.loss(frac.no_metering())) == pytest.approx(stepped, rel=1e-9)
+    _, g = frac.loss_and_grad(frac.no_metering() * 0.99)
+    g = np.array(g)
+    assert np.isfinite(g).all() and np.abs(g).max() > 0
+
+
+def test_drop_must_be_known():
+    with pytest.raises(ValueError):
+        Engine(_load()).run(drop="cmt")
 
 
 def test_free_flow_is_below_congested():

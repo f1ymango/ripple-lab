@@ -22,17 +22,22 @@ What the converter does with a scenario (spec v0.1):
 
 Two ways to run:
 
-* :meth:`Engine.run` steps UNsim's pure-Python model one time step at a time,
-  so controllers (e.g. ALINEA) can act in the loop.
+* :meth:`Engine.run` steps UNsim's pure-Python model one time step at a time
+  (or, with the LTM capacity drop, our JAX step in chunks of one control
+  period), so controllers (e.g. ALINEA) can act in the loop.
 * :meth:`Engine.jax` returns a :class:`JaxModel`: total time spent as a
   differentiable function of the meter plan, using UNsim's JAX step function
   with per-step capacities. This uses private UNsim names (``ScanCarry``,
   ``_make_fake_state``, ``_reconstruct_state``); UNsim is pinned to 0.16.0.
 
-Not yet modelled: capacity drop (the LTM needs its own model, after van der Gun
-et al., 2017; ``ctm_drop`` reproduces the corridor engine's rule for
-comparison only, and creates a ghost queue), speed limits, signals, dynamic
-route choice from scenario files.
+Capacity drop (``drop="ltm"`` in :meth:`Engine.run`, ``drop=True`` in
+:meth:`Engine.jax`): the node rules of van der Gun, Pel and van Arem (2017) on
+UNsim's triangular link model, in :meth:`JaxModel.step` (evidence in
+docs/ltm-capacity-drop-s2.md). ``drop="ctm"`` bolts on the corridor engine's
+rule instead, for comparison only; it creates a ghost queue.
+
+Not yet modelled: moving jams (van der Gun's inverted-lambda link model),
+speed limits, signals, dynamic route choice from scenario files.
 """
 
 from __future__ import annotations
@@ -49,6 +54,7 @@ from .corridor import Result, State, summarise
 from .scenario import CorridorScenario, ScenarioError
 
 INF = 1e10
+TOL = 1e-7  # veh/s: a link "could not send" when its outflow falls this far below its demand
 RAMPS = ("on_ramp", "off_ramp")
 SEP = "#"
 
@@ -88,6 +94,7 @@ class Engine:
         phys = sc.get("physics", {})
         cell = phys.get("cell_length")
         p = phys.get("merge_priority")
+        self.capacity_drop = float(phys.get("capacity_drop", 0.0))
         links = {l["link_id"]: l for l in sc["link"]}
         self.links = links
 
@@ -248,15 +255,27 @@ class Engine:
 
     # ------------------------------------------------------------------ Python mode
     def run(self, controller: Controller | None = None, control_period_s: float = 60.0,
-            ctm_drop: float = 0.0) -> "Run":
-        """Simulate step by step. ``controller`` returns meter rates (veh/h)
-        by lever_id; meters it does not mention keep their last rate.
+            drop: str | None = None) -> "Run":
+        """Simulate. ``controller`` returns meter rates (veh/h) by lever_id;
+        meters it does not mention keep their last rate.
 
-        ``ctm_drop``: the corridor engine's capacity-drop rule (a piece's
-        inflow capacity times (1 - drop) while a road piece feeding it is over
-        critical density). For comparison only: on LTM links it leaves a ghost
-        queue downstream of a bottleneck (docs/engine-spike-s1.md, finding 5).
+        ``drop`` selects the capacity drop, of size ``physics.capacity_drop``:
+
+        * ``None``: none. Runs UNsim's pure-Python model step by step.
+        * ``"ltm"``: the LTM capacity drop of :meth:`JaxModel.step` (after van
+          der Gun et al., 2017). Runs the JAX step in jitted chunks of one
+          control period, calling the controller between chunks.
+        * ``"ctm"``: the corridor engine's rule bolted on (a piece's inflow
+          capacity times (1 - drop) while a road piece feeding it is over
+          critical density). For comparison only: on LTM links it leaves a
+          ghost queue downstream of a bottleneck (docs/engine-spike-s1.md,
+          finding 5).
         """
+        if drop == "ltm":
+            return self._run_jax(controller, control_period_s)
+        if drop not in (None, "ctm"):
+            raise ValueError(f"drop must be None, 'ltm' or 'ctm', not {drop!r}")
+        ctm_drop = self.capacity_drop if drop == "ctm" else 0.0
         W = self.world()
         L = W.LINKS
         idx = self.index
@@ -304,6 +323,59 @@ class Engine:
         return Run(self, arr, dep, queues, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
                    final_queue=float(hist[:, -1].sum()), seconds=seconds)
 
+    def _run_jax(self, controller: Controller | None, control_period_s: float) -> "Run":
+        jm = self.jax("rate", control_period_s, drop=True)
+        jnp = jm.jnp
+        n_per = jm.steps_per_period if controller is not None else self.tsize
+        meter = np.array([self.piece_of[n].lanes * self.piece_of[n].lane_capacity for n in self.meters.values()])
+        carry, dropped = jm.init_carry(), jnp.zeros(jm.config.n_links, bool)
+        flows_in, flows_out, queues, flags, meter_rec = [], [], [], [], []
+        t0 = time.perf_counter()
+        k0 = 0
+        while k0 < self.tsize:
+            n = min(n_per, self.tsize - k0)
+            if controller is not None:
+                rates = controller(self._observe_carry(carry, k0, jm))
+                for j, lever in enumerate(self.meters):
+                    if lever in rates:
+                        meter[j] = float(np.clip(rates[lever], 0.0, self.piece_of[self.meters[lever]].lanes
+                                                 * self.piece_of[self.meters[lever]].lane_capacity))
+            carry, dropped, outs, fl = jm.chunk(n)(carry, dropped, k0, jnp.array(meter, dtype=jnp.float64))
+            flows_in.append(np.array(outs.inflow_rates))
+            flows_out.append(np.array(outs.outflow_rates))
+            queues.append(np.array(outs.demand_queue))
+            flags.append(np.array(fl))
+            meter_rec.extend([meter.copy()] * n)
+            k0 += n
+        seconds = time.perf_counter() - t0
+        zero = np.zeros((1, jm.config.n_links))
+        arr = np.cumsum(np.concatenate([zero] + flows_in) * self.dt, axis=0).T
+        dep = np.cumsum(np.concatenate([zero] + flows_out) * self.dt, axis=0).T
+        hist = np.concatenate(queues)[:, np.array(jm.origin_nodes)].T
+        q = np.concatenate([np.zeros((len(self.origins), 1)), hist[:, :-1]], axis=1)
+        run = Run(self, arr, dep, q, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
+                  final_queue=float(hist[:, -1].sum()), seconds=seconds)
+        run.dropped = np.concatenate(flags).T  # (links, steps)
+        return run
+
+    def _observe_carry(self, carry, T: int, jm: "JaxModel") -> Observation:
+        arr = np.array(carry.cum_arrival_w)
+        dep_now = np.array(carry.cum_departure_w[:, -1])
+        dq = np.array(carry.demand_queue)
+        occ = arr[:, -1] - dep_now
+        just_in = arr[:, -1] - arr[:, -2] if T > 0 else arr[:, -1]
+        density = {pc.name: occ[self.index[pc.name]] / pc.length_km / pc.lanes
+                   for pc in self.all_pieces if pc.facility not in RAMPS}
+        waiting, demand = {}, {}
+        rate_of = {o: r for o, _, r in self.origins}
+        for lever, name in self.meters.items():
+            i = self.index[name]
+            origin = self.ramp_origin_of[lever]
+            waiting[lever] = float(dq[self.node_index[origin]] + max(occ[i] - just_in[i], 0.0))
+            r = rate_of.get(origin)
+            demand[lever] = float(r[T] * 3600) if r is not None else 0.0
+        return Observation(T * self.dt, density, waiting, demand)
+
     def _over_critical(self, lk, T: int, closed: dict) -> bool:
         pc = self.piece_of[lk.name]
         k = (lk.cum_arrival[T] - lk.cum_departure[T]) / (pc.length_km * 1000)
@@ -332,8 +404,14 @@ class Engine:
         return Observation(T * self.dt, density, waiting, demand)
 
     # ------------------------------------------------------------------ JAX mode
-    def jax(self, control: str = "fraction", control_period_s: float = 60.0) -> "JaxModel":
-        return JaxModel(self, control, control_period_s)
+    def jax(self, control: str = "fraction", control_period_s: float = 60.0, drop: bool = False) -> "JaxModel":
+        """The JAX model, built once per (control, period, drop) so repeat
+        runs reuse its compiled functions."""
+        key = (control, float(control_period_s), bool(drop))
+        cache = self.__dict__.setdefault("_jax_models", {})
+        if key not in cache:
+            cache[key] = JaxModel(self, control, control_period_s, drop)
+        return cache[key]
 
     def free_flow(self) -> "Engine":
         """The same scenario with ten times the lanes everywhere and no events:
@@ -360,6 +438,7 @@ class Run:
     final_queue: float = 0.0
     seconds: float = 0.0
     metrics: dict = field(default_factory=dict)
+    dropped: np.ndarray | None = None  # (links, steps): link at its discharge rate (drop="ltm" only)
 
     def __post_init__(self):
         e, T, h = self.engine, self.engine.tsize, self.engine.dt / 3600
@@ -387,7 +466,8 @@ class JaxModel:
     step (Reilly et al., 2015, eq. 33). Always acts, so gradients flow.
     """
 
-    def __init__(self, engine: Engine, control: str = "fraction", control_period_s: float = 60.0):
+    def __init__(self, engine: Engine, control: str = "fraction", control_period_s: float = 60.0,
+                 drop: bool = False):
         import jax
         import jax.numpy as jnp
         from unsim import unsim_diff as ud
@@ -396,6 +476,7 @@ class JaxModel:
             raise ValueError(control)
         jax.config.update("jax_enable_x64", True)
         self.jnp, self.ud, self.e, self.control = jnp, ud, engine, control
+        self.drop = bool(drop)
         self.params, self.config = ud.world_to_jax(engine.world(), dtype="float64")
         n, T = self.config.n_links, self.config.tsize
         cap_out = np.full((n, T), INF)
@@ -417,8 +498,116 @@ class JaxModel:
         self.roads = jnp.array(engine.roads, dtype=jnp.int32)
         self.stubs = jnp.array(engine.stubs, dtype=jnp.int32)
         self.origin_nodes = jnp.array([engine.node_index[o] for o, _, _ in engine.origins], dtype=jnp.int32)
+
+        # capacity drop (van der Gun et al., 2017, section 4.5): discharge rates
+        # per link and step, and how each link's demand is directed downstream
+        d = engine.capacity_drop
+        q_star = np.array(self.link_state.q_star)[:, None]
+        self.q_accel = jnp.array((1 - d) * np.minimum(q_star, cap_out))  # leaving a queue on the link
+        self.q_merge = jnp.array((1 - d) * np.minimum(q_star, cap_in))  # entering an overloaded link
+        W = engine.world()
+        direct = np.zeros((n, n))  # direct[j, i]: share of link i's demand bound for link j
+        has_next = np.zeros(n, bool)
+        for nd in W.NODES:
+            ratios = engine.diverge.get(nd.name)
+            for i in nd.inlinks.values():
+                for j in nd.outlinks.values():
+                    direct[j.id, i.id] = ratios[j.name] if ratios else 1.0
+                    has_next[i.id] = True
+        self.direct, self.has_next = jnp.array(direct), jnp.array(has_next)
+        self.no_cap = jnp.full(n, INF)
+
         self.loss = jax.jit(self._loss)
         self.loss_and_grad = jax.jit(jax.value_and_grad(self._loss))
+        self._chunks: dict[int, Callable] = {}
+
+    def init_carry(self):
+        jnp, ud, cfg = self.jnp, self.ud, self.config
+        n_dests = max(cfg.n_dests, 1)
+        Wn = cfg.window_size
+        z = lambda *shape: jnp.zeros(shape, dtype=cfg.dtype)  # noqa: E731
+        return ud.ScanCarry(
+            cum_arrival_w=z(cfg.n_links, Wn + 1), cum_departure_w=z(cfg.n_links, Wn + 1),
+            demand_queue=z(cfg.n_nodes), absorbed_count=z(cfg.n_nodes),
+            cum_arrival_full=z(cfg.n_links, 1), cum_arrival_d=z(cfg.n_links, n_dests, 1),
+            cum_departure_d_cur=z(cfg.n_links, n_dests), orig_out_d=z(0, n_dests),
+            prev_next_link_ids=jnp.full((n_dests, cfg.n_nodes), -1, dtype=jnp.int32),
+            prev_dists=jnp.full((n_dests, cfg.n_nodes), 1e15, dtype=cfg.dtype),
+            prev_link_cost=z(cfg.n_links),
+        )
+
+    def step(self, carry, dropped, k, cap_out_k, fraction_k=None):
+        """One LTM step: UNsim's demands, supplies and node model, with
+        optional meter fractions and the capacity drop between them.
+
+        Capacity drop, after van der Gun, Pel and van Arem (2017, sections 4.5
+        and 6, Algorithm 7), on UNsim's triangular link model:
+
+        * onset: a link that cannot send all its demand at its downstream node
+          is limited to its accelerating discharge rate, from this step on (the
+          step is recomputed, so the first step of a breakdown already flows at
+          the dropped rate, as their invariance principle asks);
+        * an outgoing link receiving less than the demand directed at it
+          accepts at most its merging discharge rate (no memory across steps);
+        * release: the limit ends once the queue at the link's exit has
+          drained, i.e. its free-flow demand no longer exceeds the discharge rate.
+
+        Their inverted-lambda link model (moving jams, stop-and-go waves) is not
+        included; with a triangular link model the result is the special case
+        they relate to Jin et al. (2015), where queue heads stay at bottlenecks.
+        """
+        ud, jnp, cfg, ls = self.ud, self.jnp, self.config, self.link_state
+        dt = cfg.deltat
+        p = self.params._replace(capacity_out=cap_out_k, capacity_in=self.cap_in[:, k])
+        fake = ud._make_fake_state(carry, cfg)
+        Wn = cfg.window_size
+        D = ud.compute_demands(Wn, fake, ls, p, cfg)
+        R = ud.compute_supplies(Wn, fake, ls, p, cfg)
+        if self.drop:
+            qa, qm = self.q_accel[:, k], self.q_merge[:, k]
+            free = ud.compute_demands(Wn, fake, ls, p._replace(capacity_out=self.no_cap), cfg)
+            dropped = dropped & (free > qa + TOL)
+            D = jnp.where(dropped, jnp.minimum(D, qa), D)
+        if fraction_k is not None:
+            D = D * jnp.ones_like(D).at[self.meter_rows].set(fraction_k)
+        inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
+        if self.drop:
+            held = self.has_next & (outflow < D - TOL)
+            over = self.direct @ D > R + TOL
+            D = jnp.where(held, jnp.minimum(D, qa), D)
+            R = jnp.where(over, jnp.minimum(R, qm), R)
+            inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
+            dropped = dropped | held | (self.has_next & (outflow < D - TOL))
+        arr_w = jnp.concatenate([carry.cum_arrival_w[:, 1:], (carry.cum_arrival_w[:, -1] + dt * inflow)[:, None]], 1)
+        dep_w = jnp.concatenate([carry.cum_departure_w[:, 1:],
+                                 (carry.cum_departure_w[:, -1] + dt * outflow)[:, None]], 1)
+        carry = carry._replace(cum_arrival_w=arr_w, cum_departure_w=dep_w, demand_queue=dq, absorbed_count=absorbed)
+        zeros = jnp.zeros((cfg.n_links, max(cfg.n_dests, 1)), dtype=cfg.dtype)
+        out = ud.StepOutput(inflow_rates=inflow, outflow_rates=outflow, demand_queue=dq, inflow_d=zeros,
+                            outflow_d=zeros)
+        return carry, dropped, out
+
+    def chunk(self, n_steps: int):
+        """Jitted: run n_steps from step k0 with fixed meter rates (veh/h).
+        Returns (carry, dropped, StepOutput stacked, dropped per step)."""
+        if n_steps not in self._chunks:
+            import jax
+
+            jnp = self.jnp
+
+            def run(carry, dropped, k0, rates):
+                def body(c, k):
+                    carry, dropped = c
+                    cap = self.cap_out[:, k]
+                    cap = cap.at[self.meter_rows].set(jnp.minimum(cap[self.meter_rows], rates / 3600))
+                    carry, dropped, out = self.step(carry, dropped, k, cap)
+                    return (carry, dropped), (out, dropped)
+
+                (carry, dropped), (outs, flags) = jax.lax.scan(body, (carry, dropped), k0 + jnp.arange(n_steps))
+                return carry, dropped, outs, flags
+
+            self._chunks[n_steps] = jax.jit(run)
+        return self._chunks[n_steps]
 
     def no_metering(self):
         top = self.meter_caps if self.control == "rate" else np.ones(len(self.meter_caps))
@@ -429,36 +618,28 @@ class JaxModel:
 
     def counts(self, x):
         """x: (meters, periods) rates (veh/h) or fractions -> UNsim SimState."""
+        return self.counts_and_drops(x)[0]
+
+    def counts_and_drops(self, x):
+        """As :meth:`counts`, plus (steps, links) flags: link limited to its
+        discharge rate (always False without capacity drop)."""
         jnp, ud, cfg = self.jnp, self.ud, self.config
         import jax
 
         T = cfg.tsize
         per_step = jnp.repeat(x, self.steps_per_period, axis=1)[:, :T]
-        cap_out = self.cap_out.at[self.meter_rows].set(per_step / 3600) if self.control == "rate" else self.cap_out
-        n_dests = max(cfg.n_dests, 1)
-        Wn = cfg.window_size
-        z = lambda *shape: jnp.zeros(shape, dtype=cfg.dtype)  # noqa: E731
-        init = ud.ScanCarry(
-            cum_arrival_w=z(cfg.n_links, Wn + 1), cum_departure_w=z(cfg.n_links, Wn + 1),
-            demand_queue=z(cfg.n_nodes), absorbed_count=z(cfg.n_nodes),
-            cum_arrival_full=z(cfg.n_links, 1), cum_arrival_d=z(cfg.n_links, n_dests, 1),
-            cum_departure_d_cur=z(cfg.n_links, n_dests), orig_out_d=z(0, n_dests),
-            prev_next_link_ids=jnp.full((n_dests, cfg.n_nodes), -1, dtype=jnp.int32),
-            prev_dists=jnp.full((n_dests, cfg.n_nodes), 1e15, dtype=cfg.dtype),
-            prev_link_cost=z(cfg.n_links),
-        )
+        rate = self.control == "rate"
+        cap_out = (self.cap_out.at[self.meter_rows].set(jnp.minimum(self.cap_out[self.meter_rows], per_step / 3600))
+                   if rate else self.cap_out)
 
-        def step(carry, k):
-            p = self.params._replace(capacity_out=cap_out[:, k], capacity_in=self.cap_in[:, k])
-            if self.control == "fraction":
-                ready = ud.compute_demands(cfg.window_size, ud._make_fake_state(carry, cfg),
-                                           self.link_state, p, cfg)
-                caps = p.capacity_out.at[self.meter_rows].set(per_step[:, k] * ready[self.meter_rows])
-                p = p._replace(capacity_out=caps)
-            return ud.simulation_step(carry, k, p, self.link_state, cfg)
+        def body(c, k):
+            carry, dropped = c
+            carry, dropped, out = self.step(carry, dropped, k, cap_out[:, k], None if rate else per_step[:, k])
+            return (carry, dropped), (out, dropped)
 
-        final, outs = jax.lax.scan(step, init, jnp.arange(T))
-        return ud._reconstruct_state(final, outs, cfg)
+        init = (self.init_carry(), jnp.zeros(cfg.n_links, bool))
+        (final, _), (outs, flags) = jax.lax.scan(body, init, jnp.arange(T))
+        return ud._reconstruct_state(final, outs, cfg), flags
 
     def _loss(self, x, left_penalty_h: float = 1.0):
         """Total time spent (veh-h), defined as in :class:`Run`, plus a charge

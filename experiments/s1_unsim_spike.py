@@ -185,7 +185,8 @@ def main() -> None:
                  ("ALINEA, 10% drop", CORRIDOR, True, CORRIDOR.capacity_drop)]
         for case, corridor, controlled, drop in cases:
             ours = simulate(corridor, DEMAND, make_alinea() if controlled else None, cs.incidents)
-            run = engine.run(bridge.controller(make_alinea()) if controlled else None, ctm_drop=drop)
+            run = engine.run(bridge.controller(make_alinea()) if controlled else None,
+                             drop="ctm" if drop else None)
             theirs = bridge.result(run)
             timing[f"python_{scenario}_{case}"] = run.seconds
             runs[scenario][f"CTM: {case}"] = ours
