@@ -4,7 +4,7 @@ version = "0.0.1"
 description = "Network-wide, behaviour-aware traffic control research (Ripple, post-2026 phase)"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = ["numpy>=2.0"]
+dependencies = ["numpy>=2.0", "matplotlib>=3.8"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

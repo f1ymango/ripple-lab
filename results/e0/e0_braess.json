@@ -63,8 +63,9 @@
     ]
   },
   "code_version": {
-    "commit": "357e109ef05d161e3579abbc126b82f1654cb300",
-    "dirty": true
+    "commit": "c06eaa63121cc357992989989577a04a6910842e",
+    "dirty": true,
+    "source_sha256": "0e2f209b41116a95e33425e131f6c2f85a69d8f00dda83f6252fbcc9d239d79a"
   },
   "part1_scan": {
     "ue": {

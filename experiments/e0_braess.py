@@ -13,25 +13,45 @@ Writes results/e0/e0_braess.json (regenerate; never hand-edit).
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 from ripple_lab.assignment import solve
 from ripple_lab.examples import braess
+from ripple_lab.provenance import code_version
 from ripple_lab.ripple import scan
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "e0" / "e0_braess.json"
+FIG = OUT.with_name("fig_e0_closure_effect.png")
 DEMANDS = [250 * k for k in range(1, 49)]  # 250 .. 12000 trips
 BRIDGE_COSTS = [0.0, 5.0, 10.0, 20.0, 40.0]
 CAPACITY_FACTOR = 1.1
 REL_TOL = 1e-6
 
 
-def code_version() -> dict:
-    def git(*args: str) -> str:
-        return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
-
-    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "."))}
+def plot_sweep(sweep: list[dict]) -> None:
+    fig, ax = plt.subplots(figsize=(8, 4.5), dpi=150)
+    for b in BRIDGE_COSTS:
+        rows = [r for r in sweep if r["bridge_b"] == b]
+        ax.plot([r["demand"] for r in rows], [r["closure_change_pct"] for r in rows],
+                marker="o", ms=3, lw=1.6, label=f"bridge cost {b:g}*x/4000 min")
+    ax.axhline(0, color="0.3", lw=0.8)
+    ax.axhspan(-30, 0, color="tab:green", alpha=0.07)
+    ax.text(250, -28, "closing the bridge HELPS (Braess)", color="tab:green", fontsize=9)
+    ax.text(250, 140, "closing the bridge HURTS", color="tab:red", fontsize=9)
+    ax.set_ylim(-30, 160)
+    ax.set_xlabel("total demand (trips)")
+    ax.set_ylabel("change in total travel time\nwhen the bridge is closed (%)")
+    ax.set_title("E0: the same road helps, hurts or does nothing, depending on demand")
+    ax.legend(fontsize=8, frameon=False)
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(FIG)
+    plt.close(fig)
 
 
 def effect_record(e) -> dict:
@@ -85,7 +105,8 @@ def main() -> None:
         "code_version": code_version(),
         "part1_scan": part1,
         "part2_sweep": sweep,
-    }, indent=2) + "\n")
+    }, indent=2) + "\n", newline="\n")
+    plot_sweep(sweep)
 
     flagged = [(e["link"], e["lever"]) for e in part1["ue"]["effects"] if e["counter_intuitive"]]
     print(f"UE J = {part1['ue']['total_travel_time']:.1f}, SO J = {part1['so']['total_travel_time']:.1f}")
