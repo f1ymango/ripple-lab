@@ -1,0 +1,75 @@
+{
+  "ripple_scenario": "0.1",
+  "name": "E1 motorway corridor",
+  "description": "12 km three-lane motorway narrowing to two lanes at km 10, three on-ramps and three off-ramps, a 4-hour peak. Used by E1 and E1b. Variant 'incident' blocks two of three lanes at km 4.5 from minute 45 to 75.",
+  "config": {"long_length": "km", "short_length": "m", "speed": "km/h", "time": "min", "flow": "veh/h", "crs": "local_km"},
+  "node": [
+    {"node_id": "N0", "x_coord": 0.0, "y_coord": 0.0, "name": "corridor start"},
+    {"node_id": "D1", "x_coord": 2.5, "y_coord": 0.0, "name": "exit 1"},
+    {"node_id": "J1", "x_coord": 3.0, "y_coord": 0.0, "name": "entry 1"},
+    {"node_id": "D2", "x_coord": 5.5, "y_coord": 0.0, "name": "exit 2"},
+    {"node_id": "J2", "x_coord": 6.0, "y_coord": 0.0, "name": "entry 2"},
+    {"node_id": "D3", "x_coord": 8.5, "y_coord": 0.0, "name": "exit 3"},
+    {"node_id": "J3", "x_coord": 9.0, "y_coord": 0.0, "name": "entry 3"},
+    {"node_id": "LD", "x_coord": 10.0, "y_coord": 0.0, "name": "lane drop"},
+    {"node_id": "END", "x_coord": 12.0, "y_coord": 0.0, "name": "corridor end"},
+    {"node_id": "O1", "x_coord": 2.7, "y_coord": -0.4},
+    {"node_id": "O2", "x_coord": 5.7, "y_coord": -0.4},
+    {"node_id": "O3", "x_coord": 8.7, "y_coord": -0.4},
+    {"node_id": "X1", "x_coord": 2.8, "y_coord": 0.4},
+    {"node_id": "X2", "x_coord": 5.8, "y_coord": 0.4},
+    {"node_id": "X3", "x_coord": 8.8, "y_coord": 0.4}
+  ],
+  "link": [
+    {"link_id": "M1", "from_node_id": "N0", "to_node_id": "D1", "directed": true, "facility_type": "freeway", "length": 2.5, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M2", "from_node_id": "D1", "to_node_id": "J1", "directed": true, "facility_type": "freeway", "length": 0.5, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M3", "from_node_id": "J1", "to_node_id": "D2", "directed": true, "facility_type": "freeway", "length": 2.5, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M4", "from_node_id": "D2", "to_node_id": "J2", "directed": true, "facility_type": "freeway", "length": 0.5, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M5", "from_node_id": "J2", "to_node_id": "D3", "directed": true, "facility_type": "freeway", "length": 2.5, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M6", "from_node_id": "D3", "to_node_id": "J3", "directed": true, "facility_type": "freeway", "length": 0.5, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M7", "from_node_id": "J3", "to_node_id": "LD", "directed": true, "facility_type": "freeway", "length": 1.0, "lanes": 3, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "M8", "from_node_id": "LD", "to_node_id": "END", "directed": true, "facility_type": "freeway", "length": 2.0, "lanes": 2, "free_speed": 100, "capacity": 2000, "rpl_jam_density": 150},
+    {"link_id": "R1", "from_node_id": "O1", "to_node_id": "J1", "directed": true, "facility_type": "on_ramp", "length": 0.3, "lanes": 1, "free_speed": 60, "capacity": 1800, "rpl_storage": 120},
+    {"link_id": "R2", "from_node_id": "O2", "to_node_id": "J2", "directed": true, "facility_type": "on_ramp", "length": 0.3, "lanes": 1, "free_speed": 60, "capacity": 1800, "rpl_storage": 120},
+    {"link_id": "R3", "from_node_id": "O3", "to_node_id": "J3", "directed": true, "facility_type": "on_ramp", "length": 0.3, "lanes": 1, "free_speed": 60, "capacity": 1800, "rpl_storage": 120},
+    {"link_id": "F1", "from_node_id": "D1", "to_node_id": "X1", "directed": true, "facility_type": "off_ramp", "length": 0.3, "lanes": 1, "free_speed": 60, "capacity": 1500},
+    {"link_id": "F2", "from_node_id": "D2", "to_node_id": "X2", "directed": true, "facility_type": "off_ramp", "length": 0.3, "lanes": 1, "free_speed": 60, "capacity": 1500},
+    {"link_id": "F3", "from_node_id": "D3", "to_node_id": "X3", "directed": true, "facility_type": "off_ramp", "length": 0.3, "lanes": 1, "free_speed": 60, "capacity": 1500}
+  ],
+  "demand": [
+    {"origin_node_id": "N0", "destination_node_id": null, "profile": {"minutes": [0, 30, 60, 150, 180, 240], "veh_h": [3000, 3000, 3900, 3900, 3000, 3000]}},
+    {"origin_node_id": "O1", "destination_node_id": null, "profile": {"minutes": [0, 30, 60, 150, 180, 240], "veh_h": [500, 500, 700, 700, 500, 500]}},
+    {"origin_node_id": "O2", "destination_node_id": null, "profile": {"minutes": [0, 30, 60, 150, 180, 240], "veh_h": [500, 500, 700, 700, 500, 500]}},
+    {"origin_node_id": "O3", "destination_node_id": null, "profile": {"minutes": [0, 30, 60, 150, 180, 240], "veh_h": [500, 500, 700, 700, 500, 500]}}
+  ],
+  "behaviour": {
+    "model": "fixed_splits",
+    "splits": [
+      {"from_link_id": "M1", "to_link_id": "F1", "share": 0.12},
+      {"from_link_id": "M3", "to_link_id": "F2", "share": 0.12},
+      {"from_link_id": "M5", "to_link_id": "F3", "share": 0.12}
+    ]
+  },
+  "events": [],
+  "levers": [
+    {"lever_id": "meter_1", "type": "ramp_meter", "link_id": "R1"},
+    {"lever_id": "meter_2", "type": "ramp_meter", "link_id": "R2"},
+    {"lever_id": "meter_3", "type": "ramp_meter", "link_id": "R3", "measure": [{"link_id": "M8", "start_lr": 0, "end_lr": 500}]},
+    {"lever_id": "speed_lane_drop", "type": "speed_limit",
+     "area": [{"link_id": "M5", "start_lr": 1000, "end_lr": 2500}, {"link_id": "M6", "start_lr": 0, "end_lr": 500}],
+     "measure": [{"link_id": "M7", "start_lr": 500, "end_lr": 1000}, {"link_id": "M8", "start_lr": 0, "end_lr": 500}]},
+    {"lever_id": "speed_incident_site", "type": "speed_limit",
+     "area": [{"link_id": "M2", "start_lr": 0, "end_lr": 500}, {"link_id": "M3", "start_lr": 0, "end_lr": 1000}],
+     "measure": [{"link_id": "M3", "start_lr": 1000, "end_lr": 2000}]}
+  ],
+  "physics": {"cell_length": 0.5, "capacity_drop": 0.1, "merge_priority": 0.75},
+  "objective": {"primary": "total_time_spent", "guardrails": [{"type": "ramp_storage"}]},
+  "observation": {"mode": "oracle"},
+  "variants": {
+    "incident": {
+      "events": [
+        {"event_id": "crash_km4_5", "type": "lane_closure", "link_id": "M3", "start_lr": 1500, "end_lr": 2000, "lanes_open": 1, "start_min": 45, "end_min": 75}
+      ]
+    }
+  }
+}

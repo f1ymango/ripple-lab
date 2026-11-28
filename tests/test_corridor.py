@@ -149,3 +149,12 @@ def test_mainstream_control_holds_the_lane_drop_below_breakdown():
     peak = slice(int(45 * 6), int(90 * 6))
     assert held.outflow[peak, 10].mean() > free.outflow[peak, 10].mean()
     assert held.metrics["total_time_spent_veh_h"] < free.metrics["total_time_spent_veh_h"]
+
+
+def test_integer_ramp_capacity_does_not_truncate_metering_rates():
+    # Regression: an int capacity made ALINEA's rate array int, truncating rates.
+    d = Demand(Profile((0.0, 30.0, 90.0, 120.0), (3000, 5200, 5200, 3000)),
+               (Profile((0.0, 30.0, 90.0, 120.0), (400, 1200, 1200, 400)),))
+    as_float = simulate(simple(on_ramps=(OnRamp(5, capacity=1800.0),)), d, controller=Alinea())
+    as_int = simulate(simple(on_ramps=(OnRamp(5, capacity=1800),)), d, controller=Alinea())
+    assert as_int.metrics == as_float.metrics

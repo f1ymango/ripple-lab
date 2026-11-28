@@ -1,0 +1,29 @@
+{
+  "ripple_scenario": "0.1",
+  "name": "Braess network",
+  "description": "Four-node textbook Braess network used by E0. Travel time on each link is a + b * (x / (capacity * lanes)) ** p minutes.",
+  "config": {"long_length": "km", "short_length": "m", "speed": "km/h", "time": "min", "flow": "veh/h", "crs": "local_km"},
+  "node": [
+    {"node_id": "S", "x_coord": 0.0, "y_coord": 0.0},
+    {"node_id": "A", "x_coord": 1.0, "y_coord": 1.0},
+    {"node_id": "B", "x_coord": 1.0, "y_coord": -1.0},
+    {"node_id": "E", "x_coord": 2.0, "y_coord": 0.0}
+  ],
+  "link": [
+    {"link_id": "S-A", "from_node_id": "S", "to_node_id": "A", "directed": true, "lanes": 1, "capacity": 4000, "rpl_cost": {"a": 0, "b": 40, "p": 1}},
+    {"link_id": "A-E", "from_node_id": "A", "to_node_id": "E", "directed": true, "lanes": 1, "capacity": 4000, "rpl_cost": {"a": 45, "b": 0, "p": 1}},
+    {"link_id": "S-B", "from_node_id": "S", "to_node_id": "B", "directed": true, "lanes": 1, "capacity": 4000, "rpl_cost": {"a": 45, "b": 0, "p": 1}},
+    {"link_id": "B-E", "from_node_id": "B", "to_node_id": "E", "directed": true, "lanes": 1, "capacity": 4000, "rpl_cost": {"a": 0, "b": 40, "p": 1}},
+    {"link_id": "A-B", "from_node_id": "A", "to_node_id": "B", "directed": true, "lanes": 1, "capacity": 4000, "rpl_cost": {"a": 0, "b": 10, "p": 1}}
+  ],
+  "demand": [
+    {"origin_node_id": "S", "destination_node_id": "E", "veh_h": 4000}
+  ],
+  "behaviour": {"model": "user_equilibrium"},
+  "levers": [
+    {"lever_id": "bridge_capacity", "type": "capacity", "link_id": "A-B"},
+    {"lever_id": "bridge_closure", "type": "closure", "link_id": "A-B"}
+  ],
+  "objective": {"primary": "total_travel_time"},
+  "observation": {"mode": "oracle"}
+}

@@ -42,7 +42,7 @@ class Alinea:
     _rates: np.ndarray | None = field(default=None, repr=False)
 
     def rates(self, state: State, corridor: Corridor) -> np.ndarray:
-        caps = np.array([r.capacity for r in corridor.on_ramps])
+        caps = np.array([r.capacity for r in corridor.on_ramps], dtype=float)
         if self._rates is None:
             self._rates = caps.copy()
         target = self.target_fraction * corridor.critical_lane_density

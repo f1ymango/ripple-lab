@@ -210,7 +210,7 @@ def simulate(
     for r in corridor.off_ramps:
         split[r.cell], off_cap[r.cell] = r.split, r.capacity
     ramp_cell = {r.cell: j for j, r in enumerate(corridor.on_ramps)}
-    ramp_cap = np.array([r.capacity for r in corridor.on_ramps])
+    ramp_cap = np.array([r.capacity for r in corridor.on_ramps], dtype=float)
 
     k = np.zeros(n)
     queue = np.zeros(len(corridor.on_ramps))
