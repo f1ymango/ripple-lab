@@ -124,3 +124,28 @@ def test_ramp_validation():
         Corridor(lanes=(3, 3), on_ramps=(OnRamp(0),))
     with pytest.raises(ValueError):
         Corridor(lanes=(3, 3), off_ramps=(OffRamp(1, 0.1),))
+
+
+def test_speed_limit_capacity_follows_the_triangular_diagram():
+    from ripple_lab.corridor import lane_capacity_at
+    c = simple()
+    assert lane_capacity_at(c, np.array(100.0)) == pytest.approx(2000)
+    # 60 km/h: 60 * w * 150 / (60 + w) with w = 2000 / 130
+    w = 2000 / 130
+    assert lane_capacity_at(c, np.array(60.0)) == pytest.approx(60 * w * 150 / (60 + w))
+
+
+def test_mainstream_control_holds_the_lane_drop_below_breakdown():
+    from ripple_lab.control import MainstreamControl, SpeedLimitLoop
+    c = simple(lanes=(3,) * 10 + (2,) * 2, capacity_drop=0.1)
+    rise = (0.0, 30.0, 90.0, 120.0)
+    d = Demand(Profile(rise, (3000, 4400, 4400, 3000)), ())
+    free = simulate(c, d)
+    ctrl = MainstreamControl((SpeedLimitLoop(area=(5, 6, 7), measure=(9, 10)),))
+    held = simulate(c, d, speed_control=ctrl)
+    assert held.speed_limit[:, 6].min() < 100  # limits were applied
+    assert (held.speed_limit[:, 9] == 100).all()  # acceleration area stays unlimited
+    # Discharge at the lane drop stays near full capacity instead of dropping.
+    peak = slice(int(45 * 6), int(90 * 6))
+    assert held.outflow[peak, 10].mean() > free.outflow[peak, 10].mean()
+    assert held.metrics["total_time_spent_veh_h"] < free.metrics["total_time_spent_veh_h"]

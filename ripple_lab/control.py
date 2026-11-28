@@ -62,3 +62,56 @@ class Alinea:
             new[j] = r
         self._rates = new
         return new
+
+
+@dataclass(frozen=True)
+class SpeedLimitLoop:
+    """One mainstream-control loop: limit ``area``, measure ``measure`` cells.
+
+    Leave at least one cell between the area and the bottleneck as an
+    acceleration area (Carlson et al., 2011).
+    """
+
+    area: tuple[int, ...]
+    measure: tuple[int, ...]
+
+
+@dataclass
+class MainstreamControl:
+    """Mainstream traffic flow control with variable speed limits.
+
+    Structure after Carlson, Papamichail and Papageorgiou (2011): a speed-limit
+    application area upstream of the bottleneck and feedback on the
+    bottleneck's state. The law here is our own incremental PI on
+    *criticality* (density over the current critical density, so a lane-closing
+    incident is measured correctly), using the largest criticality among the
+    ``measure`` cells, which plays the same role as ALINEA's breakdown guard.
+    Limits move in ``step`` km/h increments between ``min_speed`` and the free
+    speed. See docs/literature-e1b.md.
+    """
+
+    loops: tuple[SpeedLimitLoop, ...]
+    target: float = 0.95
+    k_i: float = 0.2  # change in speed factor per unit criticality error per period
+    k_p: float = 0.0
+    min_speed: float = 20.0
+    step: float = 10.0
+    _factor: list[float] | None = field(default=None, repr=False)
+    _previous: list[float] | None = field(default=None, repr=False)
+
+    def limits(self, state: State, corridor: Corridor) -> np.ndarray:
+        v = corridor.free_speed
+        if self._factor is None:
+            self._factor = [1.0] * len(self.loops)
+            self._previous = [self.target] * len(self.loops)
+        out = np.full(corridor.n_cells, v)
+        for idx, loop in enumerate(self.loops):
+            c = float(max(state.criticality[list(loop.measure)]))
+            b = (self._factor[idx] + self.k_p * (self._previous[idx] - c)
+                 + self.k_i * (self.target - c))
+            b = float(np.clip(b, self.min_speed / v, 1.0))
+            self._factor[idx], self._previous[idx] = b, c
+            limit = max(self.min_speed, self.step * round(b * v / self.step))
+            for cell in loop.area:
+                out[cell] = min(out[cell], limit)
+        return out

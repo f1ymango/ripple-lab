@@ -128,11 +128,29 @@ class State:
     lane_density: np.ndarray  # veh/km/lane per cell
     ramp_queue: np.ndarray  # vehicles per on-ramp
     ramp_demand: np.ndarray  # veh/h per on-ramp at this time
+    # density / current critical density per cell (incidents and limits included)
+    criticality: np.ndarray | None = None
 
 
 class Controller(Protocol):
     def rates(self, state: State, corridor: Corridor) -> np.ndarray:
         """Metering rate (veh/h) for each on-ramp."""
+
+
+class SpeedLimitController(Protocol):
+    def limits(self, state: State, corridor: Corridor) -> np.ndarray:
+        """Speed limit (km/h) for each cell; values >= free speed mean no limit."""
+
+
+def lane_capacity_at(corridor: Corridor, speed: np.ndarray) -> np.ndarray:
+    """Per-lane capacity under a speed limit (triangular diagram).
+
+    The free-flow branch has slope ``speed``; capacity is where it meets the
+    unchanged congested branch ``w (kj - k)``. At the free speed this returns
+    ``lane_capacity`` exactly.
+    """
+    w, kj = corridor.wave_speed, corridor.lane_jam_density
+    return speed * w * kj / (speed + w)
 
 
 @dataclass
@@ -148,6 +166,7 @@ class Result:
     meter_rate: np.ndarray  # (steps, ramps) veh/h
     origin_queue: np.ndarray  # (steps,) vehicles
     lanes_open: np.ndarray  # (steps, cells)
+    speed_limit: np.ndarray | None = None  # (steps, cells) km/h; free speed = none
     entered: float = 0.0
     left: float = 0.0
     final_vehicles: float = 0.0  # in the system after the last step
@@ -167,6 +186,7 @@ def simulate(
     demand: Demand,
     controller: Controller | None = None,
     incidents: tuple[Incident, ...] = (),
+    speed_control: SpeedLimitController | None = None,
     dt_s: float = 10.0,
     control_period_s: float = 60.0,
     max_duration_s: float = 8 * 3600.0,
@@ -196,10 +216,11 @@ def simulate(
     queue = np.zeros(len(corridor.on_ramps))
     origin = 0.0
     meter = ramp_cap.copy()
+    limit = np.full(n, v)
     next_control = 0.0
     entered = left = 0.0
     rec: dict[str, list] = {key: [] for key in (
-        "t", "k", "out", "exit", "queue", "rflow", "meter", "origin", "lanes")}
+        "t", "k", "out", "exit", "queue", "rflow", "meter", "origin", "lanes", "limit")}
 
     t = 0.0
     while True:
@@ -211,20 +232,25 @@ def simulate(
         for inc in incidents:
             if inc.start_s <= t < inc.end_s:
                 lanes[inc.cell] = min(lanes[inc.cell], inc.lanes_open)
-        Q = lanes * corridor.lane_capacity
-        kc = Q / v
-
         d_main = demand.mainline.at(t)
         d_ramp = np.array([p.at(t) for p in demand.ramps])
 
-        if controller is not None and t >= next_control:
-            state = State(t, k / lanes_phys, queue.copy(), d_ramp)
-            meter = np.clip(np.asarray(controller.rates(state, corridor), float), 0.0, ramp_cap)
+        if t >= next_control and (controller is not None or speed_control is not None):
+            v_now = np.minimum(v, limit)
+            kc_now = lanes * lane_capacity_at(corridor, v_now) / v_now
+            state = State(t, k / lanes_phys, queue.copy(), d_ramp, criticality=k / kc_now)
+            if controller is not None:
+                meter = np.clip(np.asarray(controller.rates(state, corridor), float), 0.0, ramp_cap)
+            if speed_control is not None:
+                limit = np.clip(np.asarray(speed_control.limits(state, corridor), float), 1.0, v)
             next_control = t + control_period_s
-        elif controller is None:
+        if controller is None:
             meter = ramp_cap
 
-        send = np.minimum(v * k, Q)
+        v_cell = np.minimum(v, limit)
+        Q = lanes * lane_capacity_at(corridor, v_cell)
+        kc = Q / v_cell
+        send = np.minimum(v_cell * k, Q)
         upstream_congested = np.concatenate(([False], k[:-1] > kc[:-1]))
         recv_cap = np.where(upstream_congested, (1 - corridor.capacity_drop) * Q, Q)
         recv = np.minimum(recv_cap, w * (kj - k))
@@ -272,6 +298,7 @@ def simulate(
         rec["meter"].append(meter.copy())
         rec["origin"].append(origin)
         rec["lanes"].append(lanes)
+        rec["limit"].append(limit.copy())
 
         k = np.maximum(k + h / L * (inflow - out), 0.0)
         queue = np.maximum(queue + h * (d_ramp - ramp_flow), 0.0)
@@ -292,6 +319,7 @@ def simulate(
         meter_rate=np.array(rec["meter"]).reshape(len(rec["t"]), -1),
         origin_queue=np.array(rec["origin"]),
         lanes_open=np.array(rec["lanes"]),
+        speed_limit=np.array(rec["limit"]),
         entered=entered,
         left=left,
         final_vehicles=float(k.sum() * L + queue.sum() + origin),

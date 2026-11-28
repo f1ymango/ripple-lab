@@ -1,0 +1,402 @@
+{
+  "experiment": "E1b",
+  "question": "Can speed-limit (mainstream) control capture the breakdown headroom E1 found?",
+  "builds_on": "experiments/e1_metering.py (corridor, demand, incident unchanged)",
+  "literature": "docs/literature-e1b.md",
+  "speed_limit_loops": [
+    {
+      "area": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "measure": [
+        19,
+        20
+      ]
+    },
+    {
+      "area": [
+        5,
+        6,
+        7
+      ],
+      "measure": [
+        8,
+        9
+      ]
+    }
+  ],
+  "speed_controller": {
+    "target": 0.95,
+    "k_i": 0.2,
+    "k_p": 0.0,
+    "min_speed": 20.0,
+    "step": 10.0
+  },
+  "free_flow_time_veh_h": 1754.4509970942822,
+  "results": {
+    "normal": {
+      "none": {
+        "total_time_spent_veh_h": 6286.808333163768,
+        "mainline_veh_h": 6286.808333163768,
+        "ramp_queue_veh_h": 0.0,
+        "origin_queue_veh_h": 0.0,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.492183598977,
+        "vehicles_still_in_system": 0.007816401027944876,
+        "duration_min": 271.8333333333333,
+        "max_ramp_queue_veh": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_ramp_wait_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "congested_cell_minutes": 2763.8333333333335,
+        "delay_veh_h": 4532.357336069486
+      },
+      "alinea": {
+        "total_time_spent_veh_h": 6089.463328919492,
+        "mainline_veh_h": 5255.859634027814,
+        "ramp_queue_veh_h": 833.6036948916784,
+        "origin_queue_veh_h": 0.0,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.491680126568,
+        "vehicles_still_in_system": 0.00831987342382203,
+        "duration_min": 273.3333333333333,
+        "max_ramp_queue_veh": [
+          119.99999999999997,
+          119.99999999999997,
+          120.0
+        ],
+        "mean_ramp_wait_min": [
+          4.746160641692331,
+          7.180920272759092,
+          8.900958194467405
+        ],
+        "congested_cell_minutes": 2190.3333333333335,
+        "delay_veh_h": 4335.01233182521
+      },
+      "speed": {
+        "total_time_spent_veh_h": 5413.94165763927,
+        "mainline_veh_h": 5413.94165763927,
+        "ramp_queue_veh_h": 0.0,
+        "origin_queue_veh_h": 0.0,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.49338670563,
+        "vehicles_still_in_system": 0.006613294367055618,
+        "duration_min": 268.6666666666667,
+        "max_ramp_queue_veh": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_ramp_wait_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "congested_cell_minutes": 2655.8333333333335,
+        "delay_veh_h": 3659.4906605449873
+      },
+      "speed+alinea": {
+        "total_time_spent_veh_h": 5899.017960837538,
+        "mainline_veh_h": 4983.288781371372,
+        "ramp_queue_veh_h": 915.7291794661659,
+        "origin_queue_veh_h": 0.0,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.490033028895,
+        "vehicles_still_in_system": 0.009966971172139853,
+        "duration_min": 273.8333333333333,
+        "max_ramp_queue_veh": [
+          120.0,
+          120.0,
+          120.00000000000003
+        ],
+        "mean_ramp_wait_min": [
+          5.712871266073869,
+          8.046430309592788,
+          9.120687176755863
+        ],
+        "congested_cell_minutes": 2386.8333333333335,
+        "delay_veh_h": 4144.566963743257
+      },
+      "ideal+alinea": {
+        "total_time_spent_veh_h": 4929.572827519382,
+        "mainline_veh_h": 4046.371416824701,
+        "ramp_queue_veh_h": 883.2014106946816,
+        "origin_queue_veh_h": 0.0,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.492232845434,
+        "vehicles_still_in_system": 0.007767154564930853,
+        "duration_min": 264.6666666666667,
+        "max_ramp_queue_veh": [
+          121.79824561403507,
+          119.99999999999997,
+          120.00000000000003
+        ],
+        "mean_ramp_wait_min": [
+          5.282532425474681,
+          7.782418285138845,
+          9.002314148848821
+        ],
+        "congested_cell_minutes": 1861.1666666666667,
+        "delay_veh_h": 3175.1218304251
+      }
+    },
+    "incident": {
+      "none": {
+        "total_time_spent_veh_h": 8782.061503692825,
+        "mainline_veh_h": 7757.626881328702,
+        "ramp_queue_veh_h": 19.539225634698862,
+        "origin_queue_veh_h": 1004.8953967294233,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.493246005473,
+        "vehicles_still_in_system": 0.006753994525878034,
+        "duration_min": 280.1666666666667,
+        "max_ramp_queue_veh": [
+          72.621022749318,
+          0.0,
+          0.0
+        ],
+        "mean_ramp_wait_min": [
+          0.4881981188079764,
+          0.0,
+          0.0
+        ],
+        "congested_cell_minutes": 3560.5,
+        "delay_veh_h": 7027.610506598543
+      },
+      "alinea": {
+        "total_time_spent_veh_h": 8514.642092053207,
+        "mainline_veh_h": 7264.195334482365,
+        "ramp_queue_veh_h": 1031.0131794480642,
+        "origin_queue_veh_h": 219.43357812277893,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.493246009355,
+        "vehicles_still_in_system": 0.006753990599761025,
+        "duration_min": 280.1666666666667,
+        "max_ramp_queue_veh": [
+          164.9685095141704,
+          120.0,
+          120.0
+        ],
+        "mean_ramp_wait_min": [
+          9.890351415720415,
+          7.638540954269215,
+          8.231529464687394
+        ],
+        "congested_cell_minutes": 3286.3333333333335,
+        "delay_veh_h": 6760.1910949589255
+      },
+      "speed": {
+        "total_time_spent_veh_h": 8953.637577729894,
+        "mainline_veh_h": 7334.980922875505,
+        "ramp_queue_veh_h": 17.085811657661328,
+        "origin_queue_veh_h": 1601.5708431967282,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.49313577975,
+        "vehicles_still_in_system": 0.006864220227708954,
+        "duration_min": 283.0,
+        "max_ramp_queue_veh": [
+          61.98414679705232,
+          0.0,
+          0.0
+        ],
+        "mean_ramp_wait_min": [
+          0.42689824384671443,
+          0.0,
+          0.0
+        ],
+        "congested_cell_minutes": 3681.8333333333335,
+        "delay_veh_h": 7199.186580635613
+      },
+      "speed+alinea": {
+        "total_time_spent_veh_h": 8524.583957264735,
+        "mainline_veh_h": 6883.138743080331,
+        "ramp_queue_veh_h": 1060.0470756532272,
+        "origin_queue_veh_h": 581.3981385311765,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.493805475064,
+        "vehicles_still_in_system": 0.006194524911058518,
+        "duration_min": 282.6666666666667,
+        "max_ramp_queue_veh": [
+          169.00641689586394,
+          120.0,
+          120.0
+        ],
+        "mean_ramp_wait_min": [
+          10.103013871270573,
+          8.21302440682056,
+          8.169811154077529
+        ],
+        "congested_cell_minutes": 3535.6666666666665,
+        "delay_veh_h": 6770.132960170453
+      },
+      "ideal+alinea": {
+        "total_time_spent_veh_h": 7746.324992888056,
+        "mainline_veh_h": 5822.522445889684,
+        "ramp_queue_veh_h": 1039.445713361546,
+        "origin_queue_veh_h": 884.3568336368265,
+        "vehicles_entered": 21012.499999999854,
+        "vehicles_left": 21012.49276488199,
+        "vehicles_still_in_system": 0.0072351179748443755,
+        "duration_min": 273.6666666666667,
+        "max_ramp_queue_veh": [
+          150.56928321932767,
+          120.0,
+          120.0
+        ],
+        "mean_ramp_wait_min": [
+          9.857822832191468,
+          8.08166095386433,
+          8.031629468553191
+        ],
+        "congested_cell_minutes": 2988.5,
+        "delay_veh_h": 5991.873995793774
+      }
+    }
+  },
+  "bounds": {
+    "normal": {
+      "lp_free": {
+        "total_time_spent_veh_h": 3345.3554927248047,
+        "delay_veh_h": 1590.9044956305224,
+        "vehicles_at_horizon": 0.0,
+        "ramp_queue_veh_h": 935.8199778473216,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "lp_storage": {
+        "total_time_spent_veh_h": 3427.8553907756022,
+        "delay_veh_h": 1673.40439368132,
+        "vehicles_at_horizon": 0.0,
+        "ramp_queue_veh_h": 327.7173775390062,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      }
+    },
+    "incident": {
+      "lp_free": {
+        "total_time_spent_veh_h": 5335.631040171234,
+        "delay_veh_h": 3581.180043076952,
+        "vehicles_at_horizon": 0.0,
+        "ramp_queue_veh_h": 2231.9704865228173,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "lp_storage": {
+        "total_time_spent_veh_h": 5663.4783969866785,
+        "delay_veh_h": 3909.0273998923963,
+        "vehicles_at_horizon": 0.0,
+        "ramp_queue_veh_h": 775.5053236448089,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      }
+    }
+  },
+  "gain_sensitivity": [
+    {
+      "gain": 0.05,
+      "scenario": "normal",
+      "controller": "speed+alinea",
+      "delay_veh_h": 4500.267409520329
+    },
+    {
+      "gain": 0.05,
+      "scenario": "normal",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 3445.9607491175334
+    },
+    {
+      "gain": 0.05,
+      "scenario": "incident",
+      "controller": "speed+alinea",
+      "delay_veh_h": 7195.565330646563
+    },
+    {
+      "gain": 0.05,
+      "scenario": "incident",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 6490.206765178513
+    },
+    {
+      "gain": 0.1,
+      "scenario": "normal",
+      "controller": "speed+alinea",
+      "delay_veh_h": 3527.7436401610425
+    },
+    {
+      "gain": 0.1,
+      "scenario": "normal",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 3400.324035450539
+    },
+    {
+      "gain": 0.1,
+      "scenario": "incident",
+      "controller": "speed+alinea",
+      "delay_veh_h": 6484.04890667606
+    },
+    {
+      "gain": 0.1,
+      "scenario": "incident",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 6211.305779481916
+    },
+    {
+      "gain": 0.2,
+      "scenario": "normal",
+      "controller": "speed+alinea",
+      "delay_veh_h": 4144.566963743257
+    },
+    {
+      "gain": 0.2,
+      "scenario": "normal",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 3175.1218304251
+    },
+    {
+      "gain": 0.2,
+      "scenario": "incident",
+      "controller": "speed+alinea",
+      "delay_veh_h": 6770.132960170453
+    },
+    {
+      "gain": 0.2,
+      "scenario": "incident",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 5991.873995793774
+    },
+    {
+      "gain": 0.4,
+      "scenario": "normal",
+      "controller": "speed+alinea",
+      "delay_veh_h": 4015.693051357784
+    },
+    {
+      "gain": 0.4,
+      "scenario": "normal",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 3164.8511654989857
+    },
+    {
+      "gain": 0.4,
+      "scenario": "incident",
+      "controller": "speed+alinea",
+      "delay_veh_h": 6972.263334361887
+    },
+    {
+      "gain": 0.4,
+      "scenario": "incident",
+      "controller": "ideal+alinea",
+      "delay_veh_h": 6543.939178899098
+    }
+  ],
+  "code_version": {
+    "commit": "980121ce98b9470d22833a909beaa903797fbb2f",
+    "dirty": true,
+    "source_sha256": "889eee427da9ed9e4c2cab3ecf95aca90fc170906c2f2a68be08b4a48188409d"
+  }
+}

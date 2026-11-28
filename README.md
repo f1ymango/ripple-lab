@@ -19,10 +19,11 @@ Python 3.12 or newer.
 cd lab
 python -m venv .venv
 .venv/Scripts/activate        # macOS/Linux: source .venv/bin/activate
-pip install numpy matplotlib pytest
+pip install numpy scipy matplotlib pytest
 python -m pytest              # lab tests only
 python -m experiments.e0_braess
 python -m experiments.e1_metering
+python -m experiments.e1b_mainstream   # ~10 minutes: four LP solves
 ```
 
 ## Layout
@@ -33,7 +34,8 @@ ripple_lab/assignment.py   user equilibrium and system optimum (gradient project
 ripple_lab/ripple.py       ripple scan: each lever's effect before and after re-routing
 ripple_lab/examples.py     textbook networks with known answers
 ripple_lab/corridor.py     motorway cell transmission model: capacity drop, ramps, incidents
-ripple_lab/control.py      ramp-metering controllers (ALINEA)
+ripple_lab/control.py      ALINEA ramp metering; speed-limit (mainstream) control
+ripple_lab/lp_bound.py     optimal-control lower bound (relaxed cell transmission LP)
 ripple_lab/playback.py     self-contained HTML playback of corridor runs
 ripple_lab/provenance.py   git commit + source hash stamped on every result
 experiments/               one script per experiment; writes results/
@@ -128,6 +130,75 @@ without breakdown — variable speed limits as mainstream metering, and
 coordinated metering across ramps — against an optimisation-based upper bound;
 and estimate the capacity drop from NDW data.
 
+## E1b: speed-limit control against the optimal bound
+
+**Question:** can mainstream control with variable speed limits capture the
+breakdown headroom E1 found? **Method borrowed from the literature** (see
+[`docs/literature-e1b.md`](docs/literature-e1b.md)):
+
+- **Lower bound:** Gomes and Horowitz's relaxed cell transmission LP, without a
+  capacity drop ([`lp_bound.py`](ripple_lab/lp_bound.py)). No controller in our
+  engine can do better; tests check this on small cases.
+- **Speed limits:** a speed-limited application area upstream of each
+  bottleneck with an acceleration area before it (Carlson et al., 2011), using
+  our integral law on bottleneck *criticality*. Speed-limited capacity follows
+  the triangular diagram (Hegyi/Han).
+
+**Output:** [`results/e1b/`](results/e1b/) from
+[`experiments/e1b_mainstream.py`](experiments/e1b_mainstream.py), with an
+[animated playback](results/e1b/e1b_playback.html) showing the speed-limit
+signs. E1's corridor, demand and incident are unchanged.
+
+| Delay (vehicle-hours) | Normal peak | Incident peak |
+|---|---:|---:|
+| No control | 4,532 | 7,028 |
+| ALINEA ramp metering (E1) | 4,335 | 6,760 |
+| Speed limits | 3,659 | 7,199 |
+| Speed limits + ALINEA | 4,145 | 6,770 |
+| Idealised limits + ALINEA | 3,175 | 5,992 |
+| **Lower bound** (ramp storage respected) | **1,673** | **3,909** |
+| Lower bound (unlimited ramp storage) | 1,591 | 3,581 |
+
+Speed-limit gain 0.2. Practical limits: 20 km/h minimum, 10 km/h steps.
+Idealised: 5 km/h minimum, 1 km/h steps.
+
+**Findings:**
+
+1. **The bound confirms E1's estimate.** About 63% of the normal-peak delay
+   (44% with the incident) is avoidable in principle. E1's rough ceiling was
+   1,677; the LP gives 1,673.
+2. **Speed limits help, partly.** At the default gain the best practical
+   result is −19% on the normal peak (speed limits alone), and nothing on the
+   incident peak; the best practical run in the gain sweep is −22% (gain 0.1,
+   with ALINEA). With idealised limits, speed limits plus ALINEA reach −30%
+   and −15%.
+3. **Practical restrictions matter.** With 10 km/h steps and a 20 km/h floor,
+   results jump around as the gain changes (3,528–4,500 vehicle-hours). With
+   fine steps they are steadier ([gain chart](results/e1b/fig_e1b_gain.png)).
+4. **The control law is the main gap.** The time-space chart shows the lane
+   drop still breaking down under speed-limit control, with a second queue in
+   the speed-limited area. The integral law reacts to breakdown rather than
+   anticipating it.
+5. **The bound is probably not achievable.** Its optimal plan keeps a
+   standing queue at the bottleneck discharging at full capacity, which is
+   only possible because the LP has no capacity drop. The achievable optimum
+   lies between our best controller and the bound.
+
+![E1b delay](results/e1b/fig_e1b_delay.png)
+![E1b time-space](results/e1b/fig_e1b_time_space.png)
+
+**Limits:** our controller implements the published structure, not the
+published equations, which we have not read in full. One corridor; uncalibrated
+parameters; no re-routing. Each LP solve takes a few minutes, and HiGHS
+reported a numerical error on a truncated 2-hour test horizon (the full 6-hour
+runs solved to optimality), so the bound's solver behaviour needs watching.
+
+**Next (E1c), again literature-first:** a tighter bound from the
+mixed-integer formulation with capacity drop
+([arXiv 2106.10347](https://arxiv.org/pdf/2106.10347)); an anticipatory
+controller (model-predictive control on the corridor model, after Hegyi and
+Han); and HERO-style coordinated ramp metering.
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -138,13 +209,19 @@ and estimate the capacity drop from NDW data.
 | Data-anchor survey (first pass) | Done; checks open | [data-sources.md](docs/data-sources.md) |
 | Dynamic engine (cell transmission + capacity drop) | Done (corridor) | [corridor.py](ripple_lab/corridor.py), [tests](tests/test_corridor.py) |
 | E1 ramp-metering headroom | Done: local ALINEA ≈ 4%; breakdown ceiling ≈ 44–63% | [results](results/e1/), [playback](results/e1/e1_playback.html) |
-| E1b mainstream (speed-limit) and coordinated control vs optimal bound | Next | |
+| E1b speed-limit control vs optimal bound | Done: best −19% practical, −30% idealised; bound −63% | [results](results/e1b/), [literature](docs/literature-e1b.md) |
+| E1c tighter bound (MILP with drop), predictive control, HERO | Next | |
 | Capacity-drop estimate from real data (NDW) | Not started | [data survey](docs/data-sources.md) |
 | Scenario specification v0 | Not started | |
 | Literature and tool survey | Not started | |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-28** — E1b: literature review first, then an optimal-control
+  lower bound (LP) and speed-limit control. The bound confirms that about 63%
+  of the delay is avoidable in principle; simple speed-limit feedback gets
+  19–30% of the way ([results](results/e1b/e1b_mainstream.json)).
 
 - **2026-11-28** — E1: corridor engine with capacity drop, ALINEA metering,
   and a visual report (time-space charts, animated playback). Local metering

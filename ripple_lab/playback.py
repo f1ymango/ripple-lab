@@ -40,8 +40,12 @@ def _frames(r: Result, n_frames: int) -> dict:
     blocked = pad([np.flatnonzero(r.lanes_open[i] < lanes).tolist() for i in idx], [])
     spent = pad(np.round(cum[idx], 1).tolist(), round(float(cum[-1]), 1))
     origin = pad(np.round(r.origin_queue[idx], 1).tolist(), 0.0)
-    return {"speed": speed, "queue": queue, "meter": meter, "blocked": blocked,
-            "spent": spent, "origin": origin}
+    frames = {"speed": speed, "queue": queue, "meter": meter, "blocked": blocked,
+              "spent": spent, "origin": origin}
+    if r.speed_limit is not None and (r.speed_limit < r.corridor.free_speed).any():
+        frames["limit"] = pad(np.round(r.speed_limit[idx]).astype(int).tolist(),
+                              [int(r.corridor.free_speed)] * len(lanes))
+    return frames
 
 
 def write_playback(
@@ -210,6 +214,15 @@ function drawRoad(i, run) {
       g.beginPath(); g.moveTo(x + 3, mid - ht / 2 - 4); g.lineTo(x + cw - 4, mid + ht / 2 + 4);
       g.moveTo(x + cw - 4, mid - ht / 2 - 4); g.lineTo(x + 3, mid + ht / 2 + 4); g.stroke();
     }
+  }
+  if (run.limit) for (let k = 0; k < n; k++) {
+    const lim = run.limit[frame][k];
+    if (lim >= DATA.freeSpeed) continue;
+    const cx = left + (k + 0.5) * cw, cy = mid - DATA.lanes[k] * lw / 2 - 13, rad = Math.min(10, cw / 2 - 1);
+    g.beginPath(); g.arc(cx, cy, rad, 0, 2 * Math.PI); g.fillStyle = "#fff"; g.fill();
+    g.lineWidth = 2.2; g.strokeStyle = "#d0021b"; g.stroke();
+    g.fillStyle = "#111"; g.font = "bold 9px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(lim, cx, cy + 0.5); g.textAlign = "start"; g.textBaseline = "alphabetic";
   }
   g.fillStyle = css("--muted"); g.font = "11px system-ui";
   for (let km = 0; km <= n * DATA.cellKm; km += 2) g.fillText(km + " km", left + km / DATA.cellKm * cw - 8, h - 4);
