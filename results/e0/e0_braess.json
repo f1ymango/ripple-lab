@@ -1,0 +1,2781 @@
+{
+  "experiment": "E0",
+  "question": "Does the ripple scan detect Braess's paradox on the canonical network?",
+  "parameters": {
+    "capacity_factor": 1.1,
+    "rel_tol": 1e-06,
+    "demands": [
+      250,
+      500,
+      750,
+      1000,
+      1250,
+      1500,
+      1750,
+      2000,
+      2250,
+      2500,
+      2750,
+      3000,
+      3250,
+      3500,
+      3750,
+      4000,
+      4250,
+      4500,
+      4750,
+      5000,
+      5250,
+      5500,
+      5750,
+      6000,
+      6250,
+      6500,
+      6750,
+      7000,
+      7250,
+      7500,
+      7750,
+      8000,
+      8250,
+      8500,
+      8750,
+      9000,
+      9250,
+      9500,
+      9750,
+      10000,
+      10250,
+      10500,
+      10750,
+      11000,
+      11250,
+      11500,
+      11750,
+      12000
+    ],
+    "bridge_costs": [
+      0.0,
+      5.0,
+      10.0,
+      20.0,
+      40.0
+    ]
+  },
+  "code_version": {
+    "commit": "357e109ef05d161e3579abbc126b82f1654cb300",
+    "dirty": true
+  },
+  "part1_scan": {
+    "ue": {
+      "total_travel_time": 326666.6666660225,
+      "relative_gap": 2.1934784872842757e-13,
+      "effects": [
+        {
+          "link": "S-A",
+          "lever": "capacity",
+          "instant_dJ": -12222.222222246055,
+          "adapted_dJ": -2404.371585374174,
+          "spillover": 6856.729075195335,
+          "counter_intuitive": false,
+          "footprint": {
+            "S-B": -13524.59016352156,
+            "S-A": 8635.372808315879,
+            "B-E": -4371.883305363794,
+            "A-B": 4151.811042146772,
+            "A-E": 2704.9180330485633
+          },
+          "note": ""
+        },
+        {
+          "link": "S-A",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 13333.333333977498,
+          "spillover": 190555.5555570288,
+          "counter_intuitive": false,
+          "footprint": {
+            "S-B": 165000.00000016097,
+            "S-A": -134444.44444470684,
+            "A-B": -27777.777777539148,
+            "B-E": 25555.555556867825,
+            "A-E": -15000.000000805305
+          },
+          "note": ""
+        },
+        {
+          "link": "A-E",
+          "lever": "capacity",
+          "instant_dJ": 0.0,
+          "adapted_dJ": 0.0,
+          "spillover": 0,
+          "counter_intuitive": false,
+          "footprint": {},
+          "note": ""
+        },
+        {
+          "link": "A-E",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 13333.333333977498,
+          "spillover": 33177.777779489654,
+          "counter_intuitive": false,
+          "footprint": {
+            "B-E": 25555.555556867825,
+            "A-E": -15000.000000805305,
+            "S-A": -4844.444444706838,
+            "A-B": 4622.222222460852,
+            "S-B": 3000.0000001609733
+          },
+          "note": ""
+        },
+        {
+          "link": "S-B",
+          "lever": "capacity",
+          "instant_dJ": 0.0,
+          "adapted_dJ": 0.0,
+          "spillover": 0,
+          "counter_intuitive": false,
+          "footprint": {},
+          "note": ""
+        },
+        {
+          "link": "S-B",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 13333.333333977498,
+          "spillover": 33177.77777694871,
+          "counter_intuitive": false,
+          "footprint": {
+            "S-A": 25555.555555293162,
+            "S-B": -14999.999999839027,
+            "B-E": -4844.444443132175,
+            "A-B": 4622.222222460852,
+            "A-E": 2999.999999194695
+          },
+          "note": ""
+        },
+        {
+          "link": "B-E",
+          "lever": "capacity",
+          "instant_dJ": -12222.22222210298,
+          "adapted_dJ": -2404.371585374174,
+          "spillover": 6856.7290761617005,
+          "counter_intuitive": false,
+          "footprint": {
+            "A-E": -13524.590164487892,
+            "B-E": 8635.372809890658,
+            "S-A": -4371.883306938602,
+            "A-B": 4151.811042146757,
+            "S-B": 2704.9180340149433
+          },
+          "note": ""
+        },
+        {
+          "link": "B-E",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 13333.333333977498,
+          "spillover": 190555.55555448786,
+          "counter_intuitive": false,
+          "footprint": {
+            "A-E": 164999.9999991947,
+            "B-E": -134444.44444313218,
+            "A-B": -27777.777777539148,
+            "S-A": 25555.555555293162,
+            "S-B": -14999.999999839027
+          },
+          "note": ""
+        },
+        {
+          "link": "A-B",
+          "lever": "capacity",
+          "instant_dJ": -2525.2525252308114,
+          "adapted_dJ": 2083.3333315151976,
+          "spillover": 7693.142358091427,
+          "counter_intuitive": true,
+          "footprint": {
+            "S-A": 3846.571179618244,
+            "B-E": 3846.571178473183,
+            "S-B": -2343.749999430631,
+            "A-E": -2343.7499987515075,
+            "A-B": -922.3090283940874
+          },
+          "note": ""
+        },
+        {
+          "link": "A-B",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": -66666.6666660225,
+          "spillover": 149999.99999935567,
+          "counter_intuitive": true,
+          "footprint": {
+            "S-A": -94444.44444470684,
+            "B-E": -94444.44444313218,
+            "S-B": 75000.00000016097,
+            "A-E": 74999.9999991947,
+            "A-B": -27777.777777539148
+          },
+          "note": ""
+        }
+      ]
+    },
+    "so": {
+      "total_travel_time": 259166.66666666677,
+      "relative_gap": 7.989825153685299e-14,
+      "effects": [
+        {
+          "link": "S-A",
+          "lever": "capacity",
+          "instant_dJ": -4267.676767681725,
+          "adapted_dJ": -4617.486338798015,
+          "spillover": 1885.619158515377,
+          "counter_intuitive": false,
+          "footprint": {
+            "S-B": -7991.80327877769,
+            "S-A": 3015.24381148431,
+            "A-E": 1598.3606557155,
+            "B-E": -1526.546030019963,
+            "A-B": 287.2585027998771
+          },
+          "note": ""
+        },
+        {
+          "link": "S-A",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 80833.33333333323,
+          "spillover": 210555.55555554276,
+          "counter_intuitive": false,
+          "footprint": {
+            "B-E": 113055.55555548606,
+            "S-B": 97500.00000005668,
+            "A-E": -82499.99999992791,
+            "S-A": -46944.44444449904,
+            "A-B": -277.77777778254756
+          },
+          "note": ""
+        },
+        {
+          "link": "A-E",
+          "lever": "capacity",
+          "instant_dJ": 0.0,
+          "adapted_dJ": 0.0,
+          "spillover": 0,
+          "counter_intuitive": false,
+          "footprint": {},
+          "note": ""
+        },
+        {
+          "link": "A-E",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 40333.33333333323,
+          "spillover": 137377.7777777602,
+          "counter_intuitive": false,
+          "footprint": {
+            "B-E": 113055.55555548606,
+            "A-E": -82499.99999992791,
+            "S-B": 16500.00000005668,
+            "S-A": -14544.444444499037,
+            "A-B": 7822.222222217452
+          },
+          "note": ""
+        },
+        {
+          "link": "S-B",
+          "lever": "capacity",
+          "instant_dJ": 0.0,
+          "adapted_dJ": 0.0,
+          "spillover": 0,
+          "counter_intuitive": false,
+          "footprint": {},
+          "note": ""
+        },
+        {
+          "link": "S-B",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 40333.33333333323,
+          "spillover": 137377.7777777905,
+          "counter_intuitive": false,
+          "footprint": {
+            "S-A": 113055.55555550096,
+            "S-B": -82499.99999994332,
+            "A-E": 16500.00000007209,
+            "B-E": -14544.444444513938,
+            "A-B": 7822.222222217452
+          },
+          "note": ""
+        },
+        {
+          "link": "B-E",
+          "lever": "capacity",
+          "instant_dJ": -4267.676767683093,
+          "adapted_dJ": -4617.486338797986,
+          "spillover": 1885.6191584999665,
+          "counter_intuitive": false,
+          "footprint": {
+            "A-E": -7991.80327876228,
+            "B-E": 3015.2438114694087,
+            "S-B": 1598.3606557000894,
+            "S-A": -1526.5460300050618,
+            "A-B": 287.2585027998771
+          },
+          "note": ""
+        },
+        {
+          "link": "B-E",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 80833.33333333323,
+          "spillover": 210555.55555557305,
+          "counter_intuitive": false,
+          "footprint": {
+            "S-A": 113055.55555550096,
+            "A-E": 97500.00000007209,
+            "S-B": -82499.99999994332,
+            "B-E": -46944.44444451394,
+            "A-B": -277.77777778254756
+          },
+          "note": ""
+        },
+        {
+          "link": "A-B",
+          "lever": "capacity",
+          "instant_dJ": -25.252525252959458,
+          "adapted_dJ": -26.04166666677338,
+          "spillover": 451.93142356702447,
+          "counter_intuitive": false,
+          "footprint": {
+            "A-E": -234.37499997756095,
+            "S-B": -234.37499997655686,
+            "B-E": 225.9657117839597,
+            "S-A": 225.96571178306476,
+            "A-B": -9.223090279669918
+          },
+          "note": ""
+        },
+        {
+          "link": "A-B",
+          "lever": "closure",
+          "instant_dJ": null,
+          "adapted_dJ": 833.3333333332266,
+          "spillover": 15000.00000012877,
+          "counter_intuitive": false,
+          "footprint": {
+            "A-E": 7500.00000007209,
+            "S-B": 7500.00000005668,
+            "B-E": -6944.444444513938,
+            "S-A": -6944.444444499037,
+            "A-B": -277.77777778254756
+          },
+          "note": ""
+        }
+      ]
+    }
+  },
+  "part2_sweep": [
+    {
+      "demand": 250,
+      "bridge_b": 0.0,
+      "J_ue": 1250.0,
+      "J_so": 1250.0,
+      "J_ue_without_bridge": 11562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 825.0
+    },
+    {
+      "demand": 500,
+      "bridge_b": 0.0,
+      "J_ue": 5000.0,
+      "J_so": 5000.0,
+      "J_ue_without_bridge": 23750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 375.0
+    },
+    {
+      "demand": 750,
+      "bridge_b": 0.0,
+      "J_ue": 11250.0,
+      "J_so": 11250.0,
+      "J_ue_without_bridge": 36562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 225.0
+    },
+    {
+      "demand": 1000,
+      "bridge_b": 0.0,
+      "J_ue": 20000.0,
+      "J_so": 20000.0,
+      "J_ue_without_bridge": 50000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 150.0
+    },
+    {
+      "demand": 1250,
+      "bridge_b": 0.0,
+      "J_ue": 31250.0,
+      "J_so": 31250.0,
+      "J_ue_without_bridge": 64062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 105.0
+    },
+    {
+      "demand": 1500,
+      "bridge_b": 0.0,
+      "J_ue": 45000.0,
+      "J_so": 45000.0,
+      "J_ue_without_bridge": 78750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 75.0
+    },
+    {
+      "demand": 1750,
+      "bridge_b": 0.0,
+      "J_ue": 61250.0,
+      "J_so": 61250.0,
+      "J_ue_without_bridge": 94062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 53.57142857142857
+    },
+    {
+      "demand": 2000,
+      "bridge_b": 0.0,
+      "J_ue": 80000.0,
+      "J_so": 80000.0,
+      "J_ue_without_bridge": 110000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 37.5
+    },
+    {
+      "demand": 2250,
+      "bridge_b": 0.0,
+      "J_ue": 101250.0,
+      "J_so": 101250.0,
+      "J_ue_without_bridge": 126562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 25.0
+    },
+    {
+      "demand": 2500,
+      "bridge_b": 0.0,
+      "J_ue": 125000.0,
+      "J_so": 123750.0,
+      "J_ue_without_bridge": 143750.0,
+      "price_of_anarchy": 1.0101010101010102,
+      "closure_helps": false,
+      "closure_change_pct": 15.0
+    },
+    {
+      "demand": 2750,
+      "bridge_b": 0.0,
+      "J_ue": 151250.0,
+      "J_so": 146250.0,
+      "J_ue_without_bridge": 161562.5,
+      "price_of_anarchy": 1.0341880341880343,
+      "closure_helps": false,
+      "closure_change_pct": 6.818181818181818
+    },
+    {
+      "demand": 3000,
+      "bridge_b": 0.0,
+      "J_ue": 180000.0,
+      "J_so": 168750.0,
+      "J_ue_without_bridge": 180000.0,
+      "price_of_anarchy": 1.0666666666666667,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 3250,
+      "bridge_b": 0.0,
+      "J_ue": 211250.0,
+      "J_so": 191250.0,
+      "J_ue_without_bridge": 199062.5,
+      "price_of_anarchy": 1.1045751633986929,
+      "closure_helps": true,
+      "closure_change_pct": -5.769230769230769
+    },
+    {
+      "demand": 3500,
+      "bridge_b": 0.0,
+      "J_ue": 245000.0,
+      "J_so": 213750.0,
+      "J_ue_without_bridge": 218750.0,
+      "price_of_anarchy": 1.1461988304093567,
+      "closure_helps": true,
+      "closure_change_pct": -10.714285714285714
+    },
+    {
+      "demand": 3750,
+      "bridge_b": 0.0,
+      "J_ue": 281250.0,
+      "J_so": 236250.0,
+      "J_ue_without_bridge": 239062.5,
+      "price_of_anarchy": 1.1904761904761905,
+      "closure_helps": true,
+      "closure_change_pct": -15.0
+    },
+    {
+      "demand": 4000,
+      "bridge_b": 0.0,
+      "J_ue": 320000.0,
+      "J_so": 258750.0,
+      "J_ue_without_bridge": 260000.0,
+      "price_of_anarchy": 1.2367149758454106,
+      "closure_helps": true,
+      "closure_change_pct": -18.75
+    },
+    {
+      "demand": 4250,
+      "bridge_b": 0.0,
+      "J_ue": 361250.0,
+      "J_so": 281250.0,
+      "J_ue_without_bridge": 281562.5,
+      "price_of_anarchy": 1.2844444444444445,
+      "closure_helps": true,
+      "closure_change_pct": -22.058823529411764
+    },
+    {
+      "demand": 4500,
+      "bridge_b": 0.0,
+      "J_ue": 405000.0,
+      "J_so": 303750.0,
+      "J_ue_without_bridge": 303750.0,
+      "price_of_anarchy": 1.3333333333333333,
+      "closure_helps": true,
+      "closure_change_pct": -25.0
+    },
+    {
+      "demand": 4750,
+      "bridge_b": 0.0,
+      "J_ue": 427500.0,
+      "J_so": 326562.5,
+      "J_ue_without_bridge": 326562.5,
+      "price_of_anarchy": 1.309090909090909,
+      "closure_helps": true,
+      "closure_change_pct": -23.61111111111111
+    },
+    {
+      "demand": 5000,
+      "bridge_b": 0.0,
+      "J_ue": 450000.0,
+      "J_so": 350000.0,
+      "J_ue_without_bridge": 350000.0,
+      "price_of_anarchy": 1.2857142857142858,
+      "closure_helps": true,
+      "closure_change_pct": -22.22222222222222
+    },
+    {
+      "demand": 5250,
+      "bridge_b": 0.0,
+      "J_ue": 472500.0,
+      "J_so": 374062.5,
+      "J_ue_without_bridge": 374062.5,
+      "price_of_anarchy": 1.263157894736842,
+      "closure_helps": true,
+      "closure_change_pct": -20.833333333333332
+    },
+    {
+      "demand": 5500,
+      "bridge_b": 0.0,
+      "J_ue": 495000.0,
+      "J_so": 398750.0,
+      "J_ue_without_bridge": 398750.0,
+      "price_of_anarchy": 1.2413793103448276,
+      "closure_helps": true,
+      "closure_change_pct": -19.444444444444443
+    },
+    {
+      "demand": 5750,
+      "bridge_b": 0.0,
+      "J_ue": 517500.0,
+      "J_so": 424062.5,
+      "J_ue_without_bridge": 424062.5,
+      "price_of_anarchy": 1.2203389830508475,
+      "closure_helps": true,
+      "closure_change_pct": -18.055555555555557
+    },
+    {
+      "demand": 6000,
+      "bridge_b": 0.0,
+      "J_ue": 540000.0,
+      "J_so": 450000.0,
+      "J_ue_without_bridge": 450000.0,
+      "price_of_anarchy": 1.2,
+      "closure_helps": true,
+      "closure_change_pct": -16.666666666666668
+    },
+    {
+      "demand": 6250,
+      "bridge_b": 0.0,
+      "J_ue": 562500.0,
+      "J_so": 476562.5,
+      "J_ue_without_bridge": 476562.5,
+      "price_of_anarchy": 1.180327868852459,
+      "closure_helps": true,
+      "closure_change_pct": -15.277777777777779
+    },
+    {
+      "demand": 6500,
+      "bridge_b": 0.0,
+      "J_ue": 585000.0,
+      "J_so": 503750.0,
+      "J_ue_without_bridge": 503750.0,
+      "price_of_anarchy": 1.1612903225806452,
+      "closure_helps": true,
+      "closure_change_pct": -13.88888888888889
+    },
+    {
+      "demand": 6750,
+      "bridge_b": 0.0,
+      "J_ue": 607500.0,
+      "J_so": 531562.5,
+      "J_ue_without_bridge": 531562.5,
+      "price_of_anarchy": 1.1428571428571428,
+      "closure_helps": true,
+      "closure_change_pct": -12.5
+    },
+    {
+      "demand": 7000,
+      "bridge_b": 0.0,
+      "J_ue": 630000.0,
+      "J_so": 560000.0,
+      "J_ue_without_bridge": 560000.0,
+      "price_of_anarchy": 1.125,
+      "closure_helps": true,
+      "closure_change_pct": -11.11111111111111
+    },
+    {
+      "demand": 7250,
+      "bridge_b": 0.0,
+      "J_ue": 652500.0,
+      "J_so": 589062.5,
+      "J_ue_without_bridge": 589062.5,
+      "price_of_anarchy": 1.1076923076923078,
+      "closure_helps": true,
+      "closure_change_pct": -9.722222222222221
+    },
+    {
+      "demand": 7500,
+      "bridge_b": 0.0,
+      "J_ue": 675000.0,
+      "J_so": 618750.0,
+      "J_ue_without_bridge": 618750.0,
+      "price_of_anarchy": 1.0909090909090908,
+      "closure_helps": true,
+      "closure_change_pct": -8.333333333333334
+    },
+    {
+      "demand": 7750,
+      "bridge_b": 0.0,
+      "J_ue": 697500.0,
+      "J_so": 649062.5,
+      "J_ue_without_bridge": 649062.5,
+      "price_of_anarchy": 1.0746268656716418,
+      "closure_helps": true,
+      "closure_change_pct": -6.944444444444445
+    },
+    {
+      "demand": 8000,
+      "bridge_b": 0.0,
+      "J_ue": 720000.0,
+      "J_so": 680000.0,
+      "J_ue_without_bridge": 680000.0,
+      "price_of_anarchy": 1.0588235294117647,
+      "closure_helps": true,
+      "closure_change_pct": -5.555555555555555
+    },
+    {
+      "demand": 8250,
+      "bridge_b": 0.0,
+      "J_ue": 742500.0,
+      "J_so": 711562.5,
+      "J_ue_without_bridge": 711562.5,
+      "price_of_anarchy": 1.0434782608695652,
+      "closure_helps": true,
+      "closure_change_pct": -4.166666666666667
+    },
+    {
+      "demand": 8500,
+      "bridge_b": 0.0,
+      "J_ue": 765000.0,
+      "J_so": 743750.0,
+      "J_ue_without_bridge": 743750.0,
+      "price_of_anarchy": 1.0285714285714285,
+      "closure_helps": true,
+      "closure_change_pct": -2.7777777777777777
+    },
+    {
+      "demand": 8750,
+      "bridge_b": 0.0,
+      "J_ue": 787500.0,
+      "J_so": 776562.5,
+      "J_ue_without_bridge": 776562.5,
+      "price_of_anarchy": 1.0140845070422535,
+      "closure_helps": true,
+      "closure_change_pct": -1.3888888888888888
+    },
+    {
+      "demand": 9000,
+      "bridge_b": 0.0,
+      "J_ue": 810000.0,
+      "J_so": 810000.0,
+      "J_ue_without_bridge": 810000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9250,
+      "bridge_b": 0.0,
+      "J_ue": 844062.5,
+      "J_so": 844062.5,
+      "J_ue_without_bridge": 844062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9500,
+      "bridge_b": 0.0,
+      "J_ue": 878750.0,
+      "J_so": 878750.0,
+      "J_ue_without_bridge": 878750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9750,
+      "bridge_b": 0.0,
+      "J_ue": 914062.5,
+      "J_so": 914062.5,
+      "J_ue_without_bridge": 914062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10000,
+      "bridge_b": 0.0,
+      "J_ue": 950000.0,
+      "J_so": 950000.0,
+      "J_ue_without_bridge": 950000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10250,
+      "bridge_b": 0.0,
+      "J_ue": 986562.5,
+      "J_so": 986562.5,
+      "J_ue_without_bridge": 986562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10500,
+      "bridge_b": 0.0,
+      "J_ue": 1023750.0,
+      "J_so": 1023750.0,
+      "J_ue_without_bridge": 1023750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10750,
+      "bridge_b": 0.0,
+      "J_ue": 1061562.5,
+      "J_so": 1061562.5,
+      "J_ue_without_bridge": 1061562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11000,
+      "bridge_b": 0.0,
+      "J_ue": 1100000.0,
+      "J_so": 1100000.0,
+      "J_ue_without_bridge": 1100000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11250,
+      "bridge_b": 0.0,
+      "J_ue": 1139062.5,
+      "J_so": 1139062.5,
+      "J_ue_without_bridge": 1139062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11500,
+      "bridge_b": 0.0,
+      "J_ue": 1178750.0,
+      "J_so": 1178750.0,
+      "J_ue_without_bridge": 1178750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11750,
+      "bridge_b": 0.0,
+      "J_ue": 1219062.5,
+      "J_so": 1219062.5,
+      "J_ue_without_bridge": 1219062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 12000,
+      "bridge_b": 0.0,
+      "J_ue": 1260000.0,
+      "J_so": 1260000.0,
+      "J_ue_without_bridge": 1260000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 250,
+      "bridge_b": 5.0,
+      "J_ue": 1328.125,
+      "J_so": 1328.125,
+      "J_ue_without_bridge": 11562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 770.5882352941177
+    },
+    {
+      "demand": 500,
+      "bridge_b": 5.0,
+      "J_ue": 5312.5,
+      "J_so": 5312.5,
+      "J_ue_without_bridge": 23750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 347.05882352941177
+    },
+    {
+      "demand": 750,
+      "bridge_b": 5.0,
+      "J_ue": 11953.125,
+      "J_so": 11953.125,
+      "J_ue_without_bridge": 36562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 205.88235294117646
+    },
+    {
+      "demand": 1000,
+      "bridge_b": 5.0,
+      "J_ue": 21250.0,
+      "J_so": 21250.0,
+      "J_ue_without_bridge": 50000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 135.2941176470588
+    },
+    {
+      "demand": 1250,
+      "bridge_b": 5.0,
+      "J_ue": 33203.125,
+      "J_so": 33203.125,
+      "J_ue_without_bridge": 64062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 92.94117647058823
+    },
+    {
+      "demand": 1500,
+      "bridge_b": 5.0,
+      "J_ue": 47812.5,
+      "J_so": 47812.5,
+      "J_ue_without_bridge": 78750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 64.70588235294117
+    },
+    {
+      "demand": 1750,
+      "bridge_b": 5.0,
+      "J_ue": 65078.125,
+      "J_so": 65078.125,
+      "J_ue_without_bridge": 94062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 44.53781512605042
+    },
+    {
+      "demand": 2000,
+      "bridge_b": 5.0,
+      "J_ue": 85000.0,
+      "J_so": 85000.0,
+      "J_ue_without_bridge": 110000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 29.41176470588235
+    },
+    {
+      "demand": 2250,
+      "bridge_b": 5.0,
+      "J_ue": 107578.125,
+      "J_so": 106312.49999999997,
+      "J_ue_without_bridge": 126562.5,
+      "price_of_anarchy": 1.011904761904762,
+      "closure_helps": false,
+      "closure_change_pct": 17.647058823529413
+    },
+    {
+      "demand": 2500,
+      "bridge_b": 5.0,
+      "J_ue": 132812.5,
+      "J_so": 127749.99999999999,
+      "J_ue_without_bridge": 143750.0,
+      "price_of_anarchy": 1.0396281800391391,
+      "closure_helps": false,
+      "closure_change_pct": 8.235294117647058
+    },
+    {
+      "demand": 2750,
+      "bridge_b": 5.0,
+      "J_ue": 160703.125,
+      "J_so": 149312.50000000003,
+      "J_ue_without_bridge": 161562.5,
+      "price_of_anarchy": 1.0762871494349098,
+      "closure_helps": false,
+      "closure_change_pct": 0.5347593582887701
+    },
+    {
+      "demand": 3000,
+      "bridge_b": 5.0,
+      "J_ue": 191250.0,
+      "J_so": 170999.99999999994,
+      "J_ue_without_bridge": 180000.0,
+      "price_of_anarchy": 1.1184210526315794,
+      "closure_helps": true,
+      "closure_change_pct": -5.882352941176471
+    },
+    {
+      "demand": 3250,
+      "bridge_b": 5.0,
+      "J_ue": 224453.125,
+      "J_so": 192812.50000000003,
+      "J_ue_without_bridge": 199062.5,
+      "price_of_anarchy": 1.1641004862236628,
+      "closure_helps": true,
+      "closure_change_pct": -11.312217194570136
+    },
+    {
+      "demand": 3500,
+      "bridge_b": 5.0,
+      "J_ue": 260312.5,
+      "J_so": 214750.00000000006,
+      "J_ue_without_bridge": 218750.0,
+      "price_of_anarchy": 1.2121653084982535,
+      "closure_helps": true,
+      "closure_change_pct": -15.966386554621849
+    },
+    {
+      "demand": 3750,
+      "bridge_b": 5.0,
+      "J_ue": 298828.125,
+      "J_so": 236812.5000000001,
+      "J_ue_without_bridge": 239062.5,
+      "price_of_anarchy": 1.2618764845605697,
+      "closure_helps": true,
+      "closure_change_pct": -20.0
+    },
+    {
+      "demand": 4000,
+      "bridge_b": 5.0,
+      "J_ue": 340000.0,
+      "J_so": 259000.00000000003,
+      "J_ue_without_bridge": 260000.0,
+      "price_of_anarchy": 1.3127413127413126,
+      "closure_helps": true,
+      "closure_change_pct": -23.529411764705884
+    },
+    {
+      "demand": 4250,
+      "bridge_b": 5.0,
+      "J_ue": 362312.4999971353,
+      "J_so": 281312.5,
+      "J_ue_without_bridge": 281562.5,
+      "price_of_anarchy": 1.2879360142088792,
+      "closure_helps": true,
+      "closure_change_pct": -22.287390028711062
+    },
+    {
+      "demand": 4500,
+      "bridge_b": 5.0,
+      "J_ue": 384749.9999999292,
+      "J_so": 303750.0,
+      "J_ue_without_bridge": 303750.0,
+      "price_of_anarchy": 1.2666666666664337,
+      "closure_helps": true,
+      "closure_change_pct": -21.052631578932846
+    },
+    {
+      "demand": 4750,
+      "bridge_b": 5.0,
+      "J_ue": 407312.49999948125,
+      "J_so": 326562.5,
+      "J_ue_without_bridge": 326562.5,
+      "price_of_anarchy": 1.2472727272711388,
+      "closure_helps": true,
+      "closure_change_pct": -19.825072886195265
+    },
+    {
+      "demand": 5000,
+      "bridge_b": 5.0,
+      "J_ue": 429999.9999993085,
+      "J_so": 350000.0,
+      "J_ue_without_bridge": 350000.0,
+      "price_of_anarchy": 1.228571428569453,
+      "closure_helps": true,
+      "closure_change_pct": -18.604651162659803
+    },
+    {
+      "demand": 5250,
+      "bridge_b": 5.0,
+      "J_ue": 452812.49999913544,
+      "J_so": 374062.5,
+      "J_ue_without_bridge": 374062.5,
+      "price_of_anarchy": 1.2105263157871624,
+      "closure_helps": true,
+      "closure_change_pct": -17.391304347668363
+    },
+    {
+      "demand": 5500,
+      "bridge_b": 5.0,
+      "J_ue": 475750.0000003774,
+      "J_so": 398750.0,
+      "J_ue_without_bridge": 398750.0,
+      "price_of_anarchy": 1.1931034482768086,
+      "closure_helps": true,
+      "closure_change_pct": -16.184971098332387
+    },
+    {
+      "demand": 5750,
+      "bridge_b": 5.0,
+      "J_ue": 498812.49999946187,
+      "J_so": 424062.5,
+      "J_ue_without_bridge": 424062.5,
+      "price_of_anarchy": 1.176271186439409,
+      "closure_helps": true,
+      "closure_change_pct": -14.985590778006268
+    },
+    {
+      "demand": 6000,
+      "bridge_b": 5.0,
+      "J_ue": 522000.0000001538,
+      "J_so": 450000.0,
+      "J_ue_without_bridge": 450000.0,
+      "price_of_anarchy": 1.1600000000003416,
+      "closure_helps": true,
+      "closure_change_pct": -13.793103448301258
+    },
+    {
+      "demand": 6250,
+      "bridge_b": 5.0,
+      "J_ue": 545312.4999993083,
+      "J_so": 476562.5,
+      "J_ue_without_bridge": 476562.5,
+      "price_of_anarchy": 1.1442622950805157,
+      "closure_helps": true,
+      "closure_change_pct": -12.607449856622665
+    },
+    {
+      "demand": 6500,
+      "bridge_b": 5.0,
+      "J_ue": 568749.9999992314,
+      "J_so": 503750.0,
+      "J_ue_without_bridge": 503750.0,
+      "price_of_anarchy": 1.1290322580629903,
+      "closure_helps": true,
+      "closure_change_pct": -11.428571428451738
+    },
+    {
+      "demand": 6750,
+      "bridge_b": 5.0,
+      "J_ue": 592312.5000002112,
+      "J_so": 531562.5,
+      "J_ue_without_bridge": 531562.5,
+      "price_of_anarchy": 1.1142857142861116,
+      "closure_helps": true,
+      "closure_change_pct": -10.256410256442253
+    },
+    {
+      "demand": 7000,
+      "bridge_b": 5.0,
+      "J_ue": 616000.0000002307,
+      "J_so": 560000.0,
+      "J_ue_without_bridge": 560000.0,
+      "price_of_anarchy": 1.100000000000412,
+      "closure_helps": true,
+      "closure_change_pct": -9.090909090943143
+    },
+    {
+      "demand": 7250,
+      "bridge_b": 5.0,
+      "J_ue": 639812.5000003598,
+      "J_so": 589062.5,
+      "J_ue_without_bridge": 589062.5,
+      "price_of_anarchy": 1.086153846154457,
+      "closure_helps": true,
+      "closure_change_pct": -7.932011331496541
+    },
+    {
+      "demand": 7500,
+      "bridge_b": 5.0,
+      "J_ue": 663750.0000003016,
+      "J_so": 618750.0,
+      "J_ue_without_bridge": 618750.0,
+      "price_of_anarchy": 1.0727272727277601,
+      "closure_helps": true,
+      "closure_change_pct": -6.779661016991516
+    },
+    {
+      "demand": 7750,
+      "bridge_b": 5.0,
+      "J_ue": 687812.5000002434,
+      "J_so": 649062.5,
+      "J_ue_without_bridge": 649062.5,
+      "price_of_anarchy": 1.0597014925376884,
+      "closure_helps": true,
+      "closure_change_pct": -5.633802816934805
+    },
+    {
+      "demand": 8000,
+      "bridge_b": 5.0,
+      "J_ue": 712000.000000185,
+      "J_so": 680000.0,
+      "J_ue_without_bridge": 680000.0,
+      "price_of_anarchy": 1.0470588235296838,
+      "closure_helps": true,
+      "closure_change_pct": -4.4943820224967235
+    },
+    {
+      "demand": 8250,
+      "bridge_b": 5.0,
+      "J_ue": 736312.5000001265,
+      "J_so": 711562.5,
+      "J_ue_without_bridge": 711562.5,
+      "price_of_anarchy": 1.03478260869583,
+      "closure_helps": true,
+      "closure_change_pct": -3.3613445378317346
+    },
+    {
+      "demand": 8500,
+      "bridge_b": 5.0,
+      "J_ue": 760750.000000346,
+      "J_so": 743750.0,
+      "J_ue_without_bridge": 743750.0,
+      "price_of_anarchy": 1.022857142857608,
+      "closure_helps": true,
+      "closure_change_pct": -2.2346368715528433
+    },
+    {
+      "demand": 8750,
+      "bridge_b": 5.0,
+      "J_ue": 785312.5000064456,
+      "J_so": 776562.5,
+      "J_ue_without_bridge": 776562.5,
+      "price_of_anarchy": 1.011267605642103,
+      "closure_helps": true,
+      "closure_change_pct": -1.1142061289453244
+    },
+    {
+      "demand": 9000,
+      "bridge_b": 5.0,
+      "J_ue": 810000.0,
+      "J_so": 810000.0,
+      "J_ue_without_bridge": 810000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9250,
+      "bridge_b": 5.0,
+      "J_ue": 844062.5,
+      "J_so": 844062.5,
+      "J_ue_without_bridge": 844062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9500,
+      "bridge_b": 5.0,
+      "J_ue": 878750.0,
+      "J_so": 878750.0,
+      "J_ue_without_bridge": 878750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9750,
+      "bridge_b": 5.0,
+      "J_ue": 914062.5,
+      "J_so": 914062.5,
+      "J_ue_without_bridge": 914062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10000,
+      "bridge_b": 5.0,
+      "J_ue": 950000.0,
+      "J_so": 950000.0,
+      "J_ue_without_bridge": 950000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10250,
+      "bridge_b": 5.0,
+      "J_ue": 986562.5,
+      "J_so": 986562.5,
+      "J_ue_without_bridge": 986562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10500,
+      "bridge_b": 5.0,
+      "J_ue": 1023750.0,
+      "J_so": 1023750.0,
+      "J_ue_without_bridge": 1023750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10750,
+      "bridge_b": 5.0,
+      "J_ue": 1061562.5,
+      "J_so": 1061562.5,
+      "J_ue_without_bridge": 1061562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11000,
+      "bridge_b": 5.0,
+      "J_ue": 1100000.0,
+      "J_so": 1100000.0,
+      "J_ue_without_bridge": 1100000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11250,
+      "bridge_b": 5.0,
+      "J_ue": 1139062.5,
+      "J_so": 1139062.5,
+      "J_ue_without_bridge": 1139062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11500,
+      "bridge_b": 5.0,
+      "J_ue": 1178750.0,
+      "J_so": 1178750.0,
+      "J_ue_without_bridge": 1178750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11750,
+      "bridge_b": 5.0,
+      "J_ue": 1219062.5,
+      "J_so": 1219062.5,
+      "J_ue_without_bridge": 1219062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 12000,
+      "bridge_b": 5.0,
+      "J_ue": 1260000.0,
+      "J_so": 1260000.0,
+      "J_ue_without_bridge": 1260000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 250,
+      "bridge_b": 10.0,
+      "J_ue": 1406.25,
+      "J_so": 1406.25,
+      "J_ue_without_bridge": 11562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 722.2222222222222
+    },
+    {
+      "demand": 500,
+      "bridge_b": 10.0,
+      "J_ue": 5625.0,
+      "J_so": 5625.0,
+      "J_ue_without_bridge": 23750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 322.22222222222223
+    },
+    {
+      "demand": 750,
+      "bridge_b": 10.0,
+      "J_ue": 12656.25,
+      "J_so": 12656.25,
+      "J_ue_without_bridge": 36562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 188.88888888888889
+    },
+    {
+      "demand": 1000,
+      "bridge_b": 10.0,
+      "J_ue": 22500.0,
+      "J_so": 22500.0,
+      "J_ue_without_bridge": 50000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 122.22222222222223
+    },
+    {
+      "demand": 1250,
+      "bridge_b": 10.0,
+      "J_ue": 35156.25,
+      "J_so": 35156.25,
+      "J_ue_without_bridge": 64062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 82.22222222222223
+    },
+    {
+      "demand": 1500,
+      "bridge_b": 10.0,
+      "J_ue": 50625.0,
+      "J_so": 50625.0,
+      "J_ue_without_bridge": 78750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 55.55555555555556
+    },
+    {
+      "demand": 1750,
+      "bridge_b": 10.0,
+      "J_ue": 68906.25,
+      "J_so": 68906.25,
+      "J_ue_without_bridge": 94062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 36.507936507936506
+    },
+    {
+      "demand": 2000,
+      "bridge_b": 10.0,
+      "J_ue": 90000.0,
+      "J_so": 89166.66666666667,
+      "J_ue_without_bridge": 110000.0,
+      "price_of_anarchy": 1.0093457943925233,
+      "closure_helps": false,
+      "closure_change_pct": 22.22222222222222
+    },
+    {
+      "demand": 2250,
+      "bridge_b": 10.0,
+      "J_ue": 113906.25,
+      "J_so": 109687.50000000001,
+      "J_ue_without_bridge": 126562.5,
+      "price_of_anarchy": 1.0384615384615383,
+      "closure_helps": false,
+      "closure_change_pct": 11.11111111111111
+    },
+    {
+      "demand": 2500,
+      "bridge_b": 10.0,
+      "J_ue": 140625.0,
+      "J_so": 130416.6666666667,
+      "J_ue_without_bridge": 143750.0,
+      "price_of_anarchy": 1.0782747603833862,
+      "closure_helps": false,
+      "closure_change_pct": 2.2222222222222223
+    },
+    {
+      "demand": 2750,
+      "bridge_b": 10.0,
+      "J_ue": 170156.25,
+      "J_so": 151354.1666666666,
+      "J_ue_without_bridge": 161562.5,
+      "price_of_anarchy": 1.1242257398485895,
+      "closure_helps": true,
+      "closure_change_pct": -5.05050505050505
+    },
+    {
+      "demand": 3000,
+      "bridge_b": 10.0,
+      "J_ue": 202500.0,
+      "J_so": 172500.00000000003,
+      "J_ue_without_bridge": 180000.0,
+      "price_of_anarchy": 1.1739130434782608,
+      "closure_helps": true,
+      "closure_change_pct": -11.11111111111111
+    },
+    {
+      "demand": 3250,
+      "bridge_b": 10.0,
+      "J_ue": 237656.25,
+      "J_so": 193854.1666666667,
+      "J_ue_without_bridge": 199062.5,
+      "price_of_anarchy": 1.2259537882858678,
+      "closure_helps": true,
+      "closure_change_pct": -16.23931623931624
+    },
+    {
+      "demand": 3500,
+      "bridge_b": 10.0,
+      "J_ue": 275625.0,
+      "J_so": 215416.66666666666,
+      "J_ue_without_bridge": 218750.0,
+      "price_of_anarchy": 1.2794970986460348,
+      "closure_helps": true,
+      "closure_change_pct": -20.634920634920636
+    },
+    {
+      "demand": 3750,
+      "bridge_b": 10.0,
+      "J_ue": 304687.49999577214,
+      "J_so": 237187.49999999997,
+      "J_ue_without_bridge": 239062.5,
+      "price_of_anarchy": 1.2845849802193294,
+      "closure_helps": true,
+      "closure_change_pct": -21.538461537372804
+    },
+    {
+      "demand": 4000,
+      "bridge_b": 10.0,
+      "J_ue": 326666.6666660225,
+      "J_so": 259166.66666666677,
+      "J_ue_without_bridge": 260000.0,
+      "price_of_anarchy": 1.2604501607692182,
+      "closure_helps": true,
+      "closure_change_pct": -20.408163265149174
+    },
+    {
+      "demand": 4250,
+      "bridge_b": 10.0,
+      "J_ue": 348854.1666667504,
+      "J_so": 281354.1666666666,
+      "J_ue_without_bridge": 281562.5,
+      "price_of_anarchy": 1.2399111440210309,
+      "closure_helps": true,
+      "closure_change_pct": -19.289340101542212
+    },
+    {
+      "demand": 4500,
+      "bridge_b": 10.0,
+      "J_ue": 371249.9999985505,
+      "J_so": 303750.0,
+      "J_ue_without_bridge": 303750.0,
+      "price_of_anarchy": 1.2222222222174501,
+      "closure_helps": true,
+      "closure_change_pct": -18.181818181498734
+    },
+    {
+      "demand": 4750,
+      "bridge_b": 10.0,
+      "J_ue": 393854.166665926,
+      "J_so": 326562.5,
+      "J_ue_without_bridge": 326562.5,
+      "price_of_anarchy": 1.2060606060583379,
+      "closure_helps": true,
+      "closure_change_pct": -17.085427135522465
+    },
+    {
+      "demand": 5000,
+      "bridge_b": 10.0,
+      "J_ue": 416666.6666656564,
+      "J_so": 350000.0,
+      "J_ue_without_bridge": 350000.0,
+      "price_of_anarchy": 1.1904761904733039,
+      "closure_helps": true,
+      "closure_change_pct": -15.999999999796326
+    },
+    {
+      "demand": 5250,
+      "bridge_b": 10.0,
+      "J_ue": 439687.50000021263,
+      "J_so": 374062.5,
+      "J_ue_without_bridge": 374062.5,
+      "price_of_anarchy": 1.1754385964917966,
+      "closure_helps": true,
+      "closure_change_pct": -14.925373134369499
+    },
+    {
+      "demand": 5500,
+      "bridge_b": 10.0,
+      "J_ue": 462916.6666665441,
+      "J_so": 398750.0,
+      "J_ue_without_bridge": 398750.0,
+      "price_of_anarchy": 1.1609195402295778,
+      "closure_helps": true,
+      "closure_change_pct": -13.861386138591055
+    },
+    {
+      "demand": 5750,
+      "bridge_b": 10.0,
+      "J_ue": 486354.1666669436,
+      "J_so": 424062.5,
+      "J_ue_without_bridge": 424062.5,
+      "price_of_anarchy": 1.1468926553678847,
+      "closure_helps": true,
+      "closure_change_pct": -12.807881773448658
+    },
+    {
+      "demand": 6000,
+      "bridge_b": 10.0,
+      "J_ue": 509999.9999995671,
+      "J_so": 450000.0,
+      "J_ue_without_bridge": 450000.0,
+      "price_of_anarchy": 1.1333333333323714,
+      "closure_helps": true,
+      "closure_change_pct": -11.764705882278047
+    },
+    {
+      "demand": 6250,
+      "bridge_b": 10.0,
+      "J_ue": 533854.1666661886,
+      "J_so": 476562.5,
+      "J_ue_without_bridge": 476562.5,
+      "price_of_anarchy": 1.1202185792339696,
+      "closure_helps": true,
+      "closure_change_pct": -10.731707316993237
+    },
+    {
+      "demand": 6500,
+      "bridge_b": 10.0,
+      "J_ue": 557916.6666670403,
+      "J_so": 503750.0,
+      "J_ue_without_bridge": 503750.0,
+      "price_of_anarchy": 1.1075268817211719,
+      "closure_helps": true,
+      "closure_change_pct": -9.708737864138142
+    },
+    {
+      "demand": 6750,
+      "bridge_b": 10.0,
+      "J_ue": 582187.500000162,
+      "J_so": 531562.5,
+      "J_ue_without_bridge": 531562.5,
+      "price_of_anarchy": 1.0952380952384,
+      "closure_helps": true,
+      "closure_change_pct": -8.695652173938457
+    },
+    {
+      "demand": 7000,
+      "bridge_b": 10.0,
+      "J_ue": 606666.666666842,
+      "J_so": 560000.0,
+      "J_ue_without_bridge": 560000.0,
+      "price_of_anarchy": 1.0833333333336463,
+      "closure_helps": true,
+      "closure_change_pct": -7.692307692334364
+    },
+    {
+      "demand": 7250,
+      "bridge_b": 10.0,
+      "J_ue": 631354.1666671175,
+      "J_so": 589062.5,
+      "J_ue_without_bridge": 589062.5,
+      "price_of_anarchy": 1.0717948717956371,
+      "closure_helps": true,
+      "closure_change_pct": -6.69856459336806
+    },
+    {
+      "demand": 7500,
+      "bridge_b": 10.0,
+      "J_ue": 656250.0000003866,
+      "J_so": 618750.0,
+      "J_ue_without_bridge": 618750.0,
+      "price_of_anarchy": 1.0606060606066854,
+      "closure_helps": true,
+      "closure_change_pct": -5.71428571434126
+    },
+    {
+      "demand": 7750,
+      "bridge_b": 10.0,
+      "J_ue": 681354.1666669889,
+      "J_so": 649062.5,
+      "J_ue_without_bridge": 649062.5,
+      "price_of_anarchy": 1.049751243781591,
+      "closure_helps": true,
+      "closure_change_pct": -4.739336492936042
+    },
+    {
+      "demand": 8000,
+      "bridge_b": 10.0,
+      "J_ue": 706666.6666669241,
+      "J_so": 680000.0,
+      "J_ue_without_bridge": 680000.0,
+      "price_of_anarchy": 1.0392156862748885,
+      "closure_helps": true,
+      "closure_change_pct": -3.7735849056954374
+    },
+    {
+      "demand": 8250,
+      "bridge_b": 10.0,
+      "J_ue": 732187.5000003381,
+      "J_so": 711562.5,
+      "J_ue_without_bridge": 711562.5,
+      "price_of_anarchy": 1.028985507246852,
+      "closure_helps": true,
+      "closure_change_pct": -2.816901408495576
+    },
+    {
+      "demand": 8500,
+      "bridge_b": 10.0,
+      "J_ue": 757916.6666668924,
+      "J_so": 743750.0,
+      "J_ue_without_bridge": 743750.0,
+      "price_of_anarchy": 1.0190476190479225,
+      "closure_helps": true,
+      "closure_change_pct": -1.869158878533894
+    },
+    {
+      "demand": 8750,
+      "bridge_b": 10.0,
+      "J_ue": 783854.1666670692,
+      "J_so": 776562.5,
+      "J_ue_without_bridge": 776562.5,
+      "price_of_anarchy": 1.0093896713620207,
+      "closure_helps": true,
+      "closure_change_pct": -0.9302325581904093
+    },
+    {
+      "demand": 9000,
+      "bridge_b": 10.0,
+      "J_ue": 810000.0,
+      "J_so": 810000.0,
+      "J_ue_without_bridge": 810000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9250,
+      "bridge_b": 10.0,
+      "J_ue": 844062.5,
+      "J_so": 844062.5,
+      "J_ue_without_bridge": 844062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9500,
+      "bridge_b": 10.0,
+      "J_ue": 878750.0,
+      "J_so": 878750.0,
+      "J_ue_without_bridge": 878750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9750,
+      "bridge_b": 10.0,
+      "J_ue": 914062.5,
+      "J_so": 914062.5,
+      "J_ue_without_bridge": 914062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10000,
+      "bridge_b": 10.0,
+      "J_ue": 950000.0,
+      "J_so": 950000.0,
+      "J_ue_without_bridge": 950000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10250,
+      "bridge_b": 10.0,
+      "J_ue": 986562.5,
+      "J_so": 986562.5,
+      "J_ue_without_bridge": 986562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10500,
+      "bridge_b": 10.0,
+      "J_ue": 1023750.0,
+      "J_so": 1023750.0,
+      "J_ue_without_bridge": 1023750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10750,
+      "bridge_b": 10.0,
+      "J_ue": 1061562.5,
+      "J_so": 1061562.5,
+      "J_ue_without_bridge": 1061562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11000,
+      "bridge_b": 10.0,
+      "J_ue": 1100000.0,
+      "J_so": 1100000.0,
+      "J_ue_without_bridge": 1100000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11250,
+      "bridge_b": 10.0,
+      "J_ue": 1139062.5,
+      "J_so": 1139062.5,
+      "J_ue_without_bridge": 1139062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11500,
+      "bridge_b": 10.0,
+      "J_ue": 1178750.0,
+      "J_so": 1178750.0,
+      "J_ue_without_bridge": 1178750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11750,
+      "bridge_b": 10.0,
+      "J_ue": 1219062.5,
+      "J_so": 1219062.5,
+      "J_ue_without_bridge": 1219062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 12000,
+      "bridge_b": 10.0,
+      "J_ue": 1260000.0,
+      "J_so": 1260000.0,
+      "J_ue_without_bridge": 1260000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 250,
+      "bridge_b": 20.0,
+      "J_ue": 1562.5,
+      "J_so": 1562.5,
+      "J_ue_without_bridge": 11562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 640.0
+    },
+    {
+      "demand": 500,
+      "bridge_b": 20.0,
+      "J_ue": 6250.0,
+      "J_so": 6250.0,
+      "J_ue_without_bridge": 23750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 280.0
+    },
+    {
+      "demand": 750,
+      "bridge_b": 20.0,
+      "J_ue": 14062.5,
+      "J_so": 14062.5,
+      "J_ue_without_bridge": 36562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 160.0
+    },
+    {
+      "demand": 1000,
+      "bridge_b": 20.0,
+      "J_ue": 25000.0,
+      "J_so": 25000.0,
+      "J_ue_without_bridge": 50000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 100.0
+    },
+    {
+      "demand": 1250,
+      "bridge_b": 20.0,
+      "J_ue": 39062.5,
+      "J_so": 39062.5,
+      "J_ue_without_bridge": 64062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 64.0
+    },
+    {
+      "demand": 1500,
+      "bridge_b": 20.0,
+      "J_ue": 56250.0,
+      "J_so": 56250.0,
+      "J_ue_without_bridge": 78750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 40.0
+    },
+    {
+      "demand": 1750,
+      "bridge_b": 20.0,
+      "J_ue": 76562.5,
+      "J_so": 75156.25000000001,
+      "J_ue_without_bridge": 94062.5,
+      "price_of_anarchy": 1.0187110187110184,
+      "closure_helps": false,
+      "closure_change_pct": 22.857142857142858
+    },
+    {
+      "demand": 2000,
+      "bridge_b": 20.0,
+      "J_ue": 100000.0,
+      "J_so": 94374.99999999999,
+      "J_ue_without_bridge": 110000.0,
+      "price_of_anarchy": 1.0596026490066226,
+      "closure_helps": false,
+      "closure_change_pct": 10.0
+    },
+    {
+      "demand": 2250,
+      "bridge_b": 20.0,
+      "J_ue": 126562.5,
+      "J_so": 113906.25000000003,
+      "J_ue_without_bridge": 126562.5,
+      "price_of_anarchy": 1.1111111111111107,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 2500,
+      "bridge_b": 20.0,
+      "J_ue": 156250.0,
+      "J_so": 133750.00000000003,
+      "J_ue_without_bridge": 143750.0,
+      "price_of_anarchy": 1.1682242990654204,
+      "closure_helps": true,
+      "closure_change_pct": -8.0
+    },
+    {
+      "demand": 2750,
+      "bridge_b": 20.0,
+      "J_ue": 189062.5,
+      "J_so": 153906.25000000003,
+      "J_ue_without_bridge": 161562.5,
+      "price_of_anarchy": 1.228426395939086,
+      "closure_helps": true,
+      "closure_change_pct": -14.545454545454545
+    },
+    {
+      "demand": 3000,
+      "bridge_b": 20.0,
+      "J_ue": 225000.0,
+      "J_so": 174375.00000000003,
+      "J_ue_without_bridge": 180000.0,
+      "price_of_anarchy": 1.290322580645161,
+      "closure_helps": true,
+      "closure_change_pct": -20.0
+    },
+    {
+      "demand": 3250,
+      "bridge_b": 20.0,
+      "J_ue": 245781.24999838672,
+      "J_so": 195156.24999999997,
+      "J_ue_without_bridge": 199062.5,
+      "price_of_anarchy": 1.2594075260125501,
+      "closure_helps": true,
+      "closure_change_pct": -19.008264462278294
+    },
+    {
+      "demand": 3500,
+      "bridge_b": 20.0,
+      "J_ue": 266875.0000001195,
+      "J_so": 216250.0,
+      "J_ue_without_bridge": 218750.0,
+      "price_of_anarchy": 1.2341040462433273,
+      "closure_helps": true,
+      "closure_change_pct": -18.032786885282604
+    },
+    {
+      "demand": 3750,
+      "bridge_b": 20.0,
+      "J_ue": 288281.24999910366,
+      "J_so": 237656.25000000003,
+      "J_ue_without_bridge": 239062.5,
+      "price_of_anarchy": 1.2130177514755183,
+      "closure_helps": true,
+      "closure_change_pct": -17.073170731449476
+    },
+    {
+      "demand": 4000,
+      "bridge_b": 20.0,
+      "J_ue": 309999.99999976106,
+      "J_so": 259375.0,
+      "J_ue_without_bridge": 260000.0,
+      "price_of_anarchy": 1.195180722890645,
+      "closure_helps": true,
+      "closure_change_pct": -16.12903225799987
+    },
+    {
+      "demand": 4250,
+      "bridge_b": 20.0,
+      "J_ue": 332031.24999970134,
+      "J_so": 281406.25000000006,
+      "J_ue_without_bridge": 281562.5,
+      "price_of_anarchy": 1.179900055523647,
+      "closure_helps": true,
+      "closure_change_pct": -15.19999999992372
+    },
+    {
+      "demand": 4500,
+      "bridge_b": 20.0,
+      "J_ue": 354375.00000011956,
+      "J_so": 303750.0,
+      "J_ue_without_bridge": 303750.0,
+      "price_of_anarchy": 1.1666666666670602,
+      "closure_helps": true,
+      "closure_change_pct": -14.285714285743206
+    },
+    {
+      "demand": 4750,
+      "bridge_b": 20.0,
+      "J_ue": 377031.25000013947,
+      "J_so": 326562.5,
+      "J_ue_without_bridge": 326562.5,
+      "price_of_anarchy": 1.1545454545458815,
+      "closure_helps": true,
+      "closure_change_pct": -13.385826771685583
+    },
+    {
+      "demand": 5000,
+      "bridge_b": 20.0,
+      "J_ue": 400000.00000026554,
+      "J_so": 350000.0,
+      "J_ue_without_bridge": 350000.0,
+      "price_of_anarchy": 1.1428571428579015,
+      "closure_helps": true,
+      "closure_change_pct": -12.500000000058087
+    },
+    {
+      "demand": 5250,
+      "bridge_b": 20.0,
+      "J_ue": 423281.24999946216,
+      "J_so": 374062.5,
+      "J_ue_without_bridge": 374062.5,
+      "price_of_anarchy": 1.1315789473669833,
+      "closure_helps": true,
+      "closure_change_pct": -11.627906976631897
+    },
+    {
+      "demand": 5500,
+      "bridge_b": 20.0,
+      "J_ue": 446874.9999998008,
+      "J_so": 398750.0,
+      "J_ue_without_bridge": 398750.0,
+      "price_of_anarchy": 1.1206896551719143,
+      "closure_helps": true,
+      "closure_change_pct": -10.769230769190996
+    },
+    {
+      "demand": 5750,
+      "bridge_b": 20.0,
+      "J_ue": 470781.250000219,
+      "J_so": 424062.5,
+      "J_ue_without_bridge": 424062.5,
+      "price_of_anarchy": 1.1101694915259401,
+      "closure_helps": true,
+      "closure_change_pct": -9.923664122179302
+    },
+    {
+      "demand": 6000,
+      "bridge_b": 20.0,
+      "J_ue": 495000.00000023906,
+      "J_so": 450000.0,
+      "J_ue_without_bridge": 450000.0,
+      "price_of_anarchy": 1.1000000000005312,
+      "closure_helps": true,
+      "closure_change_pct": -9.090909090952996
+    },
+    {
+      "demand": 6250,
+      "bridge_b": 20.0,
+      "J_ue": 519531.25000025885,
+      "J_so": 476562.5,
+      "J_ue_without_bridge": 476562.5,
+      "price_of_anarchy": 1.0901639344267726,
+      "closure_helps": true,
+      "closure_change_pct": -8.270676691775027
+    },
+    {
+      "demand": 6500,
+      "bridge_b": 20.0,
+      "J_ue": 544375.0000002789,
+      "J_so": 503750.0,
+      "J_ue_without_bridge": 503750.0,
+      "price_of_anarchy": 1.0806451612908763,
+      "closure_helps": true,
+      "closure_change_pct": -7.462686567211594
+    },
+    {
+      "demand": 6750,
+      "bridge_b": 20.0,
+      "J_ue": 569531.250000299,
+      "J_so": 531562.5,
+      "J_ue_without_bridge": 531562.5,
+      "price_of_anarchy": 1.0714285714291338,
+      "closure_helps": true,
+      "closure_change_pct": -6.666666666715659
+    },
+    {
+      "demand": 7000,
+      "bridge_b": 20.0,
+      "J_ue": 595000.0000002832,
+      "J_so": 560000.0,
+      "J_ue_without_bridge": 560000.0,
+      "price_of_anarchy": 1.0625000000005058,
+      "closure_helps": true,
+      "closure_change_pct": -5.882352941221273
+    },
+    {
+      "demand": 7250,
+      "bridge_b": 20.0,
+      "J_ue": 620781.2500002413,
+      "J_so": 589062.5,
+      "J_ue_without_bridge": 589062.5,
+      "price_of_anarchy": 1.0538461538465635,
+      "closure_helps": true,
+      "closure_change_pct": -5.10948905113178
+    },
+    {
+      "demand": 7500,
+      "bridge_b": 20.0,
+      "J_ue": 646874.9999998804,
+      "J_so": 618750.0,
+      "J_ue_without_bridge": 618750.0,
+      "price_of_anarchy": 1.0454545454543522,
+      "closure_helps": true,
+      "closure_change_pct": -4.347826086938843
+    },
+    {
+      "demand": 7750,
+      "bridge_b": 20.0,
+      "J_ue": 673281.2500002988,
+      "J_so": 649062.5,
+      "J_ue_without_bridge": 649062.5,
+      "price_of_anarchy": 1.0373134328362814,
+      "closure_helps": true,
+      "closure_change_pct": -3.597122302201062
+    },
+    {
+      "demand": 8000,
+      "bridge_b": 20.0,
+      "J_ue": 700000.000001195,
+      "J_so": 680000.0,
+      "J_ue_without_bridge": 680000.0,
+      "price_of_anarchy": 1.0294117647076397,
+      "closure_helps": true,
+      "closure_change_pct": -2.8571428573086943
+    },
+    {
+      "demand": 8250,
+      "bridge_b": 20.0,
+      "J_ue": 727031.2499998207,
+      "J_so": 711562.5,
+      "J_ue_without_bridge": 711562.5,
+      "price_of_anarchy": 1.0217391304345307,
+      "closure_helps": true,
+      "closure_change_pct": -2.1276595744439506
+    },
+    {
+      "demand": 8500,
+      "bridge_b": 20.0,
+      "J_ue": 754375.0000005976,
+      "J_so": 743750.0,
+      "J_ue_without_bridge": 743750.0,
+      "price_of_anarchy": 1.0142857142865178,
+      "closure_helps": true,
+      "closure_change_pct": -1.408450704303449
+    },
+    {
+      "demand": 8750,
+      "bridge_b": 20.0,
+      "J_ue": 782031.2500001793,
+      "J_so": 776562.5,
+      "J_ue_without_bridge": 776562.5,
+      "price_of_anarchy": 1.0070422535213577,
+      "closure_helps": true,
+      "closure_change_pct": -0.6993006993234638
+    },
+    {
+      "demand": 9000,
+      "bridge_b": 20.0,
+      "J_ue": 810000.0,
+      "J_so": 810000.0,
+      "J_ue_without_bridge": 810000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9250,
+      "bridge_b": 20.0,
+      "J_ue": 844062.5,
+      "J_so": 844062.5,
+      "J_ue_without_bridge": 844062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9500,
+      "bridge_b": 20.0,
+      "J_ue": 878750.0,
+      "J_so": 878750.0,
+      "J_ue_without_bridge": 878750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9750,
+      "bridge_b": 20.0,
+      "J_ue": 914062.5,
+      "J_so": 914062.5,
+      "J_ue_without_bridge": 914062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10000,
+      "bridge_b": 20.0,
+      "J_ue": 950000.0,
+      "J_so": 950000.0,
+      "J_ue_without_bridge": 950000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10250,
+      "bridge_b": 20.0,
+      "J_ue": 986562.5,
+      "J_so": 986562.5,
+      "J_ue_without_bridge": 986562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10500,
+      "bridge_b": 20.0,
+      "J_ue": 1023750.0,
+      "J_so": 1023750.0,
+      "J_ue_without_bridge": 1023750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10750,
+      "bridge_b": 20.0,
+      "J_ue": 1061562.5,
+      "J_so": 1061562.5,
+      "J_ue_without_bridge": 1061562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11000,
+      "bridge_b": 20.0,
+      "J_ue": 1100000.0,
+      "J_so": 1100000.0,
+      "J_ue_without_bridge": 1100000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11250,
+      "bridge_b": 20.0,
+      "J_ue": 1139062.5,
+      "J_so": 1139062.5,
+      "J_ue_without_bridge": 1139062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11500,
+      "bridge_b": 20.0,
+      "J_ue": 1178750.0,
+      "J_so": 1178750.0,
+      "J_ue_without_bridge": 1178750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11750,
+      "bridge_b": 20.0,
+      "J_ue": 1219062.5,
+      "J_so": 1219062.5,
+      "J_ue_without_bridge": 1219062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 12000,
+      "bridge_b": 20.0,
+      "J_ue": 1260000.0,
+      "J_so": 1260000.0,
+      "J_ue_without_bridge": 1260000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 250,
+      "bridge_b": 40.0,
+      "J_ue": 1875.0,
+      "J_so": 1875.0,
+      "J_ue_without_bridge": 11562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 516.6666666666666
+    },
+    {
+      "demand": 500,
+      "bridge_b": 40.0,
+      "J_ue": 7500.0,
+      "J_so": 7500.0,
+      "J_ue_without_bridge": 23750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 216.66666666666666
+    },
+    {
+      "demand": 750,
+      "bridge_b": 40.0,
+      "J_ue": 16875.0,
+      "J_so": 16875.0,
+      "J_ue_without_bridge": 36562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 116.66666666666667
+    },
+    {
+      "demand": 1000,
+      "bridge_b": 40.0,
+      "J_ue": 30000.0,
+      "J_so": 30000.0,
+      "J_ue_without_bridge": 50000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 66.66666666666667
+    },
+    {
+      "demand": 1250,
+      "bridge_b": 40.0,
+      "J_ue": 46875.0,
+      "J_so": 46458.333333333336,
+      "J_ue_without_bridge": 64062.5,
+      "price_of_anarchy": 1.0089686098654709,
+      "closure_helps": false,
+      "closure_change_pct": 36.666666666666664
+    },
+    {
+      "demand": 1500,
+      "bridge_b": 40.0,
+      "J_ue": 67500.0,
+      "J_so": 63750.0,
+      "J_ue_without_bridge": 78750.0,
+      "price_of_anarchy": 1.0588235294117647,
+      "closure_helps": false,
+      "closure_change_pct": 16.666666666666668
+    },
+    {
+      "demand": 1750,
+      "bridge_b": 40.0,
+      "J_ue": 91875.0,
+      "J_so": 81458.33333333334,
+      "J_ue_without_bridge": 94062.5,
+      "price_of_anarchy": 1.1278772378516622,
+      "closure_helps": false,
+      "closure_change_pct": 2.380952380952381
+    },
+    {
+      "demand": 2000,
+      "bridge_b": 40.0,
+      "J_ue": 120000.0,
+      "J_so": 99583.33333333334,
+      "J_ue_without_bridge": 110000.0,
+      "price_of_anarchy": 1.2050209205020919,
+      "closure_helps": true,
+      "closure_change_pct": -8.333333333333334
+    },
+    {
+      "demand": 2250,
+      "bridge_b": 40.0,
+      "J_ue": 151875.0,
+      "J_so": 118125.0,
+      "J_ue_without_bridge": 126562.5,
+      "price_of_anarchy": 1.2857142857142858,
+      "closure_helps": true,
+      "closure_change_pct": -16.666666666666668
+    },
+    {
+      "demand": 2500,
+      "bridge_b": 40.0,
+      "J_ue": 170833.3333328968,
+      "J_so": 137083.3333333333,
+      "J_ue_without_bridge": 143750.0,
+      "price_of_anarchy": 1.2462006078995511,
+      "closure_helps": true,
+      "closure_change_pct": -15.85365853637034
+    },
+    {
+      "demand": 2750,
+      "bridge_b": 40.0,
+      "J_ue": 190208.33333311504,
+      "J_so": 156458.33333333334,
+      "J_ue_without_bridge": 161562.5,
+      "price_of_anarchy": 1.2157123834872865,
+      "closure_helps": true,
+      "closure_change_pct": -15.06024096375794
+    },
+    {
+      "demand": 3000,
+      "bridge_b": 40.0,
+      "J_ue": 209999.99999967258,
+      "J_so": 176250.0,
+      "J_ue_without_bridge": 180000.0,
+      "price_of_anarchy": 1.19148936170027,
+      "closure_helps": true,
+      "closure_change_pct": -14.285714285580648
+    },
+    {
+      "demand": 3250,
+      "bridge_b": 40.0,
+      "J_ue": 230208.3333328968,
+      "J_so": 196458.33333333337,
+      "J_ue_without_bridge": 199062.5,
+      "price_of_anarchy": 1.1717921527019135,
+      "closure_helps": true,
+      "closure_change_pct": -13.529411764541907
+    },
+    {
+      "demand": 3500,
+      "bridge_b": 40.0,
+      "J_ue": 250833.3333331969,
+      "J_so": 217083.3333333333,
+      "J_ue_without_bridge": 218750.0,
+      "price_of_anarchy": 1.1554702495195253,
+      "closure_helps": true,
+      "closure_change_pct": -12.790697674371172
+    },
+    {
+      "demand": 3750,
+      "bridge_b": 40.0,
+      "J_ue": 271874.9999998363,
+      "J_so": 238125.0,
+      "J_ue_without_bridge": 239062.5,
+      "price_of_anarchy": 1.1417322834638794,
+      "closure_helps": true,
+      "closure_change_pct": -12.068965517188442
+    },
+    {
+      "demand": 4000,
+      "bridge_b": 40.0,
+      "J_ue": 293333.33333314233,
+      "J_so": 259583.33333333334,
+      "J_ue_without_bridge": 260000.0,
+      "price_of_anarchy": 1.1300160513636301,
+      "closure_helps": true,
+      "closure_change_pct": -11.36363636357865
+    },
+    {
+      "demand": 4250,
+      "bridge_b": 40.0,
+      "J_ue": 315208.33333311504,
+      "J_so": 281458.3333333334,
+      "J_ue_without_bridge": 281562.5,
+      "price_of_anarchy": 1.11991117690522,
+      "closure_helps": true,
+      "closure_change_pct": -10.674157303308924
+    },
+    {
+      "demand": 4500,
+      "bridge_b": 40.0,
+      "J_ue": 337499.9999997545,
+      "J_so": 303750.0,
+      "J_ue_without_bridge": 303750.0,
+      "price_of_anarchy": 1.111111111110303,
+      "closure_helps": true,
+      "closure_change_pct": -9.999999999934529
+    },
+    {
+      "demand": 4750,
+      "bridge_b": 40.0,
+      "J_ue": 360208.3333330605,
+      "J_so": 326562.5,
+      "J_ue_without_bridge": 326562.5,
+      "price_of_anarchy": 1.1030303030294675,
+      "closure_helps": true,
+      "closure_change_pct": -9.34065934059067
+    },
+    {
+      "demand": 5000,
+      "bridge_b": 40.0,
+      "J_ue": 383333.3333330332,
+      "J_so": 350000.0,
+      "J_ue_without_bridge": 350000.0,
+      "price_of_anarchy": 1.0952380952372378,
+      "closure_helps": true,
+      "closure_change_pct": -8.695652173841554
+    },
+    {
+      "demand": 5250,
+      "bridge_b": 40.0,
+      "J_ue": 406875.0000001637,
+      "J_so": 374062.5,
+      "J_ue_without_bridge": 374062.5,
+      "price_of_anarchy": 1.0877192982460515,
+      "closure_helps": true,
+      "closure_change_pct": -8.064516129069242
+    },
+    {
+      "demand": 5500,
+      "bridge_b": 40.0,
+      "J_ue": 430833.33333351073,
+      "J_so": 398750.0,
+      "J_ue_without_bridge": 398750.0,
+      "price_of_anarchy": 1.0804597701153875,
+      "closure_helps": true,
+      "closure_change_pct": -7.446808510676407
+    },
+    {
+      "demand": 5750,
+      "bridge_b": 40.0,
+      "J_ue": 455208.33333352435,
+      "J_so": 424062.5,
+      "J_ue_without_bridge": 424062.5,
+      "price_of_anarchy": 1.0734463276840662,
+      "closure_helps": true,
+      "closure_change_pct": -6.842105263196987
+    },
+    {
+      "demand": 6000,
+      "bridge_b": 40.0,
+      "J_ue": 480000.00000020466,
+      "J_so": 450000.0,
+      "J_ue_without_bridge": 450000.0,
+      "price_of_anarchy": 1.0666666666671214,
+      "closure_helps": true,
+      "closure_change_pct": -6.2500000000399725
+    },
+    {
+      "demand": 6250,
+      "bridge_b": 40.0,
+      "J_ue": 505208.33333322423,
+      "J_so": 476562.5,
+      "J_ue_without_bridge": 476562.5,
+      "price_of_anarchy": 1.0601092896172575,
+      "closure_helps": true,
+      "closure_change_pct": -5.670103092763135
+    },
+    {
+      "demand": 6500,
+      "bridge_b": 40.0,
+      "J_ue": 530833.3333332174,
+      "J_so": 503750.0,
+      "J_ue_without_bridge": 503750.0,
+      "price_of_anarchy": 1.053763440859985,
+      "closure_helps": true,
+      "closure_change_pct": -5.102040816305809
+    },
+    {
+      "demand": 6750,
+      "bridge_b": 40.0,
+      "J_ue": 556874.9999998772,
+      "J_so": 531562.5,
+      "J_ue_without_bridge": 531562.5,
+      "price_of_anarchy": 1.0476190476188165,
+      "closure_helps": true,
+      "closure_change_pct": -4.545454545433493
+    },
+    {
+      "demand": 7000,
+      "bridge_b": 40.0,
+      "J_ue": 583333.3333335515,
+      "J_so": 560000.0,
+      "J_ue_without_bridge": 560000.0,
+      "price_of_anarchy": 1.0416666666670562,
+      "closure_helps": true,
+      "closure_change_pct": -4.00000000003591
+    },
+    {
+      "demand": 7250,
+      "bridge_b": 40.0,
+      "J_ue": 610208.3333335243,
+      "J_so": 589062.5,
+      "J_ue_without_bridge": 589062.5,
+      "price_of_anarchy": 1.0358974358977602,
+      "closure_helps": true,
+      "closure_change_pct": -3.465346534683675
+    },
+    {
+      "demand": 7500,
+      "bridge_b": 40.0,
+      "J_ue": 637500.0000001637,
+      "J_so": 618750.0,
+      "J_ue_without_bridge": 618750.0,
+      "price_of_anarchy": 1.0303030303032947,
+      "closure_helps": true,
+      "closure_change_pct": -2.9411764706131556
+    },
+    {
+      "demand": 7750,
+      "bridge_b": 40.0,
+      "J_ue": 665208.3333334697,
+      "J_so": 649062.5,
+      "J_ue_without_bridge": 649062.5,
+      "price_of_anarchy": 1.0248756218907573,
+      "closure_helps": true,
+      "closure_change_pct": -2.427184466039419
+    },
+    {
+      "demand": 8000,
+      "bridge_b": 40.0,
+      "J_ue": 693333.333333115,
+      "J_so": 680000.0,
+      "J_ue_without_bridge": 680000.0,
+      "price_of_anarchy": 1.0196078431369338,
+      "closure_helps": true,
+      "closure_change_pct": -1.923076923046035
+    },
+    {
+      "demand": 8250,
+      "bridge_b": 40.0,
+      "J_ue": 721874.9999998363,
+      "J_so": 711562.5,
+      "J_ue_without_bridge": 711562.5,
+      "price_of_anarchy": 1.0144927536229584,
+      "closure_helps": true,
+      "closure_change_pct": -1.4285714285490783
+    },
+    {
+      "demand": 8500,
+      "bridge_b": 40.0,
+      "J_ue": 750833.3333335515,
+      "J_so": 743750.0,
+      "J_ue_without_bridge": 743750.0,
+      "price_of_anarchy": 1.0095238095241028,
+      "closure_helps": true,
+      "closure_change_pct": -0.9433962264438813
+    },
+    {
+      "demand": 8750,
+      "bridge_b": 40.0,
+      "J_ue": 780208.3333331151,
+      "J_so": 776562.5,
+      "J_ue_without_bridge": 776562.5,
+      "price_of_anarchy": 1.0046948356804701,
+      "closure_helps": true,
+      "closure_change_pct": -0.46728971959832694
+    },
+    {
+      "demand": 9000,
+      "bridge_b": 40.0,
+      "J_ue": 810000.0,
+      "J_so": 810000.0,
+      "J_ue_without_bridge": 810000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9250,
+      "bridge_b": 40.0,
+      "J_ue": 844062.5,
+      "J_so": 844062.5,
+      "J_ue_without_bridge": 844062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9500,
+      "bridge_b": 40.0,
+      "J_ue": 878750.0,
+      "J_so": 878750.0,
+      "J_ue_without_bridge": 878750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 9750,
+      "bridge_b": 40.0,
+      "J_ue": 914062.5,
+      "J_so": 914062.5,
+      "J_ue_without_bridge": 914062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10000,
+      "bridge_b": 40.0,
+      "J_ue": 950000.0,
+      "J_so": 950000.0,
+      "J_ue_without_bridge": 950000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10250,
+      "bridge_b": 40.0,
+      "J_ue": 986562.5,
+      "J_so": 986562.5,
+      "J_ue_without_bridge": 986562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10500,
+      "bridge_b": 40.0,
+      "J_ue": 1023750.0,
+      "J_so": 1023750.0,
+      "J_ue_without_bridge": 1023750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 10750,
+      "bridge_b": 40.0,
+      "J_ue": 1061562.5,
+      "J_so": 1061562.5,
+      "J_ue_without_bridge": 1061562.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11000,
+      "bridge_b": 40.0,
+      "J_ue": 1100000.0,
+      "J_so": 1100000.0,
+      "J_ue_without_bridge": 1100000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11250,
+      "bridge_b": 40.0,
+      "J_ue": 1139062.5,
+      "J_so": 1139062.5,
+      "J_ue_without_bridge": 1139062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11500,
+      "bridge_b": 40.0,
+      "J_ue": 1178750.0,
+      "J_so": 1178750.0,
+      "J_ue_without_bridge": 1178750.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 11750,
+      "bridge_b": 40.0,
+      "J_ue": 1219062.5,
+      "J_so": 1219062.5,
+      "J_ue_without_bridge": 1219062.5,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    },
+    {
+      "demand": 12000,
+      "bridge_b": 40.0,
+      "J_ue": 1260000.0,
+      "J_so": 1260000.0,
+      "J_ue_without_bridge": 1260000.0,
+      "price_of_anarchy": 1.0,
+      "closure_helps": false,
+      "closure_change_pct": 0.0
+    }
+  ]
+}
