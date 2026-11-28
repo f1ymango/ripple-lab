@@ -19,7 +19,7 @@ Python 3.12 or newer.
 cd lab
 python -m venv .venv
 .venv/Scripts/activate        # macOS/Linux: source .venv/bin/activate
-pip install numpy scipy matplotlib pytest unsim==0.16.0 "jax[cpu]==0.12.1"
+pip install numpy scipy matplotlib pytest unsim==0.16.0 "jax[cpu]==0.12.1" cma
 python -m pytest              # lab tests only
 python -m experiments.e0_braess
 python -m experiments.e1_metering
@@ -27,6 +27,7 @@ python -m experiments.e1b_mainstream   # ~10 minutes: four LP solves
 python -m experiments.p0_scenarios     # draws the scenario files
 python -m experiments.s1_unsim_spike   # about 1 minute on a laptop CPU
 python -m experiments.s2_ltm_capacity_drop   # about 2 minutes
+python -m experiments.s3_metering_with_drop   # about 20 minutes
 ```
 
 UNsim is pinned because its API is young and the adapter uses a few of its
@@ -285,6 +286,35 @@ clears, and an overloaded link accepts at most its merging discharge rate.
    gradient does not see the jumps. Next: an optimiser that sees breakdowns
    (literature first).
 
+## S3: metering with a capacity drop in the model
+
+**Question:** can a search that sees breakdowns find and hold better meter
+plans than gradient descent? **Write-up:**
+[`docs/metering-with-drop-s3.md`](docs/metering-with-drop-s3.md). **Output:**
+[`results/s3/`](results/s3/) from
+[`experiments/s3_metering_with_drop.py`](experiments/s3_metering_with_drop.py).
+
+Literature first: with a drop, the optimal plan clears the bottleneck, then
+holds it just below breakdown (Cao, Nilsson and Coogan, 2021; exact solution
+is a mixed-integer program, too slow for E1); gradients are biased where the
+objective jumps (Suh et al., 2022). So: CMA-ES on 10-minute plans, batched in
+JAX, then a gradient polish on 1-minute plans.
+
+| Delay (vehicle-hours), 10% drop | Normal | Incident |
+|---|---:|---:|
+| No control | 4,704 | 7,091 |
+| ALINEA | 4,497 | 6,824 |
+| Gradient descent (S2), best seen | 3,122 | 6,098 |
+| CMA-ES + polish | **2,926** (−35% vs ALINEA) | **6,069** (−11%) |
+| … under small plan perturbations (median) | 3,540 | 6,072 |
+| Lower bound (no-drop optimum) | 1,592 | 3,634 |
+
+**Findings:** the search sees breakdowns and finds plans with the predicted
+shape (hold the last ramp to keep the lane drop just below breakdown); two
+seeds agree within 1%. But open-loop plans near breakdown are fragile, so the
+next step is feedback (ALINEA under the plan, or receding-horizon control).
+With the incident, a breakdown is forced and gradients already do as well.
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -303,13 +333,22 @@ clears, and an overloaded link accepts at most its merging discharge rate.
 | Phase 1 engine decision | Decided: build on UNsim (JAX) | [options](docs/engine-spike-s1.md#options-for-the-phase-1-engine), [roadmap decision 6](../docs/next-phase-scope-and-roadmap-2026-11-28.md#decisions-28-nov-2026) |
 | UNsim adapter reading scenario files | Done | [engine_unsim.py](ripple_lab/engine_unsim.py), [tests](tests/test_engine_unsim.py) |
 | S2: LTM capacity drop (van der Gun et al., 2017) | Done: no ghost queue; grid-independent; CTM gap explained | [write-up](docs/ltm-capacity-drop-s2.md), [results](results/s2/), [tests](tests/test_engine_unsim.py) |
-| Metering optimiser that sees breakdowns (drop in the model) | Next (literature first) | [S2 finding 4](docs/ltm-capacity-drop-s2.md#findings) |
+| S3: metering optimiser that sees breakdowns | Done: CMA-ES + polish −35% vs ALINEA (normal); plans fragile open-loop | [write-up](docs/metering-with-drop-s3.md), [results](results/s3/), [tests](tests/test_engine_unsim.py) |
+| Closed-loop metering with the drop (plan + feedback, or MPC) | Next | [S3 next steps](docs/metering-with-drop-s3.md#next) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs Master's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-29** — S3: metering with the drop in the model. The gradient's
+  failure is the hysteresis Cao et al. (2021) describe: a small plan change
+  decides whether a queue clears, worth about 1,000 veh-h, and gradients do not
+  see that jump (Suh et al., 2022). CMA-ES on 10-minute plans, batched in JAX,
+  then a gradient polish reaches 2,926 veh-h on the normal peak (−35% vs
+  ALINEA, two seeds within 1%). Open-loop plans near breakdown are fragile;
+  feedback is next ([write-up](docs/metering-with-drop-s3.md)).
 
 - **2026-11-29** — S2: capacity drop in the LTM after van der Gun et al.
   (2017), in our own JAX step around UNsim's demand, supply and node

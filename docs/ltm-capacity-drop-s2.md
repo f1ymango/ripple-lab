@@ -136,7 +136,9 @@ Playback: [`results/s2/s2_playback.html`](../results/s2/s2_playback.html).
    first: smoothed drop models for optimal control (e.g. continuous
    drop-in-density formulations used in ramp-metering optimisation), and
    constraint-based formulations that keep bottleneck demand below capacity.
-   Target: hold the 3,073 plans, and close the gap to 1,592.
+   Target: hold the 3,073 plans, and close the gap to 1,592. *Done as S3
+   ([write-up](metering-with-drop-s3.md)): 2,926 with CMA-ES and a gradient
+   polish.*
 2. Then E2 on a small network with route choice, with the drop on.
 
 ## Sources

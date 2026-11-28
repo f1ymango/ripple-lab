@@ -5,7 +5,7 @@ description = "Network-wide, behaviour-aware traffic control research (Ripple, p
 requires-python = ">=3.12"
 license = "MIT"
 # UNsim is pinned: its API is young and the adapter uses some private names.
-dependencies = ["numpy>=2.0", "scipy>=1.11", "matplotlib>=3.8", "unsim==0.16.0", "jax[cpu]==0.12.1"]
+dependencies = ["numpy>=2.0", "scipy>=1.11", "matplotlib>=3.8", "unsim==0.16.0", "jax[cpu]==0.12.1", "cma>=4.4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

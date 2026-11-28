@@ -519,6 +519,8 @@ class JaxModel:
 
         self.loss = jax.jit(self._loss)
         self.loss_and_grad = jax.jit(jax.value_and_grad(self._loss))
+        self.penalised_and_grad = jax.jit(jax.value_and_grad(self._penalised, has_aux=True))
+        self.batch_loss = jax.jit(jax.vmap(self._loss))
         self._chunks: dict[int, Callable] = {}
 
     def init_carry(self):
@@ -563,13 +565,14 @@ class JaxModel:
         Wn = cfg.window_size
         D = ud.compute_demands(Wn, fake, ls, p, cfg)
         R = ud.compute_supplies(Wn, fake, ls, p, cfg)
+        share = 1.0 if fraction_k is None else jnp.ones_like(D).at[self.meter_rows].set(fraction_k)
+        wanted = D * share  # what links want to send this step, after meters, before any drop
         if self.drop:
             qa, qm = self.q_accel[:, k], self.q_merge[:, k]
             free = ud.compute_demands(Wn, fake, ls, p._replace(capacity_out=self.no_cap), cfg)
             dropped = dropped & (free > qa + TOL)
             D = jnp.where(dropped, jnp.minimum(D, qa), D)
-        if fraction_k is not None:
-            D = D * jnp.ones_like(D).at[self.meter_rows].set(fraction_k)
+        D = D * share
         inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
         if self.drop:
             held = self.has_next & (outflow < D - TOL)
@@ -585,7 +588,8 @@ class JaxModel:
         zeros = jnp.zeros((cfg.n_links, max(cfg.n_dests, 1)), dtype=cfg.dtype)
         out = ud.StepOutput(inflow_rates=inflow, outflow_rates=outflow, demand_queue=dq, inflow_d=zeros,
                             outflow_d=zeros)
-        return carry, dropped, out
+        held = dt * jnp.sum(jnp.where(self.has_next, jnp.maximum(wanted - outflow, 0.0), 0.0))
+        return carry, dropped, out, held
 
     def chunk(self, n_steps: int):
         """Jitted: run n_steps from step k0 with fixed meter rates (veh/h).
@@ -600,7 +604,7 @@ class JaxModel:
                     carry, dropped = c
                     cap = self.cap_out[:, k]
                     cap = cap.at[self.meter_rows].set(jnp.minimum(cap[self.meter_rows], rates / 3600))
-                    carry, dropped, out = self.step(carry, dropped, k, cap)
+                    carry, dropped, out, _ = self.step(carry, dropped, k, cap)
                     return (carry, dropped), (out, dropped)
 
                 (carry, dropped), (outs, flags) = jax.lax.scan(body, (carry, dropped), k0 + jnp.arange(n_steps))
@@ -623,6 +627,12 @@ class JaxModel:
     def counts_and_drops(self, x):
         """As :meth:`counts`, plus (steps, links) flags: link limited to its
         discharge rate (always False without capacity drop)."""
+        s, flags, _ = self.simulate(x)
+        return s, flags
+
+    def simulate(self, x):
+        """x -> (UNsim SimState, (steps, links) drop flags, (steps,) vehicles
+        held at nodes: demand, after meters, that nodes could not pass)."""
         jnp, ud, cfg = self.jnp, self.ud, self.config
         import jax
 
@@ -634,18 +644,23 @@ class JaxModel:
 
         def body(c, k):
             carry, dropped = c
-            carry, dropped, out = self.step(carry, dropped, k, cap_out[:, k], None if rate else per_step[:, k])
-            return (carry, dropped), (out, dropped)
+            carry, dropped, out, held = self.step(carry, dropped, k, cap_out[:, k], None if rate else per_step[:, k])
+            return (carry, dropped), (out, dropped, held)
 
         init = (self.init_carry(), jnp.zeros(cfg.n_links, bool))
-        (final, _), (outs, flags) = jax.lax.scan(body, init, jnp.arange(T))
-        return ud._reconstruct_state(final, outs, cfg), flags
+        (final, _), (outs, flags, held) = jax.lax.scan(body, init, jnp.arange(T))
+        return ud._reconstruct_state(final, outs, cfg), flags, held
 
     def _loss(self, x, left_penalty_h: float = 1.0):
         """Total time spent (veh-h), defined as in :class:`Run`, plus a charge
         per vehicle still in the network at the horizon."""
+        return self._penalised(x, 0.0, left_penalty_h)[1]
+
+    def _penalised(self, x, hold_weight, left_penalty_h: float = 1.0):
+        """(loss + hold_weight x vehicle-hours held at nodes, loss). The
+        penalty is on queues held by the road rather than by meters."""
         jnp = self.jnp
-        s = self.counts(x)
+        s, _, held = self.simulate(x)
         T, h = self.config.tsize, self.e.dt / 3600
         occ = s.cum_arrival[:, :T] - s.cum_departure[:, :T]
         just_in = jnp.diff(jnp.concatenate([jnp.zeros((occ.shape[0], 1)), s.cum_arrival[:, :T]], axis=1), axis=1)
@@ -654,7 +669,8 @@ class JaxModel:
         q = jnp.concatenate([jnp.zeros((q.shape[0], 1)), q[:, :-1]], axis=1)
         tts = (occ[self.roads].sum() + waiting.sum() + q.sum()) * h
         left = (s.cum_arrival[:, T] - s.cum_departure[:, T]).sum() + s.demand_queue.sum()
-        return tts + left_penalty_h * left
+        loss = tts + left_penalty_h * left
+        return loss + hold_weight * held.sum() * h, loss
 
     def released(self, x) -> np.ndarray:
         """Flow (veh/h) each meter released per control period under plan x."""
@@ -664,14 +680,17 @@ class JaxModel:
         return (dep[:, k:T + 1:k] - dep[:, 0:T:k]) * 3600 / (k * self.e.dt)
 
 
-def optimise(model: JaxModel, iterations: int = 300, lr: float | None = None, start: float = 0.99):
+def optimise(model: JaxModel, iterations: int = 300, lr: float | None = None, start: float = 0.99, x0=None):
     """Projected Adam on the meter plan, from just below no metering (off the
-    min() tie). Returns (best plan, best loss, loss history, seconds)."""
+    min() tie) or from plan ``x0``. Returns (best plan, best loss, loss
+    history, seconds). The best plan is kept, not the last: with a capacity
+    drop the loss jumps where links switch, and descent can step off a good
+    plan (docs/ltm-capacity-drop-s2.md, finding 4)."""
     jnp = model.jnp
     if lr is None:
         lr = 25.0 if model.control == "rate" else 0.02
     top = model.upper()
-    x = model.no_metering() * start
+    x = model.no_metering() * start if x0 is None else jnp.asarray(x0)
     m = jnp.zeros_like(x)
     v = jnp.zeros_like(x)
     b1, b2, eps = 0.9, 0.999, 1e-8
@@ -687,6 +706,38 @@ def optimise(model: JaxModel, iterations: int = 300, lr: float | None = None, st
         v = b2 * v + (1 - b2) * g * g
         x = jnp.clip(x - lr * (m / (1 - b1 ** it)) / (jnp.sqrt(v / (1 - b2 ** it)) + eps), 0.0, top)
     return np.array(best_x), best, history, time.perf_counter() - t0
+
+
+def optimise_cma(model: JaxModel, evaluations: int = 12800, popsize: int = 32, sigma0: float = 0.2,
+                 start: float = 0.9, seed: int = 1):
+    """CMA-ES (Hansen, 2016; the ``cma`` package) on a fraction plan, each
+    generation evaluated in one batched JAX call. Zeroth order, so it sees
+    the jumps a capacity drop puts in the loss, which gradients miss (Suh et
+    al., 2022); use it on coarse plans (about a hundred numbers) and polish
+    the result with :func:`optimise`. Returns (best plan, best loss, best
+    loss per generation, seconds)."""
+    import cma
+
+    if model.control != "fraction":
+        raise ValueError("optimise_cma works on fraction plans")
+    shape = tuple(model.no_metering().shape)
+    es = cma.CMAEvolutionStrategy(np.full(int(np.prod(shape)), start), sigma0,
+                                  {"bounds": [0, 1], "popsize": popsize, "seed": seed, "verbose": -9,
+                                   "maxfevals": evaluations})
+    history = []
+    t0 = time.perf_counter()
+    while not es.stop():
+        X = np.array(es.ask())
+        f = np.array(model.batch_loss(model.jnp.asarray(X.reshape((len(X),) + shape))))
+        es.tell(list(X), f.tolist())
+        history.append(float(es.result.fbest))
+    return np.array(es.result.xbest).reshape(shape), float(es.result.fbest), history, time.perf_counter() - t0
+
+
+def refine(plan: np.ndarray, from_period_s: float, model: JaxModel):
+    """A plan on a coarser control period, repeated onto ``model``'s periods."""
+    k = int(round(from_period_s / (model.steps_per_period * model.e.dt)))
+    return model.jnp.asarray(np.repeat(np.asarray(plan), k, axis=1)[:, : model.periods])
 
 
 # ---------------------------------------------------------------------- corridor bridge

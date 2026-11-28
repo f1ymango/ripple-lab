@@ -10,7 +10,7 @@ import pytest
 from ripple_lab import scenario as spec
 from ripple_lab.control import Alinea
 from ripple_lab.corridor import simulate
-from ripple_lab.engine_unsim import CorridorBridge, Engine
+from ripple_lab.engine_unsim import CorridorBridge, Engine, optimise_cma, refine
 from ripple_lab.scenario import ScenarioError
 
 UNITS = dict(spec.UNITS)
@@ -174,6 +174,40 @@ def test_ltm_drop_jax_model_matches_stepped_run_and_has_gradients():
     _, g = frac.loss_and_grad(frac.no_metering() * 0.99)
     g = np.array(g)
     assert np.isfinite(g).all() and np.abs(g).max() > 0
+
+
+def test_held_flow_is_zero_in_free_flow_and_counts_congestion():
+    engine = Engine(_load())
+    frac = engine.jax("fraction", drop=True)
+    _, _, held = frac.simulate(frac.no_metering())
+    assert float(np.array(held).sum()) > 0
+    free = engine.free_flow().jax("fraction", drop=True)
+    _, _, held = free.simulate(free.no_metering())
+    assert float(np.array(held).sum()) == pytest.approx(0.0, abs=1e-6)
+    x = frac.no_metering() * 0.8
+    (pen, loss), _ = frac.penalised_and_grad(x, 0.0)
+    assert float(pen) == pytest.approx(float(loss)) == pytest.approx(float(frac.loss(x)))
+
+
+def test_refine_repeats_coarse_periods():
+    engine = Engine(_load())
+    fine = engine.jax("fraction", 60.0)
+    plan = np.linspace(0.0, 1.0, fine.periods // 10)[None, :]  # one value per 10 minutes
+    out = np.array(refine(plan, 600.0, fine))
+    assert out.shape == (1, fine.periods)
+    assert (out[0, :10] == plan[0, 0]).all() and out[0, 10] == plan[0, 1] and out[0, -1] == plan[0, -1]
+
+
+def test_cma_improves_on_no_metering_and_batch_matches_single():
+    engine = Engine(_load())
+    coarse = engine.jax("fraction", 600.0, drop=True)
+    xs = np.stack([np.array(coarse.no_metering()), np.array(coarse.no_metering()) * 0.5])
+    batch = np.array(coarse.batch_loss(coarse.jnp.asarray(xs)))
+    assert batch[1] == pytest.approx(float(coarse.loss(coarse.jnp.asarray(xs[1]))), rel=1e-12)
+    plan, best, history, _ = optimise_cma(coarse, evaluations=320, popsize=16)
+    assert best < float(coarse.loss(coarse.no_metering()))
+    assert plan.shape == tuple(coarse.no_metering().shape) and 0 <= plan.min() and plan.max() <= 1
+    assert history == sorted(history, reverse=True)  # best so far never gets worse
 
 
 def test_drop_must_be_known():
