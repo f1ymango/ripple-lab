@@ -40,6 +40,8 @@ contribution is the combination and the ripple map, not a new simulator.
    network engine. If it fits, Ripple Lab moves from PyTorch to JAX and
    contributes what is missing (capacity drop, signals, levers) upstream or as
    an extension. If not, we keep our own engine and use UNsim for comparison.
+   *Spike done (S1, 29 Nov 2026): it fits; see
+   [`engine-spike-s1.md`](engine-spike-s1.md).*
 3. **Verification tier:** use sumoITScontrol's classical controllers on SUMO
    rather than reimplementing them there.
 4. **Real data for problem A:** add the I-24 VSL dataset to the data survey

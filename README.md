@@ -19,13 +19,17 @@ Python 3.12 or newer.
 cd lab
 python -m venv .venv
 .venv/Scripts/activate        # macOS/Linux: source .venv/bin/activate
-pip install numpy scipy matplotlib pytest
+pip install numpy scipy matplotlib pytest unsim==0.16.0 "jax[cpu]==0.12.1"
 python -m pytest              # lab tests only
 python -m experiments.e0_braess
 python -m experiments.e1_metering
 python -m experiments.e1b_mainstream   # ~10 minutes: four LP solves
 python -m experiments.p0_scenarios     # draws the scenario files
+python -m experiments.s1_unsim_spike   # about 1 minute on a laptop CPU
 ```
+
+UNsim is pinned because its API is young and the adapter uses a few of its
+private names; upgrade it deliberately and rerun the tests.
 
 Scenarios are JSON files in [`scenarios/`](scenarios/) following the
 [Ripple scenario specification](docs/scenario-spec.md) (GMNS-based). New
@@ -42,6 +46,7 @@ ripple_lab/examples.py     textbook networks with known answers
 ripple_lab/corridor.py     motorway cell transmission model: capacity drop, ramps, incidents
 ripple_lab/control.py      ALINEA ramp metering; speed-limit (mainstream) control
 ripple_lab/lp_bound.py     optimal-control lower bound (relaxed cell transmission LP)
+ripple_lab/engine_unsim.py network engine: scenario files on UNsim (LTM, JAX gradients)
 ripple_lab/playback.py     self-contained HTML playback of corridor runs
 ripple_lab/provenance.py   git commit + source hash stamped on every result
 ripple_lab/scenario.py     scenario files: load, validate, convert to engines
@@ -201,11 +206,47 @@ parameters; no re-routing. Each LP solve takes a few minutes, and HiGHS
 reported a numerical error on a truncated 2-hour test horizon (the full 6-hour
 runs solved to optimality), so the bound's solver behaviour needs watching.
 
-**Next (E1c), again literature-first:** a tighter bound from the
+**Next (E1c, deferred to Phase 3), again literature-first:** a tighter bound from the
 mixed-integer formulation with capacity drop
 ([arXiv 2106.10347](https://arxiv.org/pdf/2106.10347)); an anticipatory
 controller (model-predictive control on the corridor model, after Hegyi and
 Han); and HERO-style coordinated ramp metering.
+
+## S1: engine spike (UNsim)
+
+**Question:** should the Phase 1 network engine build on UNsim, an open,
+differentiable link transmission model in JAX (Seo, 2026)? **Full write-up and
+options:** [`docs/engine-spike-s1.md`](docs/engine-spike-s1.md). **Output:**
+[`results/s1/`](results/s1/) from
+[`experiments/s1_unsim_spike.py`](experiments/s1_unsim_spike.py), with an
+[animated playback](results/s1/s1_playback.html) of both engines side by side.
+
+| Delay (vehicle-hours) | Normal: CTM | Normal: UNsim | Incident: CTM | Incident: UNsim |
+|---|---:|---:|---:|---:|
+| No control, no capacity drop | 1,728 | 1,729 | 4,093 | 4,121 |
+| ALINEA, no drop | 1,677 | 1,678 | 3,914 | 3,942 |
+| No control, 10% drop (UNsim: our rule bolted on) | 4,532 | 4,686 | 7,028 | 7,080 |
+| Optimal metering, no drop (CTM: LP bound; UNsim: gradient descent) | 1,591 | 1,592 | 3,581 | 3,639 |
+
+**Findings:**
+
+1. **The engines agree** within 0.1% (normal) and 0.7% (incident) without
+   capacity drop, with or without ALINEA.
+2. **Gradients are correct and fast:** they match finite differences; one
+   forward and backward pass takes 0.05 s on a laptop CPU.
+3. **Gradient descent reaches the optimal-control bound** (1,592 against
+   1,591), but only after we borrowed Reilly et al.'s (2015) parametrisation:
+   the meter as a *fraction* of what the ramp could send. As a *rate* in
+   veh/h, a non-binding meter has zero gradient and the optimiser never
+   moved. Lesson for every lever: parametrise it so it always acts.
+4. **Capacity drop needs a proper LTM model.** Our CTM rule, bolted on,
+   creates a ghost queue after the lane drop; van der Gun et al. (2017) give
+   the LTM version.
+
+**Decision (29 Nov 2026):** build Phase 1 on UNsim (moving the lab from
+PyTorch to JAX), behind one adapter
+([`engine_unsim.py`](ripple_lab/engine_unsim.py)), with our CTM kept as the
+reference engine.
 
 ## Tracker
 
@@ -221,12 +262,25 @@ Han); and HERO-style coordinated ramp metering.
 | Scenario specification v0.1 (GMNS-based) | Done | [spec](docs/scenario-spec.md), [scenarios](scenarios/), [tests](tests/test_scenario.py), [figure](results/p0/fig_scenarios.png) |
 | Tool and literature survey | Done | [tool-survey.md](docs/tool-survey.md) |
 | **Phase 0** | **Closed 29 Nov 2026** | exit test met: E0 passed; E1/E1b show ≈63% avoidable delay |
-| Phase 1 first step: evaluate UNsim as the network engine | Next (decision) | [tool-survey.md](docs/tool-survey.md#consequences-for-the-plan) |
+| Phase 1 first step: S1 engine spike (UNsim) | Done: matches CTM; gradient descent reaches the LP bound; drop missing | [write-up](docs/engine-spike-s1.md), [results](results/s1/), [tests](tests/test_s1_unsim.py) |
+| Phase 1 engine decision | Decided: build on UNsim (JAX) | [options](docs/engine-spike-s1.md#options-for-the-phase-1-engine), [roadmap decision 6](../docs/next-phase-scope-and-roadmap-2026-11-28.md#decisions-28-nov-2026) |
+| UNsim adapter reading scenario files | Done | [engine_unsim.py](ripple_lab/engine_unsim.py), [tests](tests/test_engine_unsim.py) |
+| LTM capacity drop (van der Gun et al., 2017) | Next | [spike finding 5](docs/engine-spike-s1.md#findings) |
+| Upstream proposal: per-step link and node capacities in UNsim | To do (needs Master's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-29** — Phase 1 opened with the S1 engine spike. UNsim reproduces
+  our corridor engine without capacity drop, its gradients are correct, and
+  gradient descent on a metering plan reaches the LP bound once meters are
+  parametrised as fractions (Reilly et al., 2015). Capacity drop needs an
+  LTM-specific model. **Decision: build Phase 1 on UNsim** (JAX). The spike's
+  adapter is now `ripple_lab/engine_unsim.py`, which reads scenario files
+  directly; UNsim and JAX are regular lab dependencies
+  ([write-up](docs/engine-spike-s1.md)).
 
 - **2026-11-29** — Phase 0 closed. Tool survey found UNsim (a differentiable
   network engine with route choice) and GMNS (a network data standard); the
