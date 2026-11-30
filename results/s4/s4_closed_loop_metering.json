@@ -1,0 +1,884 @@
+{
+  "experiment": "S4",
+  "question": "With a capacity drop in the model, does closing the loop (plan tracking or MPC) keep the gains of optimised metering when the demand differs from the forecast?",
+  "method": "E1 on UNsim with the van der Gun drop. Controllers planned on nominal demand: ALINEA (E1 tuning), S3's polished plan as per-minute meter rates (open loop), the same plan plus integral feedback on its predicted densities (Papamichail et al., 2010), and MPC (CMA-ES re-optimisation of a 10-minute fraction plan over a 2-hour horizon every 10 minutes, warm-started, from the true state). Plant: nominal demand and random realisations.",
+  "settings": {
+    "realisations": 10,
+    "noise": {
+      "level_sd": 0.05,
+      "block_sd": 0.05,
+      "block_s": 600.0,
+      "phi": 0.8
+    },
+    "mpc": {
+      "horizon_s": 7200.0,
+      "every_s": 600.0,
+      "evaluations": 640,
+      "popsize": 16,
+      "sigma0": 0.15,
+      "plan_period_s": 600.0
+    },
+    "track_gain": 40.0,
+    "measure_cells": {
+      "6": [
+        5,
+        7
+      ],
+      "12": [
+        11,
+        13
+      ],
+      "18": [
+        17,
+        20
+      ]
+    },
+    "capacity_drop": 0.1,
+    "dt_s": 10.0,
+    "horizon_s": 21600.0,
+    "noise_rng_seed": 2026
+  },
+  "scenario": "scenarios/e1_corridor.json",
+  "plans_from": "results/s3/s3_metering_with_drop.json",
+  "results": {
+    "normal": {
+      "nominal": {
+        "no control": {
+          "delay": 4703.561898974363,
+          "ramp_queue_veh_h": 0.0,
+          "max_ramp_queue_veh": 0.0,
+          "left_at_horizon": 0.0
+        },
+        "ALINEA": {
+          "delay": 4496.604374186494,
+          "ramp_queue_veh_h": 848.0037818571326,
+          "max_ramp_queue_veh": 120.21843109380994,
+          "left_at_horizon": 0.0
+        },
+        "plan, open loop": {
+          "delay": 2944.066699116548,
+          "ramp_queue_veh_h": 2243.6076383301274,
+          "max_ramp_queue_veh": 959.3324811207123,
+          "left_at_horizon": 4.679331704683136
+        },
+        "plan + feedback": {
+          "delay": 2992.3705495664917,
+          "ramp_queue_veh_h": 2282.513381475978,
+          "max_ramp_queue_veh": 951.23806206679,
+          "left_at_horizon": 27.52315440645907
+        },
+        "MPC": {
+          "delay": 2451.8380251649123,
+          "ramp_queue_veh_h": 2165.0644158372725,
+          "max_ramp_queue_veh": 1098.7260767772157,
+          "left_at_horizon": 0.0
+        },
+        "free_flow_veh_h": 1754.4510719999626
+      },
+      "realisations": [
+        {
+          "no control": {
+            "delay": 4734.884619749052,
+            "ramp_queue_veh_h": 5.931063099193564,
+            "max_ramp_queue_veh": 15.456248584044209,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 4524.522088892061,
+            "ramp_queue_veh_h": 839.0303301023324,
+            "max_ramp_queue_veh": 120.06999577490897,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 3858.947863900392,
+            "ramp_queue_veh_h": 3048.2302985225433,
+            "max_ramp_queue_veh": 1021.3172482987713,
+            "left_at_horizon": 190.39483645840946
+          },
+          "plan + feedback": {
+            "delay": 4933.7179090752,
+            "ramp_queue_veh_h": 3555.8271016028607,
+            "max_ramp_queue_veh": 1150.652932306411,
+            "left_at_horizon": 517.978020888954
+          },
+          "MPC": {
+            "delay": 4078.9160267815105,
+            "ramp_queue_veh_h": 2864.2035443935765,
+            "max_ramp_queue_veh": 1313.4851445197105,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 5932.700699414768,
+            "ramp_queue_veh_h": 0.15676203691838267,
+            "max_ramp_queue_veh": 0.8011235304143156,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 5687.392983320344,
+            "ramp_queue_veh_h": 928.4766263163293,
+            "max_ramp_queue_veh": 120.164053656546,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 6024.020162764306,
+            "ramp_queue_veh_h": 3966.9414688291877,
+            "max_ramp_queue_veh": 1061.7890675903864,
+            "left_at_horizon": 482.3627469948417
+          },
+          "plan + feedback": {
+            "delay": 6628.036663742168,
+            "ramp_queue_veh_h": 5281.3078496547105,
+            "max_ramp_queue_veh": 1263.4229029136045,
+            "left_at_horizon": 910.0620776616933
+          },
+          "MPC": {
+            "delay": 5309.435042085949,
+            "ramp_queue_veh_h": 3778.3559213209423,
+            "max_ramp_queue_veh": 1524.954999369032,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 2612.2927746594587,
+            "ramp_queue_veh_h": 2.8668425658098487e-15,
+            "max_ramp_queue_veh": 1.4210854715202004e-14,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 2522.6989101779373,
+            "ramp_queue_veh_h": 548.7750143674608,
+            "max_ramp_queue_veh": 120.07742683485246,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "plan, open loop": {
+            "delay": 2680.9642106526708,
+            "ramp_queue_veh_h": 2431.7642858818235,
+            "max_ramp_queue_veh": 828.2281121918024,
+            "left_at_horizon": 155.95119533020807
+          },
+          "plan + feedback": {
+            "delay": 2353.727259753019,
+            "ramp_queue_veh_h": 1625.9079186802746,
+            "max_ramp_queue_veh": 889.6909553790233,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "MPC": {
+            "delay": 1926.6649145398428,
+            "ramp_queue_veh_h": 1678.6271314335506,
+            "max_ramp_queue_veh": 845.4124841664525,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 4380.396056439502,
+            "ramp_queue_veh_h": 0.4195288169261149,
+            "max_ramp_queue_veh": 2.7468887351285503,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 4198.069553482838,
+            "ramp_queue_veh_h": 813.0845160618768,
+            "max_ramp_queue_veh": 120.06629976678346,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 4015.6327108031173,
+            "ramp_queue_veh_h": 3507.9568073000405,
+            "max_ramp_queue_veh": 1057.4496743844743,
+            "left_at_horizon": 341.0261014552732
+          },
+          "plan + feedback": {
+            "delay": 4360.253952164525,
+            "ramp_queue_veh_h": 3361.015780918763,
+            "max_ramp_queue_veh": 1255.1133446982171,
+            "left_at_horizon": 347.6687481571282
+          },
+          "MPC": {
+            "delay": 2992.8888450018103,
+            "ramp_queue_veh_h": 2455.1747328033034,
+            "max_ramp_queue_veh": 1143.2955077344786,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 4731.340609992588,
+            "ramp_queue_veh_h": 5.315501125677555e-14,
+            "max_ramp_queue_veh": 1.1368683772161603e-13,
+            "left_at_horizon": 0.0
+          },
+          "ALINEA": {
+            "delay": 4527.752861649781,
+            "ramp_queue_veh_h": 865.1020572589937,
+            "max_ramp_queue_veh": 120.19056161910525,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan, open loop": {
+            "delay": 4559.9053272258525,
+            "ramp_queue_veh_h": 3083.700200344538,
+            "max_ramp_queue_veh": 995.4910810218324,
+            "left_at_horizon": 240.72310889242118
+          },
+          "plan + feedback": {
+            "delay": 5229.031432070515,
+            "ramp_queue_veh_h": 3838.772417349246,
+            "max_ramp_queue_veh": 1201.578559340308,
+            "left_at_horizon": 542.7976941886791
+          },
+          "MPC": {
+            "delay": 3969.7198348169195,
+            "ramp_queue_veh_h": 2822.750651299239,
+            "max_ramp_queue_veh": 1264.9466146229415,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 3722.81471076504,
+            "ramp_queue_veh_h": 4.579299902237229e-14,
+            "max_ramp_queue_veh": 1.1368683772161603e-13,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 3583.1488549375727,
+            "ramp_queue_veh_h": 715.147711017777,
+            "max_ramp_queue_veh": 120.1317796263791,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan, open loop": {
+            "delay": 3072.2082390699616,
+            "ramp_queue_veh_h": 2830.575581633958,
+            "max_ramp_queue_veh": 1002.5928708311673,
+            "left_at_horizon": 132.0061564951005
+          },
+          "plan + feedback": {
+            "delay": 3350.1740376423795,
+            "ramp_queue_veh_h": 2376.8464852585785,
+            "max_ramp_queue_veh": 1122.7561044163049,
+            "left_at_horizon": 35.562660066278
+          },
+          "MPC": {
+            "delay": 2462.1001412378055,
+            "ramp_queue_veh_h": 2213.1959394284786,
+            "max_ramp_queue_veh": 1127.841110091632,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 5292.36380835255,
+            "ramp_queue_veh_h": 1.008580873139585e-12,
+            "max_ramp_queue_veh": 4.547473508864641e-13,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 5067.088620612296,
+            "ramp_queue_veh_h": 864.3199992223765,
+            "max_ramp_queue_veh": 120.12873644872873,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 5098.581020843153,
+            "ramp_queue_veh_h": 2595.1293542389726,
+            "max_ramp_queue_veh": 846.1638208409017,
+            "left_at_horizon": 180.78490881596332
+          },
+          "plan + feedback": {
+            "delay": 5092.500963066887,
+            "ramp_queue_veh_h": 4360.764530674451,
+            "max_ramp_queue_veh": 837.8836447078683,
+            "left_at_horizon": 635.4176161555671
+          },
+          "MPC": {
+            "delay": 3306.066072701028,
+            "ramp_queue_veh_h": 2609.045011967679,
+            "max_ramp_queue_veh": 1134.4870674225056,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 2594.8235503874157,
+            "ramp_queue_veh_h": 7.496817981215524e-13,
+            "max_ramp_queue_veh": 4.547473508864641e-13,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 2511.0579234973593,
+            "ramp_queue_veh_h": 558.6856754754593,
+            "max_ramp_queue_veh": 120.02318153612228,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 2167.2295239286004,
+            "ramp_queue_veh_h": 2089.745893749708,
+            "max_ramp_queue_veh": 932.8243575955039,
+            "left_at_horizon": 0.0
+          },
+          "plan + feedback": {
+            "delay": 2339.137147263268,
+            "ramp_queue_veh_h": 1702.40056332621,
+            "max_ramp_queue_veh": 946.8377268912465,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "MPC": {
+            "delay": 1748.126206332532,
+            "ramp_queue_veh_h": 1767.815257991307,
+            "max_ramp_queue_veh": 967.350411967827,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 3306.825745805183,
+            "ramp_queue_veh_h": 7.300333177479641e-15,
+            "max_ramp_queue_veh": 2.842170943040401e-14,
+            "left_at_horizon": 0.0
+          },
+          "ALINEA": {
+            "delay": 3191.060287978432,
+            "ramp_queue_veh_h": 651.958136149004,
+            "max_ramp_queue_veh": 120.11449769249656,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 2564.1212622429703,
+            "ramp_queue_veh_h": 2226.1875275488023,
+            "max_ramp_queue_veh": 902.556805682459,
+            "left_at_horizon": 40.90853607345949
+          },
+          "plan + feedback": {
+            "delay": 1906.930829329035,
+            "ramp_queue_veh_h": 1433.7498919104328,
+            "max_ramp_queue_veh": 795.4119693022096,
+            "left_at_horizon": -1.7462298274040222e-10
+          },
+          "MPC": {
+            "delay": 2078.492013060019,
+            "ramp_queue_veh_h": 1851.1665226942848,
+            "max_ramp_queue_veh": 966.4120604055845,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 3953.3871549962632,
+            "ramp_queue_veh_h": 0.009392125612844558,
+            "max_ramp_queue_veh": 0.20161722465581988,
+            "left_at_horizon": 5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 3804.227838105784,
+            "ramp_queue_veh_h": 754.2705167173331,
+            "max_ramp_queue_veh": 120.22808385156586,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan, open loop": {
+            "delay": 3471.5253789817225,
+            "ramp_queue_veh_h": 3175.101505931301,
+            "max_ramp_queue_veh": 960.0810632903135,
+            "left_at_horizon": 223.9758039387516
+          },
+          "plan + feedback": {
+            "delay": 2422.6227244692673,
+            "ramp_queue_veh_h": 1929.3532070397066,
+            "max_ramp_queue_veh": 928.0078724144117,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "MPC": {
+            "delay": 2334.1853506475454,
+            "ramp_queue_veh_h": 2249.1128831171563,
+            "max_ramp_queue_veh": 1076.8722316080725,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        }
+      ],
+      "mpc_seconds": [
+        105.21795929999644,
+        82.60583719999704,
+        87.79554859999917,
+        81.8669693999982,
+        82.4594838999983,
+        82.96879780000017,
+        80.21378520000144,
+        82.87113409999438,
+        77.02368059999571,
+        77.19553029999952,
+        77.16453270000056
+      ],
+      "summary": {
+        "no control": {
+          "median": 4166.891605717883,
+          "mean": 4126.182973056182,
+          "min": 2594.8235503874157,
+          "max": 5932.700699414768,
+          "worst_max_ramp_queue_veh": 15.456248584044209
+        },
+        "ALINEA": {
+          "median": 4001.148695794311,
+          "mean": 3961.701992265441,
+          "min": 2511.0579234973593,
+          "max": 5687.392983320344,
+          "worst_max_ramp_queue_veh": 120.22808385156586
+        },
+        "plan, open loop": {
+          "median": 3665.236621441057,
+          "mean": 3751.313570041275,
+          "min": 2167.2295239286004,
+          "max": 6024.020162764306,
+          "worst_max_ramp_queue_veh": 1061.7890675903864
+        },
+        "plan + feedback": {
+          "median": 3855.213994903452,
+          "mean": 3861.6132918576272,
+          "min": 1906.930829329035,
+          "max": 6628.036663742168,
+          "worst_max_ramp_queue_veh": 1263.4229029136045
+        },
+        "MPC": {
+          "median": 2727.494493119808,
+          "mean": 3020.659444720496,
+          "min": 1748.126206332532,
+          "max": 5309.435042085949,
+          "worst_max_ramp_queue_veh": 1524.954999369032
+        }
+      }
+    },
+    "incident": {
+      "nominal": {
+        "no control": {
+          "delay": 7090.761429122574,
+          "ramp_queue_veh_h": 24.219019396433815,
+          "max_ramp_queue_veh": 93.53592098765486,
+          "left_at_horizon": -5.820766091346741e-11
+        },
+        "ALINEA": {
+          "delay": 6823.599860447172,
+          "ramp_queue_veh_h": 1029.5898125978879,
+          "max_ramp_queue_veh": 176.33694444444475,
+          "left_at_horizon": 0.0
+        },
+        "plan, open loop": {
+          "delay": 6095.927329712488,
+          "ramp_queue_veh_h": 4416.683130046095,
+          "max_ramp_queue_veh": 1285.4847962962974,
+          "left_at_horizon": 7.595008990552742
+        },
+        "plan + feedback": {
+          "delay": 6094.768029804624,
+          "ramp_queue_veh_h": 4410.519717566626,
+          "max_ramp_queue_veh": 1286.3552499851558,
+          "left_at_horizon": 10.178395020891912
+        },
+        "MPC": {
+          "delay": 6090.168469704963,
+          "ramp_queue_veh_h": 4150.14152335001,
+          "max_ramp_queue_veh": 1177.461495791832,
+          "left_at_horizon": 0.0
+        },
+        "free_flow_veh_h": 1754.4510719999626
+      },
+      "realisations": [
+        {
+          "no control": {
+            "delay": 7287.30542406929,
+            "ramp_queue_veh_h": 57.782916255726626,
+            "max_ramp_queue_veh": 114.6071213070555,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 7021.319869711796,
+            "ramp_queue_veh_h": 1049.8116542654745,
+            "max_ramp_queue_veh": 198.42311200868016,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 6608.2275222605795,
+            "ramp_queue_veh_h": 5043.974159676085,
+            "max_ramp_queue_veh": 1339.1399964897455,
+            "left_at_horizon": 184.6887582963728
+          },
+          "plan + feedback": {
+            "delay": 6557.090483058494,
+            "ramp_queue_veh_h": 4729.087112968955,
+            "max_ramp_queue_veh": 1238.0816916254905,
+            "left_at_horizon": 182.92867543706132
+          },
+          "MPC": {
+            "delay": 6270.180799660812,
+            "ramp_queue_veh_h": 4283.333875873868,
+            "max_ramp_queue_veh": 1156.449663625442,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 7999.449761045388,
+            "ramp_queue_veh_h": 25.002338126383233,
+            "max_ramp_queue_veh": 94.45704829214202,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 7720.893022434912,
+            "ramp_queue_veh_h": 1041.0020875366804,
+            "max_ramp_queue_veh": 176.92453895646528,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 7832.993411259057,
+            "ramp_queue_veh_h": 5986.098692013011,
+            "max_ramp_queue_veh": 1407.2999223728675,
+            "left_at_horizon": 391.01301623239965
+          },
+          "plan + feedback": {
+            "delay": 8251.705960645104,
+            "ramp_queue_veh_h": 6461.660998450706,
+            "max_ramp_queue_veh": 1409.0854418606787,
+            "left_at_horizon": 601.7866033585783
+          },
+          "MPC": {
+            "delay": 6874.272622561307,
+            "ramp_queue_veh_h": 4925.331051296109,
+            "max_ramp_queue_veh": 1340.1992002798775,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 4959.992749205915,
+            "ramp_queue_veh_h": 20.430726426722508,
+            "max_ramp_queue_veh": 86.20603939768175,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 4750.327492780583,
+            "ramp_queue_veh_h": 933.6368337679334,
+            "max_ramp_queue_veh": 176.560599839641,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan, open loop": {
+            "delay": 5232.701575262122,
+            "ramp_queue_veh_h": 4698.5042741240295,
+            "max_ramp_queue_veh": 1172.491962411238,
+            "left_at_horizon": 156.70261379211328
+          },
+          "plan + feedback": {
+            "delay": 4385.864884204655,
+            "ramp_queue_veh_h": 2848.231788417192,
+            "max_ramp_queue_veh": 1098.942435981498,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "MPC": {
+            "delay": 4389.16034190671,
+            "ramp_queue_veh_h": 2646.634977895564,
+            "max_ramp_queue_veh": 1068.951281907067,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 6555.698479901353,
+            "ramp_queue_veh_h": 30.068289818415444,
+            "max_ramp_queue_veh": 100.69432410222262,
+            "left_at_horizon": 1.1641532182693481e-10
+          },
+          "ALINEA": {
+            "delay": 6304.398604427692,
+            "ramp_queue_veh_h": 1002.6342627800374,
+            "max_ramp_queue_veh": 185.4457660840054,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan, open loop": {
+            "delay": 6497.34189235941,
+            "ramp_queue_veh_h": 5678.0981502420445,
+            "max_ramp_queue_veh": 1426.2076429382878,
+            "left_at_horizon": 342.58594304088797
+          },
+          "plan + feedback": {
+            "delay": 6332.203187297116,
+            "ramp_queue_veh_h": 4679.099839723445,
+            "max_ramp_queue_veh": 1423.260486636169,
+            "left_at_horizon": 383.7760728606811
+          },
+          "MPC": {
+            "delay": 5692.588230416232,
+            "ramp_queue_veh_h": 3934.7600054853183,
+            "max_ramp_queue_veh": 1276.677602241627,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 6970.946077788122,
+            "ramp_queue_veh_h": 27.987995337799827,
+            "max_ramp_queue_veh": 104.10190762600455,
+            "left_at_horizon": 5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 6703.15048965752,
+            "ramp_queue_veh_h": 1034.998646964632,
+            "max_ramp_queue_veh": 186.32682482560935,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 6595.908786823379,
+            "ramp_queue_veh_h": 5185.263255326293,
+            "max_ramp_queue_veh": 1325.7879255821254,
+            "left_at_horizon": 196.7929952092104
+          },
+          "plan + feedback": {
+            "delay": 6706.973308444923,
+            "ramp_queue_veh_h": 4982.811796604696,
+            "max_ramp_queue_veh": 1326.975606367308,
+            "left_at_horizon": 232.84475262608498
+          },
+          "MPC": {
+            "delay": 6043.68942664476,
+            "ramp_queue_veh_h": 4314.371088544363,
+            "max_ramp_queue_veh": 1223.885747340767,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 6127.090331608071,
+            "ramp_queue_veh_h": 28.109980482524456,
+            "max_ramp_queue_veh": 105.34991136198519,
+            "left_at_horizon": 5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 5873.780747037128,
+            "ramp_queue_veh_h": 1018.4070719830459,
+            "max_ramp_queue_veh": 190.62082193267307,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 5836.933943484248,
+            "ramp_queue_veh_h": 4734.0942557834405,
+            "max_ramp_queue_veh": 1302.777368549281,
+            "left_at_horizon": 132.77875382072108
+          },
+          "plan + feedback": {
+            "delay": 5330.74342227161,
+            "ramp_queue_veh_h": 3586.0046387412376,
+            "max_ramp_queue_veh": 1197.171291902777,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "MPC": {
+            "delay": 5346.604888746938,
+            "ramp_queue_veh_h": 3165.959774776508,
+            "max_ramp_queue_veh": 1152.8806668180596,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 7734.0226163266225,
+            "ramp_queue_veh_h": 24.153251369425377,
+            "max_ramp_queue_veh": 92.59640510053885,
+            "left_at_horizon": 5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 7461.591100517814,
+            "ramp_queue_veh_h": 1031.9186912770551,
+            "max_ramp_queue_veh": 174.49090797235928,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan, open loop": {
+            "delay": 7135.170830975431,
+            "ramp_queue_veh_h": 4852.125605045737,
+            "max_ramp_queue_veh": 1177.1550390256207,
+            "left_at_horizon": 206.8677073966802
+          },
+          "plan + feedback": {
+            "delay": 8413.819004203524,
+            "ramp_queue_veh_h": 6595.543584500481,
+            "max_ramp_queue_veh": 1129.4706685185356,
+            "left_at_horizon": 679.7199730953347
+          },
+          "MPC": {
+            "delay": 6625.733213147444,
+            "ramp_queue_veh_h": 4118.601085201955,
+            "max_ramp_queue_veh": 1164.398652811868,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 4876.791807859806,
+            "ramp_queue_veh_h": 12.435490393968026,
+            "max_ramp_queue_veh": 58.19870551901284,
+            "left_at_horizon": 5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 4678.2737662455,
+            "ramp_queue_veh_h": 910.6167260566225,
+            "max_ramp_queue_veh": 146.2536274110854,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 4728.841430181724,
+            "ramp_queue_veh_h": 4061.128994584394,
+            "max_ramp_queue_veh": 1248.482442851231,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "plan + feedback": {
+            "delay": 4343.580906954796,
+            "ramp_queue_veh_h": 2759.204856976695,
+            "max_ramp_queue_veh": 1171.3991311908876,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "MPC": {
+            "delay": 4319.785488850494,
+            "ramp_queue_veh_h": 2650.3154141496657,
+            "max_ramp_queue_veh": 1081.593080215951,
+            "left_at_horizon": -1.1641532182693481e-10
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 5637.365577240413,
+            "ramp_queue_veh_h": 19.25550091818334,
+            "max_ramp_queue_veh": 81.20836587760486,
+            "left_at_horizon": 0.0
+          },
+          "ALINEA": {
+            "delay": 5402.395642664833,
+            "ramp_queue_veh_h": 971.8905254427358,
+            "max_ramp_queue_veh": 167.37250427670872,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 5242.688835660337,
+            "ramp_queue_veh_h": 4404.354115488642,
+            "max_ramp_queue_veh": 1211.3520295863532,
+            "left_at_horizon": 41.18929593200323
+          },
+          "plan + feedback": {
+            "delay": 4928.283096022086,
+            "ramp_queue_veh_h": 3313.8325700704113,
+            "max_ramp_queue_veh": 1158.685020378484,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "MPC": {
+            "delay": 4942.421820336015,
+            "ramp_queue_veh_h": 2949.3251350362275,
+            "max_ramp_queue_veh": 1125.5459441214562,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        },
+        {
+          "no control": {
+            "delay": 6206.303877703907,
+            "ramp_queue_veh_h": 20.812388820450135,
+            "max_ramp_queue_veh": 83.75647301601562,
+            "left_at_horizon": 5.820766091346741e-11
+          },
+          "ALINEA": {
+            "delay": 5955.83558334911,
+            "ramp_queue_veh_h": 1009.02878072509,
+            "max_ramp_queue_veh": 169.7743190109958,
+            "left_at_horizon": 0.0
+          },
+          "plan, open loop": {
+            "delay": 6280.256650749242,
+            "ramp_queue_veh_h": 5319.071003158241,
+            "max_ramp_queue_veh": 1270.7992880293837,
+            "left_at_horizon": 224.25656379741008
+          },
+          "plan + feedback": {
+            "delay": 5472.755286358597,
+            "ramp_queue_veh_h": 3889.735431235757,
+            "max_ramp_queue_veh": 1258.4044892442957,
+            "left_at_horizon": -5.820766091346741e-11
+          },
+          "MPC": {
+            "delay": 5393.487282113093,
+            "ramp_queue_veh_h": 3627.797235751841,
+            "max_ramp_queue_veh": 1148.4343837587626,
+            "left_at_horizon": 0.0
+          },
+          "free_flow_veh_h": 1754.4510719999626
+        }
+      ],
+      "mpc_seconds": [
+        87.830607099997,
+        85.6769021,
+        86.14380420000089,
+        82.98498729999847,
+        83.30041460000211,
+        109.87734820000333,
+        84.55515440000454,
+        103.96759259999817,
+        87.78658899999573,
+        444.17888980000134,
+        508.2160965000003
+      ],
+      "summary": {
+        "no control": {
+          "median": 6381.0011788026295,
+          "mean": 6435.496670274889,
+          "min": 4876.791807859806,
+          "max": 7999.449761045388,
+          "worst_max_ramp_queue_veh": 114.6071213070555
+        },
+        "ALINEA": {
+          "median": 6130.117093888401,
+          "mean": 6187.196631882689,
+          "min": 4678.2737662455,
+          "max": 7720.893022434912,
+          "worst_max_ramp_queue_veh": 198.42311200868016
+        },
+        "plan, open loop": {
+          "median": 6388.799271554326,
+          "mean": 6199.106487901553,
+          "min": 4728.841430181724,
+          "max": 7832.993411259057,
+          "worst_max_ramp_queue_veh": 1426.2076429382878
+        },
+        "plan + feedback": {
+          "median": 5902.479236827856,
+          "mean": 6072.301953946091,
+          "min": 4343.580906954796,
+          "max": 8413.819004203524,
+          "worst_max_ramp_queue_veh": 1423.260486636169
+        },
+        "MPC": {
+          "median": 5543.037756264663,
+          "mean": 5589.79241143838,
+          "min": 4319.785488850494,
+          "max": 6874.272622561307,
+          "worst_max_ramp_queue_veh": 1340.1992002798775
+        }
+      }
+    }
+  },
+  "code_version": {
+    "commit": "63e66928749587af6f954a94186d5b16b5cde3b3",
+    "dirty": true,
+    "source_sha256": "8a9f70e8ea3066dbf19aa677da34bcc74a9b59eba8252f3e590e851e30b64004"
+  }
+}

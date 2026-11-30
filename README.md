@@ -28,6 +28,7 @@ python -m experiments.p0_scenarios     # draws the scenario files
 python -m experiments.s1_unsim_spike   # about 1 minute on a laptop CPU
 python -m experiments.s2_ltm_capacity_drop   # about 2 minutes
 python -m experiments.s3_metering_with_drop   # about 20 minutes
+python -m experiments.s4_closed_loop_metering   # about 40 minutes (needs results/s3/)
 ```
 
 UNsim is pinned because its API is young and the adapter uses a few of its
@@ -49,6 +50,7 @@ ripple_lab/corridor.py     motorway cell transmission model: capacity drop, ramp
 ripple_lab/control.py      ALINEA ramp metering; speed-limit (mainstream) control
 ripple_lab/lp_bound.py     optimal-control lower bound (relaxed cell transmission LP)
 ripple_lab/engine_unsim.py network engine: scenario files on UNsim (LTM, JAX gradients)
+ripple_lab/closed_loop.py  demand noise; plan tracking and receding-horizon (MPC) metering
 ripple_lab/playback.py     self-contained HTML playback of corridor runs
 ripple_lab/provenance.py   git commit + source hash stamped on every result
 ripple_lab/scenario.py     scenario files: load, validate, convert to engines
@@ -315,6 +317,35 @@ seeds agree within 1%. But open-loop plans near breakdown are fragile, so the
 next step is feedback (ALINEA under the plan, or receding-horizon control).
 With the incident, a breakdown is forced and gradients already do as well.
 
+## S4: closed-loop metering under demand noise
+
+**Question:** does closing the loop keep the optimised plans' gains when the
+demand differs from the forecast? **Write-up:**
+[`docs/closed-loop-metering-s4.md`](docs/closed-loop-metering-s4.md).
+**Output:** [`results/s4/`](results/s4/) from
+[`experiments/s4_closed_loop_metering.py`](experiments/s4_closed_loop_metering.py).
+
+Literature first: a hierarchy with ALINEA tracking an optimal plan
+(Papamichail et al., 2010), and receding-horizon control that models the drop
+(Cao et al., 2021). Controllers planned on nominal demand. The plant runs
+nominal demand and 10 random realisations (level ±5%, 10-minute swings ±5%).
+
+| Delay (vehicle-hours), median of 10 realisations | Normal | Incident |
+|---|---:|---:|
+| No control | 4,167 | 6,381 |
+| ALINEA | 4,001 | 6,130 |
+| S3 plan, open loop | 3,665 | 6,389 |
+| Plan + density-tracking feedback | 3,855 | 5,902 |
+| **MPC** (CMA-ES every 10 min, 2-h horizon) | **2,727** (−32%) | **5,543** (−10%) |
+
+**Findings:** MPC beats ALINEA in every realisation and has the best worst
+case. It also beats S3's plan on nominal demand (2,452 against 2,944). The
+open-loop plan is unreliable, and tracking its densities does not fix it.
+**Caveat:** the optimisers have no ramp-storage limit and hold up to about
+1,500 vehicles on the ramps, while ALINEA keeps to 120 per ramp. The gain
+over ALINEA is therefore not like for like until queue limits are in the
+model, which is the next step.
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -334,13 +365,24 @@ With the incident, a breakdown is forced and gradients already do as well.
 | UNsim adapter reading scenario files | Done | [engine_unsim.py](ripple_lab/engine_unsim.py), [tests](tests/test_engine_unsim.py) |
 | S2: LTM capacity drop (van der Gun et al., 2017) | Done: no ghost queue; grid-independent; CTM gap explained | [write-up](docs/ltm-capacity-drop-s2.md), [results](results/s2/), [tests](tests/test_engine_unsim.py) |
 | S3: metering optimiser that sees breakdowns | Done: CMA-ES + polish −35% vs ALINEA (normal); plans fragile open-loop | [write-up](docs/metering-with-drop-s3.md), [results](results/s3/), [tests](tests/test_engine_unsim.py) |
-| Closed-loop metering with the drop (plan + feedback, or MPC) | Next | [S3 next steps](docs/metering-with-drop-s3.md#next) |
+| S4: closed-loop metering under demand noise | Done: MPC −32% / −10% vs ALINEA (median); open loop and plan tracking unreliable; optimisers lack ramp-storage limits | [write-up](docs/closed-loop-metering-s4.md), [results](results/s4/), [tests](tests/test_closed_loop.py) |
+| Ramp-queue limits in plans and MPC (like-for-like with ALINEA) | Next | [S4 next steps](docs/closed-loop-metering-s4.md#next) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs Master's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-29** — S4: closed-loop metering under demand noise. MPC
+  (CMA-ES re-optimisation every 10 minutes from the current state) beats
+  ALINEA in all 10 demand realisations on both peaks: median −32% (normal)
+  and −10% (incident). It also improves on S3's plan with nominal demand
+  (2,452 against 2,944). S3's plan run open loop, or with integral feedback
+  on its densities, is unreliable once demand moves. Caveat: the optimisers
+  have no ramp-storage limit and store up to about 1,500 vehicles on the
+  ramps, so ramp-queue limits come next
+  ([write-up](docs/closed-loop-metering-s4.md)).
 
 - **2026-11-29** — S3: metering with the drop in the model. The gradient's
   failure is the hysteresis Cao et al. (2021) describe: a small plan change

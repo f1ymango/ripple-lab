@@ -79,6 +79,9 @@ class Observation:
     lane_density: dict[str, float]  # piece name -> veh/km/lane
     ramp_waiting: dict[str, float]  # meter lever_id -> vehicles waiting
     ramp_demand: dict[str, float]  # meter lever_id -> arriving veh/h now
+    # (carry, dropped, step) of the JAX run, for model-based controllers
+    # (drop="ltm" only): a perfect state estimate
+    state: tuple | None = None
 
 
 Controller = Callable[[Observation], dict[str, float]]  # -> meter rates, veh/h
@@ -335,7 +338,7 @@ class Engine:
         while k0 < self.tsize:
             n = min(n_per, self.tsize - k0)
             if controller is not None:
-                rates = controller(self._observe_carry(carry, k0, jm))
+                rates = controller(self._observe_carry(carry, k0, jm, dropped))
                 for j, lever in enumerate(self.meters):
                     if lever in rates:
                         meter[j] = float(np.clip(rates[lever], 0.0, self.piece_of[self.meters[lever]].lanes
@@ -358,7 +361,7 @@ class Engine:
         run.dropped = np.concatenate(flags).T  # (links, steps)
         return run
 
-    def _observe_carry(self, carry, T: int, jm: "JaxModel") -> Observation:
+    def _observe_carry(self, carry, T: int, jm: "JaxModel", dropped=None) -> Observation:
         arr = np.array(carry.cum_arrival_w)
         dep_now = np.array(carry.cum_departure_w[:, -1])
         dq = np.array(carry.demand_queue)
@@ -374,7 +377,7 @@ class Engine:
             waiting[lever] = float(dq[self.node_index[origin]] + max(occ[i] - just_in[i], 0.0))
             r = rate_of.get(origin)
             demand[lever] = float(r[T] * 3600) if r is not None else 0.0
-        return Observation(T * self.dt, density, waiting, demand)
+        return Observation(T * self.dt, density, waiting, demand, state=(carry, dropped, T))
 
     def _over_critical(self, lk, T: int, closed: dict) -> bool:
         pc = self.piece_of[lk.name]
@@ -412,6 +415,19 @@ class Engine:
         if key not in cache:
             cache[key] = JaxModel(self, control, control_period_s, drop)
         return cache[key]
+
+    def with_demand(self, factors) -> "Engine":
+        """The same network with each origin's demand multiplied, step by
+        step, by ``factors`` (origins x steps, in the order of ``origins``)."""
+        import copy
+
+        factors = np.asarray(factors, float)
+        if factors.shape != (len(self.origins), self.tsize):
+            raise ValueError(f"factors must be {(len(self.origins), self.tsize)}, not {factors.shape}")
+        e = copy.copy(self)
+        e.origins = [(o, d, r * f) for (o, d, r), f in zip(self.origins, factors)]
+        e.__dict__.pop("_jax_models", None)
+        return e
 
     def free_flow(self) -> "Engine":
         """The same scenario with ten times the lanes everywhere and no events:
@@ -671,6 +687,48 @@ class JaxModel:
         left = (s.cum_arrival[:, T] - s.cum_departure[:, T]).sum() + s.demand_queue.sum()
         loss = tts + left_penalty_h * left
         return loss + hold_weight * held.sum() * h, loss
+
+    def horizon(self, n_steps: int):
+        """Prediction from a given state, for receding-horizon control.
+
+        Returns jitted ``(single, batch)``. ``single(x, carry, dropped, k0)``
+        runs ``n_steps`` from step ``k0`` under fraction plan ``x`` (meters x
+        periods, periods counted from k0) and returns (total time spent over
+        those steps in veh-h, meter outflow per step in veh/h, meters x
+        n_steps). ``batch`` maps the loss alone over a stack of plans. Steps
+        past the scenario horizon count nothing. Time spent is counted as in
+        :meth:`_loss`, without its charge for vehicles left at the end.
+        """
+        if self.control != "fraction":
+            raise ValueError("horizon prediction takes fraction plans")
+        cache = self.__dict__.setdefault("_horizons", {})
+        if n_steps not in cache:
+            import jax
+
+            jnp, cfg = self.jnp, self.config
+            T, h = cfg.tsize, self.e.dt / 3600
+
+            def single(x, carry, dropped, k0):
+                per_step = jnp.repeat(x, self.steps_per_period, axis=1)[:, :n_steps]
+
+                def body(c, i):
+                    carry, dropped = c
+                    k = jnp.minimum(k0 + i, T - 1)
+                    arr, dep = carry.cum_arrival_w, carry.cum_departure_w
+                    occ = arr[:, -1] - dep[:, -1]
+                    just_in = arr[:, -1] - arr[:, -2]
+                    spent = (occ[self.roads].sum() + jnp.maximum(occ[self.stubs] - just_in[self.stubs], 0.0).sum()
+                             + carry.demand_queue[self.origin_nodes].sum()) * h
+                    carry, dropped, out, _ = self.step(carry, dropped, k, self.cap_out[:, k], per_step[:, i])
+                    live = (k0 + i) < T
+                    return (carry, dropped), (jnp.where(live, spent, 0.0), out.outflow_rates[self.meter_rows] * 3600)
+
+                _, (spent, released) = jax.lax.scan(body, (carry, dropped), jnp.arange(n_steps))
+                return spent.sum(), released.T
+
+            cache[n_steps] = (jax.jit(single),
+                              jax.jit(jax.vmap(lambda x, c, d, k: single(x, c, d, k)[0], in_axes=(0, None, None, None))))
+        return cache[n_steps]
 
     def released(self, x) -> np.ndarray:
         """Flow (veh/h) each meter released per control period under plan x."""

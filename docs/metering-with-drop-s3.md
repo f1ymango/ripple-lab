@@ -116,7 +116,9 @@ Time: about 3.5 minutes per CMA-ES run, 9 s per polish, on a laptop CPU.
 1. **Closed loop:** run the plan with feedback, either ALINEA tracking the
    optimised plan's density targets, or receding-horizon re-optimisation
    (MPC) with CMA-ES warm-started from the previous plan. Measure under
-   demand noise, not just plan noise.
+   demand noise, not just plan noise. *Done as S4
+   ([write-up](closed-loop-metering-s4.md)): MPC is robust, but plan tracking
+   is not. The optimisers still need ramp-storage limits.*
 2. A longer CMA-ES budget, or a cheaper zeroth-order method that exploits the
    gradient where it is reliable (Suh et al.'s α-order estimator), to close
    the gap to the bound.
