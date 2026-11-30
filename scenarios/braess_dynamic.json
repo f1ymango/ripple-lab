@@ -1,0 +1,247 @@
+{
+  "ripple_scenario": "0.1",
+  "name": "Dynamic Braess network",
+  "description": "R1 test T3. Two routes S-A-E and S-B-E, each with a bottleneck section (2 km at 2 lanes, then 0.5 km at 1 lane: 1,800 veh/h) and 6 km of open road. Variant 'bridge' adds A-B (0.5 km). Demand 2,700 veh/h for 150 min. Without the bridge nobody queues (306 s); with it both bottlenecks saturate and every route costs 414 s under point queues. Variants '*fixed' hold the no-bridge routes (half each way, nobody on the bridge).",
+  "config": {
+    "long_length": "km",
+    "short_length": "m",
+    "speed": "km/h",
+    "time": "min",
+    "flow": "veh/h",
+    "crs": "local_km"
+  },
+  "node": [
+    {
+      "node_id": "O",
+      "x_coord": -1,
+      "y_coord": 0
+    },
+    {
+      "node_id": "S",
+      "x_coord": 0,
+      "y_coord": 0
+    },
+    {
+      "node_id": "A1",
+      "x_coord": 1.6,
+      "y_coord": 1
+    },
+    {
+      "node_id": "A",
+      "x_coord": 2,
+      "y_coord": 1
+    },
+    {
+      "node_id": "B",
+      "x_coord": 4,
+      "y_coord": -1
+    },
+    {
+      "node_id": "B1",
+      "x_coord": 5.6,
+      "y_coord": -1
+    },
+    {
+      "node_id": "E",
+      "x_coord": 6,
+      "y_coord": 0
+    }
+  ],
+  "link": [
+    {
+      "link_id": "in",
+      "from_node_id": "O",
+      "to_node_id": "S",
+      "directed": true,
+      "facility_type": "road",
+      "length": 1.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "S-A1",
+      "from_node_id": "S",
+      "to_node_id": "A1",
+      "directed": true,
+      "facility_type": "road",
+      "length": 2.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "A1-A",
+      "from_node_id": "A1",
+      "to_node_id": "A",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.5,
+      "lanes": 1,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "A-E",
+      "from_node_id": "A",
+      "to_node_id": "E",
+      "directed": true,
+      "facility_type": "road",
+      "length": 6.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "S-B",
+      "from_node_id": "S",
+      "to_node_id": "B",
+      "directed": true,
+      "facility_type": "road",
+      "length": 6.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "B-B1",
+      "from_node_id": "B",
+      "to_node_id": "B1",
+      "directed": true,
+      "facility_type": "road",
+      "length": 2.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "B1-E",
+      "from_node_id": "B1",
+      "to_node_id": "E",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.5,
+      "lanes": 1,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    }
+  ],
+  "demand": [
+    {
+      "origin_node_id": "O",
+      "destination_node_id": "E",
+      "profile": {
+        "minutes": [
+          0,
+          150
+        ],
+        "veh_h": [
+          2700,
+          2700
+        ]
+      }
+    }
+  ],
+  "behaviour": {
+    "model": "dynamic_user_optimum",
+    "update_interval_s": 60
+  },
+  "objective": {
+    "primary": "total_time_spent"
+  },
+  "observation": {
+    "mode": "oracle"
+  },
+  "variants": {
+    "bridge": {
+      "link": [
+        {
+          "link_id": "A-B",
+          "from_node_id": "A",
+          "to_node_id": "B",
+          "directed": true,
+          "facility_type": "road",
+          "length": 0.5,
+          "lanes": 2,
+          "free_speed": 100,
+          "capacity": 1800,
+          "rpl_jam_density": 150
+        }
+      ]
+    },
+    "multipoint": {
+      "behaviour": {
+        "travel_time": "multipoint"
+      }
+    },
+    "bridge_multipoint": {
+      "link": [
+        {
+          "link_id": "A-B",
+          "from_node_id": "A",
+          "to_node_id": "B",
+          "directed": true,
+          "facility_type": "road",
+          "length": 0.5,
+          "lanes": 2,
+          "free_speed": 100,
+          "capacity": 1800,
+          "rpl_jam_density": 150
+        }
+      ],
+      "behaviour": {
+        "travel_time": "multipoint"
+      }
+    },
+    "fixed": {
+      "behaviour": {
+        "model": "fixed_splits",
+        "splits": [
+          {
+            "from_link_id": "in",
+            "to_link_id": "S-A1",
+            "share": 0.5
+          }
+        ]
+      }
+    },
+    "bridge_fixed": {
+      "link": [
+        {
+          "link_id": "A-B",
+          "from_node_id": "A",
+          "to_node_id": "B",
+          "directed": true,
+          "facility_type": "road",
+          "length": 0.5,
+          "lanes": 2,
+          "free_speed": 100,
+          "capacity": 1800,
+          "rpl_jam_density": 150
+        }
+      ],
+      "behaviour": {
+        "model": "fixed_splits",
+        "splits": [
+          {
+            "from_link_id": "in",
+            "to_link_id": "S-A1",
+            "share": 0.5
+          },
+          {
+            "from_link_id": "A1-A",
+            "to_link_id": "A-B",
+            "share": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

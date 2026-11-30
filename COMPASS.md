@@ -10,8 +10,10 @@ Tracker: [README.md](README.md#tracker).
   and local loops, plus the benchmark around it).
 - **Phase 1 exit:** E2 tolerances met; literature baselines reproduced in
   direction; ripple map v1 matches SUMO perturbation on the test set.
-- **Current focus (set 30 Nov 2026):** S5 closed. Phase 1 core: dynamic
-  route choice in the engine, then E2.
+- **Current focus (set 30 Nov 2026):** R1 and R2 closed: dynamic route
+  choice runs from scenario files, with or without the capacity drop, and
+  reproduces known answers ([R1](docs/route-choice-r1.md),
+  [R2](docs/route-choice-r2.md)). Next Phase 1 core step: E2.
 - **E2 (roadmap section 5):** "Do the fast engines agree with SUMO enough to
   search with?" Cross-engine comparison, tolerances declared in advance. If
   no: fast engines only for screening, SUMO kept in the loop. (Earlier docs
@@ -27,13 +29,13 @@ Tracker: [README.md](README.md#tracker).
 | Ramp metering, lane closures, per-step capacities | L0 | Done |
 | Ramp storage guardrail (`storage=True`) | L0 | Done (S5) |
 | Restart and predict from any state; demand noise | L0 | Done (S4) |
-| Dynamic route choice from scenario files | L0 | **Next** |
+| Dynamic route choice from scenario files | L0 | Done (R1, R2) |
 | E2: UNsim vs SUMO agreement, tolerances declared first (needs a SUMO adapter) | benchmark | Not started |
 | Speed limits | L0 | Not started |
 | Signals (fixed-time, actuated, max-pressure) | L0 | Not started |
 | Moving jams (inverted-lambda link model) | L0 | Not started |
 | Mesoscopic (UXsim) and SUMO adapters, same scenario spec | L0 | Not started |
-| Scenario library (textbook, grids, OSM districts, incidents) | benchmark | Two scenarios so far |
+| Scenario library (textbook, grids, OSM districts, incidents) | benchmark | Five scenarios so far (adds two routes, Daganzo spillback, dynamic Braess) |
 | Reference controllers (fixed-time, actuated, max-pressure, ALINEA, VSL, perimeter, closure search) | L0 | ALINEA only |
 | Ripple map v1 by perturbation (instant vs adapted) | L3 | Not started |
 | Gymnasium/PettingZoo environment API, metrics, leaderboard format | benchmark | Not started |

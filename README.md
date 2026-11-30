@@ -30,6 +30,8 @@ python -m experiments.s2_ltm_capacity_drop   # about 2 minutes
 python -m experiments.s3_metering_with_drop   # about 20 minutes
 python -m experiments.s4_closed_loop_metering   # about 40 minutes (needs results/s3/)
 python -m experiments.s5_metering_with_storage   # about an hour (needs results/s4/)
+python -m experiments.r1_route_choice   # about 1 minute
+python -m experiments.r2_route_choice_drop   # about 5 minutes
 ```
 
 UNsim is pinned because its API is young and the adapter uses a few of its
@@ -374,6 +376,66 @@ bound) remains, but ramps alone cannot hold enough vehicles to reach it:
 that needs other levers (speed limits, routing), which is the multi-lever
 case for Phase 3. This closes the metering thread for Phase 1.
 
+## R1: dynamic route choice
+
+**Question:** does the UNsim engine, reading route choice from scenario
+files, reproduce answers known from theory? **Write-up:**
+[`docs/route-choice-r1.md`](docs/route-choice-r1.md). **Output:**
+[`results/r1/`](results/r1/) from
+[`experiments/r1_route_choice.py`](experiments/r1_route_choice.py).
+
+Scenarios with `behaviour.model = "dynamic_user_optimum"` now run on UNsim's
+reactive route choice (DUO). Answers were derived by hand
+([`known_answers.py`](ripple_lab/known_answers.py)) and tolerances declared
+before the first run; 18 of 19 checks pass.
+
+| Test | Known answer | Engine |
+|---|---:|---:|
+| T1 two routes: flow on the slower route (veh/h) | 900 | 900.0 |
+| T2 Daganzo spillback: vehicles on the alternative | 0 | 0 |
+| T3 dynamic Braess, routes fixed: effect of the bridge | 0 | 0 |
+| T3 with re-routing, travel time without / with bridge (s), `multipoint` | 342 / 458 | 370 / 483 |
+| Python vs JAX, total time spent | equal | 1.5·10⁻¹⁴ relative |
+
+![R1 Braess](results/r1/fig_r1_braess.png)
+
+**Findings:** the paradox appears only once drivers adapt, which is what the
+ripple map's adapted mode needs. UNsim's default travel-time estimator
+(`avg_density`) misses part-filled queues on long links and roughly doubles
+the paradox; `multipoint` is close to the real queue. Hard DUO switches whole
+flows between routes each update period, which costs up to 12.5% on a
+symmetric network (the one missed tolerance); logit routing removes it.
+Capacity drop with route choice followed in R2.
+
+## R2: route choice with the capacity drop
+
+**Question:** does route choice still give the known answers once
+bottlenecks break down? **Write-up:**
+[`docs/route-choice-r2.md`](docs/route-choice-r2.md). **Output:**
+[`results/r2/`](results/r2/) from
+[`experiments/r2_route_choice_drop.py`](experiments/r2_route_choice_drop.py).
+
+The LTM capacity drop of S2 now runs inside UNsim's per-destination DUO step,
+with lane closures, meters and ramp storage (`run(drop="ltm")`). 11 of 14
+declared checks pass; the three misses share one cause.
+
+| Test (drop 10%) | Known answer | Engine |
+|---|---:|---:|
+| No drop vs UNsim's own DUO; one path vs S2's fixed-splits step | equal | within 4·10⁻¹⁵ |
+| Two routes: bottleneck discharge / flow on route 2 (veh/h), `avg_density` | 1,620 / 1,080 | 1,620.0 / 1,080.0 |
+| Braess: flow on the bridge (veh/h) | 540 | 540.0 |
+| Braess with logit routing, no bridge (s) | 342 | 342.0 |
+
+![R2 Braess](results/r2/fig_r2_braess.png)
+
+**Findings:** the drop makes the Braess paradox larger: with logit routing
+the bridge costs +346 s per trip instead of +238 s, because it causes
+breakdowns at both bottlenecks. The misses come from hard route switching
+with the `multipoint` estimator, which drains the short queue so the
+bottleneck idles (already visible in R1); the drop step itself matches S2
+exactly. UNsim's Python and JAX DUO break exact route ties differently (2.7%
+apart on the symmetric network).
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -395,14 +457,38 @@ case for Phase 3. This closes the metering thread for Phase 1.
 | S3: metering optimiser that sees breakdowns | Done: CMA-ES + polish −35% vs ALINEA (normal); plans fragile open-loop | [write-up](docs/metering-with-drop-s3.md), [results](results/s3/), [tests](tests/test_engine_unsim.py) |
 | S4: closed-loop metering under demand noise | Done: MPC −32% / −10% vs ALINEA (median); open loop and plan tracking unreliable; optimisers lack ramp-storage limits | [write-up](docs/closed-loop-metering-s4.md), [results](results/s4/), [tests](tests/test_closed_loop.py) |
 | S5: ramp-storage guardrail in the engine; S3/S4 rerun with it | Done: gain over ALINEA shrinks to −10% (normal) and none (incident); metering thread closed for Phase 1 | [write-up](docs/metering-with-storage-s5.md), [results](results/s5/), [tests](tests/test_closed_loop.py) |
-| Dynamic route choice in the engine (scenario files) | Next (Phase 1 core) | [compass](COMPASS.md) |
+| R1: dynamic route choice in the engine (scenario files) | Done: 18 of 19 known-answer checks; Braess paradox only with re-routing; estimator choice matters | [write-up](docs/route-choice-r1.md), [results](results/r1/), [tests](tests/test_route_choice.py) |
+| R2: route choice with the capacity drop (per-destination JAX step) | Done: 11 of 14 known-answer checks; matches S2 exactly on one path; drop enlarges the Braess paradox | [write-up](docs/route-choice-r2.md), [results](results/r2/), [tests](tests/test_route_choice_drop.py) |
+| Upstream note: UNsim Python and JAX DUO break exact route ties differently | To do (needs the project lead's OK to post) | [R2 finding 4](docs/route-choice-r2.md#findings) |
 | E2: UNsim vs SUMO agreement, tolerances declared first | Not started | [roadmap section 5](../docs/next-phase-scope-and-roadmap-2026-11-28.md#5-experiments-that-decide-the-direction) |
-| Upstream proposal: per-step link and node capacities in UNsim | To do (needs Master's OK to post) | |
+| Upstream proposal: per-step link and node capacities in UNsim | To do (needs the project lead's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-30** — R2: the LTM capacity drop now runs with route choice,
+  inside UNsim's per-destination DUO step, with lane closures, meters and ramp
+  storage. Equal to UNsim's DUO with no drop and to S2's step on a single path
+  (within 4·10⁻¹⁵); two-route and Braess answers hold with `avg_density`
+  (11 of 14 declared checks). The drop enlarges the Braess paradox (+346 s
+  per trip with logit routing, from +238 s). The three misses come from hard
+  route switching with the `multipoint` estimator draining short queues.
+  Found that UNsim's Python and JAX DUO break exact route ties differently.
+  Dynamic route choice row closed; next is E2
+  ([write-up](docs/route-choice-r2.md)).
+
+- **2026-11-30** — R1: dynamic route choice from scenario files
+  (`behaviour.model = "dynamic_user_optimum"`) on UNsim's DUO, in Python and
+  JAX. Checked against hand-derived answers with tolerances declared first:
+  two routes, Daganzo spillback and a dynamic Braess network; 18 of 19 checks
+  pass. The bridge adds 113 s per trip once drivers re-route and nothing with
+  routes fixed. UNsim's default travel-time estimator overstates the queue
+  drivers accept on long links; hard DUO's route switching costs up to 12.5%
+  on a symmetric network (the one miss). Fixed a stepping pitfall (route
+  trees recomputed every step). Not yet combined with the capacity drop (R2)
+  ([write-up](docs/route-choice-r1.md)).
 
 - **2026-11-30** — S5: the engine now enforces ramp storage (`storage=True`,
   120 vehicles per ramp in E1) for every controller. Rerunning S3 and S4

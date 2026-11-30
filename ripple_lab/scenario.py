@@ -34,6 +34,8 @@ SPEC_VERSION = "0.1"
 UNITS = {"long_length": "km", "short_length": "m", "speed": "km/h", "time": "min", "flow": "veh/h",
          "crs": "local_km"}
 FACILITIES = {"freeway", "on_ramp", "off_ramp", "road"}
+BEHAVIOURS = ("fixed_splits", "dynamic_user_optimum", "user_equilibrium", "system_optimum")
+TRAVEL_TIMES = ("average_density", "multipoint")
 
 
 class ScenarioError(ValueError):
@@ -100,8 +102,30 @@ def validate(sc: dict) -> None:
         if not 0 <= seg["start_lr"] < seg["end_lr"] <= 1000 * links[seg["link_id"]].get("length", math.inf):
             raise ScenarioError(f"segment on {seg['link_id']!r} lies outside the link")
     behaviour = sc.get("behaviour", {}).get("model")
-    if behaviour not in ("fixed_splits", "user_equilibrium", "system_optimum"):
-        raise ScenarioError("behaviour.model must be fixed_splits, user_equilibrium or system_optimum")
+    if behaviour not in BEHAVIOURS:
+        raise ScenarioError(f"behaviour.model must be one of {', '.join(BEHAVIOURS)}")
+    if behaviour == "dynamic_user_optimum":
+        _validate_duo(sc)
+
+
+def _validate_duo(sc: dict) -> None:
+    b = sc["behaviour"]
+    unknown = set(b) - {"model", "update_interval_s", "travel_time", "logit_temperature_s"}
+    if unknown:
+        raise ScenarioError(f"dynamic_user_optimum does not take {sorted(unknown)}")
+    if not float(b.get("update_interval_s", 300)) > 0:
+        raise ScenarioError("update_interval_s must be positive")
+    tt = b.get("travel_time", "average_density")
+    if tt not in TRAVEL_TIMES:
+        raise ScenarioError(f"travel_time must be one of {', '.join(TRAVEL_TIMES)}")
+    if "logit_temperature_s" in b:
+        if not float(b["logit_temperature_s"]) > 0:
+            raise ScenarioError("logit_temperature_s must be positive")
+        if tt != "average_density":
+            raise ScenarioError("logit route choice uses the average_density travel time")
+    for d in sc.get("demand", []):
+        if d.get("destination_node_id") is None:
+            raise ScenarioError("dynamic_user_optimum needs a destination_node_id on every demand row")
 
 
 def _segments(sc: dict):

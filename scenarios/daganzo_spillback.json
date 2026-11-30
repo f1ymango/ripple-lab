@@ -1,0 +1,152 @@
+{
+  "ripple_scenario": "0.1",
+  "name": "Daganzo spillback",
+  "description": "R1 test T2 (Daganzo, 1998). As two_routes.json, but a1 is 0.3 km: the longest queue it holds costs 90 s, less than the 169 s by which route 2 is slower, so route 2 is never chosen and the queue spills back past the diverge.",
+  "config": {
+    "long_length": "km",
+    "short_length": "m",
+    "speed": "km/h",
+    "time": "min",
+    "flow": "veh/h",
+    "crs": "local_km"
+  },
+  "node": [
+    {
+      "node_id": "O",
+      "x_coord": -1,
+      "y_coord": 0
+    },
+    {
+      "node_id": "D",
+      "x_coord": 0,
+      "y_coord": 0
+    },
+    {
+      "node_id": "X1",
+      "x_coord": 0.3,
+      "y_coord": 0.5
+    },
+    {
+      "node_id": "X2",
+      "x_coord": 2.5,
+      "y_coord": -1
+    },
+    {
+      "node_id": "M",
+      "x_coord": 4,
+      "y_coord": 0
+    },
+    {
+      "node_id": "E",
+      "x_coord": 5,
+      "y_coord": 0
+    }
+  ],
+  "link": [
+    {
+      "link_id": "in",
+      "from_node_id": "O",
+      "to_node_id": "D",
+      "directed": true,
+      "facility_type": "road",
+      "length": 1.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "a1",
+      "from_node_id": "D",
+      "to_node_id": "X1",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.3,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "b1",
+      "from_node_id": "X1",
+      "to_node_id": "M",
+      "directed": true,
+      "facility_type": "road",
+      "length": 1.0,
+      "lanes": 1,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "a2",
+      "from_node_id": "D",
+      "to_node_id": "X2",
+      "directed": true,
+      "facility_type": "road",
+      "length": 5.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "b2",
+      "from_node_id": "X2",
+      "to_node_id": "M",
+      "directed": true,
+      "facility_type": "road",
+      "length": 1.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    },
+    {
+      "link_id": "out",
+      "from_node_id": "M",
+      "to_node_id": "E",
+      "directed": true,
+      "facility_type": "road",
+      "length": 1.0,
+      "lanes": 2,
+      "free_speed": 100,
+      "capacity": 1800,
+      "rpl_jam_density": 150
+    }
+  ],
+  "demand": [
+    {
+      "origin_node_id": "O",
+      "destination_node_id": "E",
+      "profile": {
+        "minutes": [
+          0,
+          150
+        ],
+        "veh_h": [
+          2700,
+          2700
+        ]
+      }
+    }
+  ],
+  "behaviour": {
+    "model": "dynamic_user_optimum",
+    "update_interval_s": 60
+  },
+  "objective": {
+    "primary": "total_time_spent"
+  },
+  "observation": {
+    "mode": "oracle"
+  },
+  "variants": {
+    "multipoint": {
+      "behaviour": {
+        "travel_time": "multipoint"
+      }
+    }
+  }
+}

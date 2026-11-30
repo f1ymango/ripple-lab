@@ -1,0 +1,419 @@
+{
+  "experiment": "R2 dynamic route choice with the capacity drop",
+  "unsim": "0.16.0",
+  "drop": 0.1,
+  "window_min": [
+    90,
+    150
+  ],
+  "known_answers": {
+    "two_routes": {
+      "route2_veh_h": 1080.0,
+      "route1_veh_h": 1620.0,
+      "point_queue_delay_s": 72.0,
+      "avg_density": {
+        "queue_km": 0.7155555555555557,
+        "vehicles": 166.66666666666669,
+        "true_time_s": 370.3703703703704,
+        "true_delay_s": 262.3703703703704,
+        "route1_minus_route2_s": 190.37037037037038
+      },
+      "multipoint": {
+        "queue_km": 0.2493333333333363,
+        "vehicles": 89.74000000000049,
+        "true_time_s": 199.42222222222333,
+        "true_delay_s": 91.42222222222333,
+        "route1_minus_route2_s": 19.422222222223326
+      }
+    },
+    "braess": {
+      "no_bridge_s": 342.0,
+      "bridge_point_queue_s": 450.0,
+      "queue_delay_s": 108.0,
+      "bridge_veh_h": 540.0,
+      "outer_veh_h": 1080.0,
+      "avg_density": {
+        "queue_km": 0.7281355932203393,
+        "vehicles": 152.54237288135596,
+        "true_time_s": 338.98305084745766,
+        "true_delay_s": 266.98305084745766,
+        "outer_true_s": 608.9830508474577,
+        "bridge_true_s": 767.9661016949153,
+        "mean_true_s": 640.7796610169493
+      },
+      "multipoint": {
+        "queue_km": 0.3411830985915494,
+        "vehicles": 88.69521126760564,
+        "true_time_s": 197.1004694835681,
+        "true_delay_s": 125.1004694835681,
+        "outer_true_s": 467.1004694835681,
+        "bridge_true_s": 484.2009389671362,
+        "mean_true_s": 470.5205633802817
+      }
+    }
+  },
+  "checks": [
+    {
+      "test": "K1 two_routes.json : drop 0 vs UNsim DUO (relative)",
+      "value": 2.9736062977195223e-15,
+      "target": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "test": "K1 braess_dynamic.json bridge: drop 0 vs UNsim DUO (relative)",
+      "value": 1.734288217891779e-14,
+      "target": 0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "test": "K3 avg_density: b1 discharge (veh/h)",
+      "value": 1619.9999999999995,
+      "target": 1620.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "test": "K3 avg_density: route 2 flow (veh/h)",
+      "value": 1080.0,
+      "target": 1080.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "test": "K3 avg_density: vehicles on a1",
+      "value": 162.0,
+      "target": 166.66666666666669,
+      "tolerance": 0.15,
+      "pass": true
+    },
+    {
+      "test": "K3 multipoint: b1 discharge (veh/h)",
+      "value": 1494.0,
+      "target": 1620.0,
+      "tolerance": 0.01,
+      "pass": false
+    },
+    {
+      "test": "K3 multipoint: route 2 flow (veh/h)",
+      "value": 1170.0,
+      "target": 1080.0,
+      "tolerance": 0.05,
+      "pass": false
+    },
+    {
+      "test": "K3 multipoint: vehicles on a1",
+      "value": 87.81666666666666,
+      "target": 89.74000000000049,
+      "tolerance": 0.2,
+      "pass": true
+    },
+    {
+      "test": "K4 avg_density: bridge flow (veh/h)",
+      "value": 540.0,
+      "target": 540.0,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "test": "K4 avg_density: travel time with bridge (s)",
+      "value": 701.2000000000021,
+      "target": 640.7796610169493,
+      "tolerance": 0.15,
+      "pass": true
+    },
+    {
+      "test": "K4 multipoint: bridge flow (veh/h)",
+      "value": 540.0,
+      "target": 540.0,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "test": "K4 multipoint: travel time with bridge (s)",
+      "value": 555.9999999999987,
+      "target": 470.5205633802817,
+      "tolerance": 0.1,
+      "pass": false
+    },
+    {
+      "test": "K4 logit: travel time without bridge (s)",
+      "value": 341.9999999999999,
+      "target": 342.0,
+      "tolerance": 0.01,
+      "pass": true
+    }
+  ],
+  "results": {
+    "k3": {
+      "avg_density, drop 0.0": {
+        "b1_discharge_veh_h": 1799.9999999999986,
+        "route2_veh_h": 900.0,
+        "a1_vehicles": 163.50000000000097,
+        "a1_queue_empty_share": 0.0,
+        "total_time_spent_veh_h": 726.4075000000014
+      },
+      "avg_density, drop 0.1": {
+        "b1_discharge_veh_h": 1619.9999999999995,
+        "route2_veh_h": 1080.0,
+        "a1_vehicles": 162.0,
+        "a1_queue_empty_share": 0.0,
+        "total_time_spent_veh_h": 750.9783333332989
+      },
+      "multipoint, drop 0.0": {
+        "b1_discharge_veh_h": 1680.0,
+        "route2_veh_h": 945.0,
+        "a1_vehicles": 85.9541666666667,
+        "a1_queue_empty_share": 0.19722222222222222,
+        "total_time_spent_veh_h": 560.5186111111111
+      },
+      "multipoint, drop 0.1": {
+        "b1_discharge_veh_h": 1494.0,
+        "route2_veh_h": 1170.0,
+        "a1_vehicles": 87.81666666666666,
+        "a1_queue_empty_share": 0.15,
+        "total_time_spent_veh_h": 611.2216666666452
+      }
+    },
+    "k4": {
+      "fixed, drop 0.0": {
+        "mean_travel_time_s": 341.9999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9624999999999,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.0,
+          "B1-E": 0.0
+        }
+      },
+      "fixed, drop 0.1": {
+        "mean_travel_time_s": 341.9999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9624999999999,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.0,
+          "B1-E": 0.0
+        }
+      },
+      "fixed+bridge, drop 0.0": {
+        "mean_travel_time_s": 341.9999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9625,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.0,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "fixed+bridge, drop 0.1": {
+        "mean_travel_time_s": 341.9999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9625,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.0,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "avg_density, drop 0.0": {
+        "mean_travel_time_s": 392.20000000000044,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 735.9727777777784,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.4444444444444444,
+          "B1-E": 0.0
+        }
+      },
+      "avg_density, drop 0.1": {
+        "mean_travel_time_s": 392.26666666666625,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 736.1200000000014,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.6,
+          "B1-E": 0.0
+        }
+      },
+      "avg_density+bridge, drop 0.0": {
+        "mean_travel_time_s": 609.4666666666684,
+        "bridge_veh_h": 899.9999999999998,
+        "total_time_spent_veh_h": 1114.391611111112,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.3333333333333333,
+          "B-B1": 1.0,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "avg_density+bridge, drop 0.1": {
+        "mean_travel_time_s": 701.2000000000021,
+        "bridge_veh_h": 540.0,
+        "total_time_spent_veh_h": 1275.733333333335,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.31666666666666665,
+          "B-B1": 1.0,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "multipoint, drop 0.0": {
+        "mean_travel_time_s": 369.5999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 694.3116666666666,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.7083333333333334,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.7083333333333334,
+          "B1-E": 0.0
+        }
+      },
+      "multipoint, drop 0.1": {
+        "mean_travel_time_s": 379.333333333333,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 711.5749999999998,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.7916666666666666,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.7916666666666666,
+          "B1-E": 0.0
+        }
+      },
+      "multipoint+bridge, drop 0.0": {
+        "mean_travel_time_s": 482.8000000000005,
+        "bridge_veh_h": 900.0,
+        "total_time_spent_veh_h": 889.4902777777785,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.3,
+          "B-B1": 0.9611111111111111,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "multipoint+bridge, drop 0.1": {
+        "mean_travel_time_s": 555.9999999999987,
+        "bridge_veh_h": 540.0,
+        "total_time_spent_veh_h": 1009.9616666666639,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.4638888888888889,
+          "B-B1": 0.9944444444444445,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "logit 60 s, drop 0.0": {
+        "mean_travel_time_s": 341.9999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9624999999999,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.0,
+          "B1-E": 0.0
+        }
+      },
+      "logit 60 s, drop 0.1": {
+        "mean_travel_time_s": 341.9999999999999,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9624999999999,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 0.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 0.0,
+          "B1-E": 0.0
+        }
+      },
+      "logit 60 s+bridge, drop 0.0": {
+        "mean_travel_time_s": 579.5469138041512,
+        "bridge_veh_h": 900.0000042780545,
+        "total_time_spent_veh_h": 1050.8023157518894,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 1.0,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      },
+      "logit 60 s+bridge, drop 0.1": {
+        "mean_travel_time_s": 688.0315420789068,
+        "bridge_veh_h": 540.5242597523106,
+        "total_time_spent_veh_h": 1232.7017360060363,
+        "dropped_share": {
+          "in": 0.0,
+          "S-A1": 1.0,
+          "A1-A": 0.0,
+          "A-E": 0.0,
+          "S-B": 0.0,
+          "B-B1": 1.0,
+          "B1-E": 0.0,
+          "A-B": 0.0
+        }
+      }
+    }
+  },
+  "code_version": {
+    "commit": "ab7cd4fb81d3f26c4f163a8f27686954db484bd3",
+    "dirty": true,
+    "source_sha256": "785ac72c9776e6b890de00627711e4c3e0c8c96643bb545ef4cc168c8d09f230"
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "experiment": "R1 dynamic route choice (UNsim DUO) against known answers",
+  "unsim": "0.16.0",
+  "window_min": [
+    90,
+    150
+  ],
+  "known_answers": {
+    "two_routes": {
+      "route2_veh_h": 900.0,
+      "route1_veh_h": 1800.0,
+      "point_queue_delay_s": 72.0,
+      "avg_density": {
+        "queue_km": 0.7511111111111101,
+        "vehicles": 166.66666666666652,
+        "true_time_s": 333.3333333333331,
+        "true_delay_s": 225.3333333333331,
+        "route1_minus_route2_s": 153.3333333333331
+      },
+      "multipoint": {
+        "queue_km": 0.2706666666666666,
+        "vehicles": 94.6,
+        "true_time_s": 189.2,
+        "true_delay_s": 81.19999999999999,
+        "route1_minus_route2_s": 9.199999999999989
+      }
+    },
+    "braess": {
+      "no_bridge_s": 342.0,
+      "bridge_point_queue_s": 450.0,
+      "queue_delay_s": 108.0,
+      "bridge_veh_h": 900.0,
+      "outer_veh_h": 900.0,
+      "avg_density": {
+        "queue_km": 0.776949152542373,
+        "vehicles": 152.54237288135593,
+        "true_time_s": 305.08474576271186,
+        "true_delay_s": 233.08474576271186,
+        "outer_true_s": 575.0847457627119,
+        "bridge_true_s": 700.1694915254237,
+        "mean_true_s": 616.7796610169493
+      },
+      "multipoint": {
+        "queue_km": 0.3804444444444444,
+        "vehicles": 93.06666666666666,
+        "true_time_s": 186.1333333333333,
+        "true_delay_s": 114.1333333333333,
+        "outer_true_s": 456.1333333333333,
+        "bridge_true_s": 462.2666666666666,
+        "mean_true_s": 458.1777777777778
+      }
+    }
+  },
+  "checks": [
+    {
+      "test": "T1 avg_density: route 2 flow (veh/h)",
+      "value": 899.9999999999998,
+      "target": 900.0,
+      "range": [
+        855.0,
+        945.0
+      ],
+      "pass": true
+    },
+    {
+      "test": "T1 avg_density: vehicles on a1",
+      "value": 163.50000000000122,
+      "target": 166.66666666666652,
+      "range": [
+        141.66666666666654,
+        191.6666666666665
+      ],
+      "pass": true
+    },
+    {
+      "test": "T1 multipoint: route 2 flow (veh/h)",
+      "value": 944.9999999999999,
+      "target": 900.0,
+      "range": [
+        855.0,
+        945.0
+      ],
+      "pass": true
+    },
+    {
+      "test": "T1 multipoint: vehicles on a1",
+      "value": 85.95416666666647,
+      "target": 94.6,
+      "range": [
+        75.67999999999999,
+        113.52
+      ],
+      "pass": true
+    },
+    {
+      "test": "T2: vehicles entering route 2",
+      "value": 0.0,
+      "target": 0.0,
+      "range": [
+        0,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "test": "T2: b1 discharge (veh/h)",
+      "value": 1800.0,
+      "target": 1800.0,
+      "range": [
+        1782.0,
+        1818.0
+      ],
+      "pass": true
+    },
+    {
+      "test": "T2: upstream queue growth (veh/h)",
+      "value": 900.0000000000005,
+      "target": 900.0,
+      "range": [
+        855.0,
+        945.0
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 avg_density: bridge flow (veh/h)",
+      "value": 899.9999999999986,
+      "target": 900.0,
+      "range": [
+        810.0,
+        990.0000000000001
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 avg_density: mean travel time with bridge (s)",
+      "value": 609.4666666666698,
+      "target": 616.7796610169493,
+      "range": [
+        524.2627118644068,
+        709.2966101694916
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 multipoint: bridge flow (veh/h)",
+      "value": 900.0,
+      "target": 900.0,
+      "range": [
+        810.0,
+        990.0000000000001
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 multipoint: mean travel time with bridge (s)",
+      "value": 482.80000000000246,
+      "target": 458.1777777777778,
+      "range": [
+        412.36,
+        503.99555555555565
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 avg_density: mean travel time without bridge (s)",
+      "value": 384.73333333333517,
+      "target": 342.0,
+      "range": [
+        338.58,
+        376.20000000000005
+      ],
+      "pass": false
+    },
+    {
+      "test": "T3 multipoint: mean travel time without bridge (s)",
+      "value": 369.6,
+      "target": 342.0,
+      "range": [
+        338.58,
+        376.20000000000005
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 fixed routes: mean travel time without bridge (s)",
+      "value": 342.0000000000001,
+      "target": 342.0,
+      "range": [
+        338.58,
+        376.20000000000005
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 avg_density: paradox sign (bridge minus none, s)",
+      "value": 224.7333333333346,
+      "target": null,
+      "range": [
+        0,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3 multipoint: paradox sign (bridge minus none, s)",
+      "value": 113.20000000000243,
+      "target": null,
+      "range": [
+        0,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "test": "T3: instant effect of the bridge (veh-h)",
+      "value": -1.1368683772161603e-13,
+      "target": 0.0,
+      "range": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "test": "T4: stepped minus whole run (veh, max)",
+      "value": 0.0,
+      "target": 0.0,
+      "range": [
+        0,
+        1e-09
+      ],
+      "pass": true
+    },
+    {
+      "test": "T4: Python vs JAX total time spent (relative)",
+      "value": 1.509850919105807e-14,
+      "target": 0.0,
+      "range": [
+        0,
+        1e-06
+      ],
+      "pass": true
+    }
+  ],
+  "results": {
+    "t1_avg_density": {
+      "route2_veh_h": 899.9999999999998,
+      "b1_discharge_veh_h": 1800.0,
+      "a1_vehicles": 163.50000000000122,
+      "total_time_spent_veh_h": 726.4075000000022
+    },
+    "t1_multipoint": {
+      "route2_veh_h": 944.9999999999999,
+      "b1_discharge_veh_h": 1680.0,
+      "a1_vehicles": 85.95416666666647,
+      "total_time_spent_veh_h": 560.5186111111115
+    },
+    "t2": {
+      "route2_vehicles": 0.0,
+      "b1_discharge_veh_h": 1800.0,
+      "upstream_growth_veh_h": 900.0000000000005
+    },
+    "t3": {
+      "duo": {
+        "mean_travel_time_s": 384.73333333333517,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 716.9283333333359
+      },
+      "multipoint": {
+        "mean_travel_time_s": 369.6,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 694.3116666666668
+      },
+      "fixed": {
+        "mean_travel_time_s": 342.0000000000001,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9625000000002
+      },
+      "bridge": {
+        "mean_travel_time_s": 609.4666666666698,
+        "bridge_veh_h": 899.9999999999986,
+        "total_time_spent_veh_h": 1114.3916111111146
+      },
+      "bridge_multipoint": {
+        "mean_travel_time_s": 482.80000000000246,
+        "bridge_veh_h": 900.0,
+        "total_time_spent_veh_h": 889.4902777777804
+      },
+      "bridge_fixed": {
+        "mean_travel_time_s": 342.0000000000001,
+        "bridge_veh_h": 0.0,
+        "total_time_spent_veh_h": 641.9625000000001
+      }
+    },
+    "t4": {
+      "stepped_vs_whole_max_veh": 0.0,
+      "python_vs_jax_relative": 1.509850919105807e-14,
+      "python_s": 0.36226819999865256,
+      "jax_s": 1.8747724999848288
+    },
+    "sensitivity": [
+      {
+        "update_interval_s": 30,
+        "t1_route2_veh_h": 899.9999999999995,
+        "t1_b1_discharge_veh_h": 1800.0,
+        "t1_a1_vehicles": 163.5000000000005,
+        "t3_no_bridge_s": 382.14814814815065,
+        "t3_bridge_s": 611.1333333333348
+      },
+      {
+        "update_interval_s": 60,
+        "t1_route2_veh_h": 899.9999999999998,
+        "t1_b1_discharge_veh_h": 1800.0,
+        "t1_a1_vehicles": 163.50000000000122,
+        "t3_no_bridge_s": 384.73333333333517,
+        "t3_bridge_s": 609.4666666666698
+      },
+      {
+        "update_interval_s": 120,
+        "t1_route2_veh_h": 900.0000000000002,
+        "t1_b1_discharge_veh_h": 1800.0,
+        "t1_a1_vehicles": 163.50000000000057,
+        "t3_no_bridge_s": 391.3387694588594,
+        "t3_bridge_s": 614.1333333333355
+      },
+      {
+        "update_interval_s": 300,
+        "t1_route2_veh_h": 900.0,
+        "t1_b1_discharge_veh_h": 1799.999999999999,
+        "t1_a1_vehicles": 128.5000000000014,
+        "t3_no_bridge_s": 414.60000000000053,
+        "t3_bridge_s": 655.3333333333353
+      },
+      {
+        "update_interval_s": 60,
+        "logit_temperature_s": 15,
+        "t1_route2_veh_h": 900.0000000000005,
+        "t1_b1_discharge_veh_h": 1800.0,
+        "t1_a1_vehicles": 158.7375934076457,
+        "t3_no_bridge_s": 342.0000000000001,
+        "t3_bridge_s": 607.8847118558243
+      },
+      {
+        "update_interval_s": 60,
+        "logit_temperature_s": 60,
+        "t1_route2_veh_h": 899.9999992532314,
+        "t1_b1_discharge_veh_h": 1800.0,
+        "t1_a1_vehicles": 133.88709887155076,
+        "t3_no_bridge_s": 342.0000000000001,
+        "t3_bridge_s": 579.5469138041569
+      },
+      {
+        "update_interval_s": 60,
+        "logit_temperature_s": 240,
+        "t1_route2_veh_h": 1149.0052046085113,
+        "t1_b1_discharge_veh_h": 1550.9947953914889,
+        "t1_a1_vehicles": 46.52984386174454,
+        "t3_no_bridge_s": 342.0000000000001,
+        "t3_bridge_s": 484.7140247636788
+      }
+    ]
+  },
+  "code_version": {
+    "commit": "ab7cd4fb81d3f26c4f163a8f27686954db484bd3",
+    "dirty": true,
+    "source_sha256": "a5612f9b8a19f5b62504f99136d7e92112620c0b714a1bf99fcc9d80d51e9d7f"
+  }
+}

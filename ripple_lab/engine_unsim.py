@@ -17,6 +17,13 @@ What the converter does with a scenario (spec v0.1):
   beyond the one-step traversal count as ramp queue.
 * ``fixed_splits`` behaviour sets diverge ratios; the remaining share goes to
   the one other outgoing link.
+* ``dynamic_user_optimum`` behaviour runs UNsim's reactive route choice
+  (``duo``, ``duo_multipoint`` or ``duo_logit``) with the scenario's update
+  interval; the route trees are kept across steps so stepped runs equal one
+  uninterrupted run (docs/route-choice-r1.md). With ``drop="ltm"`` it runs
+  in :meth:`JaxModel._duo_step`: UNsim's DUO step with the LTM capacity
+  drop, per-step capacities and ramp storage (docs/route-choice-r2.md).
+  :meth:`Engine.simulate_jax` runs UNsim's own JAX DUO, as a reference.
 * ``lane_closure`` events and ``ramp_meter`` levers become per-step link
   capacities. Speed-limit levers are listed but not yet supported.
 
@@ -37,7 +44,8 @@ docs/ltm-capacity-drop-s2.md). ``drop="ctm"`` bolts on the corridor engine's
 rule instead, for comparison only; it creates a ghost queue.
 
 Not yet modelled: moving jams (van der Gun's inverted-lambda link model),
-speed limits, signals, dynamic route choice from scenario files.
+speed limits, signals; gradients through route choice with the drop are
+unchecked.
 """
 
 from __future__ import annotations
@@ -91,9 +99,27 @@ class Engine:
     """A scenario compiled for UNsim. Build once; every run gets a fresh world."""
 
     def __init__(self, sc: dict, dt_s: float = 10.0, horizon_s: float | None = None):
-        if sc["behaviour"]["model"] != "fixed_splits":
-            raise ScenarioError("the UNsim engine reads fixed_splits for now; route choice comes with E2")
         self.sc, self.dt = sc, float(dt_s)
+        b = sc["behaviour"]
+        self.logit_temperature = 60.0
+        if b["model"] == "fixed_splits":
+            self.route_choice, self.route_update_steps = "fix", None
+        elif b["model"] == "dynamic_user_optimum":
+            if b.get("splits"):
+                raise ScenarioError("dynamic_user_optimum routes by destination; remove the fixed splits")
+            if "logit_temperature_s" in b:
+                self.route_choice = "duo_logit"
+                self.logit_temperature = float(b["logit_temperature_s"])
+            else:
+                self.route_choice = {"average_density": "duo", "multipoint": "duo_multipoint"}[
+                    b.get("travel_time", "average_density")]
+            k = float(b.get("update_interval_s", 300)) / self.dt
+            if abs(k - round(k)) > 1e-9 or round(k) < 1:
+                raise ScenarioError(f"update_interval_s must be a whole number of {self.dt:g} s steps")
+            self.route_update_steps = int(round(k))
+        else:
+            raise ScenarioError(f"the UNsim engine reads fixed_splits or dynamic_user_optimum, not "
+                                f"{b['model']!r} (UNsim has no dynamic user equilibrium)")
         phys = sc.get("physics", {})
         cell = phys.get("cell_length")
         p = phys.get("merge_priority")
@@ -137,7 +163,7 @@ class Engine:
             shares.setdefault(node, {})[s["to_link_id"]] = float(s["share"])
         self.diverge: dict[str, dict[str, float]] = {}
         for node, outs in out_links.items():
-            if len(outs) < 2:
+            if len(outs) < 2 or self.route_choice != "fix":
                 continue
             given = shares.get(node, {})
             rest = [o for o in outs if o not in given]
@@ -169,6 +195,8 @@ class Engine:
             # fixed splits route the vehicles; UNsim still wants a destination per row
             dest = d.get("destination_node_id") or _sink_from(d["origin_node_id"], out_links, links)
             self.origins.append((d["origin_node_id"], dest, rate / 3600))
+        # origin nodes, once each (several demand rows may share one)
+        self.origin_nodes = list(dict.fromkeys(o for o, _, _ in self.origins))
 
         # events: lane closures as (piece name, start, end, lanes open)
         self.closures = []
@@ -224,7 +252,8 @@ class Engine:
         from unsim import World
 
         W = World(name=self.sc.get("name", ""), deltat=self.dt, tmax=self.tsize * self.dt,
-                  print_mode=0, save_mode=0)
+                  print_mode=0, save_mode=0, route_choice=self.route_choice,
+                  logit_temperature=self.logit_temperature)
         xy = {n["node_id"]: (n.get("x_coord", 0.0), n.get("y_coord", 0.0)) for n in self.sc["node"]}
         for node, (x, y) in xy.items():
             W.addNode(node, x=x, y=y, diverge_ratio=self.diverge.get(node))
@@ -243,13 +272,31 @@ class Engine:
                           free_flow_speed=pc.free_speed / 3.6, capacity=pc.lanes * cap_l / 3600,
                           backward_wave_speed=w / 3.6, merge_priority=self.priority[pc.name])
         for o, dest, rate in self.origins:
-            for k in np.nonzero(rate)[0]:
-                W.adddemand(o, dest, t_start=k * self.dt, t_end=(k + 1) * self.dt, flow=float(rate[k]))
+            # one demand window per run of equal rates (DUO scans its windows every step)
+            ks = np.nonzero(rate)[0]
+            if len(ks):
+                breaks = np.nonzero((np.diff(ks) != 1) | (np.diff(rate[ks]) != 0))[0] + 1
+                for run in np.split(ks, breaks):
+                    W.adddemand(o, dest, t_start=run[0] * self.dt, t_end=(run[-1] + 1) * self.dt,
+                                flow=float(rate[run[0]]))
         W.finalize_scenario()
-        for o, _, rate in self.origins:  # same values as the table, without its linear scan
-            W.get_node(o).get_demand_at = (
-                lambda t, r=rate, dt=self.dt: float(r[int(round(t / dt))]) if t < len(r) * dt else 0.0)
+        if self.route_choice == "fix":
+            total = {o: np.zeros(self.tsize) for o in self.origin_nodes}
+            for o, _, rate in self.origins:
+                total[o] = total[o] + rate
+            for o, rate in total.items():  # same values as the table, without its linear scan
+                W.get_node(o).get_demand_at = (
+                    lambda t, r=rate, dt=self.dt: float(r[int(round(t / dt))]) if t < len(r) * dt else 0.0)
+        else:
+            _keep_route_trees(W, self.route_update_steps)
         return W
+
+    def advance(self, W, n_steps: int = 1) -> None:
+        """Simulate ``n_steps`` steps of a world from :meth:`world`."""
+        if self.route_choice == "fix":
+            W.exec_simulation(duration_t=n_steps * self.dt)
+        else:
+            W._exec_duo(n_steps * self.dt, route_update_interval=self.route_update_steps)
 
     def lanes_at(self, t: float) -> dict[str, int]:
         """Open lanes on closed pieces at time t."""
@@ -281,6 +328,8 @@ class Engine:
         queue within its ``rpl_storage``: the meter releases at least what
         that needs, whatever the controller asks (see :meth:`JaxModel.step`).
         """
+        if self.route_choice != "fix" and drop == "ctm":
+            raise ScenarioError("the bolted-on CTM drop is not combined with route choice; use drop='ltm'")
         if drop == "ltm":
             return self._run_jax(controller, control_period_s, storage)
         if drop not in (None, "ctm"):
@@ -326,12 +375,12 @@ class Engine:
                     L[idx[self.meters[lever]]].capacity_out = float(np.clip(rate, 0.0, cap)) / 3600
                 next_control = t + control_period_s
             meter_rec.append([meter[k] for k in self.meters])
-            W.exec_simulation(duration_t=self.dt)
+            self.advance(W)
         seconds = time.perf_counter() - t0
         arr = np.array([lk.cum_arrival for lk in L])
         dep = np.array([lk.cum_departure for lk in L])
-        hist = np.array([W.NODES[self.node_index[o]].demand_queue_history for o, _, _ in self.origins])
-        queues = np.concatenate([np.zeros((len(self.origins), 1)), hist[:, :-1]], axis=1)
+        hist = np.array([W.NODES[self.node_index[o]].demand_queue_history for o in self.origin_nodes])
+        queues = np.concatenate([np.zeros((len(self.origin_nodes), 1)), hist[:, :-1]], axis=1)
         return Run(self, arr, dep, queues, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
                    final_queue=float(hist[:, -1].sum()), seconds=seconds)
 
@@ -364,7 +413,7 @@ class Engine:
         arr = np.cumsum(np.concatenate([zero] + flows_in) * self.dt, axis=0).T
         dep = np.cumsum(np.concatenate([zero] + flows_out) * self.dt, axis=0).T
         hist = np.concatenate(queues)[:, np.array(jm.origin_nodes)].T
-        q = np.concatenate([np.zeros((len(self.origins), 1)), hist[:, :-1]], axis=1)
+        q = np.concatenate([np.zeros((hist.shape[0], 1)), hist[:, :-1]], axis=1)
         run = Run(self, arr, dep, q, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
                   final_queue=float(hist[:, -1].sum()), seconds=seconds)
         run.dropped = np.concatenate(flags).T  # (links, steps)
@@ -439,6 +488,33 @@ class Engine:
         e.__dict__.pop("_jax_models", None)
         return e
 
+    def simulate_jax(self) -> "Run":
+        """One forward run of UNsim's JAX DUO model (``simulate_duo``), for
+        route-choice scenarios with no lane closures (per-step capacities are
+        not yet wired into the DUO step). Meters, if any, stay open."""
+        import jax
+        import jax.numpy as jnp
+        from unsim import unsim_diff as ud
+
+        if self.route_choice == "fix":
+            raise ScenarioError("simulate_jax runs route choice; fixed splits use jax()")
+        if self.closures:
+            raise ScenarioError("lane closures are not yet supported with route choice in JAX")
+        jax.config.update("jax_enable_x64", True)
+        params, config = ud.world_to_jax(self.world(), dtype="float64")
+        k = self.route_update_steps
+        n_toll = int(math.ceil(config.tsize / k))
+        config = config._replace(route_update_interval=k, toll_step_size=k, n_toll_steps=n_toll)
+        params = params._replace(toll=jnp.zeros((config.n_links, n_toll), dtype=config.dtype))
+        t0 = time.perf_counter()
+        st = ud.simulate_duo(params, config, differentiable=False)
+        arr, dep = np.array(st.cum_arrival), np.array(st.cum_departure)
+        seconds = time.perf_counter() - t0
+        hist = np.array(st.demand_queue_history)[[self.node_index[o] for o in self.origin_nodes]]
+        queues = np.concatenate([np.zeros((hist.shape[0], 1)), hist[:, :-1]], axis=1)
+        return Run(self, arr, dep, queues, np.zeros((self.tsize, len(self.meters))),
+                   final_queue=float(hist[:, -1].sum()), seconds=seconds)
+
     def free_flow(self) -> "Engine":
         """The same scenario with ten times the lanes everywhere and no events:
         the time the same trips would take without congestion. (Raising a
@@ -480,6 +556,46 @@ class Run:
                         "ramp_queue_veh_h": ramps, "origin_queue_veh_h": origins,
                         "vehicles_left_at_horizon": left}
 
+    # ---- measurements over a window [t0_min, t1_min)
+    def _window(self, t0_min: float, t1_min: float) -> tuple[int, int]:
+        dt = self.engine.dt
+        return int(round(60 * t0_min / dt)), int(round(60 * t1_min / dt))
+
+    def link_inflow_veh_h(self, link_id: str, t0_min: float, t1_min: float) -> float:
+        """Mean flow entering a scenario link over the window."""
+        k0, k1 = self._window(t0_min, t1_min)
+        i = self.engine.index[self.engine.pieces[link_id][0].name]
+        return float((self.arr[i, k1] - self.arr[i, k0]) / ((k1 - k0) * self.engine.dt) * 3600)
+
+    def link_outflow_veh_h(self, link_id: str, t0_min: float, t1_min: float) -> float:
+        """Mean flow leaving a scenario link over the window."""
+        k0, k1 = self._window(t0_min, t1_min)
+        i = self.engine.index[self.engine.pieces[link_id][-1].name]
+        return float((self.dep[i, k1] - self.dep[i, k0]) / ((k1 - k0) * self.engine.dt) * 3600)
+
+    def link_vehicles(self, link_id: str, t0_min: float, t1_min: float) -> float:
+        """Mean number of vehicles on a scenario link over the window."""
+        k0, k1 = self._window(t0_min, t1_min)
+        rows = [self.engine.index[pc.name] for pc in self.engine.pieces[link_id]]
+        return float(self.occupancy[rows, k0:k1].sum(axis=0).mean())
+
+    def in_system(self, t0_min: float, t1_min: float) -> float:
+        """Mean number of vehicles on links or waiting at origins over the window."""
+        k0, k1 = self._window(t0_min, t1_min)
+        return float(self.occupancy[:, k0:k1].sum(axis=0).mean() + self.origin_queue[:, k0:k1].sum(axis=0).mean())
+
+    def throughput_veh_h(self, t0_min: float, t1_min: float) -> float:
+        """Mean flow reaching destinations over the window."""
+        e = self.engine
+        dests = {d for _, d, _ in e.origins}
+        return sum(self.link_outflow_veh_h(l["link_id"], t0_min, t1_min)
+                   for l in e.sc["link"] if l["to_node_id"] in dests)
+
+    def mean_travel_time_s(self, t0_min: float, t1_min: float) -> float:
+        """Mean trip time by Little's law (vehicles in the system over
+        throughput); meaningful in a steady window."""
+        return 3600 * self.in_system(t0_min, t1_min) / self.throughput_veh_h(t0_min, t1_min)
+
 
 # ---------------------------------------------------------------------- JAX model
 class JaxModel:
@@ -502,9 +618,23 @@ class JaxModel:
             raise ValueError(control)
         jax.config.update("jax_enable_x64", True)
         self.jnp, self.ud, self.e, self.control = jnp, ud, engine, control
+        self.jax = jax
         self.drop = bool(drop)
         self.params, self.config = ud.world_to_jax(engine.world(), dtype="float64")
         n, T = self.config.n_links, self.config.tsize
+        # route choice (R2): UNsim's DUO step with our drop rules around its node models
+        self.duo = engine.route_choice != "fix"
+        if self.duo:
+            if self.config.node_fifo != "strict":
+                raise ScenarioError("route choice with the drop needs UNsim's strict node FIFO")
+            k_r = engine.route_update_steps
+            n_toll = int(math.ceil(T / k_r))
+            self.config = self.config._replace(route_update_interval=k_r, toll_step_size=k_r, n_toll_steps=n_toll)
+            self.params = self.params._replace(toll=jnp.zeros((n, n_toll), dtype=self.config.dtype))
+            self.origin_ids = ud._origin_ids(self.config)
+            self.od_cum, self.od_cum_agg = ud._origin_cumulative_demand(self.params, self.config, self.origin_ids)
+            self.params = self.params._replace(
+                demand_rate=jnp.sum(self.params.od_demand_rate[:, :self.config.n_dests, :], axis=1))
         cap_out = np.full((n, T), INF)
         cap_in = np.full((n, T), INF)
         for name, start, end, lanes in engine.closures:
@@ -523,7 +653,7 @@ class JaxModel:
         self.link_state = ud.compute_link_state(self.params, self.config)
         self.roads = jnp.array(engine.roads, dtype=jnp.int32)
         self.stubs = jnp.array(engine.stubs, dtype=jnp.int32)
-        self.origin_nodes = jnp.array([engine.node_index[o] for o, _, _ in engine.origins], dtype=jnp.int32)
+        self.origin_nodes = jnp.array([engine.node_index[o] for o in engine.origin_nodes], dtype=jnp.int32)
 
         # capacity drop (van der Gun et al., 2017, section 4.5): discharge rates
         # per link and step, and how each link's demand is directed downstream
@@ -565,6 +695,18 @@ class JaxModel:
         n_dests = max(cfg.n_dests, 1)
         Wn = cfg.window_size
         z = lambda *shape: jnp.zeros(shape, dtype=cfg.dtype)  # noqa: E731
+        if self.duo:  # as unsim_diff.simulate_duo (windowed carry, full per-destination history)
+            n_hist = ud._n_hist(cfg)
+            return ud.ScanCarry(
+                cum_arrival_w=z(cfg.n_links, Wn + 1), cum_departure_w=z(cfg.n_links, Wn + 1),
+                demand_queue=z(cfg.n_nodes), absorbed_count=z(cfg.n_nodes),
+                cum_arrival_full=z(cfg.n_links, n_hist), cum_arrival_d=z(n_hist, cfg.n_links, cfg.n_dests),
+                cum_departure_d_cur=z(cfg.n_links, cfg.n_dests),
+                orig_out_d=z(self.origin_ids.shape[0], cfg.n_dests),
+                prev_next_link_ids=jnp.full((cfg.n_dests, cfg.n_nodes), -1, dtype=jnp.int32),
+                prev_dists=jnp.full((cfg.n_dests, cfg.n_nodes), 1e15, dtype=cfg.dtype),
+                prev_link_cost=z(cfg.n_links),
+            )
         return ud.ScanCarry(
             cum_arrival_w=z(cfg.n_links, Wn + 1), cum_departure_w=z(cfg.n_links, Wn + 1),
             demand_queue=z(cfg.n_nodes), absorbed_count=z(cfg.n_nodes),
@@ -609,6 +751,8 @@ class JaxModel:
             need = jnp.maximum((at_ramp - self.meter_storage) / dt + self.meter_arrivals[:, k], 0.0)
             cap_out_k = cap_out_k.at[i].set(jnp.maximum(cap_out_k[i], need))  # rate control
         p = self.params._replace(capacity_out=cap_out_k, capacity_in=self.cap_in[:, k])
+        if self.duo:
+            return self._duo_step(carry, dropped, k, p, fraction_k, need if self.storage else None)
         fake = ud._make_fake_state(carry, cfg)
         Wn = cfg.window_size
         D = ud.compute_demands(Wn, fake, ls, p, cfg)
@@ -642,6 +786,101 @@ class JaxModel:
                             outflow_d=zeros)
         held = dt * jnp.sum(jnp.where(self.has_next, jnp.maximum(wanted - outflow, 0.0), 0.0))
         return carry, dropped, out, held
+
+    def _duo_step(self, carry, dropped, k, p, fraction_k=None, need=None):
+        """One route-choice step (R2): UNsim's DUO step (``duo_simulation_step``)
+        with the drop rules of :meth:`step` around its per-destination node
+        models (``_duo_commodity_step``), and per-step capacities in ``p``.
+
+        The merging rule needs the demand directed at each outgoing link. With
+        route choice it comes from the destination mix of each link's sending
+        cohort and the current routes, computed as UNsim computes its turning
+        fractions (strict FIFO). Origin demand is not counted, as in :meth:`step`.
+        """
+        ud, jnp, jax, cfg, ls = self.ud, self.jnp, self.jax, self.config, self.link_state
+        dt, Wn = cfg.deltat, cfg.window_size
+        fake = ud._make_fake_state(carry, cfg)
+        D = ud.compute_demands(Wn, fake, ls, p, cfg)
+        R = ud.compute_supplies(Wn, fake, ls, p, cfg)
+
+        # routes: as duo_simulation_step
+        link_tt = ud.compute_instantaneous_tt(Wn, fake, ls, p, cfg, method=cfg.tt_method)
+        toll = p.toll[:, jnp.minimum(k // cfg.toll_step_size, cfg.n_toll_steps - 1)]
+        link_cost = link_tt + toll
+        bf_dists, bf_preds, route_cost = jax.lax.cond(
+            (k % cfg.route_update_interval) == 0,
+            lambda _: ud.bellman_ford_all_dests(link_cost, cfg) + (link_cost,),
+            lambda _: (carry.prev_dists, carry.prev_next_link_ids, carry.prev_link_cost),
+            None)
+        dists = bf_dists if cfg.use_logit else jax.lax.stop_gradient(bf_dists)
+        route_match = ud._duo_route_match(bf_preds, dists, route_cost, p, cfg)
+
+        if need is not None and fraction_k is not None:
+            d = D[self.meter_rows]
+            floor = jnp.where(d > TOL, need / jnp.where(d > TOL, d, 1.0), 0.0)
+            fraction_k = jnp.clip(jnp.maximum(fraction_k, floor), 0.0, 1.0)
+        share = 1.0 if fraction_k is None else jnp.ones_like(D).at[self.meter_rows].set(fraction_k)
+        wanted = D * share
+        if self.drop:
+            qa, qm = self.q_accel[:, k], self.q_merge[:, k]
+            free = ud.compute_demands(Wn, fake, ls, p._replace(capacity_out=self.no_cap), cfg)
+            dropped = dropped & (free > qa + TOL)
+            D = jnp.where(dropped, jnp.minimum(D, qa), D)
+        D = D * share
+
+        ht, ht1 = ud._hist_indices(cfg, k)
+        ca_d_cur = carry.cum_arrival_d[ht]
+        dep_cur, arr_cur = carry.cum_departure_w[:, -1], carry.cum_arrival_w[:, -1]
+
+        def nodes(D, R):
+            return ud._duo_commodity_step(
+                k, D, R, fake, dep_cur, arr_cur, ca_d_cur, p, cfg, route_match, carry.cum_arrival_full,
+                carry.cum_arrival_d, carry.cum_departure_d_cur, carry.orig_out_d, self.od_cum, self.od_cum_agg,
+                self.origin_ids)
+
+        res = nodes(D, R)
+        if self.drop:
+            held = self.has_next & (res[2] < D - TOL)
+            over = self._directed(D, k, dep_cur, carry, route_match) > R + TOL
+            D = jnp.where(held, jnp.minimum(D, qa), D)
+            R = jnp.where(over, jnp.minimum(R, qm), R)
+            res = nodes(D, R)
+            dropped = dropped | held | (self.has_next & (res[2] < D - TOL))
+        inflow_d, outflow_d, outflows, new_dq, new_absorbed, cd_new, out_new = res
+
+        new_cum_arr_d = ca_d_cur + dt * inflow_d
+        inflow = jnp.sum(inflow_d, axis=1)
+        new_cum_arr = arr_cur + dt * inflow
+        new_cum_dep = dep_cur + dt * outflows
+        carry = ud.ScanCarry(
+            cum_arrival_w=jnp.concatenate([carry.cum_arrival_w[:, 1:], new_cum_arr[:, None]], axis=1),
+            cum_departure_w=jnp.concatenate([carry.cum_departure_w[:, 1:], new_cum_dep[:, None]], axis=1),
+            demand_queue=new_dq, absorbed_count=new_absorbed,
+            cum_arrival_full=carry.cum_arrival_full.at[:, ht1].set(new_cum_arr),
+            cum_arrival_d=carry.cum_arrival_d.at[ht1].set(new_cum_arr_d),
+            cum_departure_d_cur=cd_new, orig_out_d=out_new,
+            prev_next_link_ids=bf_preds, prev_dists=dists, prev_link_cost=route_cost)
+        out = ud.StepOutput(inflow_rates=inflow, outflow_rates=outflows, demand_queue=new_dq,
+                            inflow_d=inflow_d, outflow_d=outflow_d)
+        held_veh = dt * jnp.sum(jnp.where(self.has_next, jnp.maximum(wanted - outflows, 0.0), 0.0))
+        return carry, dropped, out, held_veh
+
+    def _directed(self, D, k, dep_cur, carry, route_match):
+        """Demand (veh/s) each link's upstream links direct at it this step."""
+        ud, jnp, cfg = self.ud, self.jnp, self.config
+        send_d = ud._nonneg(
+            ud._fifo_lookup_batch(carry.cum_arrival_full, carry.cum_arrival_d, dep_cur + cfg.deltat * D, k,
+                                  follow_rank=False) - carry.cum_departure_d_cur)
+        safe_in, valid_in = jnp.maximum(cfg.node_inlinks, 0), cfg.node_inlinks >= 0
+        safe_out, valid_out = jnp.maximum(cfg.node_outlinks, 0), cfg.node_outlinks >= 0
+        to_out = jnp.einsum("nid,dno->nio", send_d[safe_in] * valid_in[:, :, None], route_match)
+        total = jnp.sum(to_out, axis=2, keepdims=True)
+        n_out = cfg.node_n_outlinks[:, None, None]
+        equal = jnp.where(jnp.arange(cfg.max_out)[None, None, :] < n_out, 1.0 / jnp.maximum(n_out, 1), 0.0)
+        tf = jnp.where(total > 1e-10, to_out / jnp.maximum(total, 1e-10), equal)  # (nodes, max_in, max_out)
+        flow = D[safe_in] * valid_in  # (nodes, max_in)
+        to_link = jnp.einsum("ni,nio->no", flow, tf) * valid_out
+        return jnp.zeros(cfg.n_links, dtype=cfg.dtype).at[safe_out.reshape(-1)].add(to_link.reshape(-1))
 
     def chunk(self, n_steps: int):
         """Jitted: run n_steps from step k0 with fixed meter rates (veh/h).
@@ -934,3 +1173,24 @@ def _sink_from(origin: str, out_links: dict, links: dict) -> str:
                 seen.add(nxt)
                 todo.append(nxt)
     raise ScenarioError(f"no destination reachable from {origin!r}")
+
+
+def _keep_route_trees(W, every: int) -> None:
+    """Make a DUO world keep its route trees between ``exec_simulation`` calls.
+
+    UNsim's pure-Python DUO loop starts every call without trees and computes
+    them at once, so stepping one step at a time would re-route every step.
+    Here the trees computed at the first step of each update period are
+    reused until the next period, as one uninterrupted run would do.
+    """
+    compute = W._duo_shortest_trees
+    memo: dict[int, object] = {}
+
+    def trees(t_seconds):
+        period = int(W.T) // every
+        if period not in memo:
+            memo.clear()
+            memo[period] = compute(t_seconds)
+        return memo[period]
+
+    W._duo_shortest_trees = trees

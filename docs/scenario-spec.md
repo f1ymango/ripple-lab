@@ -63,8 +63,18 @@ point).
 
 - `fixed_splits`: drivers leave at each diverge in fixed shares, listed as
   `splits: [{from_link_id, to_link_id, share}]`. Used by the corridor engine.
+- `dynamic_user_optimum`: reactive dynamic route choice (UNsim engine). Every
+  `update_interval_s` (default 300) drivers are sent along the currently
+  fastest route to their destination, judged on instantaneous link times
+  estimated by `travel_time`: `average_density` (default; one density per
+  link) or `multipoint` (ten segments per link; closer to the real queue on
+  long links, see [route-choice-r1.md](route-choice-r1.md)). Optional
+  `logit_temperature_s` spreads drivers over routes by a logit on route time
+  (with `average_density` only). Every demand row needs a
+  `destination_node_id`. Works with `physics.capacity_drop`, lane closures,
+  ramp meters and ramp storage ([route-choice-r2.md](route-choice-r2.md)).
 - `user_equilibrium`, `system_optimum`: route choice by equilibrium (static
-  engine now; dynamic route choice in Phase 1).
+  engine only).
 
 ## Segments, events and levers
 
@@ -110,7 +120,7 @@ including simulated metrics, and that malformed scenarios are rejected.
 
 ## Planned for later versions
 
-Signals and phases (GMNS has `signal_*` tables), turn movements, OD demand
-with dynamic route choice, time-of-day sets (GMNS `link_tod`), partial
+Signals and phases (GMNS has `signal_*` tables), turn movements, dynamic user
+equilibrium, partial re-routing compliance, time-of-day sets (GMNS `link_tod`), partial
 observation models, crowd spaces, and conversion to and from GMNS CSV files
 and UNsim inputs.
