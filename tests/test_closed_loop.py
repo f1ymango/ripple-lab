@@ -61,3 +61,49 @@ def test_receding_horizon_uses_the_state_and_beats_no_control():
     assert _tts(run) < _tts(engine.run(drop="ltm"))
     with pytest.raises(ValueError, match="state"):
         engine.run(RecedingHorizon(engine.jax("fraction", 600.0, drop=True), evaluations=16, popsize=8))
+
+
+def _with_storage(vehicles):
+    import copy
+
+    from tests.test_engine_unsim import SMALL
+
+    raw = copy.deepcopy(SMALL)
+    for link in raw["link"]:
+        if link["facility_type"] == "on_ramp":
+            link["rpl_storage"] = vehicles
+    return raw
+
+
+def _ramp_queue(engine, run):
+    lever, name = next(iter(engine.meters.items()))
+    row = [o for o, _, _ in engine.origins].index(engine.ramp_origin_of[lever])
+    return run.origin_queue[row] + run.waiting[engine.index[name]]
+
+
+def test_storage_guardrail_keeps_ramp_queues_within_storage():
+    engine = Engine(_load(raw=_with_storage(40)))
+    assert engine.meter_storage == {"meter": 40.0}
+    shut = PlanSchedule({"meter": np.zeros(180)})
+    free = _ramp_queue(engine, engine.run(shut, drop="ltm"))
+    held = _ramp_queue(engine, engine.run(shut, drop="ltm", storage=True))
+    assert free.max() > 100  # a shut meter stores the whole ramp demand
+    assert held.max() <= 40 + 1e-6
+    assert held.max() > 30  # and the meter still uses the storage
+    # fraction plans get the same floor, and the guardrail is inactive when not needed
+    frac = engine.jax("fraction", 60.0, drop=True, storage=True)
+    s = frac.counts(frac.jnp.zeros((1, frac.periods)))
+    i = engine.index[engine.meters["meter"]]
+    assert float(np.array(s.cum_departure)[i, -1]) > 0
+    plain = engine.jax("fraction", 60.0, drop=True)
+    x = plain.no_metering()
+    assert float(frac.loss(x)) == pytest.approx(float(plain.loss(x)), rel=1e-12)
+    with pytest.raises(ValueError, match="storage"):
+        engine.run(storage=True)
+
+
+def test_storage_guardrail_gives_finite_gradients():
+    frac = Engine(_load(raw=_with_storage(40))).jax("fraction", 60.0, drop=True, storage=True)
+    _, g = frac.loss_and_grad(frac.no_metering() * 0.5)
+    g = np.array(g)
+    assert np.isfinite(g).all() and np.abs(g).max() > 0

@@ -199,6 +199,9 @@ class Engine:
         self.roads = [self.index[pc.name] for pc in self.all_pieces if pc.facility not in RAMPS]
         self.ramp_origin_of = {lever: self.links[self.piece_of[name].link_id]["from_node_id"]
                                for lever, name in self.meters.items()}
+        # vehicles each metered ramp can store (rpl_storage; unlimited if absent)
+        self.meter_storage = {lever: float(self.links[self.piece_of[name].link_id].get("rpl_storage", math.inf))
+                              for lever, name in self.meters.items()}
 
     # ------------------------------------------------------------------ helpers
     def pieces_on(self, seg: dict) -> list[Piece]:
@@ -258,7 +261,7 @@ class Engine:
 
     # ------------------------------------------------------------------ Python mode
     def run(self, controller: Controller | None = None, control_period_s: float = 60.0,
-            drop: str | None = None) -> "Run":
+            drop: str | None = None, storage: bool = False) -> "Run":
         """Simulate. ``controller`` returns meter rates (veh/h) by lever_id;
         meters it does not mention keep their last rate.
 
@@ -273,11 +276,17 @@ class Engine:
           critical density). For comparison only: on LTM links it leaves a
           ghost queue downstream of a bottleneck (docs/engine-spike-s1.md,
           finding 5).
+
+        ``storage=True`` (with ``drop="ltm"`` only) keeps each metered ramp's
+        queue within its ``rpl_storage``: the meter releases at least what
+        that needs, whatever the controller asks (see :meth:`JaxModel.step`).
         """
         if drop == "ltm":
-            return self._run_jax(controller, control_period_s)
+            return self._run_jax(controller, control_period_s, storage)
         if drop not in (None, "ctm"):
             raise ValueError(f"drop must be None, 'ltm' or 'ctm', not {drop!r}")
+        if storage:
+            raise ValueError("storage limits need drop='ltm' (the JAX step)")
         ctm_drop = self.capacity_drop if drop == "ctm" else 0.0
         W = self.world()
         L = W.LINKS
@@ -326,8 +335,8 @@ class Engine:
         return Run(self, arr, dep, queues, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
                    final_queue=float(hist[:, -1].sum()), seconds=seconds)
 
-    def _run_jax(self, controller: Controller | None, control_period_s: float) -> "Run":
-        jm = self.jax("rate", control_period_s, drop=True)
+    def _run_jax(self, controller: Controller | None, control_period_s: float, storage: bool = False) -> "Run":
+        jm = self.jax("rate", control_period_s, drop=True, storage=storage)
         jnp = jm.jnp
         n_per = jm.steps_per_period if controller is not None else self.tsize
         meter = np.array([self.piece_of[n].lanes * self.piece_of[n].lane_capacity for n in self.meters.values()])
@@ -407,13 +416,14 @@ class Engine:
         return Observation(T * self.dt, density, waiting, demand)
 
     # ------------------------------------------------------------------ JAX mode
-    def jax(self, control: str = "fraction", control_period_s: float = 60.0, drop: bool = False) -> "JaxModel":
-        """The JAX model, built once per (control, period, drop) so repeat
-        runs reuse its compiled functions."""
-        key = (control, float(control_period_s), bool(drop))
+    def jax(self, control: str = "fraction", control_period_s: float = 60.0, drop: bool = False,
+            storage: bool = False) -> "JaxModel":
+        """The JAX model, built once per (control, period, drop, storage) so
+        repeat runs reuse its compiled functions."""
+        key = (control, float(control_period_s), bool(drop), bool(storage))
         cache = self.__dict__.setdefault("_jax_models", {})
         if key not in cache:
-            cache[key] = JaxModel(self, control, control_period_s, drop)
+            cache[key] = JaxModel(self, control, control_period_s, drop, storage)
         return cache[key]
 
     def with_demand(self, factors) -> "Engine":
@@ -483,7 +493,7 @@ class JaxModel:
     """
 
     def __init__(self, engine: Engine, control: str = "fraction", control_period_s: float = 60.0,
-                 drop: bool = False):
+                 drop: bool = False, storage: bool = False):
         import jax
         import jax.numpy as jnp
         from unsim import unsim_diff as ud
@@ -533,6 +543,17 @@ class JaxModel:
         self.direct, self.has_next = jnp.array(direct), jnp.array(has_next)
         self.no_cap = jnp.full(n, INF)
 
+        # ramp storage guardrail: per meter, its storage (veh), its origin node
+        # and the vehicles arriving there per step (veh/s)
+        self.storage = bool(storage)
+        levers = list(engine.meters)
+        self.meter_storage = jnp.array([min(engine.meter_storage[lv], INF) for lv in levers])
+        self.meter_origins = jnp.array([engine.node_index[engine.ramp_origin_of[lv]] for lv in levers],
+                                       dtype=jnp.int32)
+        rate_of = {o: r for o, _, r in engine.origins}
+        self.meter_arrivals = jnp.array(np.stack([rate_of.get(engine.ramp_origin_of[lv], np.zeros(T))
+                                                  for lv in levers]) if levers else np.zeros((0, T)))
+
         self.loss = jax.jit(self._loss)
         self.loss_and_grad = jax.jit(jax.value_and_grad(self._loss))
         self.penalised_and_grad = jax.jit(jax.value_and_grad(self._penalised, has_aux=True))
@@ -576,11 +597,26 @@ class JaxModel:
         """
         ud, jnp, cfg, ls = self.ud, self.jnp, self.config, self.link_state
         dt = cfg.deltat
+        if self.storage:
+            # queue override (Smaragdis and Papageorgiou, 2003), every step:
+            # release at least what keeps the vehicles at the ramp (its
+            # origin queue plus those on the ramp stub, an upper bound on the
+            # ramp queue that Run reports) within storage. Their count changes
+            # only by arrivals and the release, so the bound is exact.
+            i = self.meter_rows
+            at_ramp = (carry.demand_queue[self.meter_origins]
+                       + carry.cum_arrival_w[i, -1] - carry.cum_departure_w[i, -1])
+            need = jnp.maximum((at_ramp - self.meter_storage) / dt + self.meter_arrivals[:, k], 0.0)
+            cap_out_k = cap_out_k.at[i].set(jnp.maximum(cap_out_k[i], need))  # rate control
         p = self.params._replace(capacity_out=cap_out_k, capacity_in=self.cap_in[:, k])
         fake = ud._make_fake_state(carry, cfg)
         Wn = cfg.window_size
         D = ud.compute_demands(Wn, fake, ls, p, cfg)
         R = ud.compute_supplies(Wn, fake, ls, p, cfg)
+        if self.storage and fraction_k is not None:
+            d = D[self.meter_rows]
+            floor = jnp.where(d > TOL, need / jnp.where(d > TOL, d, 1.0), 0.0)
+            fraction_k = jnp.clip(jnp.maximum(fraction_k, floor), 0.0, 1.0)
         share = 1.0 if fraction_k is None else jnp.ones_like(D).at[self.meter_rows].set(fraction_k)
         wanted = D * share  # what links want to send this step, after meters, before any drop
         if self.drop:

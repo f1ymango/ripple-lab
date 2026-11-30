@@ -1,0 +1,62 @@
+# Ripple Lab compass
+
+Read this before choosing the next step. Update it whenever a step closes or
+the focus changes. Roadmap: [docs/next-phase-scope-and-roadmap-2026-11-28.md](../docs/next-phase-scope-and-roadmap-2026-11-28.md).
+Tracker: [README.md](README.md#tracker).
+
+## Where we are
+
+- **Phase:** 1 — Ripple Lab v0.1: engine and benchmark (L0 physics engine
+  and local loops, plus the benchmark around it).
+- **Phase 1 exit:** E2 tolerances met; literature baselines reproduced in
+  direction; ripple map v1 matches SUMO perturbation on the test set.
+- **Current focus (set 30 Nov 2026):** S5 closed. Phase 1 core: dynamic
+  route choice in the engine, then E2.
+- **E2 (roadmap section 5):** "Do the fast engines agree with SUMO enough to
+  search with?" Cross-engine comparison, tolerances declared in advance. If
+  no: fast engines only for screening, SUMO kept in the loop. (Earlier docs
+  loosely called E2 "a network with route choice"; route choice is a
+  prerequisite, not E2 itself.)
+
+## Phase 1 checklist
+
+| Item | Layer | Status |
+|---|---|---|
+| Engine choice (S1: UNsim, JAX) | L0 | Done |
+| Capacity drop (S2) | L0 | Done |
+| Ramp metering, lane closures, per-step capacities | L0 | Done |
+| Ramp storage guardrail (`storage=True`) | L0 | Done (S5) |
+| Restart and predict from any state; demand noise | L0 | Done (S4) |
+| Dynamic route choice from scenario files | L0 | **Next** |
+| E2: UNsim vs SUMO agreement, tolerances declared first (needs a SUMO adapter) | benchmark | Not started |
+| Speed limits | L0 | Not started |
+| Signals (fixed-time, actuated, max-pressure) | L0 | Not started |
+| Moving jams (inverted-lambda link model) | L0 | Not started |
+| Mesoscopic (UXsim) and SUMO adapters, same scenario spec | L0 | Not started |
+| Scenario library (textbook, grids, OSM districts, incidents) | benchmark | Two scenarios so far |
+| Reference controllers (fixed-time, actuated, max-pressure, ALINEA, VSL, perimeter, closure search) | L0 | ALINEA only |
+| Ripple map v1 by perturbation (instant vs adapted) | L3 | Not started |
+| Gymnasium/PettingZoo environment API, metrics, leaderboard format | benchmark | Not started |
+
+## Work done ahead of its phase
+
+S3–S5 (optimal metering, MPC, plan tracking) are Phase 3 (L4 supervisor)
+questions on one corridor. Kept because they grew engine features Phase 3
+needs, showed the capacity drop changes the best strategy, and (S5) showed
+that with real ramp storage, metering alone gets about 10% over ALINEA: the
+rest of the headroom needs other levers. Closed 30 Nov 2026. Do not extend
+this thread further in Phase 1 without the project lead's say-so.
+
+## Rules before every new step
+
+1. **Name it:** which phase, which layer (L0–L6), which checklist row above.
+2. **If it is not on the current phase's checklist, stop and ask the project lead**
+   before starting. "The last result's next step" is not a reason on its own.
+3. **Report scoped:** what I'm doing, which component, how it fits the
+   trajectory; numbers after, as evidence.
+4. Literature first; results only from experiments; never invent data.
+5. When a step closes: update this file, the tracker, and the update log.
+6. Knowledge found in conversation (literature, landscape, design reasons)
+   goes into a document, not only into chat.
+7. At each phase exit, re-check the existing-solutions table (roadmap
+   section 6) for new neighbours.

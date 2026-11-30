@@ -64,10 +64,10 @@ def tts(run) -> float:
     return run.metrics["total_time_spent_veh_h"]
 
 
-def plan_controllers(engine: Engine, cs, plan: np.ndarray):
+def plan_controllers(engine: Engine, cs, plan: np.ndarray, storage: bool = False):
     """S3's plan as meter rates per minute, and the densities it predicts at
     each meter's measured cells (the tracking setpoints)."""
-    fine = engine.jax("fraction", 60.0, drop=True)
+    fine = engine.jax("fraction", 60.0, drop=True, storage=storage)
     released = fine.released(plan)
     s = fine.counts(fine.jnp.asarray(plan))
     occ = (np.array(s.cum_arrival) - np.array(s.cum_departure))[:, : engine.tsize]
@@ -86,7 +86,7 @@ def plan_controllers(engine: Engine, cs, plan: np.ndarray):
     return rates, targets, measure, caps
 
 
-def make(name: str, engine: Engine, plant: Engine, cs, plan_parts, seed: int):
+def make(name: str, engine: Engine, plant: Engine, cs, plan_parts, seed: int, storage: bool = False):
     rates, targets, measure, caps = plan_parts
     if name == "no control":
         return None
@@ -97,7 +97,7 @@ def make(name: str, engine: Engine, plant: Engine, cs, plan_parts, seed: int):
     if name == "plan + feedback":
         return PlanTracking(rates, targets, measure, caps, gain=TRACK_GAIN)
     if name == "MPC":
-        model = engine.jax("fraction", MPC["plan_period_s"], drop=True)  # forecast: the nominal demand
+        model = engine.jax("fraction", MPC["plan_period_s"], drop=True, storage=storage)  # forecast: the nominal demand
         return RecedingHorizon(model, MPC["horizon_s"], MPC["every_s"], MPC["evaluations"], MPC["popsize"],
                                MPC["sigma0"], seed=seed)
     raise ValueError(name)
@@ -164,16 +164,17 @@ def plot_nominal(path: Path, runs: dict) -> None:
     plt.close(fig)
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    raw = json.loads(SCENARIO.read_text())
-    s3 = json.loads(S3_RESULTS.read_text())["results"]
+def evaluate(raw: dict, plans: dict, storage: bool = False):
+    """Every controller on the nominal demand and each realisation, per peak.
+    ``plans``: fraction plan (1-minute periods) per peak. ``storage``: keep
+    ramp queues within storage in the plant and in every model.
+    Returns (results, nominal-demand corridor results for playback)."""
     res, playback = {}, {}
     for scenario, variant in SCENARIOS.items():
         sc = spec.from_dict(raw, variant)
         cs = spec.to_corridor(sc)
         engine = Engine(sc, dt_s=DT, horizon_s=HORIZON_S)
-        parts = plan_controllers(engine, cs, np.array(s3[scenario]["plan_fraction"]))
+        parts = plan_controllers(engine, cs, np.asarray(plans[scenario]), storage)
         rng = np.random.default_rng(2026)
         worlds = [("nominal", engine)] + [
             (f"realisation {i + 1}", engine.with_demand(demand_factors(engine, rng, **NOISE)))
@@ -183,9 +184,9 @@ def main() -> None:
             ff = tts(plant.free_flow().run())
             row = {}
             for name in CONTROLLERS:
-                ctrl = make(name, engine, plant, cs, parts, seed=1)
+                ctrl = make(name, engine, plant, cs, parts, seed=1, storage=storage)
                 t0 = time.perf_counter()
-                run = plant.run(ctrl, drop="ltm")
+                run = plant.run(ctrl, drop="ltm", storage=storage)
                 row[name] = score(run, plant, cs, ff)
                 if name == "MPC":
                     r["mpc_seconds"].append(time.perf_counter() - t0)
@@ -206,6 +207,14 @@ def main() -> None:
                                                                   for x in r["realisations"]))}
                         for n in CONTROLLERS}
         res[scenario] = r
+    return res, playback
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    raw = json.loads(SCENARIO.read_text())
+    s3 = json.loads(S3_RESULTS.read_text())["results"]
+    res, playback = evaluate(raw, {s: s3[s]["plan_fraction"] for s in SCENARIOS})
 
     plot_noise(OUT / "fig_s4_noise.png", res)
     plot_nominal(OUT / "fig_s4_nominal.png", playback["normal"])

@@ -29,6 +29,7 @@ python -m experiments.s1_unsim_spike   # about 1 minute on a laptop CPU
 python -m experiments.s2_ltm_capacity_drop   # about 2 minutes
 python -m experiments.s3_metering_with_drop   # about 20 minutes
 python -m experiments.s4_closed_loop_metering   # about 40 minutes (needs results/s3/)
+python -m experiments.s5_metering_with_storage   # about an hour (needs results/s4/)
 ```
 
 UNsim is pinned because its API is young and the adapter uses a few of its
@@ -346,6 +347,33 @@ open-loop plan is unreliable, and tracking its densities does not fix it.
 over ALINEA is therefore not like for like until queue limits are in the
 model, which is the next step.
 
+## S5: metering with ramp storage kept
+
+**Question:** with every controller held to 120 vehicles of storage per ramp,
+what is left of the optimisers' gain over ALINEA? **Write-up:**
+[`docs/metering-with-storage-s5.md`](docs/metering-with-storage-s5.md).
+**Output:** [`results/s5/`](results/s5/) from
+[`experiments/s5_metering_with_storage.py`](experiments/s5_metering_with_storage.py).
+
+The engine now enforces the scenario's ramp storage (`storage=True`): each
+step a meter releases at least what keeps its ramp within storage (ALINEA's
+queue override, applied to every controller). S3 and S4 rerun with it.
+
+| Delay (vehicle-hours) | Normal | Incident |
+|---|---:|---:|
+| ALINEA, median of 10 realisations | 4,003 | 6,133 |
+| MPC, median of 10 realisations | **3,590** (−10%) | 6,170 (+0.6%) |
+| Best plan, nominal demand (S3 search with storage) | 4,114 (−9%) | 6,818 (−0.1%) |
+| *Best plan, unlimited storage (S3)* | *2,926* | *6,069* |
+| Lower bound (no drop), storage kept | 1,675 | 3,938 |
+
+**Findings:** most of S3–S4's gain came from ramp storage real ramps lack.
+With storage kept, MPC still beats ALINEA by about 10% on the normal peak
+(9 of 10 realisations) and matches it with the incident. The headroom (the
+bound) remains, but ramps alone cannot hold enough vehicles to reach it:
+that needs other levers (speed limits, routing), which is the multi-lever
+case for Phase 3. This closes the metering thread for Phase 1.
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -366,13 +394,26 @@ model, which is the next step.
 | S2: LTM capacity drop (van der Gun et al., 2017) | Done: no ghost queue; grid-independent; CTM gap explained | [write-up](docs/ltm-capacity-drop-s2.md), [results](results/s2/), [tests](tests/test_engine_unsim.py) |
 | S3: metering optimiser that sees breakdowns | Done: CMA-ES + polish −35% vs ALINEA (normal); plans fragile open-loop | [write-up](docs/metering-with-drop-s3.md), [results](results/s3/), [tests](tests/test_engine_unsim.py) |
 | S4: closed-loop metering under demand noise | Done: MPC −32% / −10% vs ALINEA (median); open loop and plan tracking unreliable; optimisers lack ramp-storage limits | [write-up](docs/closed-loop-metering-s4.md), [results](results/s4/), [tests](tests/test_closed_loop.py) |
-| Ramp-queue limits in plans and MPC (like-for-like with ALINEA) | Next | [S4 next steps](docs/closed-loop-metering-s4.md#next) |
+| S5: ramp-storage guardrail in the engine; S3/S4 rerun with it | Done: gain over ALINEA shrinks to −10% (normal) and none (incident); metering thread closed for Phase 1 | [write-up](docs/metering-with-storage-s5.md), [results](results/s5/), [tests](tests/test_closed_loop.py) |
+| Dynamic route choice in the engine (scenario files) | Next (Phase 1 core) | [compass](COMPASS.md) |
+| E2: UNsim vs SUMO agreement, tolerances declared first | Not started | [roadmap section 5](../docs/next-phase-scope-and-roadmap-2026-11-28.md#5-experiments-that-decide-the-direction) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs Master's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-11-30** — S5: the engine now enforces ramp storage (`storage=True`,
+  120 vehicles per ramp in E1) for every controller. Rerunning S3 and S4
+  with it, the optimisers' gain over ALINEA shrinks from −35% to −9% (best
+  plan, normal peak) and to none with the incident; MPC keeps a median −10%
+  on the normal peak. Most of the earlier gain came from storage real ramps
+  lack; the remaining headroom needs other levers. Metering thread closed
+  for Phase 1; next is route choice, then E2. Added
+  [COMPASS.md](COMPASS.md) to keep steps on the Phase 1 checklist, and the
+  30 Nov landscape re-check to the roadmap's section 6
+  ([write-up](docs/metering-with-storage-s5.md)).
 
 - **2026-11-29** — S4: closed-loop metering under demand noise. MPC
   (CMA-ES re-optimisation every 10 minutes from the current state) beats

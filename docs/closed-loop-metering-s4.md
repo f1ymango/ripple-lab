@@ -122,6 +122,8 @@ Playback (nominal demand): [`results/s4/s4_playback.html`](../results/s4/s4_play
    override does) inside `JaxModel.step`, so plans, MPC and ALINEA are
    compared on equal terms. Then rerun S3 and S4. This is the result that
    matters for Ripple.
+   *Done as S5 ([write-up](metering-with-storage-s5.md)): MPC's gain shrinks
+   to −10% (normal) and none (incident).*
 2. MPC robustness: forecast correction from measured demand, a state
    estimator instead of the true state, an incident that becomes known only
    when it happens, and scenario-based MPC (several demand samples per
