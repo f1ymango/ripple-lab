@@ -25,7 +25,11 @@ What the converter does with a scenario (spec v0.1):
   drop, per-step capacities and ramp storage (docs/route-choice-r2.md).
   :meth:`Engine.simulate_jax` runs UNsim's own JAX DUO, as a reference.
 * ``lane_closure`` events and ``ramp_meter`` levers become per-step link
-  capacities. Speed-limit levers are listed but not yet supported.
+  capacities. ``speed_limit`` levers too: a limit v caps each piece in the
+  lever's area at lanes open x c(v), c(v) = v w k_jam / (v + w) from the
+  piece's triangular diagram; the LTM keeps its free speed, so the slower
+  crossing below c(v) is reported as ``limit_delay_veh_h``, not simulated
+  (docs/speed-limits-unsim.md).
 
 Two ways to run:
 
@@ -92,7 +96,7 @@ class Observation:
     state: tuple | None = None
 
 
-Controller = Callable[[Observation], dict[str, float]]  # -> meter rates, veh/h
+Controller = Callable[[Observation], dict[str, float]]  # lever_id -> meter rate (veh/h) or speed limit (km/h)
 
 
 class Engine:
@@ -208,6 +212,7 @@ class Engine:
 
         # levers
         self.meters: dict[str, str] = {}  # lever_id -> on-ramp piece name
+        self.speed_levers: dict[str, list[str]] = {}  # lever_id -> road piece names in its area
         self.unsupported_levers = []
         for lever in sc.get("levers", []):
             if lever["type"] == "ramp_meter":
@@ -215,6 +220,11 @@ class Engine:
                 if l is None or l.get("facility_type") != "on_ramp":
                     raise ScenarioError(f"ramp_meter lever must name an on-ramp link, not {lever['link_id']!r}")
                 self.meters[lever["lever_id"]] = self.pieces[lever["link_id"]][0].name
+            elif lever["type"] == "speed_limit":
+                area = [pc for seg in lever["area"] for pc in self.pieces_on(seg)]
+                if any(pc.facility in RAMPS for pc in area):
+                    raise ScenarioError(f"speed_limit {lever['lever_id']!r}: the area must be road, not ramps")
+                self.speed_levers[lever["lever_id"]] = [pc.name for pc in area]
             else:
                 self.unsupported_levers.append(lever["lever_id"])
 
@@ -298,6 +308,45 @@ class Engine:
         else:
             W._exec_duo(n_steps * self.dt, route_update_interval=self.route_update_steps)
 
+    def wave_speed(self, pc: Piece) -> float:
+        """Backward wave speed (km/h) of a piece's triangular diagram, as built in :meth:`world`."""
+        jam = float(self.links[pc.link_id].get("rpl_jam_density", 150.0))
+        return pc.lane_capacity / (jam - pc.lane_capacity / pc.free_speed)
+
+    def lane_capacity_at(self, pc: Piece, limit_kmh: float) -> float:
+        """Per-lane capacity (veh/h) under a speed limit: the free branch takes
+        the limit's slope, the congested branch is unchanged, so
+        c(v) = v w k_jam / (v + w). At or above the free speed: the capacity."""
+        if limit_kmh >= pc.free_speed:
+            return pc.lane_capacity
+        v = max(float(limit_kmh), 0.0)
+        w = self.wave_speed(pc)
+        jam = float(self.links[pc.link_id].get("rpl_jam_density", 150.0))
+        return min(pc.lane_capacity, v * w * jam / (v + w))
+
+    def limits_by_piece(self, limits: dict[str, float]) -> dict[str, float]:
+        """Speed limit (km/h) per limited piece; the lowest where levers overlap.
+        Pieces at or above their free speed are left out."""
+        out: dict[str, float] = {}
+        for lever, v in limits.items():
+            for name in self.speed_levers.get(lever, []):
+                if v < self.piece_of[name].free_speed:
+                    out[name] = min(out.get(name, math.inf), float(v))
+        return out
+
+    def no_limits(self) -> dict[str, float]:
+        """Every speed lever at its area's free speed (no limit)."""
+        return {lv: max(self.piece_of[n].free_speed for n in names) if names else math.inf
+                for lv, names in self.speed_levers.items()}
+
+    def limit_factors(self, limits: dict[str, float]) -> np.ndarray:
+        """Per UNsim link: c(v) / capacity under the given limits (1 = none)."""
+        f = np.ones(len(self.index))
+        for name, v in self.limits_by_piece(limits).items():
+            pc = self.piece_of[name]
+            f[self.index[name]] = self.lane_capacity_at(pc, v) / pc.lane_capacity
+        return f
+
     def lanes_at(self, t: float) -> dict[str, int]:
         """Open lanes on closed pieces at time t."""
         out: dict[str, int] = {}
@@ -343,6 +392,7 @@ class Engine:
         meter = {lever: self.piece_of[name].lanes * self.piece_of[name].lane_capacity
                  for lever, name in self.meters.items()}
         meter_rec, next_control = [], 0.0
+        limits, limit_rec = self.no_limits(), []
         feeders = {}
         if ctm_drop:
             for pc in self.all_pieces:
@@ -358,23 +408,30 @@ class Engine:
             T = W.T
             t = T * self.dt
             closed = self.lanes_at(t)
+            control_now = controller is not None and t >= next_control
+            if control_now:
+                acts = controller(self.observe(W, T))
+                meter.update({k: v for k, v in acts.items() if k in self.meters})
+                limits.update({k: float(v) for k, v in acts.items() if k in self.speed_levers})
+            limited = self.limits_by_piece(limits)
             for pc in self.all_pieces:
                 if pc.facility in RAMPS:
                     continue
-                q = (closed.get(pc.name, pc.lanes)) * pc.lane_capacity / 3600
+                lane_q = self.lane_capacity_at(pc, limited[pc.name]) if pc.name in limited else pc.lane_capacity
+                q = (closed.get(pc.name, pc.lanes)) * lane_q / 3600
                 lk = L[idx[pc.name]]
-                cap = q if pc.name in closed else INF
+                cap = q if (pc.name in closed or pc.name in limited) else INF
                 lk.capacity_out = cap
                 if ctm_drop and any(self._over_critical(L[u], T, closed) for u in feeders[lk.id]):
                     cap = (1 - ctm_drop) * q
                 lk.capacity_in = cap
-            if controller is not None and t >= next_control:
-                meter.update(controller(self.observe(W, T)))
+            if control_now:
                 for lever, rate in meter.items():
                     cap = self.piece_of[self.meters[lever]].lanes * self.piece_of[self.meters[lever]].lane_capacity
                     L[idx[self.meters[lever]]].capacity_out = float(np.clip(rate, 0.0, cap)) / 3600
                 next_control = t + control_period_s
             meter_rec.append([meter[k] for k in self.meters])
+            limit_rec.append([limits[k] for k in self.speed_levers])
             self.advance(W)
         seconds = time.perf_counter() - t0
         arr = np.array([lk.cum_arrival for lk in L])
@@ -382,13 +439,15 @@ class Engine:
         hist = np.array([W.NODES[self.node_index[o]].demand_queue_history for o in self.origin_nodes])
         queues = np.concatenate([np.zeros((len(self.origin_nodes), 1)), hist[:, :-1]], axis=1)
         return Run(self, arr, dep, queues, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
-                   final_queue=float(hist[:, -1].sum()), seconds=seconds)
+                   final_queue=float(hist[:, -1].sum()), seconds=seconds,
+                   speed_limit=np.array(limit_rec).reshape(self.tsize, len(self.speed_levers)))
 
     def _run_jax(self, controller: Controller | None, control_period_s: float, storage: bool = False) -> "Run":
         jm = self.jax("rate", control_period_s, drop=True, storage=storage)
         jnp = jm.jnp
         n_per = jm.steps_per_period if controller is not None else self.tsize
         meter = np.array([self.piece_of[n].lanes * self.piece_of[n].lane_capacity for n in self.meters.values()])
+        limits, limit_rec = self.no_limits(), []
         carry, dropped = jm.init_carry(), jnp.zeros(jm.config.n_links, bool)
         flows_in, flows_out, queues, flags, meter_rec = [], [], [], [], []
         t0 = time.perf_counter()
@@ -401,12 +460,15 @@ class Engine:
                     if lever in rates:
                         meter[j] = float(np.clip(rates[lever], 0.0, self.piece_of[self.meters[lever]].lanes
                                                  * self.piece_of[self.meters[lever]].lane_capacity))
-            carry, dropped, outs, fl = jm.chunk(n)(carry, dropped, k0, jnp.array(meter, dtype=jnp.float64))
+                limits.update({k: float(v) for k, v in rates.items() if k in self.speed_levers})
+            carry, dropped, outs, fl = jm.chunk(n)(carry, dropped, k0, jnp.array(meter, dtype=jnp.float64),
+                                                   jnp.array(self.limit_factors(limits)))
             flows_in.append(np.array(outs.inflow_rates))
             flows_out.append(np.array(outs.outflow_rates))
             queues.append(np.array(outs.demand_queue))
             flags.append(np.array(fl))
             meter_rec.extend([meter.copy()] * n)
+            limit_rec.extend([[limits[k] for k in self.speed_levers]] * n)
             k0 += n
         seconds = time.perf_counter() - t0
         zero = np.zeros((1, jm.config.n_links))
@@ -415,7 +477,8 @@ class Engine:
         hist = np.concatenate(queues)[:, np.array(jm.origin_nodes)].T
         q = np.concatenate([np.zeros((hist.shape[0], 1)), hist[:, :-1]], axis=1)
         run = Run(self, arr, dep, q, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
-                  final_queue=float(hist[:, -1].sum()), seconds=seconds)
+                  final_queue=float(hist[:, -1].sum()), seconds=seconds,
+                  speed_limit=np.array(limit_rec).reshape(self.tsize, len(self.speed_levers)))
         run.dropped = np.concatenate(flags).T  # (links, steps)
         return run
 
@@ -434,7 +497,7 @@ class Engine:
             origin = self.ramp_origin_of[lever]
             waiting[lever] = float(dq[self.node_index[origin]] + max(occ[i] - just_in[i], 0.0))
             r = rate_of.get(origin)
-            demand[lever] = float(r[T] * 3600) if r is not None else 0.0
+            demand[lever] = float(r[T] * 3600) if r is not None and T < len(r) else 0.0  # none after the horizon
         return Observation(T * self.dt, density, waiting, demand, state=(carry, dropped, T))
 
     def _over_critical(self, lk, T: int, closed: dict) -> bool:
@@ -541,6 +604,7 @@ class Run:
     seconds: float = 0.0
     metrics: dict = field(default_factory=dict)
     dropped: np.ndarray | None = None  # (links, steps): link at its discharge rate (drop="ltm" only)
+    speed_limit: np.ndarray | None = None  # (steps, speed levers) km/h, in the order of engine.speed_levers
 
     def __post_init__(self):
         e, T, h = self.engine, self.engine.tsize, self.engine.dt / 3600
@@ -554,7 +618,24 @@ class Run:
         left = float(self.arr[:, T].sum() - self.dep[:, T].sum() + self.final_queue)
         self.metrics = {"total_time_spent_veh_h": road + ramps + origins, "road_veh_h": road,
                         "ramp_queue_veh_h": ramps, "origin_queue_veh_h": origins,
-                        "vehicles_left_at_horizon": left}
+                        "vehicles_left_at_horizon": left, "limit_delay_veh_h": self._limit_delay()}
+
+    def _limit_delay(self) -> float:
+        """Time the LTM does not simulate: vehicles entering a limited piece
+        cross it at the free speed instead of the limit, so each loses
+        length x (1/v - 1/v_free) that is not counted. A lower bound on the
+        missing time (only the free-flow crossing)."""
+        e = self.engine
+        if self.speed_limit is None or not e.speed_levers:
+            return 0.0
+        levers = list(e.speed_levers)
+        total = 0.0
+        for k in range(e.tsize):
+            for name, v in e.limits_by_piece(dict(zip(levers, self.speed_limit[k]))).items():
+                pc = e.piece_of[name]
+                i = e.index[name]
+                total += (self.arr[i, k + 1] - self.arr[i, k]) * pc.length_km * (1 / v - 1 / pc.free_speed)
+        return float(total)
 
     # ---- measurements over a window [t0_min, t1_min)
     def _window(self, t0_min: float, t1_min: float) -> tuple[int, int]:
@@ -645,6 +726,12 @@ class JaxModel:
             cap_out[i, k0:k1] = np.minimum(cap_out[i, k0:k1], q)
             cap_in[i, k0:k1] = np.minimum(cap_in[i, k0:k1], q)
         self.cap_out, self.cap_in = jnp.array(cap_out), jnp.array(cap_in)
+        # full capacity per road link (veh/s), for speed limits: lanes open x c(v)
+        full = np.full(n, INF)
+        for pc in engine.all_pieces:
+            if pc.facility not in RAMPS:
+                full[engine.index[pc.name]] = pc.lanes * pc.lane_capacity / 3600
+        self.full_cap = jnp.array(full)
         self.meter_rows = jnp.array([engine.index[n_] for n_ in engine.meters.values()], dtype=jnp.int32)
         self.meter_caps = np.array([engine.piece_of[n_].lanes * engine.piece_of[n_].lane_capacity
                                     for n_ in engine.meters.values()])
@@ -717,7 +804,7 @@ class JaxModel:
             prev_link_cost=z(cfg.n_links),
         )
 
-    def step(self, carry, dropped, k, cap_out_k, fraction_k=None):
+    def step(self, carry, dropped, k, cap_out_k, fraction_k=None, cap_in_k=None):
         """One LTM step: UNsim's demands, supplies and node model, with
         optional meter fractions and the capacity drop between them.
 
@@ -750,7 +837,8 @@ class JaxModel:
                        + carry.cum_arrival_w[i, -1] - carry.cum_departure_w[i, -1])
             need = jnp.maximum((at_ramp - self.meter_storage) / dt + self.meter_arrivals[:, k], 0.0)
             cap_out_k = cap_out_k.at[i].set(jnp.maximum(cap_out_k[i], need))  # rate control
-        p = self.params._replace(capacity_out=cap_out_k, capacity_in=self.cap_in[:, k])
+        p = self.params._replace(capacity_out=cap_out_k,
+                                 capacity_in=self.cap_in[:, k] if cap_in_k is None else cap_in_k)
         if self.duo:
             return self._duo_step(carry, dropped, k, p, fraction_k, need if self.storage else None)
         fake = ud._make_fake_state(carry, cfg)
@@ -883,19 +971,23 @@ class JaxModel:
         return jnp.zeros(cfg.n_links, dtype=cfg.dtype).at[safe_out.reshape(-1)].add(to_link.reshape(-1))
 
     def chunk(self, n_steps: int):
-        """Jitted: run n_steps from step k0 with fixed meter rates (veh/h).
+        """Jitted: run n_steps from step k0 with fixed meter rates (veh/h) and
+        per-link speed-limit capacity factors (c(v) / capacity; 1 = no limit).
         Returns (carry, dropped, StepOutput stacked, dropped per step)."""
         if n_steps not in self._chunks:
             import jax
 
             jnp = self.jnp
 
-            def run(carry, dropped, k0, rates):
+            def run(carry, dropped, k0, rates, factors):
                 def body(c, k):
                     carry, dropped = c
-                    cap = self.cap_out[:, k]
+                    # speed limits: lanes open x c(v), on both sides of the link
+                    lim = factors < 1.0
+                    cap = jnp.where(lim, jnp.minimum(self.cap_out[:, k], self.full_cap) * factors, self.cap_out[:, k])
+                    cap_in = jnp.where(lim, jnp.minimum(self.cap_in[:, k], self.full_cap) * factors, self.cap_in[:, k])
                     cap = cap.at[self.meter_rows].set(jnp.minimum(cap[self.meter_rows], rates / 3600))
-                    carry, dropped, out, _ = self.step(carry, dropped, k, cap)
+                    carry, dropped, out, _ = self.step(carry, dropped, k, cap, cap_in_k=cap_in)
                     return (carry, dropped), (out, dropped)
 
                 (carry, dropped), (outs, flags) = jax.lax.scan(body, (carry, dropped), k0 + jnp.arange(n_steps))
