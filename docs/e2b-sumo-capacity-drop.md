@@ -225,9 +225,132 @@ chosen setting's 2→1 drop is uneven across seeds (1.2% to 13.6%): on one
 seed the pre-breakdown peak was low. The 3→2 road, which E1 uses, is steady
 (7.0-8.5%), a little under UNsim's 10%.
 
-**Next by the declared rule:** the E1 rerun with this setting (ten cases, ten
-seeds, TraCI at 0.5 s). Estimated several hours; it waits for the project
-lead's go-ahead.
+## Results, E1 rerun with the memory effect (1 Dec 2026)
+
+Ten E1 cases × ten seeds in SUMO with the chosen setting (Krauss, step 0.5 s,
+memory β 1.4, τ 300 s, T₀ 1.29 s), about 16 minutes per run on 12 processes
+(2.5 hours). Route-choice and Daganzo cases and all UNsim runs reused from
+E2, as declared. Scored with E2's unchanged scorer. Raw:
+`results/e2b/e2b_c_raw.json.gz`; summary `e2b_c_sumo_drop.json`.
+
+| Primary check | E2 (default SUMO) | E2b (SUMO with drop) |
+|---|---|---|
+| E1 normal ranking (Spearman) | 0.9 pass | 0.9 pass |
+| E1 incident ranking | 1.0 pass | 1.0 pass |
+| Sign of every significant effect | 8 of 9, fail | **9 of 9, pass** |
+| Braess sign | pass | pass (reused) |
+| **Declared verdict** | screening only | **fit for search** |
+
+Secondary checks on E1 are unchanged in count (time spent 2 of 10,
+discharge 8 of 10, onset 1 of 10, GEH 1 of 2); SUMO's E1 totals stay
+16-24% above UNsim's.
+
+**But the ALINEA flip did not go away; it stopped being significant.**
+
+| ALINEA vs no metering, E1 normal | Road time | Ramp waiting | Net (mean ± sd, 10 seeds) |
+|---|---:|---:|---:|
+| UNsim (10% drop) | −1,053 | +846 | −207 |
+| SUMO default (E2) | −359 ± 101 | +688 ± 61 | **+329** (significant) |
+| SUMO with drop (E2b) | −351 ± 116 | +699 ± 105 | **+348 ± 199** (not significant: under 2 sd) |
+
+The declared rule counts only effects larger than two standard deviations,
+so the sign check passes because the flipped effect became noisier, not
+because it changed sign. Every other E1 effect keeps its sign, and on the
+incident ALINEA now agrees closely (SUMO −261 ± 95, UNsim −267).
+
+![effects](../results/e2b/fig_e2b_c_effects.png)
+
+## Findings
+
+1. **E2's diagnosis is not confirmed.** E2 attributed the flip to default
+   SUMO's missing capacity drop. With a 7.9% drop calibrated on the same kind
+   of lane drop, ALINEA's road-time saving in SUMO is unchanged (−351 vs
+   −359 veh-h), a third of UNsim's −1,053. So in SUMO ALINEA does not prevent
+   the breakdown UNsim says it prevents, drop or no drop. Candidate causes,
+   not tested: SUMO's queue starts 6-18 minutes earlier than UNsim's at M8
+   in the normal cases (onset check), so the breakdown may begin before
+   ALINEA's measurement point reacts, or at the ramp merges, where SUMO's
+   vehicles enter one lane (E2 finding 3); and the 7.9% drop is somewhat
+   smaller than UNsim's 10%.
+2. **The declared verdict is "fit for search", on a narrow basis.** It holds
+   by the rule we wrote, and no rule was changed. Read plainly: rankings and
+   the sign of every robust effect agree, but the one effect E1's headroom
+   rests on (breakdown prevention by ALINEA on the normal peak) still points
+   the other way in SUMO, inside the noise.
+3. **Run health.** One collision in 100 runs (E1 incident, ALINEA, seed 9)
+   and 384 emergency-braking warnings, likely when a vehicle's time gap jumps
+   by a 0.05 s step mid-queue; no teleports. Time spent with the collision
+   run left in.
+
+## Diagnosis: why ALINEA differs (1 Dec 2026)
+
+Chosen by the project lead after the rerun. Script:
+[`experiments/e2b_alinea_diagnosis.py`](../experiments/e2b_alinea_diagnosis.py)
+(saved SUMO runs, UNsim rerun in seconds); output
+`results/e2b/e2b_alinea_diagnosis.json`.
+
+**Where the queues are (E1 normal).** In both engines the lane drop breaks
+down near minute 55 and the queue spills back over all three merges, with or
+without ALINEA. In neither engine does ALINEA prevent the lane-drop
+breakdown. UNsim's ALINEA gain comes from keeping the spillback off the
+upstream mainline (M1 congested 0 minutes with ALINEA, 93 without); in SUMO
+M1 stays congested (85 vs 97 minutes).
+
+**What differs is the merge.** With no control, SUMO's jammed merges starve
+the on-ramps: ramp 1 enters at about 380-440 veh/h in the second half of the
+peak against demand of 500-700, and SUMO's vehicles wait 1,307 veh-h to
+enter. UNsim's merge (priority p = 0.75: mainline weight 3, ramp 1) lets each
+ramp in at its full demand, so waiting is 2 veh-h. SUMO's congestion already
+meters the ramps; UNsim's does not, so ALINEA has much more to add in UNsim.
+
+**Test: vary UNsim's merge priority.**
+
+| p | UNsim no-control ramp waiting | UNsim ALINEA net (road, waiting) |
+|---:|---:|---|
+| 0.75 (E1) | 2 | −207 (−1,053, +846) |
+| 0.83 | 415 | −128 (−784, +656) |
+| 0.87 | 1,411 | −49 (−370, +321) |
+| 0.90 | 2,019 | −13 (−169, +156) |
+| 0.95 | 2,718 | 0 (−63, +63) |
+| SUMO with drop | 1,307 | **+348 ± 199** (−351, +699) |
+
+![ALINEA vs merge priority](../results/e2b/fig_e2b_alinea_merge_priority.png)
+
+**Findings.**
+
+1. **ALINEA's gain in UNsim rests on the merge priority.** It falls from
+   −207 veh-h at E1's p = 0.75 to about 0 at 0.95. At p = 0.87, where UNsim's
+   no-control ramp waiting matches SUMO's (1,411 vs 1,307), ALINEA's road
+   saving also matches SUMO's (−370 vs −351). So most of the E2 gap is the
+   merge model, not the capacity drop.
+2. **The rest is not one parameter.** No p makes UNsim's ALINEA effect
+   positive, and SUMO's ALINEA adds twice the ramp waiting UNsim does at
+   p = 0.87 (+699 vs +321). On the incident SUMO's no-control waiting
+   (3,054) matches p ≈ 0.93, where UNsim's ALINEA gain is nearly gone, yet
+   SUMO's ALINEA effect (−261 ± 95) matches UNsim at p = 0.75 (−267). Which
+   ramps starve also differs: SUMO starves ramps 1 and 2, UNsim at p = 0.87
+   mostly ramp 3. SUMO's lane-level merging does not behave like a fixed
+   ratio, at least not one shared by the two variants.
+3. **A measurement caveat.** SUMO's ramps are 300 m roads: vehicles queued
+   on them count as road time, only those not yet inserted as waiting.
+   UNsim's ramps are points, so all its ramp queues count as waiting. Only
+   net effects compare exactly; the road/waiting splits above are
+   indicative.
+4. **What the field says.** Cassidy and Ahn (2005) observed that in
+   congested merges queued ramp and mainline vehicles enter in a nearly fixed
+   ratio, independent of the merge outflow
+   ([TRR 1934](https://its.berkeley.edu/node/4110)). That supports a
+   fixed-priority merge like UNsim's, but its value has to come from data;
+   E1's 0.75 was never calibrated, and SUMO's emergent merge is not
+   ground truth either.
+
+**What this means.** E1's metering headroom (ALINEA −207 veh-h, and the S3-S5
+results built on it) is conditional on an uncalibrated merge ratio. The E2
+verdict "fit for search" stands for rankings and robust effects, but the
+size of any metering gain should be reported with its sensitivity to the
+merge priority until that ratio is calibrated from field data (the
+"capacity-drop estimate from real data" tracker row's data sources, NDW and
+I-24, also hold merge counts).
 
 ## Options after A and B (the project lead chose C)
 

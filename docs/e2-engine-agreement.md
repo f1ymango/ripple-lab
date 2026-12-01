@@ -252,7 +252,10 @@ The `tau` values are unaffected.
    effects SUMO resolves have the same sign in UNsim, including the Braess
    paradox. The queue shapes on the corridor (second figure) match in timing
    and extent.
-2. **The one flip is the capacity drop.** Splitting ALINEA's effect on the
+2. **The one flip is the capacity drop** (a hypothesis E2b tested and did
+   not confirm: with a calibrated drop in SUMO, ALINEA's road-time saving
+   there is unchanged; see [E2b](e2b-sumo-capacity-drop.md#findings-1)).
+   Splitting ALINEA's effect on the
    normal peak:
 
    | | Road time saved | Ramp queueing added | Net |
