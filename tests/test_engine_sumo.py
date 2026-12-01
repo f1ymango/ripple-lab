@@ -137,3 +137,16 @@ def test_memory_effect_gives_a_capacity_drop(tmp_path):
     assert r["onset_min"] is not None and r["queued_share"] >= 0.8
     assert r["implied_drop"] >= 0.05
     assert r["collisions"] == 0 and r["teleports"] == 0
+
+
+def test_lane_closure_never_cuts_a_connection():
+    """A two-lane edge joining a one-lane edge from its left lane only: closing
+    the left lane would cut the movement, so the right lane is closed."""
+    pick = SumoEngine._lanes_to_close
+    conns = [("in", "a1", 0, 0), ("in", "a1", 1, 1), ("a1", "b1", 1, 0)]
+    assert pick("a1", 2, 1, "left", conns) == [0]
+    assert pick("in", 2, 1, "left", conns) == [1]  # nothing cut: the preferred side
+    assert pick("in", 2, 1, "right", conns) == [0]
+    # a 3-lane edge with a left-hand exit from lane 2 and a straight-on edge
+    conns = [("M", "N", k, k) for k in range(3)] + [("M", "F", 2, 0)]
+    assert pick("M", 3, 1, "left", conns) == [0]

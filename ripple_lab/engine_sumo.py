@@ -300,23 +300,67 @@ class SumoEngine:
         e = self.e
         root = ET.Element("additional")
         ET.SubElement(root, "edgeData", id="ed", file="edges.out.xml", period="60", excludeEmpty="false")
+        # which side a closure prefers: rightmost lanes (an incident) unless the
+        # event says rpl_side "left" (the ripple map's capacity levers); either
+        # way, never a set of lanes that cuts a connection (_lanes_to_close)
+        side = {}
+        for ev in self.sc.get("events", []):
+            for pc in e.pieces_on(ev):
+                side[(pc.name, 60.0 * ev["start_min"], 60.0 * ev["end_min"])] = ev.get("rpl_side", "right")
+        conns = self._connections()
+        self.closed_lanes = {}
         for i, (name, start, end, lanes_open) in enumerate(e.closures):
             pc = e.piece_of[name]
+            n_close = pc.lanes - lanes_open
             for eid in self.edges_of[name]:
+                lanes = self._lanes_to_close(eid, pc.lanes, n_close, side.get((name, start, end), "right"), conns)
+                self.closed_lanes[eid] = lanes
                 rr = ET.SubElement(root, "rerouter", id=f"close_{i}_{eid}", edges=eid)
                 iv = ET.SubElement(rr, "interval", begin=f"{start:.1f}", end=f"{end:.1f}")
-                for lane in range(pc.lanes - lanes_open):  # the rightmost lanes close
+                for lane in lanes:
                     ET.SubElement(iv, "closingLaneReroute", id=f"{eid}_{lane}", disallow="all")
         ET.ElementTree(root).write(self.workdir / "extra.add.xml")
 
+    def _connections(self) -> list[tuple[str, str, int, int]]:
+        """(from edge, to edge, from lane, to lane) of every non-internal connection."""
+        tree = ET.parse(self.workdir / "net.net.xml")
+        return [(c.get("from"), c.get("to"), int(c.get("fromLane")), int(c.get("toLane")))
+                for c in tree.getroot().iter("connection") if not c.get("from", "").startswith(":")]
+
+    @staticmethod
+    def _lanes_to_close(eid: str, n_lanes: int, n_close: int, side: str, conns) -> list[int]:
+        """Which lanes of edge ``eid`` to close: ``n_close`` lanes from the
+        preferred side (SUMO numbers lanes from the right), unless that would
+        leave a connection to a next edge, or from a previous edge, with no open
+        lane; then the other side, then any other set. A lane closure must
+        never cut a movement: SUMO would re-route around it, turning the lane
+        closure into a turn ban (ripple-map-v1.md, changes after declaring)."""
+        from itertools import combinations
+
+        right, left = list(range(n_close)), list(range(n_lanes - n_close, n_lanes))
+        order = [left, right] if side == "left" else [right, left]
+        order += [list(c) for c in combinations(range(n_lanes), n_close) if list(c) not in order]
+        out_by: dict[str, set[int]] = {}
+        in_by: dict[str, set[int]] = {}
+        for f, t, fl, tl in conns:
+            if f == eid:
+                out_by.setdefault(t, set()).add(fl)
+            if t == eid:
+                in_by.setdefault(f, set()).add(tl)
+        for lanes in order:
+            shut = set(lanes)
+            if all(s - shut for s in out_by.values()) and all(s - shut for s in in_by.values()):
+                return lanes
+        return order[0]  # every choice cuts something; keep the preferred side
+
     # ------------------------------------------------------------------ running
-    def _cmd(self, seed: int, tag: str) -> list[str]:
+    def _cmd(self, seed: int, tag: str, reroute: bool | None = None) -> list[str]:
         cmd = [_bin("sumo"), "--net-file", "net.net.xml", "--route-files", "routes.rou.xml",
                "--additional-files", "extra.add.xml", "--begin", "0", "--end", f"{self.end_s:.0f}",
                "--step-length", f"{self.step}", "--seed", str(seed), "--time-to-teleport", "-1",
                "--summary-output", f"summary_{tag}.xml", "--statistic-output", f"stats_{tag}.xml",
                "--no-step-log", "true", "--log", f"log_{tag}.txt", "--collision.action", "warn"]
-        if self.duo:
+        if self.duo and (reroute is None or reroute):
             k = int(round(float(self.sc["behaviour"].get("update_interval_s", 300))))
             cmd += ["--junction-taz", "true", "--device.rerouting.probability", "1",
                     "--device.rerouting.period", str(k), "--device.rerouting.adaptation-interval", "10",
@@ -324,18 +368,31 @@ class SumoEngine:
         return cmd
 
     def run(self, seed: int = 0, controller: Controller | None = None, control_period_s: float = 60.0,
-            meter_rates: dict[str, float] | None = None, speed_limits: dict[str, float] | None = None
-            ) -> "SumoRun":
+            meter_rates: dict[str, float] | None = None, speed_limits: dict[str, float] | None = None,
+            record_routes: bool = False, routes: dict | None = None) -> "SumoRun":
         """One run. ``meter_rates`` fixes meter rates (veh/h) and
         ``speed_limits`` speed limits (km/h) by lever_id; ``controller``
         (e.g. ALINEA via CorridorBridge) sets either every control period.
-        Meters not set stay open; areas not limited keep their free speed."""
+        Meters not set stay open; areas not limited keep their free speed.
+
+        ``record_routes``: keep each vehicle's departure and final route in
+        ``SumoRun.routes`` (vehicle id -> (depart s, [edge ids])).
+        ``routes``: replay such routes instead of the scenario's demand, with
+        rerouting off (the ripple map's instant mode)."""
         tag = f"s{seed}_{os.getpid()}_{time.time_ns() % 10**9}"
         # edgeData file per run
         add = (self.workdir / "extra.add.xml").read_text().replace('file="edges.out.xml"', f'file="edges_{tag}.xml"')
         (self.workdir / f"extra_{tag}.add.xml").write_text(add)
-        cmd = self._cmd(seed, tag)
+        cmd = self._cmd(seed, tag, reroute=None if routes is None else False)
         cmd[cmd.index("extra.add.xml")] = f"extra_{tag}.add.xml"
+        if routes is not None:
+            self._write_routes(routes, f"routes_{tag}.rou.xml")
+            cmd[cmd.index("routes.rou.xml")] = f"routes_{tag}.rou.xml"
+            if "--junction-taz" in cmd:
+                i = cmd.index("--junction-taz")
+                del cmd[i:i + 2]
+        if record_routes:
+            cmd += ["--vehroute-output", f"vr_{tag}.xml"]
         t0 = time.perf_counter()
         released: dict[str, int] = {}
         if controller is None and not meter_rates and not speed_limits and self.memory is None:
@@ -347,9 +404,53 @@ class SumoEngine:
                                        speed_limits or {})
         seconds = time.perf_counter() - t0
         run = SumoRun.read(self, tag, seed, seconds, released)
+        if record_routes:
+            run.routes = self._read_routes(self.workdir / f"vr_{tag}.xml", self._flow_table())
         for f in self.workdir.glob(f"*_{tag}*"):
             f.unlink()
         return run
+
+    def _write_routes(self, routes: dict, name: str) -> None:
+        """A route file of single vehicles on given routes (same vType)."""
+        root = ET.Element("routes")
+        vt = ET.parse(self.workdir / "routes.rou.xml").getroot().find("vType")
+        root.append(vt)
+        valid = {x for es in self.edges_of.values() for x in es}
+        for vid, (depart, edges) in sorted(routes.items(), key=lambda kv: kv[1][0]):
+            if not all(x in valid for x in edges):
+                raise ScenarioError(f"vehicle {vid}: its route uses an edge this network does not have")
+            v = ET.SubElement(root, "vehicle", id=vid, type="car", depart=f"{depart:.2f}", departSpeed="max",
+                              departLane="free")
+            ET.SubElement(v, "route", edges=" ".join(edges))
+        ET.ElementTree(root).write(self.workdir / name)
+
+    def _flow_table(self) -> dict:
+        """Flow id -> (begin s, vehicles per hour), from the scenario's route file."""
+        root = ET.parse(self.workdir / "routes.rou.xml").getroot()
+        return {f.get("id"): (float(f.get("begin")), float(f.get("vehsPerHour"))) for f in root.findall("flow")}
+
+    @staticmethod
+    def _read_routes(path, flows: dict) -> dict:
+        """Vehicle id -> (intended departure s, edges of its last route) from a
+        vehroute file. The vehroute file gives the actual departure, after any
+        wait to enter; the intended one is rebuilt from the flow (SUMO spaces a
+        vehsPerHour flow's vehicles evenly from its begin), so a replay keeps
+        the wait to enter."""
+        out = {}
+        for _, el in ET.iterparse(path):
+            if el.tag == "vehicle":
+                rs = el.findall("route") or el.findall("routeDistribution/route")
+                vid = el.get("id")
+                if rs:
+                    fid, _, k = vid.rpartition(".")
+                    if fid in flows and k.isdigit():
+                        begin, vph = flows[fid]
+                        depart = begin + int(k) * 3600.0 / vph
+                    else:
+                        depart = float(el.get("depart"))
+                    out[vid] = (depart, rs[-1].get("edges").split())
+                el.clear()
+        return out
 
     def _run_traci(self, cmd, controller, period, fixed, tag, fixed_limits=None) -> dict[str, int]:
         traci = _traci()
@@ -486,20 +587,26 @@ class SumoRun:
     released: dict
     seconds: float
     metrics: dict = field(default_factory=dict)
+    routes: dict | None = None  # vehicle id -> (depart s, edges), with record_routes
+    waiting_series: np.ndarray | None = None  # vehicles waiting to enter, mean per minute
 
     @classmethod
     def read(cls, se: SumoEngine, tag: str, seed: int, seconds: float, released: dict) -> "SumoRun":
         wd, step = se.workdir, se.step
         running = waiting = 0.0
         unfinished = 0.0
+        n_min = int(math.ceil(se.end_s / 60))
+        wait_min = np.zeros(n_min)  # vehicles waiting to enter, mean per minute
         for _, el in ET.iterparse(wd / f"summary_{tag}.xml"):
             if el.tag == "step":
                 r_, w_ = float(el.get("running")), float(el.get("waiting"))
                 running += r_
                 waiting += w_
                 unfinished = r_ + w_
+                m = int(float(el.get("time")) // 60)
+                if m < n_min:
+                    wait_min[m] += w_ * step / 60
             el.clear()
-        n_min = int(math.ceil(se.end_s / 60))
         names = list(se.edges_of)
         occ = {p: np.zeros(n_min) for p in names}
         inflow = {p: np.zeros(n_min) for p in names}
@@ -536,6 +643,7 @@ class SumoRun:
             collisions = int(sf.get("collisions", 0))
         run = cls(se, seed, occ, inflow, outflow, running * step / 3600, waiting * step / 3600,
                   free_ramp_s / 3600, unfinished, teleports, released, seconds)
+        run.waiting_series = wait_min
         run.metrics = {"total_time_spent_veh_h": run.on_road_veh_h + run.waiting_veh_h - run.ramp_free_veh_h,
                        "road_veh_h": run.on_road_veh_h - run.ramp_free_veh_h,
                        "waiting_to_enter_veh_h": run.waiting_veh_h, "vehicles_left_at_horizon": unfinished,
