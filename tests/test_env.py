@@ -1,0 +1,123 @@
+"""Benchmark environments: API checks and known answers (docs/benchmark-format.md)."""
+
+import numpy as np
+import pytest
+
+gym = pytest.importorskip("gymnasium")
+pytest.importorskip("pettingzoo")
+
+from ripple_lab import scenario as spec  # noqa: E402
+from ripple_lab.engine_unsim import CorridorBridge, Engine  # noqa: E402
+from ripple_lab.env import RippleEnv, RippleParallelEnv  # noqa: E402
+
+SCEN = __import__("pathlib").Path(__file__).resolve().parents[1] / "scenarios"
+
+
+def e1(variant=None, minutes=None):
+    sc = spec.load(SCEN / "e1_corridor.json", variant)
+    return sc
+
+
+def episode(env, policy, seed=None, options=None):
+    obs, info = env.reset(seed=seed, options=options)
+    total, steps = 0.0, 0
+    while True:
+        obs, r, term, trunc, info = env.step(policy(env))
+        total += r
+        steps += 1
+        assert env.observation_space.contains(obs)
+        if term or trunc:
+            return total, info, steps
+
+
+def test_gymnasium_check_env():
+    from gymnasium.utils.env_checker import check_env
+
+    check_env(RippleEnv(e1()), skip_render_check=True)
+
+
+def test_pettingzoo_parallel_api():
+    from pettingzoo.test import parallel_api_test
+
+    parallel_api_test(RippleParallelEnv(e1()), num_cycles=5)
+
+
+def test_spaces_and_levers():
+    env = RippleEnv(e1())
+    assert env.levers == ["meter_1", "meter_2", "meter_3", "speed_lane_drop", "speed_incident_site"]
+    assert env.action_space.shape == (5,)
+    roads = [pc for pc in env.engine.all_pieces if pc.facility not in ("on_ramp", "off_ramp")]
+    assert env.observation_space.shape == (len(roads) + 2 * 3 + 1,)
+    a = np.array([0.5, 1.0, 0.0, 1.0, 0.0])
+    v = env.act_to_levers(a)
+    assert v["meter_1"] == pytest.approx(0.5 * env.engine.piece_of["R1"].lane_capacity)
+    assert v["speed_lane_drop"] == pytest.approx(100.0) and v["speed_incident_site"] == pytest.approx(20.0)
+    assert np.allclose(env.levers_to_act(v), a)
+
+
+def test_no_control_episode_equals_engine_run():
+    """Known answer: rewards sum to minus the engine's time spent, exactly."""
+    sc = e1()
+    env = RippleEnv(sc)
+    total, info, steps = episode(env, lambda env: np.ones(len(env.levers)))
+    ref = Engine(sc).run(drop="ltm").metrics["total_time_spent_veh_h"]
+    assert -total == pytest.approx(ref, rel=1e-9)
+    assert info["episode"]["limit_delay_veh_h"] == 0.0
+    assert steps == int(np.ceil(env.engine.tsize / 6))
+
+
+@pytest.mark.parametrize("variant", [None, "incident"])
+def test_alinea_through_env_equals_engine_run(variant):
+    """Known answer: ALINEA driven through the environment gives the same
+    total time spent as ALINEA run on the engine directly."""
+    from experiments.e1_metering import make_alinea
+
+    sc = e1(variant)
+    env = RippleEnv(sc)
+    ctrl = CorridorBridge(env.engine, spec.to_corridor(sc)).controller(make_alinea())
+    total, info, _ = episode(env, lambda env: env.levers_to_act(ctrl(env.observation)))
+    e = Engine(sc)
+    ref = e.run(controller=CorridorBridge(e, spec.to_corridor(sc)).controller(make_alinea()), drop="ltm")
+    assert -total == pytest.approx(ref.metrics["total_time_spent_veh_h"], rel=1e-9)
+
+
+def test_speed_limit_delay_in_reward():
+    """A held limit: the reward adds the unsimulated crossing delay, matching
+    the engine's limit_delay_veh_h."""
+    sc = e1()
+    env = RippleEnv(sc)
+    a = env.levers_to_act({"speed_lane_drop": 60.0})
+    total, info, _ = episode(env, lambda env: a)
+    e = Engine(sc)
+    ref = e.run(controller=lambda obs: {"speed_lane_drop": 60.0}, drop="ltm")
+    assert info["episode"]["limit_delay_veh_h"] == pytest.approx(ref.metrics["limit_delay_veh_h"], rel=1e-9)
+    assert -total == pytest.approx(ref.metrics["total_time_spent_veh_h"] + ref.metrics["limit_delay_veh_h"],
+                                   rel=1e-9)
+
+
+def test_noise_is_seeded():
+    env = RippleEnv(e1())
+    noise = {"noise": {"level_sd": 0.05, "block_sd": 0.05, "block_s": 600.0, "phi": 0.8}}
+    open_ = lambda env: np.ones(len(env.levers))  # noqa: E731
+    a, _, _ = episode(env, open_, seed=3, options=noise)
+    b, _, _ = episode(env, open_, seed=3, options=noise)
+    c, _, _ = episode(env, open_, seed=4, options=noise)
+    d, _, _ = episode(env, open_)
+    assert a == pytest.approx(b, rel=1e-12) and a != pytest.approx(c, rel=1e-6)
+    ref = Engine(e1()).run(drop="ltm").metrics["total_time_spent_veh_h"]
+    assert -d == pytest.approx(ref, rel=1e-9)  # back to the deterministic demand
+
+
+def test_parallel_shared_reward_matches_single_agent():
+    sc = e1()
+    par = RippleParallelEnv(sc)
+    obs, _ = par.reset()
+    assert set(obs) == set(par.possible_agents)
+    assert par.observation_space("meter_3").shape == (1 + 2 + 1,)  # M8 measure, waiting, demand, time
+    total = 0.0
+    while par.agents:
+        _, rew, term, _, _ = par.step({lv: np.ones(1) for lv in par.agents})
+        assert len(set(rew.values())) == 1
+        total += next(iter(rew.values()))
+    ref = Engine(sc).run(drop="ltm").metrics["total_time_spent_veh_h"]
+    assert -total == pytest.approx(ref, rel=1e-9)

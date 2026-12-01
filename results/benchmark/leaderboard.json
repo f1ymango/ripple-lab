@@ -1,0 +1,400 @@
+{
+  "format": "ripple-leaderboard/0.1",
+  "code_version": {
+    "commit": "78222c67af4b3091a8212f22b4927874b47da32c",
+    "dirty": true,
+    "source_sha256": "44d6605f10c034f7b5f7153e76be81436d16327a546a2def99adcd300e5db5f5"
+  },
+  "rows": [
+    {
+      "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "no control",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 6458.012970976259,
+        "total_time_spent_veh_h": 6458.012970976259,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 0.0
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          5503.781401138993,
+          5832.5648263013445,
+          6411.41960836024,
+          7461.255990633258,
+          5658.596150390906
+        ],
+        "score_mean_veh_h": 6173.523595364948,
+        "score_sd_veh_h": 797.6225606980371,
+        "storage_excess_max_veh": 0.0
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "fixed meters 600 veh/h",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 6181.58935406105,
+        "total_time_spent_veh_h": 6181.58935406105,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 54.99999999998499
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          5300.450279518264,
+          5643.423154522807,
+          6246.19349145943,
+          7231.079912638796,
+          5492.348127951588
+        ],
+        "score_mean_veh_h": 5982.698993218177,
+        "score_sd_veh_h": 782.4480244259365,
+        "storage_excess_max_veh": 200.35270596290167
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "fixed meters 450 veh/h",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 6858.341118295193,
+        "total_time_spent_veh_h": 6858.341118295193,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 480.00000000001455
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          7769.667724151925,
+          6530.366930766793,
+          6932.669019495714,
+          7622.160064519623,
+          7237.01193585233
+        ],
+        "score_mean_veh_h": 7218.375134957276,
+        "score_sd_veh_h": 505.54336906831236,
+        "storage_excess_max_veh": 688.8368054038023
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "fixed meters 300 veh/h",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 14557.788976145295,
+        "total_time_spent_veh_h": 14557.788976145295,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 1080.0000000000084
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          15605.746228745229,
+          14079.103206483289,
+          14562.200781717147,
+          14637.476368039914,
+          15000.241844740407
+        ],
+        "score_mean_veh_h": 14776.953685945196,
+        "score_sd_veh_h": 567.7417336757854,
+        "storage_excess_max_veh": 1288.8368054037999
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "ALINEA",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 6251.055446187514,
+        "total_time_spent_veh_h": 6251.055446187514,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 0.21843109380994008
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          5364.843009457098,
+          5671.635783229897,
+          6207.273805331552,
+          7218.839045854517,
+          5505.824090285997
+        ],
+        "score_mean_veh_h": 5993.683146831812,
+        "score_sd_veh_h": 755.610486318621,
+        "storage_excess_max_veh": 0.2105328403978035
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "no control",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 8845.212501125106,
+        "total_time_spent_veh_h": 8845.212501125106,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 0.0
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          7916.5571688679265,
+          8058.814893901787,
+          8831.921389654168,
+          9820.254874138183,
+          8003.493637022623
+        ],
+        "score_mean_veh_h": 8526.208392716937,
+        "score_sd_veh_h": 811.0762519441191,
+        "storage_excess_max_veh": 0.0
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "fixed meters 600 veh/h",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 8914.97256649501,
+        "total_time_spent_veh_h": 8914.97256649501,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 109.93249999998633
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          7863.45007279911,
+          8224.76534230427,
+          8867.654027421873,
+          9909.957881935721,
+          8116.1214502058765
+        ],
+        "score_mean_veh_h": 8596.38975493337,
+        "score_sd_veh_h": 822.3454955248426,
+        "storage_excess_max_veh": 257.3685392962342
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "fixed meters 450 veh/h",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 10168.668139240152,
+        "total_time_spent_veh_h": 10168.668139240152,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 480.00000000001455
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          9863.051218646211,
+          9470.284746273373,
+          10121.204673653307,
+          10901.554087297896,
+          9897.746677034962
+        ],
+        "score_mean_veh_h": 10050.768280581151,
+        "score_sd_veh_h": 530.1915254121525,
+        "storage_excess_max_veh": 688.8368054038023
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "fixed meters 300 veh/h",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 15923.149596868256,
+        "total_time_spent_veh_h": 15923.149596868256,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 1080.0000000000084
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          16318.355491054015,
+          15216.134743916815,
+          15853.8425296358,
+          16349.988314044596,
+          16040.836154563329
+        ],
+        "score_mean_veh_h": 15955.831446642911,
+        "score_sd_veh_h": 461.4006042694546,
+        "storage_excess_max_veh": 1288.8368054037999
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "ALINEA",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "deterministic": {
+        "score_veh_h": 8578.0509324484,
+        "total_time_spent_veh_h": 8578.0509324484,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 55.388888888889284
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          7673.303667992647,
+          7806.84062219301,
+          8568.039773610499,
+          9543.698594331818,
+          7752.131652661543
+        ],
+        "score_mean_veh_h": 8268.802862157903,
+        "score_sd_veh_h": 798.4170898124352,
+        "storage_excess_max_veh": 76.3572030113514
+      }
+    }
+  ]
+}
