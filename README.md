@@ -514,17 +514,52 @@ step is the project lead's choice.
 | R1: dynamic route choice in the engine (scenario files) | Done: 18 of 19 known-answer checks; Braess paradox only with re-routing; estimator choice matters | [write-up](docs/route-choice-r1.md), [results](results/r1/), [tests](tests/test_route_choice.py) |
 | R2: route choice with the capacity drop (per-destination JAX step) | Done: 11 of 14 known-answer checks; matches S2 exactly on one path; drop enlarges the Braess paradox | [write-up](docs/route-choice-r2.md), [results](results/r2/), [tests](tests/test_route_choice_drop.py) |
 | Upstream note: UNsim Python and JAX DUO break exact route ties differently | To do (needs the project lead's OK to post) | [R2 finding 4](docs/route-choice-r2.md#findings) |
-| E2: UNsim vs SUMO agreement, tolerances declared first | Run: screening only (ALINEA sign flips; cause: default SUMO has no capacity drop); rankings agree | [write-up](docs/e2-engine-agreement.md), [results](results/e2/), [SUMO adapter](ripple_lab/engine_sumo.py), [tests](tests/test_engine_sumo.py) |
-| E2b: capacity drop in SUMO, then E2 again | EIDM and Krauss delay fail; memory effect qualifies (β 1.4, τ 300 s, 7.9% on 3→2); E1 rerun pending | [write-up](docs/e2b-sumo-capacity-drop.md), [results](results/e2b/), [script](experiments/e2b_sumo_drop.py) |
+| E2: UNsim vs SUMO agreement, tolerances declared first | Done: fit for search after E2b (rankings and robust effect signs agree); metering gains depend on the uncalibrated merge priority, reported as a sensitivity | [write-up](docs/e2-engine-agreement.md), [results](results/e2/), [SUMO adapter](ripple_lab/engine_sumo.py), [tests](tests/test_engine_sumo.py) |
+| E2b: capacity drop in SUMO, then E2 again | Done: memory effect gives SUMO a 7.9% drop; all primary checks pass; the ALINEA gap traced to the merge model, not the drop | [write-up](docs/e2b-sumo-capacity-drop.md), [results](results/e2b/), [script](experiments/e2b_sumo_drop.py) |
 | Speed limits in the UNsim engine (and SUMO via TraCI) | Done: known answers hold; crossing delay under a limit reported, not simulated | [write-up](docs/speed-limits-unsim.md), [tests](tests/test_speed_limits.py) |
-| Benchmark environments (Gymnasium, PettingZoo), metrics, leaderboard format | v0.1 done: exact match to the engine; E1 baseline rows; guardrail flags fixed meters and plain ALINEA on the incident | [format](docs/benchmark-format.md), [env](ripple_lab/env.py), [tests](tests/test_env.py), [leaderboard](results/benchmark/leaderboard.json) |
+| Benchmark environments (Gymnasium, PettingZoo), metrics, leaderboard format | v0.1 done: exact match to the engine; E1 baseline rows incl. queue override; best compliant baseline ALINEA + override (normal); none compliant on the incident | [format](docs/benchmark-format.md), [env](ripple_lab/env.py), [tests](tests/test_env.py), [leaderboard](results/benchmark/leaderboard.json) |
+| Ripple map v1 (instant vs adapted) against SUMO perturbation | Run, all 61 levers: exit test not met. Instant / adapted: sign 0.55 / 0.70, ρ 0.69 / 0.77, footprint overlap 0.31 / 0.41; mostly UNsim seeing no effect from lanes on links that are not binding | [write-up](docs/ripple-map-v1.md), [results](results/ripple_v1/), [tests](tests/test_ripple_dynamic.py) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs the project lead's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
-| Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
+| Capacity-drop and merge-ratio estimates from real data (NDW, I-24) | Not started (Phase 4 track); merge ratio added after the E2b diagnosis | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
 
+- **2026-12-01** — Ripple map v1 (L3): UNsim's ripple map (ΔJ, footprint,
+  reach, lag; instant and adapted) against 10-seed SUMO perturbation on
+  four scenarios, 61 levers. UNsim's known answers hold. Against SUMO the
+  exit test is not met (instant / adapted): sign accuracy 0.55 / 0.70,
+  rank correlation 0.69 / 0.77 (adapted passes), footprint overlap 0.31 /
+  0.41. Most sign misses are levers UNsim calls exactly zero (lanes on
+  links that are not its bottleneck; on E1 every 3→2 closure breaks down
+  in SUMO, +17,900 to +36,200 veh-h); where UNsim predicts an effect its
+  sign is right 91-94% of the time. SUMO lane closures could cut a
+  connection (silently turning a lane closure into a turn ban); the adapter
+  now never does, and the nine affected levers were rerun (150 runs).
+- **2026-12-01** — E2 closed: "fit for search" by the declared rule.
+  Project lead's decision on the ALINEA diagnosis: report metering gains
+  with their sensitivity to the merge priority (compass rule 8) and move
+  on; calibrating the merge ratio joins the real-data track.
+- **2026-12-01** — ALINEA diagnosis (E2b): in both engines ALINEA does not
+  prevent the lane-drop breakdown; its UNsim gain comes from keeping the
+  spillback off the upstream mainline, and depends on the merge priority
+  (−207 veh-h at E1's uncalibrated 0.75, about 0 at 0.95). SUMO's jammed
+  merges starve the ramps on their own (1,307 veh-h waiting with no
+  control vs 2 in UNsim). Matching that in UNsim (p 0.87) matches ALINEA's
+  road saving too, but no single priority reproduces SUMO on both variants.
+- **2026-12-01** — E2b E1 rerun (SUMO with the memory-effect drop, 100
+  runs): all four primary checks pass, so the declared verdict moves to "fit
+  for search". The ALINEA flip on the normal peak did not reverse; it
+  became non-significant (+348 ± 199 veh-h). ALINEA's road-time saving in
+  SUMO is the same with and without the drop (−351 vs −359), so E2's
+  capacity-drop diagnosis is not confirmed. One collision in 100 runs.
+- **2026-12-01** — Benchmark: ALINEA + queue override and fixed 600 + queue
+  override rows. On the normal peak ALINEA + override is the best compliant
+  baseline (−178 ± 42 veh-h); the fixed meter's lead was storage overflow.
+  On the incident the override cannot keep ramp 1 within storage once the
+  jam reaches its merge (176 vehicles against 120), so no metering baseline
+  is compliant there; declared expectation failed and recorded.
 - **2026-12-01** — Benchmark environments: `RippleEnv` (Gymnasium) and
   `RippleParallelEnv` (PettingZoo) over the UNsim engine with the drop;
   episodes reproduce `Engine.run` exactly (no control, ALINEA, speed
