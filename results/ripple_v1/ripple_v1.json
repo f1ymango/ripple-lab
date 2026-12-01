@@ -1,0 +1,5048 @@
+{
+ "experiment": "Ripple map v1 vs SUMO perturbation",
+ "sumo": "Eclipse SUMO sumo 1.27.1",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "unsim": {
+  "two_routes": {
+   "J_base": 560.5186111111115,
+   "levers": {
+    "lane-1 in": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 4107.263333333333,
+      "footprint": {
+       "entry": 4228.131944444443
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 5.0,
+       "a1": 0.0,
+       "entry": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 4073.0633333333362,
+      "footprint": {
+       "entry": 4228.131944444443
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 155.0,
+       "a1": 0.0,
+       "entry": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "lane-1 a1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 793.6219444444447,
+      "footprint": {
+       "entry": 609.3680555555555,
+       "in": 257.2319444444445,
+       "a1": -117.18166666666656,
+       "a2": 47.775000000000006
+      },
+      "lag_min": {
+       "b2": 150.0,
+       "a2": 5.0,
+       "b1": 5.0,
+       "a1": 0.0,
+       "in": 0.0,
+       "entry": 15.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.6664312295891243,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 4069.306388888892,
+      "footprint": {
+       "entry": 3680.254166666667,
+       "in": 544.1208333333333
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 155.0,
+       "a1": 0.0,
+       "in": 0.0,
+       "entry": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.8711949499432856,
+      "note": ""
+     }
+    },
+    "lane-1 a2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 769.686666666668,
+      "footprint": {
+       "a1": 711.5486111111118,
+       "in": 90.9708333333337
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 155.0,
+       "a1": 10.0,
+       "in": 5.0,
+       "entry": 125.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 355.5158333333334,
+      "footprint": {
+       "in": 179.30555555555554,
+       "entry": 144.8125,
+       "a1": 48.88472222222205
+      },
+      "lag_min": {
+       "in": 5.0,
+       "b2": 10.0,
+       "entry": 45.0,
+       "a1": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.3882343741854769,
+      "note": ""
+     }
+    },
+    "lane-1 b2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 13.22138888888901,
+      "footprint": {
+       "a2": 30.48333333333335,
+       "b2": -17.261944444444463
+      },
+      "lag_min": {
+       "a2": 10.0,
+       "b2": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 13.22138888888901,
+      "footprint": {
+       "a2": 30.48333333333335,
+       "b2": -17.261944444444463
+      },
+      "lag_min": {
+       "a2": 10.0,
+       "b2": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 out": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 4067.429722222223,
+      "footprint": {
+       "a1": 1828.4722222222224,
+       "a2": 708.1708333333336,
+       "b2": 608.3222222222221,
+       "entry": 422.4722222222222,
+       "b1": 251.74222222222198,
+       "in": 248.24999999999994
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 60.0,
+       "b1": 10.0,
+       "a1": 15.0,
+       "in": 60.0,
+       "entry": 70.0
+      },
+      "reach_km": 4.0,
+      "out_of_area_share": 0.7885484192276218,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 4067.4275,
+      "footprint": {
+       "a1": 1458.7958333333324,
+       "a2": 1188.9680555555565,
+       "b2": 741.0249999999999,
+       "entry": 263.25555555555553,
+       "b1": 255.8400000000001
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 15.0,
+       "b1": 10.0,
+       "a1": 20.0,
+       "in": 105.0,
+       "entry": 110.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.744909294486133,
+      "note": ""
+     }
+    },
+    "lane+1 in": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 a1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 39.62972222222322,
+      "footprint": {
+       "a1": 46.31666666666766,
+       "a2": -15.225000000000009,
+       "b2": 5.493055555555543,
+       "b1": 3.044999999999824
+      },
+      "lag_min": {
+       "a2": 5.0,
+       "a1": 5.0,
+       "b2": 10.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.1001382439473947,
+      "note": ""
+     }
+    },
+    "lane+1 b1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -88.0336111111111,
+      "footprint": {
+       "a1": -88.51666666666671,
+       "b1": 12.949999999999967,
+       "b2": -12.466944444444554
+      },
+      "lag_min": {
+       "b1": 10.0,
+       "a1": 0.0,
+       "b2": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -155.06861111111135,
+      "footprint": {
+       "a2": -123.225,
+       "b2": -41.906944444444605,
+       "b1": 24.64499999999996,
+       "a1": -14.581666666666734
+      },
+      "lag_min": {
+       "b1": 5.0,
+       "a2": 5.0,
+       "a1": 0.0,
+       "b2": 10.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 a2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 b2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 out": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -17.261944444444453,
+      "footprint": {
+       "b2": -17.261944444444516
+      },
+      "lag_min": {
+       "b2": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -17.261944444444453,
+      "footprint": {
+       "b2": -17.261944444444516
+      },
+      "lag_min": {
+       "b2": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "close a1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": -19.91861111111143,
+      "footprint": {
+       "a1": -217.3066666666666,
+       "a2": 214.65,
+       "b1": -42.93000000000024,
+       "b2": 25.668055555555412
+      },
+      "lag_min": {
+       "b1": 0.0,
+       "a2": 0.0,
+       "a1": 0.0,
+       "b2": 5.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.10680868524929293,
+      "note": ""
+     }
+    },
+    "close b1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": -19.91861111111143,
+      "footprint": {
+       "a1": -217.3066666666666,
+       "a2": 214.65,
+       "b1": -42.93000000000024,
+       "b2": 25.668055555555412
+      },
+      "lag_min": {
+       "b1": 0.0,
+       "a2": 0.0,
+       "a1": 0.0,
+       "b2": 5.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.893191314750707,
+      "note": ""
+     }
+    },
+    "close a2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 4067.429722222226,
+      "footprint": {
+       "entry": 2271.5027777777805,
+       "a1": 1504.9166666666672,
+       "in": 431.4972222222224
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 155.0,
+       "a1": 5.0,
+       "in": 30.0,
+       "entry": 40.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.5398164834802128,
+      "note": ""
+     }
+    },
+    "close b2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 4067.429722222226,
+      "footprint": {
+       "entry": 2271.5027777777805,
+       "a1": 1504.9166666666672,
+       "in": 431.4972222222224
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 155.0,
+       "a1": 5.0,
+       "in": 30.0,
+       "entry": 40.0
+      },
+      "reach_km": 4.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    }
+   }
+  },
+  "daganzo": {
+   "J_base": 4446.771500000003,
+   "levers": {
+    "lane-1 in": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 4.357944444444911,
+      "footprint": {
+       "entry": 704.3512222222198,
+       "in": -532.8312777777782,
+       "a1": -167.16199999999708
+      },
+      "lag_min": {
+       "in": 0.0,
+       "entry": 0.0,
+       "a1": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 4.357944444444911,
+      "footprint": {
+       "entry": 704.3512222222198,
+       "in": -532.8312777777782,
+       "a1": -167.16199999999708
+      },
+      "lag_min": {
+       "in": 0.0,
+       "entry": 0.0,
+       "a1": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "lane-1 a1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.600999999999658,
+      "footprint": {
+       "a1": -167.16199999999782,
+       "entry": 156.47344444444343,
+       "in": 11.289555555555012
+      },
+      "lag_min": {
+       "in": 0.0,
+       "entry": 10.0,
+       "a1": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.9327053309993555,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.600999999999658,
+      "footprint": {
+       "a1": -167.16199999999782,
+       "entry": 156.47344444444343,
+       "in": 11.289555555555012
+      },
+      "lag_min": {
+       "in": 0.0,
+       "entry": 10.0,
+       "a1": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.9327053309993555,
+      "note": ""
+     }
+    },
+    "lane-1 a2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 b2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 out": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 in": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {
+       "entry": -495.33500000000004,
+       "in": 495.33500000000004
+      },
+      "lag_min": {
+       "entry": 15.0,
+       "in": 15.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {
+       "entry": -495.33500000000004,
+       "in": 495.33500000000004
+      },
+      "lag_min": {
+       "entry": 15.0,
+       "in": 15.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 a1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {
+       "a1": 163.78800000000007,
+       "entry": -152.538,
+       "in": -11.249999999999886
+      },
+      "lag_min": {
+       "in": 5.0,
+       "entry": 15.0,
+       "a1": 5.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -3927.4000111111136,
+      "footprint": {
+       "entry": -3523.7807222222236,
+       "in": -532.8048333333338
+      },
+      "lag_min": {
+       "b2": 10.0,
+       "a2": 5.0,
+       "b1": 155.0,
+       "a1": 5.0,
+       "in": 5.0,
+       "entry": 15.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 b1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -4223.774000000002,
+      "footprint": {
+       "entry": -3523.7807222222236,
+       "in": -532.8312777777783
+      },
+      "lag_min": {
+       "in": 5.0,
+       "entry": 15.0,
+       "a1": 0.0
+      },
+      "reach_km": 0.3,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -4223.774000000002,
+      "footprint": {
+       "entry": -3523.7807222222236,
+       "in": -532.8312777777783
+      },
+      "lag_min": {
+       "in": 5.0,
+       "entry": 15.0,
+       "a1": 0.0
+      },
+      "reach_km": 0.3,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 a2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 b2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 out": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "close a1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": -3906.1715000000027,
+      "footprint": {
+       "entry": -3523.7807222222236,
+       "in": -532.8312777777783,
+       "a2": 337.875
+      },
+      "lag_min": {
+       "b2": 5.0,
+       "a2": 0.0,
+       "b1": 0.0,
+       "a1": 0.0,
+       "in": 5.0,
+       "entry": 15.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "close b1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": -3906.1715000000027,
+      "footprint": {
+       "entry": -3523.7807222222236,
+       "in": -532.8312777777783,
+       "a2": 337.875
+      },
+      "lag_min": {
+       "b2": 5.0,
+       "a2": 0.0,
+       "b1": 0.0,
+       "a1": 0.0,
+       "in": 5.0,
+       "entry": 15.0
+      },
+      "reach_km": 0.3,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "close a2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "close b2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    }
+   }
+  },
+  "braess": {
+   "J_base": 928.1585555555583,
+   "levers": {
+    "lane-1 in": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 3870.2470444444452,
+      "footprint": {
+       "entry": 4228.131944444443
+      },
+      "lag_min": {
+       "A-E": 15.0,
+       "S-A1": 0.0,
+       "A-B": 50.0,
+       "B-B1": 5.0,
+       "A1-A": 50.0,
+       "S-B": 5.0,
+       "entry": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 3739.2108888888915,
+      "footprint": {
+       "entry": 4228.131944444443
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "B1-E": 160.0,
+       "S-A1": 0.0,
+       "A-B": 45.0,
+       "B-B1": 10.0,
+       "A1-A": 155.0,
+       "S-B": 5.0,
+       "entry": 0.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "lane-1 S-A1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 1036.6689222222208,
+      "footprint": {
+       "entry": 914.4402777777779,
+       "in": 298.4263888888889,
+       "S-A1": -170.9877777777795
+      },
+      "lag_min": {
+       "A-E": 15.0,
+       "S-A1": 0.0,
+       "A-B": 50.0,
+       "in": 0.0,
+       "B-B1": 5.0,
+       "A1-A": 50.0,
+       "S-B": 5.0,
+       "entry": 15.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.7539495501932978,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 3735.453944444448,
+      "footprint": {
+       "entry": 3680.254166666667,
+       "in": 544.1208333333333
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "B1-E": 160.0,
+       "S-A1": 0.0,
+       "A-B": 45.0,
+       "in": 0.0,
+       "B-B1": 10.0,
+       "A1-A": 155.0,
+       "S-B": 5.0,
+       "entry": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.8711949499432856,
+      "note": ""
+     }
+    },
+    "lane-1 A-E": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 S-B": {
+     "flags": {
+      "sign_flip": true,
+      "out_of_area": false,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": 921.4929444444457,
+      "footprint": {
+       "S-A1": 519.9533333333321,
+       "entry": 352.288055555557,
+       "in": 197.86194444444493,
+       "B-B1": -89.35622222222173,
+       "S-B": -71.39916666666653
+      },
+      "lag_min": {
+       "A-E": 155.0,
+       "S-A1": 10.0,
+       "A-B": 160.0,
+       "in": 5.0,
+       "B-B1": 10.0,
+       "A1-A": 155.0,
+       "S-B": 5.0,
+       "entry": 65.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.32920938061018107,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -39.66827777777826,
+      "footprint": {
+       "in": 46.493055555555515,
+       "B-B1": -45.16911111111136,
+       "S-B": -29.3091666666665,
+       "S-A1": -15.428055555555801,
+       "A-E": 3.953999999999766
+      },
+      "lag_min": {
+       "A-E": 15.0,
+       "S-A1": 15.0,
+       "in": 5.0,
+       "B-B1": 10.0,
+       "S-B": 5.0
+      },
+      "reach_km": 0.5,
+      "out_of_area_share": 0.07837920283861538,
+      "note": ""
+     }
+    },
+    "lane-1 B-B1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0022222222225991572,
+      "footprint": {
+       "B-B1": -174.89111111111015,
+       "S-B": 102.16999999999996,
+       "A-B": 72.72333333333272
+      },
+      "lag_min": {
+       "A-B": 10.0,
+       "B-B1": 10.0,
+       "S-B": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 105.30316666666715,
+      "footprint": {
+       "S-B": 218.34444444444455,
+       "B-B1": -174.47911111110895,
+       "A-B": 81.84194444444326,
+       "S-A1": -19.046111111111685
+      },
+      "lag_min": {
+       "S-A1": 10.0,
+       "B-B1": 10.0,
+       "A-B": 10.0,
+       "S-B": 10.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 A-B": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -4.547473508864641e-13,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -4.547473508864641e-13,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 in": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 S-A1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -28.9157222222226,
+      "footprint": {
+       "B-B1": -29.911666666666576
+      },
+      "lag_min": {
+       "B-B1": 30.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 A1-A": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -203.3212466666689,
+      "footprint": {
+       "S-A1": -156.2877777777802,
+       "B-B1": -80.23885777777798,
+       "A-E": 54.623999999999924,
+       "S-B": -18.83266666666654
+      },
+      "lag_min": {
+       "A-E": 20.0,
+       "S-A1": 0.0,
+       "B-B1": 0.0,
+       "S-B": 20.0
+      },
+      "reach_km": 0.5,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -312.4479377777777,
+      "footprint": {
+       "S-B": -161.0691666666666,
+       "S-A1": -112.18777777778024,
+       "B-B1": -65.13599333333127
+      },
+      "lag_min": {
+       "A-E": 5.0,
+       "S-A1": 0.0,
+       "A-B": 20.0,
+       "B-B1": 0.0,
+       "S-B": 5.0
+      },
+      "reach_km": 0.5,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 A-E": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 S-B": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 B-B1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 3.410605131648481e-13,
+      "footprint": {
+       "B-B1": 26.56416666666712,
+       "S-B": -26.56416666666655
+      },
+      "lag_min": {
+       "B-B1": 10.0,
+       "S-B": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -34.35000000000059,
+      "footprint": {
+       "S-B": -26.56416666666655,
+       "B-B1": -10.035833333333983
+      },
+      "lag_min": {
+       "B-B1": 10.0,
+       "S-B": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 B1-E": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -174.8911111111115,
+      "footprint": {
+       "B-B1": -174.89111111111157
+      },
+      "lag_min": {
+       "B-B1": 10.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -278.6023333333334,
+      "footprint": {
+       "B-B1": -133.00911111111128,
+       "A-E": -125.64600000000023,
+       "S-A1": -31.75777777777762
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "S-A1": 10.0,
+       "A-B": 45.0,
+       "B-B1": 10.0,
+       "S-B": 10.0
+      },
+      "reach_km": 3.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane+1 A-B": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "close S-A1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 3943.193777777783,
+      "footprint": {
+       "S-B": 2528.7804000000046,
+       "B-B1": 917.5065555555573,
+       "entry": 654.2184777777791,
+       "S-A1": -247.3377777777804,
+       "in": 240.25612222222253
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "B1-E": 160.0,
+       "S-A1": 0.0,
+       "A-B": 5.0,
+       "in": 80.0,
+       "B-B1": 0.0,
+       "A1-A": 5.0,
+       "S-B": 0.0,
+       "entry": 90.0
+      },
+      "reach_km": 1.0,
+      "out_of_area_share": 0.36208508880699736,
+      "note": ""
+     }
+    },
+    "close A1-A": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 3943.193777777783,
+      "footprint": {
+       "S-B": 2528.7804000000046,
+       "B-B1": 917.5065555555573,
+       "entry": 654.2184777777791,
+       "S-A1": -247.3377777777804,
+       "in": 240.25612222222253
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "B1-E": 160.0,
+       "S-A1": 0.0,
+       "A-B": 5.0,
+       "in": 80.0,
+       "B-B1": 0.0,
+       "A1-A": 5.0,
+       "S-B": 0.0,
+       "entry": 90.0
+      },
+      "reach_km": 2.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "close A-E": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 3733.9492777777805,
+      "footprint": {
+       "S-B": 1413.4033333333364,
+       "B-B1": 888.7225000000012,
+       "S-A1": 715.5544999999985,
+       "A-B": 333.15533333333343,
+       "entry": 249.7125
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "B1-E": 160.0,
+       "S-A1": 10.0,
+       "A-B": 25.0,
+       "in": 105.0,
+       "B-B1": 10.0,
+       "A1-A": 45.0,
+       "S-B": 10.0,
+       "entry": 115.0
+      },
+      "reach_km": 0.5,
+      "out_of_area_share": 0.9074709411145683,
+      "note": ""
+     }
+    },
+    "close S-B": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 3733.9517222222257,
+      "footprint": {
+       "entry": 2703.3030555555597,
+       "S-A1": 938.3599999999993,
+       "in": 469.0219444444449
+      },
+      "lag_min": {
+       "A-E": 10.0,
+       "B1-E": 160.0,
+       "S-A1": 5.0,
+       "A-B": 45.0,
+       "in": 20.0,
+       "B-B1": 10.0,
+       "A1-A": 155.0,
+       "S-B": 5.0,
+       "entry": 30.0
+      },
+      "reach_km": 0.0,
+      "out_of_area_share": 0.6576283649940478,
+      "note": ""
+     }
+    },
+    "close B-B1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 3936.676722222225,
+      "footprint": {
+       "entry": 2703.3030555555597,
+       "S-A1": 938.3599999999993,
+       "in": 469.0219444444449,
+       "A-E": 279.80399999999975,
+       "B-B1": -268.15911111111177
+      },
+      "lag_min": {
+       "A-E": 0.0,
+       "B1-E": 5.0,
+       "S-A1": 5.0,
+       "A-B": 5.0,
+       "in": 20.0,
+       "B-B1": 0.0,
+       "A1-A": 155.0,
+       "S-B": 5.0,
+       "entry": 30.0
+      },
+      "reach_km": 3.0,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "close B1-E": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": 3936.676722222225,
+      "footprint": {
+       "entry": 2703.3030555555597,
+       "S-A1": 938.3599999999993,
+       "in": 469.0219444444449,
+       "A-E": 279.80399999999975,
+       "B-B1": -268.15911111111177
+      },
+      "lag_min": {
+       "A-E": 0.0,
+       "B1-E": 5.0,
+       "S-A1": 5.0,
+       "A-B": 5.0,
+       "in": 20.0,
+       "B-B1": 0.0,
+       "A1-A": 155.0,
+       "S-B": 5.0,
+       "entry": 30.0
+      },
+      "reach_km": 5.0,
+      "out_of_area_share": 0.9362704245472432,
+      "note": ""
+     }
+    },
+    "close A-B": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": true
+     },
+     "instant": {
+      "dJ": null,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": "blocked: held routes use the removed link"
+     },
+     "adapted": {
+      "dJ": -229.79688888889143,
+      "footprint": {
+       "B-B1": -173.9216111111117,
+       "S-A1": -153.40111111111372,
+       "A-E": 77.30399999999982,
+       "S-B": 44.80583333333357,
+       "A-B": -12.291999999999899
+      },
+      "lag_min": {
+       "A-E": 0.0,
+       "S-A1": 0.0,
+       "A-B": 5.0,
+       "B-B1": 0.0,
+       "S-B": 0.0
+      },
+      "reach_km": 0.5,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    }
+   }
+  },
+  "e1": {
+   "J_base": 3483.887067708893,
+   "levers": {
+    "lane-1 M1": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 M2": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 M3": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 27.391351077299532,
+      "footprint": {
+       "M2": 161.84828528116594,
+       "M3": -93.21733051188255,
+       "M1": 79.12306797894706,
+       "M5": -77.88199006738432,
+       "M4": -32.90721756137046,
+       "M6": -7.2305542187519904,
+       "M7": -2.3429098234202
+      },
+      "lag_min": {
+       "M5": 85.0,
+       "M2": 60.0,
+       "M1": 110.0,
+       "M4": 130.0,
+       "M6": 75.0,
+       "M7": 65.0,
+       "M3": 140.0
+      },
+      "reach_km": 3.5,
+      "out_of_area_share": 0.3283505151483248,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 27.391351077299532,
+      "footprint": {
+       "M2": 161.84828528116594,
+       "M3": -93.21733051188255,
+       "M1": 79.12306797894706,
+       "M5": -77.88199006738432,
+       "M4": -32.90721756137046,
+       "M6": -7.2305542187519904,
+       "M7": -2.3429098234202
+      },
+      "lag_min": {
+       "M5": 85.0,
+       "M2": 60.0,
+       "M1": 110.0,
+       "M4": 130.0,
+       "M6": 75.0,
+       "M7": 65.0,
+       "M3": 140.0
+      },
+      "reach_km": 3.5,
+      "out_of_area_share": 0.3283505151483248,
+      "note": ""
+     }
+    },
+    "lane-1 M4": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 M5": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 68.99621814806142,
+      "footprint": {
+       "M5": -488.625801403301,
+       "M3": 453.33176976737946,
+       "M4": 127.52351164403726,
+       "M6": -46.69040386554411,
+       "M2": 44.57821657747857,
+       "M7": -21.121074571986355
+      },
+      "lag_min": {
+       "M5": 60.0,
+       "M2": 140.0,
+       "M4": 60.0,
+       "M6": 75.0,
+       "M7": 60.0,
+       "M3": 75.0
+      },
+      "reach_km": 3.0,
+      "out_of_area_share": 0.7961038031156088,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 68.99621814806142,
+      "footprint": {
+       "M5": -488.625801403301,
+       "M3": 453.33176976737946,
+       "M4": 127.52351164403726,
+       "M6": -46.69040386554411,
+       "M2": 44.57821657747857,
+       "M7": -21.121074571986355
+      },
+      "lag_min": {
+       "M5": 60.0,
+       "M2": 140.0,
+       "M4": 60.0,
+       "M6": 75.0,
+       "M7": 60.0,
+       "M3": 75.0
+      },
+      "reach_km": 3.0,
+      "out_of_area_share": 0.7961038031156088,
+      "note": ""
+     }
+    },
+    "lane-1 M6": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 0.0,
+      "footprint": {},
+      "lag_min": {},
+      "reach_km": 0.0,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1 M7": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 84.19799333276069,
+      "footprint": {
+       "M7": -449.5885983089545,
+       "M3": 233.34968971090302,
+       "M5": 208.0495388480049,
+       "M4": 54.753280027291424,
+       "M6": 37.63408305551383
+      },
+      "lag_min": {
+       "M5": 70.0,
+       "M4": 110.0,
+       "M6": 55.0,
+       "M7": 55.0,
+       "M3": 120.0
+      },
+      "reach_km": 3.5,
+      "out_of_area_share": 0.9294960127421589,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 84.19799333276069,
+      "footprint": {
+       "M7": -449.5885983089545,
+       "M3": 233.34968971090302,
+       "M5": 208.0495388480049,
+       "M4": 54.753280027291424,
+       "M6": 37.63408305551383
+      },
+      "lag_min": {
+       "M5": 70.0,
+       "M4": 110.0,
+       "M6": 55.0,
+       "M7": 55.0,
+       "M3": 120.0
+      },
+      "reach_km": 3.5,
+      "out_of_area_share": 0.9294960127421589,
+      "note": ""
+     }
+    },
+    "lane-1 M8": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 33556.41700866234,
+      "footprint": {
+       "entry": 18893.13666199809,
+       "M1": 3864.9029690059815,
+       "M3": 3821.7220319956614,
+       "M5": 3336.9290084711583
+      },
+      "lag_min": {
+       "M7": 5.0,
+       "R1": 75.0,
+       "M5": 25.0,
+       "M2": 75.0,
+       "M1": 75.0,
+       "M8": 5.0,
+       "R2": 55.0,
+       "M4": 50.0,
+       "R3": 40.0,
+       "M6": 20.0,
+       "M3": 55.0,
+       "entry": 50.0
+      },
+      "reach_km": 7.5,
+      "out_of_area_share": 1.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 33556.41700866234,
+      "footprint": {
+       "entry": 18893.13666199809,
+       "M1": 3864.9029690059815,
+       "M3": 3821.7220319956614,
+       "M5": 3336.9290084711583
+      },
+      "lag_min": {
+       "M7": 5.0,
+       "R1": 75.0,
+       "M5": 25.0,
+       "M2": 75.0,
+       "M1": 75.0,
+       "M8": 5.0,
+       "R2": 55.0,
+       "M4": 50.0,
+       "R3": 40.0,
+       "M6": 20.0,
+       "M3": 55.0,
+       "entry": 50.0
+      },
+      "reach_km": 7.5,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    },
+    "lane+1 M8": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": false,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": -1729.4359957089305,
+      "footprint": {
+       "M5": -761.7258840753125,
+       "M7": -449.58859830944914,
+       "M6": -261.03955633174195,
+       "M3": -142.52582271003786,
+       "M4": -114.55613428238787
+      },
+      "lag_min": {
+       "M5": 85.0,
+       "M4": 130.0,
+       "M6": 75.0,
+       "M7": 55.0,
+       "M3": 140.0
+      },
+      "reach_km": 4.5,
+      "out_of_area_share": 0.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": -1729.4359957089305,
+      "footprint": {
+       "M5": -761.7258840753125,
+       "M7": -449.58859830944914,
+       "M6": -261.03955633174195,
+       "M3": -142.52582271003786,
+       "M4": -114.55613428238787
+      },
+      "lag_min": {
+       "M5": 85.0,
+       "M4": 130.0,
+       "M6": 75.0,
+       "M7": 55.0,
+       "M3": 140.0
+      },
+      "reach_km": 4.5,
+      "out_of_area_share": 0.0,
+      "note": ""
+     }
+    },
+    "lane-1@30 M8": {
+     "flags": {
+      "sign_flip": false,
+      "out_of_area": true,
+      "paradox": false
+     },
+     "instant": {
+      "dJ": 29492.651520557927,
+      "footprint": {
+       "entry": 15585.760276297206,
+       "M1": 3643.5460377440077,
+       "M3": 3625.517505465161,
+       "M5": 3112.757786090461
+      },
+      "lag_min": {
+       "M7": 0.0,
+       "R1": 60.0,
+       "M5": 15.0,
+       "M2": 55.0,
+       "M1": 60.0,
+       "M8": 15.0,
+       "R2": 35.0,
+       "M4": 35.0,
+       "R3": 15.0,
+       "M6": 10.0,
+       "M3": 40.0,
+       "entry": 25.0
+      },
+      "reach_km": 7.5,
+      "out_of_area_share": 1.0,
+      "note": ""
+     },
+     "adapted": {
+      "dJ": 29492.651520557927,
+      "footprint": {
+       "entry": 15585.760276297206,
+       "M1": 3643.5460377440077,
+       "M3": 3625.517505465161,
+       "M5": 3112.757786090461
+      },
+      "lag_min": {
+       "M7": 0.0,
+       "R1": 60.0,
+       "M5": 15.0,
+       "M2": 55.0,
+       "M1": 60.0,
+       "M8": 15.0,
+       "R2": 35.0,
+       "M4": 35.0,
+       "R3": 15.0,
+       "M6": 10.0,
+       "M3": 40.0,
+       "entry": 25.0
+      },
+      "reach_km": 7.5,
+      "out_of_area_share": 1.0,
+      "note": ""
+     }
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 in",
+   "mode": "instant",
+   "unsim_dJ": 4107.263333333333,
+   "failed_runs": 0,
+   "sumo_dJ": 6705.248583333332,
+   "sumo_sd": 70.6554653600438,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry"
+   ],
+   "sumo_footprint": [
+    "entry"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 in",
+   "mode": "adapted",
+   "unsim_dJ": 4073.0633333333362,
+   "failed_runs": 0,
+   "sumo_dJ": 6102.264694444444,
+   "sumo_sd": 82.3102381319921,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry"
+   ],
+   "sumo_footprint": [
+    "entry"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 a1",
+   "mode": "instant",
+   "unsim_dJ": 793.6219444444447,
+   "failed_runs": 0,
+   "sumo_dJ": 966.2038888888889,
+   "sumo_sd": 116.25175923849922,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.75,
+   "unsim_footprint": [
+    "entry",
+    "in",
+    "a1",
+    "a2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 a1",
+   "mode": "adapted",
+   "unsim_dJ": 4069.306388888892,
+   "failed_runs": 0,
+   "sumo_dJ": 1190.5312222222224,
+   "sumo_sd": 101.77553274622764,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 a2",
+   "mode": "instant",
+   "unsim_dJ": 769.686666666668,
+   "failed_runs": 0,
+   "sumo_dJ": 585.6421666666668,
+   "sumo_sd": 67.80094219614625,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.0,
+   "unsim_footprint": [
+    "a1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a2",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 a2",
+   "mode": "adapted",
+   "unsim_dJ": 355.5158333333334,
+   "failed_runs": 0,
+   "sumo_dJ": 273.70152777777776,
+   "sumo_sd": 91.05462728911019,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.14285714285714285,
+   "unsim_footprint": [
+    "in",
+    "entry",
+    "a1"
+   ],
+   "sumo_footprint": [
+    "a1",
+    "a2",
+    "entry",
+    "b1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 b2",
+   "mode": "instant",
+   "unsim_dJ": 13.22138888888901,
+   "failed_runs": 0,
+   "sumo_dJ": 398.89752777777784,
+   "sumo_sd": 123.52260967768295,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "a2",
+    "b2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a2",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 b2",
+   "mode": "adapted",
+   "unsim_dJ": 13.22138888888901,
+   "failed_runs": 0,
+   "sumo_dJ": -290.00497222222225,
+   "sumo_sd": 99.17297501414315,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.16666666666666666,
+   "unsim_footprint": [
+    "a2",
+    "b2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "in",
+    "b1",
+    "a2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 out",
+   "mode": "instant",
+   "unsim_dJ": 4067.429722222223,
+   "failed_runs": 0,
+   "sumo_dJ": 4777.594333333334,
+   "sumo_sd": 72.7470260210742,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.8333333333333334,
+   "unsim_footprint": [
+    "a1",
+    "a2",
+    "b2",
+    "entry",
+    "b1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "a2",
+    "entry",
+    "a1",
+    "b2",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane-1 out",
+   "mode": "adapted",
+   "unsim_dJ": 4067.4275,
+   "failed_runs": 0,
+   "sumo_dJ": 4166.418472222222,
+   "sumo_sd": 98.09043680255884,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "a1",
+    "a2",
+    "b2",
+    "entry",
+    "b1"
+   ],
+   "sumo_footprint": [
+    "a2",
+    "a1",
+    "b2",
+    "b1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 in",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -746.7955277777777,
+   "sumo_sd": 68.22656153427556,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "in",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 in",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -328.4918055555555,
+   "sumo_sd": 83.40503247229893,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 a1",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -1.9989444444443507,
+   "sumo_sd": 59.71444233776761,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "a1",
+    "entry",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 a1",
+   "mode": "adapted",
+   "unsim_dJ": 39.62972222222322,
+   "failed_runs": 0,
+   "sumo_dJ": -91.36080555555563,
+   "sumo_sd": 86.51226668579059,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.3333333333333333,
+   "unsim_footprint": [
+    "a1",
+    "a2",
+    "b2",
+    "b1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "b1",
+    "a2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 b1",
+   "mode": "instant",
+   "unsim_dJ": -88.0336111111111,
+   "failed_runs": 0,
+   "sumo_dJ": -159.71561111111103,
+   "sumo_sd": 81.82431421856724,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.2,
+   "unsim_footprint": [
+    "a1",
+    "b1",
+    "b2"
+   ],
+   "sumo_footprint": [
+    "a1",
+    "entry",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 b1",
+   "mode": "adapted",
+   "unsim_dJ": -155.06861111111135,
+   "failed_runs": 0,
+   "sumo_dJ": -1659.026111111111,
+   "sumo_sd": 139.94151325567188,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.16666666666666666,
+   "unsim_footprint": [
+    "a2",
+    "b2",
+    "b1",
+    "a1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a2",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 a2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 414.06572222222223,
+   "sumo_sd": 65.72137377615721,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1",
+    "b1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 a2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -14.963222222222338,
+   "sumo_sd": 299.253500083105,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "in",
+    "a1",
+    "a2",
+    "b1",
+    "entry"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 b2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -7.6869722222221295,
+   "sumo_sd": 72.89136621458755,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "b1",
+    "entry",
+    "a2",
+    "b2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 b2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -51.171749999999975,
+   "sumo_sd": 70.36904179155806,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "b1",
+    "a2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 out",
+   "mode": "instant",
+   "unsim_dJ": -17.261944444444453,
+   "failed_runs": 0,
+   "sumo_dJ": -69.75161111111109,
+   "sumo_sd": 89.25774130584577,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "b2"
+   ],
+   "sumo_footprint": [
+    "b1",
+    "entry",
+    "in",
+    "b2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "lane+1 out",
+   "mode": "adapted",
+   "unsim_dJ": -17.261944444444453,
+   "failed_runs": 0,
+   "sumo_dJ": -561.1262777777778,
+   "sumo_sd": 87.7794733326043,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.0,
+   "unsim_footprint": [
+    "b2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "a2",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "close a1",
+   "mode": "adapted",
+   "unsim_dJ": -19.91861111111143,
+   "failed_runs": 0,
+   "sumo_dJ": -647.7546111111111,
+   "sumo_sd": 77.0651450803262,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "a1",
+    "a2",
+    "b1",
+    "b2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a2",
+    "a1",
+    "b1",
+    "in",
+    "b2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "close b1",
+   "mode": "adapted",
+   "unsim_dJ": -19.91861111111143,
+   "failed_runs": 0,
+   "sumo_dJ": 2531.2329444444445,
+   "sumo_sd": 79.88767132599553,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.3333333333333333,
+   "unsim_footprint": [
+    "a1",
+    "a2",
+    "b1",
+    "b2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "a2",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "close a2",
+   "mode": "adapted",
+   "unsim_dJ": 4067.429722222226,
+   "failed_runs": 0,
+   "sumo_dJ": 4499.860194444444,
+   "sumo_sd": 73.02909840505681,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "a1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "two_routes",
+   "lever": "close b2",
+   "mode": "adapted",
+   "unsim_dJ": 4067.429722222226,
+   "failed_runs": 0,
+   "sumo_dJ": 4501.564111111111,
+   "sumo_sd": 76.50338222827979,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "a1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 in",
+   "mode": "instant",
+   "unsim_dJ": 4.357944444444911,
+   "failed_runs": 0,
+   "sumo_dJ": 790.6331944444445,
+   "sumo_sd": 18.549729013439833,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 in",
+   "mode": "adapted",
+   "unsim_dJ": 4.357944444444911,
+   "failed_runs": 0,
+   "sumo_dJ": 790.6379999999999,
+   "sumo_sd": 18.535405481812266,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 a1",
+   "mode": "instant",
+   "unsim_dJ": 0.600999999999658,
+   "failed_runs": 0,
+   "sumo_dJ": 4.644888888889182,
+   "sumo_sd": 12.761898468645077,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.3333333333333333,
+   "unsim_footprint": [
+    "a1",
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 a1",
+   "mode": "adapted",
+   "unsim_dJ": 0.600999999999658,
+   "failed_runs": 0,
+   "sumo_dJ": 4.613694444444263,
+   "sumo_sd": 12.710551495042198,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.3333333333333333,
+   "unsim_footprint": [
+    "a1",
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 a2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 0.0,
+   "sumo_sd": 0.0,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 a2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 0.0,
+   "sumo_sd": 0.0,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 b2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 0.0,
+   "sumo_sd": 0.0,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 b2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 0.0,
+   "sumo_sd": 0.0,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 out",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 6.292166666666617,
+   "sumo_sd": 12.531719329986828,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "in",
+    "entry",
+    "out"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane-1 out",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 6.2816666666665695,
+   "sumo_sd": 12.504318311015039,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "in",
+    "entry",
+    "out"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 in",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -330.4389722222222,
+   "sumo_sd": 7.8026791732956715,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 in",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -362.848722222222,
+   "sumo_sd": 21.946038777135445,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 a1",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -981.8961111111108,
+   "sumo_sd": 12.998735889394139,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.6666666666666666,
+   "unsim_footprint": [
+    "a1",
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 a1",
+   "mode": "adapted",
+   "unsim_dJ": -3927.4000111111136,
+   "failed_runs": 0,
+   "sumo_dJ": -1058.722,
+   "sumo_sd": 14.706295367501843,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 b1",
+   "mode": "instant",
+   "unsim_dJ": -4223.774000000002,
+   "failed_runs": 0,
+   "sumo_dJ": -18.75644444444424,
+   "sumo_sd": 14.807199571012895,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.16666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1",
+    "b1",
+    "out"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 b1",
+   "mode": "adapted",
+   "unsim_dJ": -4223.774000000002,
+   "failed_runs": 0,
+   "sumo_dJ": -18.820277777777665,
+   "sumo_sd": 14.836257298971757,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.16666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1",
+    "b1",
+    "out"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 a2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -310.55847222222246,
+   "sumo_sd": 14.351274419237967,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 a2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -317.93577777777756,
+   "sumo_sd": 14.886686602257193,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 b2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 1.8541944444446927,
+   "sumo_sd": 15.911459145019405,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 b2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 1.8765277777778464,
+   "sumo_sd": 15.9437788442658,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 out",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 0.6475277777778501,
+   "sumo_sd": 11.556366459743664,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "lane+1 out",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 0.6405277777776064,
+   "sumo_sd": 11.564707891337722,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 1.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "close a1",
+   "mode": "adapted",
+   "unsim_dJ": -3906.1715000000027,
+   "failed_runs": 0,
+   "sumo_dJ": -6865.105805555557,
+   "sumo_sd": 14.938325744089665,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "in",
+    "a2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a2",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "close b1",
+   "mode": "adapted",
+   "unsim_dJ": -3906.1715000000027,
+   "failed_runs": 0,
+   "sumo_dJ": -6838.008611111111,
+   "sumo_sd": 29.349400001287012,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "in",
+    "a2"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "a2",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "close a2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -346.6861111111113,
+   "sumo_sd": 13.017095805644004,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "a1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "daganzo",
+   "lever": "close b2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -2.985805555555271,
+   "sumo_sd": 12.791971362337792,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "in",
+    "entry",
+    "out"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 in",
+   "mode": "instant",
+   "unsim_dJ": 3870.2470444444452,
+   "failed_runs": 0,
+   "sumo_dJ": 3224.90525,
+   "sumo_sd": 272.06514965490624,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "entry"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 in",
+   "mode": "adapted",
+   "unsim_dJ": 3739.2108888888915,
+   "failed_runs": 0,
+   "sumo_dJ": 3433.040861111111,
+   "sumo_sd": 199.84421448688374,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "entry"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-E",
+    "S-A1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 S-A1",
+   "mode": "instant",
+   "unsim_dJ": 1036.6689222222208,
+   "failed_runs": 0,
+   "sumo_dJ": -15.269999999999982,
+   "sumo_sd": 60.30883783155884,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.16666666666666666,
+   "unsim_footprint": [
+    "entry",
+    "in",
+    "S-A1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "in",
+    "S-A1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 S-A1",
+   "mode": "adapted",
+   "unsim_dJ": 3735.453944444448,
+   "failed_runs": 0,
+   "sumo_dJ": 58.865027777777776,
+   "sumo_sd": 205.04099335956698,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.2,
+   "unsim_footprint": [
+    "entry",
+    "in"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "S-B",
+    "B-B1",
+    "A-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 A-E",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 49.46230555555594,
+   "sumo_sd": 152.6286052751408,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "A-E",
+    "entry",
+    "S-A1",
+    "S-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 A-E",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 55.825027777777905,
+   "sumo_sd": 334.47676237652263,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "A-E",
+    "A-B",
+    "B-B1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 S-B",
+   "mode": "instant",
+   "unsim_dJ": 921.4929444444457,
+   "failed_runs": 0,
+   "sumo_dJ": -477.6163333333332,
+   "sumo_sd": 227.14710969353385,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.1,
+   "unsim_footprint": [
+    "S-A1",
+    "entry",
+    "in",
+    "B-B1",
+    "S-B"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-B",
+    "S-B",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": true,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 S-B",
+   "mode": "adapted",
+   "unsim_dJ": -39.66827777777826,
+   "failed_runs": 0,
+   "sumo_dJ": -210.387527777778,
+   "sumo_sd": 221.23452491471497,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.2,
+   "unsim_footprint": [
+    "in",
+    "B-B1",
+    "S-B",
+    "S-A1",
+    "A-E"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-B",
+    "A-B",
+    "S-A1",
+    "A1-A",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": true,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 B-B1",
+   "mode": "instant",
+   "unsim_dJ": 0.0022222222225991572,
+   "failed_runs": 0,
+   "sumo_dJ": 612.6199166666669,
+   "sumo_sd": 270.5056186364208,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.16666666666666666,
+   "unsim_footprint": [
+    "B-B1",
+    "S-B",
+    "A-B"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 B-B1",
+   "mode": "adapted",
+   "unsim_dJ": 105.30316666666715,
+   "failed_runs": 0,
+   "sumo_dJ": -733.4288333333335,
+   "sumo_sd": 300.6559501094409,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.4,
+   "unsim_footprint": [
+    "S-B",
+    "B-B1",
+    "A-B",
+    "S-A1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 A-B",
+   "mode": "instant",
+   "unsim_dJ": -4.547473508864641e-13,
+   "failed_runs": 0,
+   "sumo_dJ": 1374.0172777777777,
+   "sumo_sd": 315.33816410601,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane-1 A-B",
+   "mode": "adapted",
+   "unsim_dJ": -4.547473508864641e-13,
+   "failed_runs": 0,
+   "sumo_dJ": 1013.9589444444446,
+   "sumo_sd": 402.57146193502456,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-B",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 in",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -793.4069444444442,
+   "sumo_sd": 125.96157962972492,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "S-A1",
+    "B-B1",
+    "A-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 in",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -3542.6836388888887,
+   "sumo_sd": 284.66659462099653,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "S-A1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 S-A1",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -746.5799166666665,
+   "sumo_sd": 155.8300721527253,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "S-A1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 S-A1",
+   "mode": "adapted",
+   "unsim_dJ": -28.9157222222226,
+   "failed_runs": 0,
+   "sumo_dJ": -838.1076944444445,
+   "sumo_sd": 202.76356174559578,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.0,
+   "unsim_footprint": [
+    "B-B1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "S-B",
+    "B-B1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 A1-A",
+   "mode": "instant",
+   "unsim_dJ": -203.3212466666689,
+   "failed_runs": 0,
+   "sumo_dJ": -1677.4215555555554,
+   "sumo_sd": 176.89104168629194,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.14285714285714285,
+   "unsim_footprint": [
+    "S-A1",
+    "B-B1",
+    "A-E",
+    "S-B"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "S-A1",
+    "A1-A",
+    "B-B1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 A1-A",
+   "mode": "adapted",
+   "unsim_dJ": -312.4479377777777,
+   "failed_runs": 0,
+   "sumo_dJ": -2585.221638888889,
+   "sumo_sd": 312.14241802387545,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.0,
+   "unsim_footprint": [
+    "S-B",
+    "S-A1",
+    "B-B1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "A1-A",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 A-E",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 19.659472222222302,
+   "sumo_sd": 78.59489887665467,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "A-E",
+    "S-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 A-E",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -209.25555555555556,
+   "sumo_sd": 415.69295859085247,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "S-B",
+    "S-A1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 S-B",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -61.02425000000003,
+   "sumo_sd": 138.26846515434863,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "in",
+    "B-B1",
+    "S-A1",
+    "S-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 S-B",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -332.728777777778,
+   "sumo_sd": 297.29519541791024,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "S-B",
+    "A-B",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 B-B1",
+   "mode": "instant",
+   "unsim_dJ": 3.410605131648481e-13,
+   "failed_runs": 0,
+   "sumo_dJ": 58.33627777777811,
+   "sumo_sd": 96.83071676236841,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.14285714285714285,
+   "unsim_footprint": [
+    "B-B1",
+    "S-B"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-B",
+    "S-B",
+    "S-A1",
+    "A1-A"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 B-B1",
+   "mode": "adapted",
+   "unsim_dJ": -34.35000000000059,
+   "failed_runs": 0,
+   "sumo_dJ": -88.79938888888891,
+   "sumo_sd": 324.10564298029976,
+   "significant": false,
+   "same_sign": true,
+   "jaccard": 0.2,
+   "unsim_footprint": [
+    "S-B",
+    "B-B1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "S-B",
+    "B-B1",
+    "A-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 B1-E",
+   "mode": "instant",
+   "unsim_dJ": -174.8911111111115,
+   "failed_runs": 0,
+   "sumo_dJ": -1077.8568888888883,
+   "sumo_sd": 189.3890436992041,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "B-B1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-B",
+    "S-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 B1-E",
+   "mode": "adapted",
+   "unsim_dJ": -278.6023333333334,
+   "failed_runs": 0,
+   "sumo_dJ": -1737.4276944444446,
+   "sumo_sd": 176.0212219906583,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.5,
+   "unsim_footprint": [
+    "B-B1",
+    "A-E",
+    "S-A1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-E"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 A-B",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 751.0834444444445,
+   "sumo_sd": 471.1374555874443,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-A1",
+    "in",
+    "A-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "lane+1 A-B",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": -292.34686111111114,
+   "sumo_sd": 396.7457545166767,
+   "significant": false,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "S-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close S-A1",
+   "mode": "adapted",
+   "unsim_dJ": 3943.193777777783,
+   "failed_runs": 0,
+   "sumo_dJ": 3344.8445,
+   "sumo_sd": 205.6416486737365,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.5714285714285714,
+   "unsim_footprint": [
+    "S-B",
+    "B-B1",
+    "entry",
+    "S-A1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "S-B",
+    "entry",
+    "B-B1",
+    "S-A1",
+    "in",
+    "A-E"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close A1-A",
+   "mode": "adapted",
+   "unsim_dJ": 3943.193777777783,
+   "failed_runs": 0,
+   "sumo_dJ": 3357.3649722222226,
+   "sumo_sd": 221.94379465218205,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.5714285714285714,
+   "unsim_footprint": [
+    "S-B",
+    "B-B1",
+    "entry",
+    "S-A1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "S-B",
+    "entry",
+    "B-B1",
+    "S-A1",
+    "in",
+    "A-E"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close A-E",
+   "mode": "adapted",
+   "unsim_dJ": 3733.9492777777805,
+   "failed_runs": 0,
+   "sumo_dJ": 3195.976333333333,
+   "sumo_sd": 203.17805526981402,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.5,
+   "unsim_footprint": [
+    "S-B",
+    "B-B1",
+    "S-A1",
+    "A-B",
+    "entry"
+   ],
+   "sumo_footprint": [
+    "S-B",
+    "entry",
+    "B-B1",
+    "S-A1",
+    "A-E",
+    "in",
+    "A1-A"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close S-B",
+   "mode": "adapted",
+   "unsim_dJ": 3733.9517222222257,
+   "failed_runs": 0,
+   "sumo_dJ": 641.1533055555557,
+   "sumo_sd": 216.8759731392031,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.2857142857142857,
+   "unsim_footprint": [
+    "entry",
+    "S-A1",
+    "in"
+   ],
+   "sumo_footprint": [
+    "S-A1",
+    "entry",
+    "in",
+    "B-B1",
+    "S-B",
+    "A-B"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close B-B1",
+   "mode": "adapted",
+   "unsim_dJ": 3936.676722222225,
+   "failed_runs": 0,
+   "sumo_dJ": 495.4549444444443,
+   "sumo_sd": 205.40328602931143,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.7142857142857143,
+   "unsim_footprint": [
+    "entry",
+    "S-A1",
+    "in",
+    "A-E",
+    "B-B1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-E",
+    "S-B",
+    "A-B",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close B1-E",
+   "mode": "adapted",
+   "unsim_dJ": 3936.676722222225,
+   "failed_runs": 0,
+   "sumo_dJ": 494.9612222222221,
+   "sumo_sd": 208.91557200375246,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.7142857142857143,
+   "unsim_footprint": [
+    "entry",
+    "S-A1",
+    "in",
+    "A-E",
+    "B-B1"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "B-B1",
+    "A-E",
+    "S-B",
+    "A-B",
+    "S-A1",
+    "in"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "braess",
+   "lever": "close A-B",
+   "mode": "adapted",
+   "unsim_dJ": -229.79688888889143,
+   "failed_runs": 0,
+   "sumo_dJ": -2151.5245833333333,
+   "sumo_sd": 233.6285262551026,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.2857142857142857,
+   "unsim_footprint": [
+    "B-B1",
+    "S-A1",
+    "A-E",
+    "S-B",
+    "A-B"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "S-B",
+    "in",
+    "S-A1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": true
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M1",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 17880.560027777778,
+   "sumo_sd": 233.3972336395645,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M5",
+    "M3",
+    "M1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M1",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 17880.560027777778,
+   "sumo_sd": 233.3972336395645,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M5",
+    "M3",
+    "M1"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M2",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 493.0382777777775,
+   "sumo_sd": 87.17405471052868,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M3",
+    "M1",
+    "M5",
+    "M4",
+    "M2",
+    "R1",
+    "R2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M2",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 493.0382777777775,
+   "sumo_sd": 87.17405471052868,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M3",
+    "M1",
+    "M5",
+    "M4",
+    "M2",
+    "R1",
+    "R2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M3",
+   "mode": "instant",
+   "unsim_dJ": 27.391351077299532,
+   "failed_runs": 0,
+   "sumo_dJ": 24162.30088888889,
+   "sumo_sd": 262.2136405461991,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "M2",
+    "M3",
+    "M1",
+    "M5",
+    "M4",
+    "M6",
+    "M7"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M5"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M3",
+   "mode": "adapted",
+   "unsim_dJ": 27.391351077299532,
+   "failed_runs": 0,
+   "sumo_dJ": 24162.30088888889,
+   "sumo_sd": 262.2136405461991,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.25,
+   "unsim_footprint": [
+    "M2",
+    "M3",
+    "M1",
+    "M5",
+    "M4",
+    "M6",
+    "M7"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M5"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M4",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 754.956138888889,
+   "sumo_sd": 130.27055607602776,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M5",
+    "M1",
+    "M3",
+    "M6",
+    "M4",
+    "M7",
+    "M2",
+    "R2",
+    "R3"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M4",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 754.956138888889,
+   "sumo_sd": 130.27055607602776,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M5",
+    "M1",
+    "M3",
+    "M6",
+    "M4",
+    "M7",
+    "M2",
+    "R2",
+    "R3"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M5",
+   "mode": "instant",
+   "unsim_dJ": 68.99621814806142,
+   "failed_runs": 0,
+   "sumo_dJ": 30007.56747222222,
+   "sumo_sd": 103.84947046057887,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.125,
+   "unsim_footprint": [
+    "M5",
+    "M3",
+    "M4",
+    "M6",
+    "M2",
+    "M7"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M5",
+   "mode": "adapted",
+   "unsim_dJ": 68.99621814806142,
+   "failed_runs": 0,
+   "sumo_dJ": 30007.56747222222,
+   "sumo_sd": 103.84947046057887,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.125,
+   "unsim_footprint": [
+    "M5",
+    "M3",
+    "M4",
+    "M6",
+    "M2",
+    "M7"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M6",
+   "mode": "instant",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 2433.5227222222225,
+   "sumo_sd": 75.96599634552383,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M7",
+    "M5",
+    "M6",
+    "M2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M6",
+   "mode": "adapted",
+   "unsim_dJ": 0.0,
+   "failed_runs": 0,
+   "sumo_dJ": 2433.5227222222225,
+   "sumo_sd": 75.96599634552383,
+   "significant": true,
+   "same_sign": false,
+   "jaccard": 0.0,
+   "unsim_footprint": [],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M7",
+    "M5",
+    "M6",
+    "M2"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M7",
+   "mode": "instant",
+   "unsim_dJ": 84.19799333276069,
+   "failed_runs": 0,
+   "sumo_dJ": 36188.337,
+   "sumo_sd": 176.25036055172595,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.2857142857142857,
+   "unsim_footprint": [
+    "M7",
+    "M3",
+    "M5",
+    "M4",
+    "M6"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M7",
+   "mode": "adapted",
+   "unsim_dJ": 84.19799333276069,
+   "failed_runs": 0,
+   "sumo_dJ": 36188.337,
+   "sumo_sd": 176.25036055172595,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.2857142857142857,
+   "unsim_footprint": [
+    "M7",
+    "M3",
+    "M5",
+    "M4",
+    "M6"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M8",
+   "mode": "instant",
+   "unsim_dJ": 33556.41700866234,
+   "failed_runs": 0,
+   "sumo_dJ": 34886.28658333333,
+   "sumo_sd": 167.45367596944703,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M5",
+    "M3"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1 M8",
+   "mode": "adapted",
+   "unsim_dJ": 33556.41700866234,
+   "failed_runs": 0,
+   "sumo_dJ": 34886.28658333333,
+   "sumo_sd": 167.45367596944703,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M5",
+    "M3"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane+1 M8",
+   "mode": "instant",
+   "unsim_dJ": -1729.4359957089305,
+   "failed_runs": 0,
+   "sumo_dJ": -5468.1644166666665,
+   "sumo_sd": 189.82479004766518,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.7142857142857143,
+   "unsim_footprint": [
+    "M5",
+    "M7",
+    "M6",
+    "M3",
+    "M4"
+   ],
+   "sumo_footprint": [
+    "M5",
+    "entry",
+    "M3",
+    "M1",
+    "M7",
+    "M6",
+    "M4"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane+1 M8",
+   "mode": "adapted",
+   "unsim_dJ": -1729.4359957089305,
+   "failed_runs": 0,
+   "sumo_dJ": -5468.1644166666665,
+   "sumo_sd": 189.82479004766518,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 0.7142857142857143,
+   "unsim_footprint": [
+    "M5",
+    "M7",
+    "M6",
+    "M3",
+    "M4"
+   ],
+   "sumo_footprint": [
+    "M5",
+    "entry",
+    "M3",
+    "M1",
+    "M7",
+    "M6",
+    "M4"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": false,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1@30 M8",
+   "mode": "instant",
+   "unsim_dJ": 29492.651520557927,
+   "failed_runs": 0,
+   "sumo_dJ": 30443.257527777772,
+   "sumo_sd": 105.00240674722575,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  },
+  {
+   "scenario": "e1",
+   "lever": "lane-1@30 M8",
+   "mode": "adapted",
+   "unsim_dJ": 29492.651520557927,
+   "failed_runs": 0,
+   "sumo_dJ": 30443.257527777772,
+   "sumo_sd": 105.00240674722575,
+   "significant": true,
+   "same_sign": true,
+   "jaccard": 1.0,
+   "unsim_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "sumo_footprint": [
+    "entry",
+    "M1",
+    "M3",
+    "M5"
+   ],
+   "unsim_flags": {
+    "sign_flip": false,
+    "out_of_area": true,
+    "paradox": false
+   }
+  }
+ ],
+ "checks": {
+  "instant": {
+   "n_significant": 29,
+   "n_levers": 46,
+   "sign_accuracy": 0.5517241379310345,
+   "sign_pass": false,
+   "spearman": 0.6868486614559588,
+   "spearman_pass": false,
+   "jaccard": 0.31440886699507387,
+   "jaccard_pass": false,
+   "per_scenario": {
+    "two_routes": {
+     "n": 7,
+     "sign_accuracy": 0.7142857142857143,
+     "spearman": 0.9369749612033815,
+     "jaccard": 0.40476190476190477
+    },
+    "daganzo": {
+     "n": 4,
+     "sign_accuracy": 0.25,
+     "spearman": 0.7745966692414834,
+     "jaccard": 0.5
+    },
+    "braess": {
+     "n": 8,
+     "sign_accuracy": 0.5,
+     "spearman": 0.730552019767088,
+     "jaccard": 0.11369047619047618
+    },
+    "e1": {
+     "n": 10,
+     "sign_accuracy": 0.6,
+     "spearman": 0.9317050452262763,
+     "jaccard": 0.3375
+    }
+   }
+  },
+  "adapted": {
+   "n_significant": 43,
+   "n_levers": 61,
+   "sign_accuracy": 0.6976744186046512,
+   "sign_pass": false,
+   "spearman": 0.7702548367480682,
+   "spearman_pass": true,
+   "jaccard": 0.4083887043189369,
+   "jaccard_pass": false,
+   "per_scenario": {
+    "two_routes": {
+     "n": 12,
+     "sign_accuracy": 0.75,
+     "spearman": 0.810531305224992,
+     "jaccard": 0.48412698412698413
+    },
+    "daganzo": {
+     "n": 7,
+     "sign_accuracy": 0.5714285714285714,
+     "spearman": 0.8420413371357598,
+     "jaccard": 0.5119047619047619
+    },
+    "braess": {
+     "n": 14,
+     "sign_accuracy": 0.7857142857142857,
+     "spearman": 0.7422925495678402,
+     "jaccard": 0.3423469387755102
+    },
+    "e1": {
+     "n": 10,
+     "sign_accuracy": 0.6,
+     "spearman": 0.9317050452262763,
+     "jaccard": 0.3375
+    }
+   }
+  }
+ },
+ "exit_test_met": false,
+ "code_version": {
+  "commit": "3a06cee902ac2ac39bd413118b419aee83d05336",
+  "dirty": true,
+  "source_sha256": "c9243a3cd95c1163decfa7e29f32218bee2793b99705296b0b95f7d9dadcbfad"
+ }
+}
