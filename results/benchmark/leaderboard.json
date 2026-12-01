@@ -1,9 +1,9 @@
 {
   "format": "ripple-leaderboard/0.1",
   "code_version": {
-    "commit": "78222c67af4b3091a8212f22b4927874b47da32c",
+    "commit": "3a06cee902ac2ac39bd413118b419aee83d05336",
     "dirty": true,
-    "source_sha256": "44d6605f10c034f7b5f7153e76be81436d16327a546a2def99adcd300e5db5f5"
+    "source_sha256": "52fae36b7cd41d063b5deed15ee952d8b856469f6d35f1b34fd10fc0fec1dd3e"
   },
   "rows": [
     {
@@ -13,6 +13,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 6458.012970976259,
         "total_time_spent_veh_h": 6458.012970976259,
@@ -52,6 +53,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 6181.58935406105,
         "total_time_spent_veh_h": 6181.58935406105,
@@ -91,6 +93,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 6858.341118295193,
         "total_time_spent_veh_h": 6858.341118295193,
@@ -130,6 +133,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 14557.788976145295,
         "total_time_spent_veh_h": 14557.788976145295,
@@ -169,6 +173,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 6251.055446187514,
         "total_time_spent_veh_h": 6251.055446187514,
@@ -203,11 +208,92 @@
     },
     {
       "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "fixed meters 600 veh/h + queue override",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "queue_override": true,
+      "deterministic": {
+        "score_veh_h": 6241.05560936806,
+        "total_time_spent_veh_h": 6241.05560936806,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 0.0
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          5356.8519575756145,
+          5684.504461116087,
+          6275.537803103809,
+          7312.117883551758,
+          5532.931906761301
+        ],
+        "score_mean_veh_h": 6032.388802421714,
+        "score_sd_veh_h": 794.3013741514703,
+        "storage_excess_max_veh": 0.0
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "normal",
+      "controller": "ALINEA + queue override",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "queue_override": true,
+      "deterministic": {
+        "score_veh_h": 6253.187948299868,
+        "total_time_spent_veh_h": 6253.187948299868,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 0.0
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          5366.298968410965,
+          5673.046194415181,
+          6209.337464483122,
+          7221.702088262476,
+          5507.277312464259
+        ],
+        "score_mean_veh_h": 5995.5324056072,
+        "score_sd_veh_h": 756.2290996679957,
+        "storage_excess_max_veh": 0.0
+      }
+    },
+    {
+      "scenario": "e1_corridor",
       "variant": "incident",
       "controller": "no control",
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 8845.212501125106,
         "total_time_spent_veh_h": 8845.212501125106,
@@ -247,6 +333,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 8914.97256649501,
         "total_time_spent_veh_h": 8914.97256649501,
@@ -286,6 +373,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 10168.668139240152,
         "total_time_spent_veh_h": 10168.668139240152,
@@ -325,6 +413,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 15923.149596868256,
         "total_time_spent_veh_h": 15923.149596868256,
@@ -364,6 +453,7 @@
       "kind": "baseline",
       "engine": "unsim-ltm-drop",
       "control_period_s": 60.0,
+      "queue_override": false,
       "deterministic": {
         "score_veh_h": 8578.0509324484,
         "total_time_spent_veh_h": 8578.0509324484,
@@ -394,6 +484,86 @@
         "score_mean_veh_h": 8268.802862157903,
         "score_sd_veh_h": 798.4170898124352,
         "storage_excess_max_veh": 76.3572030113514
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "fixed meters 600 veh/h + queue override",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "queue_override": true,
+      "deterministic": {
+        "score_veh_h": 9015.716236281209,
+        "total_time_spent_veh_h": 9015.716236281209,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 0.0
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          8034.401052043883,
+          8321.339561148425,
+          8953.910856071137,
+          10023.70943006898,
+          8217.435298104212
+        ],
+        "score_mean_veh_h": 8710.159239487326,
+        "score_sd_veh_h": 811.7012545168399,
+        "storage_excess_max_veh": 13.942363353608187
+      }
+    },
+    {
+      "scenario": "e1_corridor",
+      "variant": "incident",
+      "controller": "ALINEA + queue override",
+      "kind": "baseline",
+      "engine": "unsim-ltm-drop",
+      "control_period_s": 60.0,
+      "queue_override": true,
+      "deterministic": {
+        "score_veh_h": 8581.261915162262,
+        "total_time_spent_veh_h": 8581.261915162262,
+        "limit_delay_veh_h": 0.0,
+        "storage_excess_veh": 55.12911522633797
+      },
+      "noisy": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "noise": {
+          "level_sd": 0.05,
+          "block_sd": 0.05,
+          "block_s": 600.0,
+          "phi": 0.8
+        },
+        "scores_veh_h": [
+          7676.292684235367,
+          7809.74555944074,
+          8571.108038545333,
+          9547.060505374706,
+          7755.169491092861
+        ],
+        "score_mean_veh_h": 8271.875255737801,
+        "score_sd_veh_h": 798.5776390077318,
+        "storage_excess_max_veh": 75.79070997596455
       }
     }
   ]

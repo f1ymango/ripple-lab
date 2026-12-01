@@ -121,3 +121,36 @@ def test_parallel_shared_reward_matches_single_agent():
         total += next(iter(rew.values()))
     ref = Engine(sc).run(drop="ltm").metrics["total_time_spent_veh_h"]
     assert -total == pytest.approx(ref, rel=1e-9)
+
+
+@pytest.mark.parametrize("variant", [None, "incident"])
+def test_alinea_with_queue_override_equals_engine_run(variant):
+    """Known answer: with storage=True the environment reproduces
+    Engine.run(storage=True). Declared also: no ramp exceeds its storage.
+    That failed on the incident (ramp 1 up to 176 vehicles against 120): the
+    override opens the meter, but the incident's queue reaches the merge and
+    the ramp can only discharge what the merge accepts. So the check is now
+    that a ramp is over storage only while its merge, not the meter, limits
+    it (docs/benchmark-format.md)."""
+    from experiments.e1_metering import make_alinea
+
+    sc = e1(variant)
+    env = RippleEnv(sc, storage=True)
+    ctrl = CorridorBridge(env.engine, spec.to_corridor(sc)).controller(make_alinea())
+    total, info, _ = episode(env, lambda env: env.levers_to_act(ctrl(env.observation)))
+    e = Engine(sc)
+    ref = e.run(controller=CorridorBridge(e, spec.to_corridor(sc)).controller(make_alinea()), drop="ltm",
+                storage=True)
+    assert -total == pytest.approx(ref.metrics["total_time_spent_veh_h"], rel=1e-9)
+    if variant is None:
+        assert info["episode"]["storage_excess_veh"] < 1.0
+    rate_of = {o: r for o, _, r in e.origins}
+    for m, (lv, name) in enumerate(e.meters.items()):
+        i, j = e.index[name], e.origin_nodes.index(e.ramp_origin_of[lv])
+        at_ramp = ref.origin_queue[j] + ref.waiting[i]
+        over = at_ramp > e.meter_storage[lv] + 1.0
+        out = np.diff(ref.dep[i]) / e.dt * 3600
+        cap = e.piece_of[name].lanes * e.piece_of[name].lane_capacity
+        need = np.maximum((at_ramp - e.meter_storage[lv]) / e.dt + rate_of[e.ramp_origin_of[lv]], 0.0) * 3600
+        allowed = np.minimum(cap, np.maximum(ref.meter_rate[:, m], need))  # what meter + override let out
+        assert (out[over] < allowed[over] - 1.0).all()  # merge-limited, not meter-limited

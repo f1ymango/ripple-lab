@@ -81,9 +81,14 @@ def baselines(env, sc):
             return env.levers_to_act(state["ctrl"](env.observation))
         return act
 
-    return {"no control": lambda: (lambda env: np.ones(len(env.levers))),
-            "fixed meters 600 veh/h": fixed(600.0), "fixed meters 450 veh/h": fixed(450.0),
-            "fixed meters 300 veh/h": fixed(300.0), "ALINEA": alinea}
+    # name -> (policy factory, queue override): the override (Smaragdis and
+    # Papageorgiou 2003; the engine's storage=True, S5) releases at least what
+    # keeps each ramp's queue within its storage, whatever the policy asks
+    return {"no control": (lambda: (lambda env: np.ones(len(env.levers))), False),
+            "fixed meters 600 veh/h": (fixed(600.0), False), "fixed meters 450 veh/h": (fixed(450.0), False),
+            "fixed meters 300 veh/h": (fixed(300.0), False), "ALINEA": (alinea, False),
+            "fixed meters 600 veh/h + queue override": (fixed(600.0), True),
+            "ALINEA + queue override": (alinea, True)}
 
 
 def episode(env, policy, seed=None, options=None):
@@ -99,20 +104,22 @@ def main():
     rows = []
     for variant in (None, "incident"):
         sc = spec.load(SCEN / "e1_corridor.json", variant)
-        env = RippleEnv(sc)
-        for name, make in baselines(env, sc).items():
+        envs = {False: RippleEnv(sc), True: RippleEnv(sc, storage=True)}
+        for name, (make, override) in baselines(envs[False], sc).items():
+            env = envs[override]
             det = episode(env, make())
             noisy = [episode(env, make(), seed=s, options={"noise": NOISE}) for s in NOISE_SEEDS]
             score = [x["total_time_spent_veh_h"] + x["limit_delay_veh_h"] for x in noisy]
             rows.append({
                 "scenario": "e1_corridor", "variant": variant or "normal", "controller": name,
                 "kind": "baseline", "engine": "unsim-ltm-drop", "control_period_s": env.period,
+                "queue_override": override,
                 "deterministic": {"score_veh_h": det["total_time_spent_veh_h"] + det["limit_delay_veh_h"], **det},
                 "noisy": {"seeds": NOISE_SEEDS, "noise": NOISE, "scores_veh_h": score, "score_mean_veh_h": float(np.mean(score)),
                           "score_sd_veh_h": float(np.std(score, ddof=1)),
                           "storage_excess_max_veh": float(max(x["storage_excess_veh"] for x in noisy))},
             })
-            print(f"{variant or 'normal':9s} {name:24s} det {rows[-1]['deterministic']['score_veh_h']:8.1f}  "
+            print(f"{variant or 'normal':9s} {name:40s} det {rows[-1]['deterministic']['score_veh_h']:8.1f}  "
                   f"noisy {np.mean(score):8.1f} ± {np.std(score, ddof=1):5.1f}  "
                   f"storage excess {rows[-1]['noisy']['storage_excess_max_veh']:.1f}", flush=True)
     board = {"format": FORMAT, "code_version": code_version(), "rows": rows}

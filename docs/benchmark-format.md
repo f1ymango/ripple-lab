@@ -57,7 +57,8 @@ speed limit the densities of its area; then the elapsed share.
   reported alongside.
 - **Guardrail:** `storage_excess_veh`, the most vehicles any metered ramp
   held above its `rpl_storage`, sampled once per control period. A row with
-  1 vehicle or more is flagged and not ranked against compliant rows.
+  1 vehicle or more is flagged and not ranked against compliant rows. All
+  overflow counts, whatever its cause (project lead, 1 Dec 2026).
 
 ## Leaderboard format (`ripple-leaderboard/0.1`)
 
@@ -105,6 +106,10 @@ Baselines ([`experiments/benchmark_baselines.py`](../experiments/benchmark_basel
 | incident | fixed meters 450 | 10,168.7 | +1,524.6 ± 380.6 | **688.8** (flagged) |
 | incident | fixed meters 300 | 15,923.1 | +7,429.6 ± 768.9 | **1,288.8** (flagged) |
 | incident | ALINEA | 8,578.1 | −257.4 ± 13.0 | **76.4** (flagged) |
+| normal | fixed meters 600 + queue override | 6,241.1 | −141.1 ± 10.2 | 0 |
+| normal | **ALINEA + queue override** | 6,253.2 | **−178.0 ± 42.0** | 0 |
+| incident | fixed meters 600 + queue override | 9,015.7 | +184.0 ± 62.6 | **13.9** (flagged) |
+| incident | ALINEA + queue override | 8,581.3 | −254.3 ± 12.8 | **75.8** (flagged) |
 
 ![baselines](../results/benchmark/fig_baselines.png)
 
@@ -115,14 +120,55 @@ Baselines ([`experiments/benchmark_baselines.py`](../experiments/benchmark_basel
    storing 200 vehicles more than the ramps hold. Without the guardrail the
    leaderboard would reward that.
 2. **Plain ALINEA also overflows on the incident** (76 vehicles): it has no
-   queue override. The lab's S5 storage guardrail (`storage=True`) exists
-   for this; an "ALINEA + queue override" baseline row is the obvious next
-   one.
+   queue override. The queue-override rows below test the obvious fix.
 3. **Pairing matters.** Level noise moves every controller's score by about
    ±800 veh-h; paired by seed, ALINEA's gain is −180 ± 43 (normal) and
    −257 ± 13 (incident).
 4. The deterministic ALINEA gain (−207 veh-h on the normal peak) matches
    E2's UNsim figure, as answer 3 requires.
+
+### Queue-override rows (added 1 Dec 2026)
+
+The queue override (Smaragdis and Papageorgiou 2003; the engine's
+`storage=True` from S5) releases at least what keeps each ramp's queue
+within its storage, whatever the controller asks: `RippleEnv(sc,
+storage=True)`, flagged `queue_override` in the row.
+
+Declared before running: (a) the environment reproduces
+`Engine.run(storage=True)` exactly; (b) no ramp exceeds its storage; (c) an
+override row scores between its plain controller and no control.
+
+- (a) holds (1e-9), normal and incident.
+- **(b) fails on the incident.** With ALINEA + override, ramp 1 holds up to
+  176 vehicles against 120. The override opens the meter, but by then the
+  incident's queue has reached ramp 1's merge, and the ramp discharges only
+  what the merge accepts (about 695 veh/h on average while over storage,
+  against 1,800 capacity). The override can stop a meter from holding
+  vehicles back; it cannot push them into a jammed merge. With no control
+  the same ramp peaks at 94 vehicles, because it never built a backlog. The
+  test now checks what does hold: a ramp is over storage only while its
+  merge, not the meter, limits it.
+- (c) holds for ALINEA (normal −178 vs −180 and 0; incident −254 vs −257
+  and 0) and for fixed 600 on the normal peak (−141 vs −191 and 0), but
+  **not for fixed 600 on the incident**: +184, worse than both plain fixed
+  600 (+70) and no control.
+
+**What the rows say.**
+
+1. **On the normal peak, ALINEA + queue override is the best compliant
+   baseline**, −178 ± 42 veh-h. The fixed meter's apparent lead disappears
+   once it must respect storage (−191 → −141).
+2. **On the incident no metering baseline is compliant.** A meter that
+   stores vehicles early can leave a backlog that a later jam at the merge
+   traps. Staying within storage there needs a controller that anticipates
+   the spillback (release earlier) or a guardrail defined on what the meter
+   controls.
+
+**Decision (project lead, 1 Dec 2026): the guardrail counts all overflow**,
+whatever its cause. A ramp's neighbours see the queue either way, and a
+meter-caused-only rule would let a controller stockpile vehicles early and
+blame a later jam. So on the incident no baseline is compliant yet; a
+controller that anticipates spillback is the open challenge.
 
 **Not done here:** RL training, a fully JAX-vectorised environment, a
 SUMO-backed environment, a submission script, finite observation bounds
