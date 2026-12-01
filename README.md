@@ -32,7 +32,16 @@ python -m experiments.s4_closed_loop_metering   # about 40 minutes (needs result
 python -m experiments.s5_metering_with_storage   # about an hour (needs results/s4/)
 python -m experiments.r1_route_choice   # about 1 minute
 python -m experiments.r2_route_choice_drop   # about 5 minutes
+python -m experiments.e2_engine_agreement   # about 40 minutes on 12 processes; needs SUMO (SUMO_HOME)
+python -m experiments.e2b_sumo_drop --screen            # about an hour (EIDM runs are slow); needs SUMO
+python -m experiments.e2b_sumo_drop --group C --screen  # memory effect, about 1.5 hours (TraCI)
+python -m experiments.e2b_sumo_drop --group C           # then the E1 rerun, several hours
+pip install gymnasium pettingzoo                        # the env extra
+python -m experiments.benchmark_baselines   # a few minutes; benchmark leaderboard rows
 ```
+
+SUMO (tested with 1.27.1) is needed only for E2 and its tests, which skip
+without it; install it from eclipse.dev/sumo and set `SUMO_HOME`.
 
 UNsim is pinned because its API is young and the adapter uses a few of its
 private names; upgrade it deliberately and rerun the tests.
@@ -436,6 +445,51 @@ bottleneck idles (already visible in R1); the drop step itself matches S2
 exactly. UNsim's Python and JAX DUO break exact route ties differently (2.7%
 apart on the symmetric network).
 
+## E2: does UNsim agree with SUMO?
+
+**Question** (roadmap section 5): do the fast engines agree with SUMO enough
+to search with? **Write-up:**
+[`docs/e2-engine-agreement.md`](docs/e2-engine-agreement.md). **Output:**
+[`results/e2/`](results/e2/) from
+[`experiments/e2_engine_agreement.py`](experiments/e2_engine_agreement.py),
+with the new SUMO adapter [`engine_sumo.py`](ripple_lab/engine_sumo.py).
+
+SUMO was calibrated on its own lane-drop networks so its queue discharge
+matches UNsim's (Krauss tau 1.34 and 1.42 s), then run on 10 seeds per case;
+tolerances were declared before any run.
+
+| Primary check | Result | |
+|---|---|---|
+| Ranking of 5 meter settings, E1 normal / incident | ρ = 0.9 / 1.0 | pass |
+| Sign of every significant lever effect | 8 of 9 | fail: ALINEA, E1 normal |
+| Braess paradox | both engines | pass |
+
+![E2 effects](results/e2/fig_e2_effects.png)
+
+**Verdict (declared rule):** UNsim for screening only; SUMO in the loop.
+**Why the flip:** UNsim's ALINEA gain comes from preventing a 10% capacity
+drop; default SUMO shows about 1% at a lane drop, so it cannot verify levers
+whose value is breakdown prevention. On the corridor the engines otherwise
+agree (road time within 4%, bottleneck discharge within 0.5%); the
+route-choice networks do not yet compare (SUMO's rerouting swings much
+harder; lane-level merges lose capacity). Follow-up is the project lead's
+choice: a capacity drop in SUMO (E2b), aligning route-choice dynamics, or
+accepting the verdict.
+
+**E2b: a capacity drop in SUMO** ([write-up](docs/e2b-sumo-capacity-drop.md),
+[`results/e2b/`](results/e2b/) from
+[`experiments/e2b_sumo_drop.py`](experiments/e2b_sumo_drop.py)). Fourteen
+vehicle-type settings from the literature (EIDM drive-off and reaction time;
+Krauss with a reaction delay and weaker low-speed acceleration) were screened
+on the two lane-drop roads against rules declared first: discharge 1,800
+±5%, drop 5-20%, persistent, safe, on both roads. **None qualifies.** EIDM
+drops 9-19% where two lanes become one but only 1-5% where three become two
+(E1's case); Krauss with a 1.0 s reaction delay drops 13% on 3→2 but cannot
+reach 1,800 veh/h on one lane. So the E1 rerun did not run, and the next
+step is the project lead's choice.
+
+![E2b drop by road](results/e2b/fig_e2b_drop_by_road.png)
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -460,13 +514,50 @@ apart on the symmetric network).
 | R1: dynamic route choice in the engine (scenario files) | Done: 18 of 19 known-answer checks; Braess paradox only with re-routing; estimator choice matters | [write-up](docs/route-choice-r1.md), [results](results/r1/), [tests](tests/test_route_choice.py) |
 | R2: route choice with the capacity drop (per-destination JAX step) | Done: 11 of 14 known-answer checks; matches S2 exactly on one path; drop enlarges the Braess paradox | [write-up](docs/route-choice-r2.md), [results](results/r2/), [tests](tests/test_route_choice_drop.py) |
 | Upstream note: UNsim Python and JAX DUO break exact route ties differently | To do (needs the project lead's OK to post) | [R2 finding 4](docs/route-choice-r2.md#findings) |
-| E2: UNsim vs SUMO agreement, tolerances declared first | Not started | [roadmap section 5](../docs/next-phase-scope-and-roadmap-2026-11-28.md#5-experiments-that-decide-the-direction) |
+| E2: UNsim vs SUMO agreement, tolerances declared first | Run: screening only (ALINEA sign flips; cause: default SUMO has no capacity drop); rankings agree | [write-up](docs/e2-engine-agreement.md), [results](results/e2/), [SUMO adapter](ripple_lab/engine_sumo.py), [tests](tests/test_engine_sumo.py) |
+| E2b: capacity drop in SUMO, then E2 again | EIDM and Krauss delay fail; memory effect qualifies (β 1.4, τ 300 s, 7.9% on 3→2); E1 rerun pending | [write-up](docs/e2b-sumo-capacity-drop.md), [results](results/e2b/), [script](experiments/e2b_sumo_drop.py) |
+| Speed limits in the UNsim engine (and SUMO via TraCI) | Done: known answers hold; crossing delay under a limit reported, not simulated | [write-up](docs/speed-limits-unsim.md), [tests](tests/test_speed_limits.py) |
+| Benchmark environments (Gymnasium, PettingZoo), metrics, leaderboard format | v0.1 done: exact match to the engine; E1 baseline rows; guardrail flags fixed meters and plain ALINEA on the incident | [format](docs/benchmark-format.md), [env](ripple_lab/env.py), [tests](tests/test_env.py), [leaderboard](results/benchmark/leaderboard.json) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs the project lead's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop estimate from real data (NDW, I-24) | Not started (Phase 4 track) | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
+
+- **2026-12-01** — Benchmark environments: `RippleEnv` (Gymnasium) and
+  `RippleParallelEnv` (PettingZoo) over the UNsim engine with the drop;
+  episodes reproduce `Engine.run` exactly (no control, ALINEA, speed
+  limits). Leaderboard format v0.1 (score = time spent + limit delay, paired
+  noisy seeds, ramp-storage guardrail) and E1 baseline rows. New optional
+  `env` extra (gymnasium, pettingzoo).
+- **2026-12-01** — E2b candidate C: the memory effect (Treiber and Helbing
+  2003) through TraCI gives SUMO a capacity drop on both lane-drop roads; 4
+  of 6 settings meet the declared rules, chosen β 1.4, τ 300 s (7.9% on 3→2,
+  9.4% on 2→1). The E1 rerun with it is next.
+- **2026-12-01** — Speed limits in the UNsim engine (`speed_limit` levers,
+  Python and JAX paths): a limit caps its area at lanes × c(v) from the
+  triangular diagram; the LTM's free-flow delay under the limit is reported
+  as `limit_delay_veh_h`, not simulated. Known answers hold: a 20 km/h zone
+  before a 3→2 lane drop passes 3,913 veh/h and prevents the breakdown
+  (3,600 without). SUMO adapter sets limits through TraCI. Done while the
+  E2b memory-effect screening ran.
+- **2026-12-01** — E2b screening: 14 SUMO vehicle-type settings (EIDM,
+  Krauss with reaction delay) against rules declared first; none gives a
+  5-20% drop with 1,800 veh/h/lane discharge on both lane-drop roads. EIDM's
+  drop depends on the merge (9-19% at 2→1, 1-5% at 3→2). Found and fixed a
+  queue-onset artefact in the lane-drop measure (also in E2's calibration
+  check; E2's `tau` unaffected). SUMO adapter now takes any car-following
+  model and counts collisions.
+- **2026-11-30** — E2: new SUMO adapter (scenario files in, same measures
+  out) and the UNsim-vs-SUMO comparison under a protocol declared before
+  any run. SUMO calibrated on lane-drop networks to UNsim's queue discharge.
+  Metering rankings agree (ρ 0.9, 1.0) and 8 of 9 significant effects share
+  their sign, Braess included; ALINEA on the normal peak flips (UNsim −207,
+  SUMO +329 veh-h) because default SUMO shows almost no capacity drop
+  (about 1%). Declared verdict: screening only, SUMO in the loop. Route-choice
+  networks do not yet compare. Follow-up awaits the project lead
+  ([write-up](docs/e2-engine-agreement.md)).
 
 - **2026-11-30** — R2: the LTM capacity drop now runs with route choice,
   inside UNsim's per-destination DUO step, with lane closures, meters and ramp

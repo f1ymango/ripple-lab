@@ -90,7 +90,7 @@ start).
 | Type | Fields | Engine |
 |---|---|---|
 | `ramp_meter` | `link_id` (an on-ramp), optional `measure` segments | corridor |
-| `speed_limit` | `area` segments, `measure` segments | corridor |
+| `speed_limit` | `area` segments, `measure` segments | corridor, UNsim, SUMO |
 | `capacity`, `closure` | `link_id` | static (ripple scan) |
 
 Levers say what *can* be controlled; an experiment chooses the controller.
@@ -113,6 +113,13 @@ simplifying it:
   free speed, per-lane capacity and jam density; link lengths and segments
   aligned to `cell_length`; ramps join or leave interior mainline nodes;
   `fixed_splits` behaviour.
+
+- **SUMO** (`ripple_lab.engine_sumo`, E2): one edge per UNsim piece;
+  `fixed_splits` as route distributions, `dynamic_user_optimum` through
+  SUMO's rerouting device (no logit); lane closures and ramp meters; merges
+  are zipper merges. Lane-level junction layout is not in the spec, so
+  merges of more lanes into fewer lose capacity in SUMO
+  ([e2-engine-agreement.md](e2-engine-agreement.md)).
 
 The tests ([`tests/test_scenario.py`](../tests/test_scenario.py)) check that
 both example files reproduce the hard-coded E0 and E1 inputs exactly,
