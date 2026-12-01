@@ -1,0 +1,444 @@
+{
+ "rows": [
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.0,
+   "seed": 0,
+   "onset_min": 18,
+   "pre_breakdown_per_lane": 1272.0,
+   "discharge_per_lane": 2011.3432835820895,
+   "queue_density_per_lane": 85.5345702143385,
+   "queued_minutes": 67
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.0,
+   "seed": 1,
+   "onset_min": 40,
+   "pre_breakdown_per_lane": 2100.0,
+   "discharge_per_lane": 2079.1666666666665,
+   "queue_density_per_lane": 82.73212812276944,
+   "queued_minutes": 72
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.0,
+   "seed": 2,
+   "onset_min": 50,
+   "pre_breakdown_per_lane": 2400.0,
+   "discharge_per_lane": 2005.3125,
+   "queue_density_per_lane": 85.73518787202381,
+   "queued_minutes": 64
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.2,
+   "seed": 0,
+   "onset_min": 42,
+   "pre_breakdown_per_lane": 2064.0,
+   "discharge_per_lane": 1876.4383561643835,
+   "queue_density_per_lane": 82.79282850707851,
+   "queued_minutes": 73
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.2,
+   "seed": 1,
+   "onset_min": 40,
+   "pre_breakdown_per_lane": 2088.0,
+   "discharge_per_lane": 1888.0,
+   "queue_density_per_lane": 81.98975774826059,
+   "queued_minutes": 75
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.2,
+   "seed": 2,
+   "onset_min": 40,
+   "pre_breakdown_per_lane": 2088.0,
+   "discharge_per_lane": 1909.6,
+   "queue_density_per_lane": 81.14323142857143,
+   "queued_minutes": 75
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.4,
+   "seed": 0,
+   "onset_min": 35,
+   "pre_breakdown_per_lane": 1848.0,
+   "discharge_per_lane": 1748.25,
+   "queue_density_per_lane": 79.03873456790124,
+   "queued_minutes": 80
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.4,
+   "seed": 1,
+   "onset_min": 36,
+   "pre_breakdown_per_lane": 1884.0,
+   "discharge_per_lane": 1771.8987341772151,
+   "queue_density_per_lane": 77.96722853759621,
+   "queued_minutes": 79
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.4,
+   "seed": 2,
+   "onset_min": 35,
+   "pre_breakdown_per_lane": 1800.0,
+   "discharge_per_lane": 1757.25,
+   "queue_density_per_lane": 78.13142003514938,
+   "queued_minutes": 80
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.6,
+   "seed": 0,
+   "onset_min": 29,
+   "pre_breakdown_per_lane": 1716.0,
+   "discharge_per_lane": 1656.2790697674418,
+   "queue_density_per_lane": 74.13030175727621,
+   "queued_minutes": 86
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.6,
+   "seed": 1,
+   "onset_min": 27,
+   "pre_breakdown_per_lane": 1656.0,
+   "discharge_per_lane": 1665.6818181818182,
+   "queue_density_per_lane": 73.40684558823529,
+   "queued_minutes": 88
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.6,
+   "seed": 2,
+   "onset_min": 29,
+   "pre_breakdown_per_lane": 1656.0,
+   "discharge_per_lane": 1667.4418604651162,
+   "queue_density_per_lane": 73.5884282977559,
+   "queued_minutes": 86
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.8,
+   "seed": 0,
+   "onset_min": 22,
+   "pre_breakdown_per_lane": 1320.0,
+   "discharge_per_lane": 1552.258064516129,
+   "queue_density_per_lane": 69.96224742798354,
+   "queued_minutes": 93
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.8,
+   "seed": 1,
+   "onset_min": 26,
+   "pre_breakdown_per_lane": 1584.0,
+   "discharge_per_lane": 1541.7977528089887,
+   "queue_density_per_lane": 71.35824973628694,
+   "queued_minutes": 89
+  },
+  {
+   "up": 2,
+   "down": 1,
+   "tau": 1.8,
+   "seed": 2,
+   "onset_min": 25,
+   "pre_breakdown_per_lane": 1440.0,
+   "discharge_per_lane": 1546.6666666666667,
+   "queue_density_per_lane": 70.83748595943838,
+   "queued_minutes": 90
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.0,
+   "seed": 0,
+   "onset_min": 49,
+   "pre_breakdown_per_lane": 2268.0,
+   "discharge_per_lane": 2153.5714285714284,
+   "queue_density_per_lane": 69.92596070460705,
+   "queued_minutes": 56
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.0,
+   "seed": 1,
+   "onset_min": 49,
+   "pre_breakdown_per_lane": 2382.0,
+   "discharge_per_lane": 2160.0,
+   "queue_density_per_lane": 69.9896788113695,
+   "queued_minutes": 59
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.0,
+   "seed": 2,
+   "onset_min": 50,
+   "pre_breakdown_per_lane": 2292.0,
+   "discharge_per_lane": 2172.6315789473683,
+   "queue_density_per_lane": 70.03620100769027,
+   "queued_minutes": 57
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.2,
+   "seed": 0,
+   "onset_min": 41,
+   "pre_breakdown_per_lane": 2076.0,
+   "discharge_per_lane": 1962.0,
+   "queue_density_per_lane": 67.49644635649034,
+   "queued_minutes": 70
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.2,
+   "seed": 1,
+   "onset_min": 15,
+   "pre_breakdown_per_lane": 1128.0,
+   "discharge_per_lane": 1968.8,
+   "queue_density_per_lane": 65.94686172839506,
+   "queued_minutes": 75
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.2,
+   "seed": 2,
+   "onset_min": 42,
+   "pre_breakdown_per_lane": 2040.0,
+   "discharge_per_lane": 1966.9565217391305,
+   "queue_density_per_lane": 66.77576916451335,
+   "queued_minutes": 69
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.4,
+   "seed": 0,
+   "onset_min": 34,
+   "pre_breakdown_per_lane": 1776.0,
+   "discharge_per_lane": 1809.2592592592594,
+   "queue_density_per_lane": 62.600913518518524,
+   "queued_minutes": 81
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.4,
+   "seed": 1,
+   "onset_min": 32,
+   "pre_breakdown_per_lane": 1704.0,
+   "discharge_per_lane": 1809.878048780488,
+   "queue_density_per_lane": 62.465604754007735,
+   "queued_minutes": 82
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.4,
+   "seed": 2,
+   "onset_min": 32,
+   "pre_breakdown_per_lane": 1722.0,
+   "discharge_per_lane": 1814.625,
+   "queue_density_per_lane": 62.21777001703578,
+   "queued_minutes": 80
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.6,
+   "seed": 0,
+   "onset_min": 27,
+   "pre_breakdown_per_lane": 1494.0,
+   "discharge_per_lane": 1660.2272727272727,
+   "queue_density_per_lane": 59.77624728356116,
+   "queued_minutes": 88
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.6,
+   "seed": 1,
+   "onset_min": 15,
+   "pre_breakdown_per_lane": 1134.0,
+   "discharge_per_lane": 1664.3478260869565,
+   "queue_density_per_lane": 58.9854224645206,
+   "queued_minutes": 92
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.6,
+   "seed": 2,
+   "onset_min": 30,
+   "pre_breakdown_per_lane": 1620.0,
+   "discharge_per_lane": 1668.3529411764705,
+   "queue_density_per_lane": 59.367340990028495,
+   "queued_minutes": 85
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.8,
+   "seed": 0,
+   "onset_min": 25,
+   "pre_breakdown_per_lane": 1506.0,
+   "discharge_per_lane": 1531.3333333333333,
+   "queue_density_per_lane": 57.156257176629516,
+   "queued_minutes": 90
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.8,
+   "seed": 1,
+   "onset_min": 16,
+   "pre_breakdown_per_lane": 1116.0,
+   "discharge_per_lane": 1529.3684210526317,
+   "queue_density_per_lane": 57.20740640187699,
+   "queued_minutes": 95
+  },
+  {
+   "up": 3,
+   "down": 2,
+   "tau": 1.8,
+   "seed": 2,
+   "onset_min": 25,
+   "pre_breakdown_per_lane": 1512.0,
+   "discharge_per_lane": 1531.3333333333333,
+   "queue_density_per_lane": 57.47726422764228,
+   "queued_minutes": 90
+  }
+ ],
+ "tau": {
+  "2to1": 1.338,
+  "3to2": 1.415
+ },
+ "at_tau": {
+  "2to1": {
+   "tau": 1.338,
+   "discharge_per_lane": 1804.2085862487584,
+   "pre_breakdown_per_lane": 1824.0,
+   "implied_drop": 0.010850555784671978,
+   "queue_density_per_lane": 79.15910987348647,
+   "wave_speed_kmh": 25.468462960116018,
+   "rows": [
+    {
+     "up": 2,
+     "down": 1,
+     "tau": 1.338,
+     "seed": 10,
+     "onset_min": 1,
+     "pre_breakdown_per_lane": NaN,
+     "discharge_per_lane": 1822.5882352941176,
+     "queue_density_per_lane": 77.99579587020649,
+     "queued_minutes": 85
+    },
+    {
+     "up": 2,
+     "down": 1,
+     "tau": 1.338,
+     "seed": 11,
+     "onset_min": 33,
+     "pre_breakdown_per_lane": 1788.0,
+     "discharge_per_lane": 1799.2682926829268,
+     "queue_density_per_lane": 79.23493657817109,
+     "queued_minutes": 82
+    },
+    {
+     "up": 2,
+     "down": 1,
+     "tau": 1.338,
+     "seed": 12,
+     "onset_min": 37,
+     "pre_breakdown_per_lane": 1860.0,
+     "discharge_per_lane": 1790.7692307692307,
+     "queue_density_per_lane": 80.24659717208183,
+     "queued_minutes": 78
+    }
+   ]
+  },
+  "3to2": {
+   "tau": 1.415,
+   "discharge_per_lane": 1798.2326549409283,
+   "pre_breakdown_per_lane": 1803.0,
+   "implied_drop": 0.002644118169202292,
+   "queue_density_per_lane": 62.40980969266523,
+   "wave_speed_kmh": 20.530069048044354,
+   "rows": [
+    {
+     "up": 3,
+     "down": 2,
+     "tau": 1.415,
+     "seed": 10,
+     "onset_min": 1,
+     "pre_breakdown_per_lane": NaN,
+     "discharge_per_lane": 1802.8235294117646,
+     "queue_density_per_lane": 62.25358661490109,
+     "queued_minutes": 85
+    },
+    {
+     "up": 3,
+     "down": 2,
+     "tau": 1.415,
+     "seed": 11,
+     "onset_min": 34,
+     "pre_breakdown_per_lane": 1818.0,
+     "discharge_per_lane": 1793.7037037037037,
+     "queue_density_per_lane": 62.466169541828975,
+     "queued_minutes": 81
+    },
+    {
+     "up": 3,
+     "down": 2,
+     "tau": 1.415,
+     "seed": 12,
+     "onset_min": 33,
+     "pre_breakdown_per_lane": 1788.0,
+     "discharge_per_lane": 1798.1707317073171,
+     "queue_density_per_lane": 62.50967292126564,
+     "queued_minutes": 82
+    }
+   ]
+  }
+ },
+ "discharge_by_tau_2to1": {
+  "1.0": 2031.940816749585,
+  "1.2": 1891.346118721461,
+  "1.4": 1759.132911392405,
+  "1.6": 1663.1342494714588,
+  "1.8": 1546.9074946639282
+ },
+ "discharge_by_tau_3to2": {
+  "1.0": 2162.0676691729323,
+  "1.2": 1965.9188405797104,
+  "1.4": 1811.2541026799156,
+  "1.6": 1664.3093466635664,
+  "1.8": 1530.6783625730993
+ },
+ "unsim_wave_speed_kmh": {
+  "capacity 1800": 13.636363636363637,
+  "capacity 2000": 15.384615384615385
+ }
+}

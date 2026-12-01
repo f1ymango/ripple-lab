@@ -1,0 +1,1059 @@
+{
+  "experiment": "E2b SUMO capacity drop: screening",
+  "sumo": "Eclipse SUMO sumo 1.27.1",
+  "step_s": 0.5,
+  "fit": {
+    "A_tr0.5_ta1.2_mf2": {
+      "2to1": {
+        "tau": 1.362,
+        "discharge_by_tau": {
+          "1.0": 2055.787718810781,
+          "1.2": 1896.933601609658,
+          "1.4": 1777.0594837261506,
+          "1.6": 1665.181590147967,
+          "1.8": 1555.0858585858587,
+          "2.0": 1447.3995037220845
+        }
+      },
+      "3to2": {
+        "tau": 1.51,
+        "discharge_by_tau": {
+          "1.0": 2289.892255892256,
+          "1.2": 2061.2703962703963,
+          "1.4": 1882.3957621326042,
+          "1.6": 1732.0953389610524,
+          "1.8": 1598.1126608980155,
+          "2.0": 1480.423456379559
+        }
+      }
+    },
+    "A_tr0.5_ta1.2_mf5": {
+      "2to1": {
+        "tau": 1.375,
+        "discharge_by_tau": {
+          "1.0": 2063.455059065229,
+          "1.2": 1905.605225556236,
+          "1.4": 1784.765111431778,
+          "1.6": 1656.8816795420887,
+          "1.8": 1548.6805990943922,
+          "2.0": 1448.4959628185434
+        }
+      },
+      "3to2": {
+        "tau": 1.512,
+        "discharge_by_tau": {
+          "1.0": 2299.476767676768,
+          "1.2": 2062.730195177957,
+          "1.4": 1882.2739541160593,
+          "1.6": 1735.2398529732425,
+          "1.8": 1598.2421111541607,
+          "2.0": 1481.7082363374348
+        }
+      }
+    },
+    "A_tr0.5_ta3.0_mf2": {
+      "2to1": {
+        "tau": 1.221,
+        "discharge_by_tau": {
+          "1.0": 2012.2956897749373,
+          "1.2": 1809.8792756539235,
+          "1.4": 1716.8253968253969,
+          "1.6": 1626.6592616312428,
+          "1.8": 1531.691570881226,
+          "2.0": 1439.3116704084448
+        }
+      },
+      "3to2": {
+        "tau": 1.467,
+        "discharge_by_tau": {
+          "1.0": 2227.0805440820395,
+          "1.2": 2007.6862536059198,
+          "1.4": 1847.833832833833,
+          "1.6": 1704.0785907859079,
+          "1.8": 1584.6481122734513,
+          "2.0": 1476.8517902671545
+        }
+      }
+    },
+    "A_tr0.5_ta3.0_mf5": {
+      "2to1": {
+        "tau": 1.308,
+        "discharge_by_tau": {
+          "1.0": 1981.2916666666667,
+          "1.2": 1862.8651911468812,
+          "1.4": 1746.1568061568062,
+          "1.6": 1634.1593616992889,
+          "1.8": 1529.7701149425286,
+          "2.0": 1437.7776202292332
+        }
+      },
+      "3to2": {
+        "tau": 1.488,
+        "discharge_by_tau": {
+          "1.0": 2231.3669950738918,
+          "1.2": 2012.4083546462061,
+          "1.4": 1865.4695304695306,
+          "1.6": 1717.1284615145003,
+          "1.8": 1586.3834861595417,
+          "2.0": 1476.358496840705
+        }
+      }
+    },
+    "A_tr1.0_ta1.2_mf2": {
+      "2to1": {
+        "tau": 1.404,
+        "discharge_by_tau": {
+          "1.0": 2122.991525423729,
+          "1.2": 1933.8757763975154,
+          "1.4": 1802.6391433128276,
+          "1.6": 1673.0907311598369,
+          "1.8": 1562.9655172413793,
+          "2.0": 1456.8548387096773
+        }
+      },
+      "3to2": {
+        "tau": 1.528,
+        "discharge_by_tau": {
+          "1.0": 2329.824468085106,
+          "1.2": 2085.7960486186016,
+          "1.4": 1899.3328589219,
+          "1.6": 1743.9626618488408,
+          "1.8": 1604.966980929011,
+          "2.0": 1484.9473650669736
+        }
+      }
+    },
+    "A_tr1.0_ta1.2_mf5": {
+      "2to1": {
+        "tau": 1.392,
+        "discharge_by_tau": {
+          "1.0": 2102.953288393397,
+          "1.2": 1927.661621905345,
+          "1.4": 1794.926953748006,
+          "1.6": 1678.8634994935808,
+          "1.8": 1565.9230233368164,
+          "2.0": 1461.7809139784947
+        }
+      },
+      "3to2": {
+        "tau": 1.523,
+        "discharge_by_tau": {
+          "1.0": 2334.90327082258,
+          "1.2": 2084.8256115257045,
+          "1.4": 1897.4701982228298,
+          "1.6": 1738.5365853658539,
+          "1.8": 1608.1313874897758,
+          "2.0": 1485.6119632451637
+        }
+      }
+    },
+    "A_tr1.0_ta3.0_mf2": {
+      "2to1": {
+        "tau": 1.277,
+        "discharge_by_tau": {
+          "1.0": 2033.3103448275863,
+          "1.2": 1833.5852214737704,
+          "1.4": 1745.9769879243565,
+          "1.6": 1640.5472749171938,
+          "1.8": 1546.0714036920933,
+          "2.0": 1450.625
+        }
+      },
+      "3to2": {
+        "tau": 1.482,
+        "discharge_by_tau": {
+          "1.0": 2347.088963963964,
+          "1.2": 2025.8975184439976,
+          "1.4": 1854.88911988912,
+          "1.6": 1720.3176753989762,
+          "1.8": 1598.2916612854622,
+          "2.0": 1479.778467273937
+        }
+      }
+    },
+    "A_tr1.0_ta3.0_mf5": {
+      "2to1": {
+        "tau": 1.266,
+        "discharge_by_tau": {
+          "1.0": 2023.6486789072997,
+          "1.2": 1833.0269151138716,
+          "1.4": 1732.335657325131,
+          "1.6": 1643.0066929457173,
+          "1.8": 1548.7236154649947,
+          "2.0": 1448.7298387096773
+        }
+      },
+      "3to2": {
+        "tau": 1.475,
+        "discharge_by_tau": {
+          "1.0": 2397.5222066386164,
+          "1.2": 2028.6896962477665,
+          "1.4": 1848.3042957042956,
+          "1.6": 1718.8743601324902,
+          "1.8": 1600.411339274183,
+          "2.0": 1482.9658115232598
+        }
+      }
+    },
+    "B_asl1.0": {
+      "2to1": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 1481.256818181818,
+          "1.2": 1430.7661426293005,
+          "1.4": 1409.6228055767579,
+          "1.6": 1319.7038750722961,
+          "1.8": 1232.0378507554733,
+          "2.0": 1166.2426331918907
+        }
+      },
+      "3to2": {
+        "tau": 1.141,
+        "discharge_by_tau": {
+          "1.0": 1946.435096153846,
+          "1.2": 1738.9281747500927,
+          "1.4": 1590.346752865119,
+          "1.6": 1477.5025252525254,
+          "1.8": 1360.4490133522393,
+          "2.0": 1257.1993127147766
+        }
+      }
+    },
+    "B_asl1.0_prof": {
+      "2to1": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 1093.304891187244,
+          "1.2": 1037.6623376623377,
+          "1.4": 1040.922024623803,
+          "1.6": 1010.5153664302601,
+          "1.8": 978.8951520265118,
+          "2.0": 945.2393457382954
+        }
+      },
+      "3to2": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 1463.1181867777614,
+          "1.2": 1355.857089966679,
+          "1.4": 1310.0401775309817,
+          "1.6": 1231.5555555555557,
+          "1.8": 1162.011453950444,
+          "2.0": 1095.8333333333333
+        }
+      }
+    },
+    "B_asl1.5": {
+      "2to1": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 935.4552840511745,
+          "1.2": 919.7732680377584,
+          "1.4": 901.9480519480518,
+          "1.6": 901.1881424814727,
+          "1.8": 899.4896365294009,
+          "2.0": 874.3261264902
+        }
+      },
+      "3to2": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 1404.9453178400547,
+          "1.2": 1342.259206546878,
+          "1.4": 1300.014145361092,
+          "1.6": 1228.0603448275863,
+          "1.8": 1164.2435221783048,
+          "2.0": 1092.6563909774434
+        }
+      }
+    },
+    "B_asl1.5_prof": {
+      "2to1": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 807.6340480729546,
+          "1.2": 822.5213675213676,
+          "1.4": 800.4235588972432,
+          "1.6": 809.2261422787739,
+          "1.8": 764.9435304018515,
+          "2.0": 763.2777911164466
+        }
+      },
+      "3to2": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 1204.904530402311,
+          "1.2": 1120.2406015037593,
+          "1.4": 1039.0025916327286,
+          "1.6": 941.6985921055689,
+          "1.8": 916.3340961098398,
+          "2.0": 887.9329807980798
+        }
+      }
+    },
+    "B_asl2.0": {
+      "2to1": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 809.502227031623,
+          "1.2": 764.1499096092338,
+          "1.4": 707.3480516433123,
+          "1.6": 704.1159969142296,
+          "1.8": 699.877719730736,
+          "2.0": 711.973762147366
+        }
+      },
+      "3to2": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 1068.4105329738006,
+          "1.2": 1060.8745511409707,
+          "1.4": 1054.0685891169762,
+          "1.6": 1018.5765518213203,
+          "1.8": 999.8608596664471,
+          "2.0": 972.4916340925952
+        }
+      }
+    },
+    "B_asl2.0_prof": {
+      "2to1": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 675.9658807212205,
+          "1.2": 639.2178242469504,
+          "1.4": 621.4381311466765,
+          "1.6": 604.6129157194578,
+          "1.8": 583.5124092294983,
+          "2.0": 607.4148957838279
+        }
+      },
+      "3to2": {
+        "tau": null,
+        "discharge_by_tau": {
+          "1.0": 764.8481875267589,
+          "1.2": 782.3419221907125,
+          "1.4": 827.5958565244279,
+          "1.6": 919.857434849259,
+          "1.8": 744.6310832025117,
+          "2.0": 872.6833525863176
+        }
+      }
+    }
+  },
+  "result": {
+    "A_tr0.5_ta1.2_mf2": {
+      "roads": {
+        "2to1": {
+          "tau": 1.362,
+          "discharge_per_lane": 1795.4816500711238,
+          "pre_breakdown_per_lane": 1980.0,
+          "implied_drop": 0.09319108582266478,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.1340478409443927,
+            0.07044025157232714,
+            0.07163742690058483
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.51,
+          "discharge_per_lane": 1793.3400226407327,
+          "pre_breakdown_per_lane": 1858.0,
+          "implied_drop": 0.0348008489554722,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.050998948475289185,
+            -0.0021208907741250282,
+            0.05366603308124718
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr0.5_ta1.2_mf5": {
+      "roads": {
+        "2to1": {
+          "tau": 1.375,
+          "discharge_per_lane": 1783.9503242134822,
+          "pre_breakdown_per_lane": 1964.0,
+          "implied_drop": 0.09167498767134308,
+          "queued_share": 0.9955555555555556,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.11904391155403304,
+            0.06296235410159468,
+            0.09113381674357279
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.512,
+          "discharge_per_lane": 1796.4633296067896,
+          "pre_breakdown_per_lane": 1864.0,
+          "implied_drop": 0.0362321193096623,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.04272151898734178,
+            0.036163709261244126,
+            0.02974856858352004
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr0.5_ta3.0_mf2": {
+      "roads": {
+        "2to1": {
+          "tau": 1.221,
+          "discharge_per_lane": 1805.4210820478427,
+          "pre_breakdown_per_lane": 2240.0,
+          "implied_drop": 0.19400844551435592,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.16935236341313686,
+            0.20933005440047692,
+            0.20225563909774436
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.467,
+          "discharge_per_lane": 1788.85501998002,
+          "pre_breakdown_per_lane": 1876.0,
+          "implied_drop": 0.04645254798506404,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.05009799118079372,
+            0.010208333333333375,
+            0.07647907647907648
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr0.5_ta3.0_mf5": {
+      "roads": {
+        "2to1": {
+          "tau": 1.308,
+          "discharge_per_lane": 1783.4837920111893,
+          "pre_breakdown_per_lane": 2120.0,
+          "implied_drop": 0.1587340603720805,
+          "queued_share": 0.9954337899543378,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.1914289980588323,
+            0.16430703298385252,
+            0.11805555555555547
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.488,
+          "discharge_per_lane": 1798.8653846153848,
+          "pre_breakdown_per_lane": 1822.0,
+          "implied_drop": 0.01269737397618842,
+          "queued_share": 0.9916666666666667,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.05306718597857829,
+            -0.015677966101694807,
+            -0.0019230769230769162
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr1.0_ta1.2_mf2": {
+      "roads": {
+        "2to1": {
+          "tau": 1.404,
+          "discharge_per_lane": 1792.3122807017544,
+          "pre_breakdown_per_lane": 2000.0,
+          "implied_drop": 0.1038438596491228,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.1228070175438597,
+            0.08629856850715745,
+            0.10153772986683574
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.528,
+          "discharge_per_lane": 1798.756329113924,
+          "pre_breakdown_per_lane": 1884.0,
+          "implied_drop": 0.04524610981214228,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.04418285898572927,
+            0.05039682539682544,
+            0.04112913010069963
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr1.0_ta1.2_mf5": {
+      "roads": {
+        "2to1": {
+          "tau": 1.392,
+          "discharge_per_lane": 1805.7974025974027,
+          "pre_breakdown_per_lane": 1976.0,
+          "implied_drop": 0.08613491771386506,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.1364161849710983,
+            0.04652309715600855,
+            0.07116564417177917
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.523,
+          "discharge_per_lane": 1797.3928244624067,
+          "pre_breakdown_per_lane": 1820.0,
+          "implied_drop": 0.012421525020655633,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.043127231418370715,
+            -0.03915662650602414,
+            0.029435483870967727
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr1.0_ta3.0_mf2": {
+      "roads": {
+        "2to1": {
+          "tau": 1.277,
+          "discharge_per_lane": 1790.7472613458528,
+          "pre_breakdown_per_lane": 2160.0,
+          "implied_drop": 0.17095034196951253,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.17939814814814814,
+            0.17197935640558593,
+            0.16129545635394293
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.482,
+          "discharge_per_lane": 1805.089589125734,
+          "pre_breakdown_per_lane": 1834.0,
+          "implied_drop": 0.015763582810395915,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.05514026203681366,
+            -0.05368843796237566,
+            0.038871139510117114
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "A_tr1.0_ta3.0_mf5": {
+      "roads": {
+        "2to1": {
+          "tau": 1.266,
+          "discharge_per_lane": 1788.8255086071988,
+          "pre_breakdown_per_lane": 2108.0,
+          "implied_drop": 0.15141104904781844,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.1810975140460247,
+            0.16473765432098764,
+            0.10365853658536583
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        },
+        "3to2": {
+          "tau": 1.475,
+          "discharge_per_lane": 1800.8139391472723,
+          "pre_breakdown_per_lane": 1882.0,
+          "implied_drop": 0.04313818323736862,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.060030640219319364,
+            -0.01673990374555334,
+            0.08061450744377574
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": false,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "B_asl1.0": {
+      "roads": {
+        "2to1": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        },
+        "3to2": {
+          "tau": 1.141,
+          "discharge_per_lane": 1805.7073250312687,
+          "pre_breakdown_per_lane": 2080.0,
+          "implied_drop": 0.13187147835035162,
+          "queued_share": 1.0,
+          "collisions_teleports": 0,
+          "drop_by_seed": [
+            0.10629286002420335,
+            0.16679857538583298,
+            0.12012774320340647
+          ],
+          "rules": {
+            "discharge": true,
+            "drop": true,
+            "persists": true,
+            "safe": true
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "B_asl1.0_prof": {
+      "roads": {
+        "2to1": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        },
+        "3to2": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "B_asl1.5": {
+      "roads": {
+        "2to1": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        },
+        "3to2": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "B_asl1.5_prof": {
+      "roads": {
+        "2to1": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        },
+        "3to2": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "B_asl2.0": {
+      "roads": {
+        "2to1": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        },
+        "3to2": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        }
+      },
+      "qualifies": false
+    },
+    "B_asl2.0_prof": {
+      "roads": {
+        "2to1": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        },
+        "3to2": {
+          "tau": null,
+          "rules": {
+            "discharge": false,
+            "drop": false,
+            "persists": false,
+            "safe": false
+          }
+        }
+      },
+      "qualifies": false
+    }
+  },
+  "chosen": null,
+  "candidates": {
+    "A_tr0.5_ta1.2_mf2": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          0.5
+        ],
+        [
+          "taccmax",
+          1.2
+        ],
+        [
+          "Mflatness",
+          2
+        ]
+      ]
+    },
+    "A_tr0.5_ta1.2_mf5": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          0.5
+        ],
+        [
+          "taccmax",
+          1.2
+        ],
+        [
+          "Mflatness",
+          5
+        ]
+      ]
+    },
+    "A_tr0.5_ta3.0_mf2": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          0.5
+        ],
+        [
+          "taccmax",
+          3.0
+        ],
+        [
+          "Mflatness",
+          2
+        ]
+      ]
+    },
+    "A_tr0.5_ta3.0_mf5": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          0.5
+        ],
+        [
+          "taccmax",
+          3.0
+        ],
+        [
+          "Mflatness",
+          5
+        ]
+      ]
+    },
+    "A_tr1.0_ta1.2_mf2": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          1.0
+        ],
+        [
+          "taccmax",
+          1.2
+        ],
+        [
+          "Mflatness",
+          2
+        ]
+      ]
+    },
+    "A_tr1.0_ta1.2_mf5": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          1.0
+        ],
+        [
+          "taccmax",
+          1.2
+        ],
+        [
+          "Mflatness",
+          5
+        ]
+      ]
+    },
+    "A_tr1.0_ta3.0_mf2": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          1.0
+        ],
+        [
+          "taccmax",
+          3.0
+        ],
+        [
+          "Mflatness",
+          2
+        ]
+      ]
+    },
+    "A_tr1.0_ta3.0_mf5": {
+      "model": "EIDM",
+      "extra": [
+        [
+          "treaction",
+          1.0
+        ],
+        [
+          "taccmax",
+          3.0
+        ],
+        [
+          "Mflatness",
+          5
+        ]
+      ]
+    },
+    "B_asl1.0": {
+      "model": "Krauss",
+      "extra": [
+        [
+          "actionStepLength",
+          1.0
+        ]
+      ]
+    },
+    "B_asl1.0_prof": {
+      "model": "Krauss",
+      "extra": [
+        [
+          "actionStepLength",
+          1.0
+        ],
+        [
+          "speedTable",
+          "0 5 15 30"
+        ],
+        [
+          "maxAccelProfile",
+          "1.0 1.5 2.6 2.6"
+        ]
+      ]
+    },
+    "B_asl1.5": {
+      "model": "Krauss",
+      "extra": [
+        [
+          "actionStepLength",
+          1.5
+        ]
+      ]
+    },
+    "B_asl1.5_prof": {
+      "model": "Krauss",
+      "extra": [
+        [
+          "actionStepLength",
+          1.5
+        ],
+        [
+          "speedTable",
+          "0 5 15 30"
+        ],
+        [
+          "maxAccelProfile",
+          "1.0 1.5 2.6 2.6"
+        ]
+      ]
+    },
+    "B_asl2.0": {
+      "model": "Krauss",
+      "extra": [
+        [
+          "actionStepLength",
+          2.0
+        ]
+      ]
+    },
+    "B_asl2.0_prof": {
+      "model": "Krauss",
+      "extra": [
+        [
+          "actionStepLength",
+          2.0
+        ],
+        [
+          "speedTable",
+          "0 5 15 30"
+        ],
+        [
+          "maxAccelProfile",
+          "1.0 1.5 2.6 2.6"
+        ]
+      ]
+    }
+  },
+  "code_version": {
+    "commit": "78222c67af4b3091a8212f22b4927874b47da32c",
+    "dirty": true,
+    "source_sha256": "1b744930c4116034c6830d5bd5201b61a2b0e09986755ebd6b607e756963d77e"
+  }
+}

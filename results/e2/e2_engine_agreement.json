@@ -1,0 +1,993 @@
+{
+  "experiment": "E2 UNsim vs SUMO agreement",
+  "sumo": "Eclipse SUMO sumo 1.27.1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "calibration": {
+    "tau": {
+      "2to1": 1.338,
+      "3to2": 1.415
+    },
+    "at_tau": {
+      "2to1": {
+        "tau": 1.338,
+        "discharge_per_lane": 1804.2085862487584,
+        "pre_breakdown_per_lane": 1824.0,
+        "implied_drop": 0.010850555784671978,
+        "queue_density_per_lane": 79.15910987348647,
+        "wave_speed_kmh": 25.468462960116018,
+        "rows": [
+          {
+            "up": 2,
+            "down": 1,
+            "tau": 1.338,
+            "seed": 10,
+            "onset_min": 1,
+            "pre_breakdown_per_lane": NaN,
+            "discharge_per_lane": 1822.5882352941176,
+            "queue_density_per_lane": 77.99579587020649,
+            "queued_minutes": 85
+          },
+          {
+            "up": 2,
+            "down": 1,
+            "tau": 1.338,
+            "seed": 11,
+            "onset_min": 33,
+            "pre_breakdown_per_lane": 1788.0,
+            "discharge_per_lane": 1799.2682926829268,
+            "queue_density_per_lane": 79.23493657817109,
+            "queued_minutes": 82
+          },
+          {
+            "up": 2,
+            "down": 1,
+            "tau": 1.338,
+            "seed": 12,
+            "onset_min": 37,
+            "pre_breakdown_per_lane": 1860.0,
+            "discharge_per_lane": 1790.7692307692307,
+            "queue_density_per_lane": 80.24659717208183,
+            "queued_minutes": 78
+          }
+        ]
+      },
+      "3to2": {
+        "tau": 1.415,
+        "discharge_per_lane": 1798.2326549409283,
+        "pre_breakdown_per_lane": 1803.0,
+        "implied_drop": 0.002644118169202292,
+        "queue_density_per_lane": 62.40980969266523,
+        "wave_speed_kmh": 20.530069048044354,
+        "rows": [
+          {
+            "up": 3,
+            "down": 2,
+            "tau": 1.415,
+            "seed": 10,
+            "onset_min": 1,
+            "pre_breakdown_per_lane": NaN,
+            "discharge_per_lane": 1802.8235294117646,
+            "queue_density_per_lane": 62.25358661490109,
+            "queued_minutes": 85
+          },
+          {
+            "up": 3,
+            "down": 2,
+            "tau": 1.415,
+            "seed": 11,
+            "onset_min": 34,
+            "pre_breakdown_per_lane": 1818.0,
+            "discharge_per_lane": 1793.7037037037037,
+            "queue_density_per_lane": 62.466169541828975,
+            "queued_minutes": 81
+          },
+          {
+            "up": 3,
+            "down": 2,
+            "tau": 1.415,
+            "seed": 12,
+            "onset_min": 33,
+            "pre_breakdown_per_lane": 1788.0,
+            "discharge_per_lane": 1798.1707317073171,
+            "queue_density_per_lane": 62.50967292126564,
+            "queued_minutes": 82
+          }
+        ]
+      }
+    },
+    "unsim_wave_speed_kmh": {
+      "capacity 1800": 13.636363636363637,
+      "capacity 2000": 15.384615384615385
+    },
+    "discharge_by_tau_2to1": {
+      "1.0": 2031.940816749585,
+      "1.2": 1891.346118721461,
+      "1.4": 1759.132911392405,
+      "1.6": 1663.1342494714588,
+      "1.8": 1546.9074946639282
+    },
+    "discharge_by_tau_3to2": {
+      "1.0": 2162.0676691729323,
+      "1.2": 1965.9188405797104,
+      "1.4": 1811.2541026799156,
+      "1.6": 1664.3093466635664,
+      "1.8": 1530.6783625730993
+    }
+  },
+  "checks": [
+    {
+      "kind": "primary",
+      "test": "e1_normal: ranking of 5 meter settings (Spearman)",
+      "value": 0.8999999999999998,
+      "pass": true,
+      "detail": {
+        "e1_normal_none": [
+          6458.012970974326,
+          7889.679333333332
+        ],
+        "e1_normal_alinea": [
+          6251.055446186457,
+          8218.517916666668
+        ],
+        "e1_normal_meter600": [
+          6181.589354058501,
+          7689.344666666666
+        ],
+        "e1_normal_meter450": [
+          6858.341118296203,
+          9458.371000000001
+        ],
+        "e1_normal_meter300": [
+          14557.788976148486,
+          16391.17877777778
+        ]
+      }
+    },
+    {
+      "kind": "primary",
+      "test": "e1_incident: ranking of 5 meter settings (Spearman)",
+      "value": 0.9999999999999999,
+      "pass": true,
+      "detail": {
+        "e1_incident_none": [
+          8845.212501122536,
+          10497.516194444444
+        ],
+        "e1_incident_alinea": [
+          8578.050932447135,
+          10346.627166666667
+        ],
+        "e1_incident_meter600": [
+          8914.972566492634,
+          10812.685666666666
+        ],
+        "e1_incident_meter450": [
+          10168.66813924041,
+          12663.781916666665
+        ],
+        "e1_incident_meter300": [
+          15923.149596870902,
+          18266.786472222222
+        ]
+      }
+    },
+    {
+      "kind": "primary",
+      "test": "sign of every significant lever effect",
+      "value": "8 of 9",
+      "pass": false,
+      "detail": [
+        {
+          "effect": "e1_normal: alinea vs none",
+          "sumo_mean": 328.8385833333333,
+          "sumo_sd": 77.44397521560792,
+          "unsim": -206.95752478786926,
+          "significant": true,
+          "same_sign": false
+        },
+        {
+          "effect": "e1_normal: meter 600 vs none",
+          "sumo_mean": -200.3346666666668,
+          "sumo_sd": 103.13716700913112,
+          "unsim": -276.4236169158248,
+          "significant": false,
+          "same_sign": true
+        },
+        {
+          "effect": "e1_normal: meter 450 vs none",
+          "sumo_mean": 1568.6916666666664,
+          "sumo_sd": 142.7207521472766,
+          "unsim": 400.3281473218767,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "e1_normal: meter 300 vs none",
+          "sumo_mean": 8501.499444444446,
+          "sumo_sd": 188.93966634856648,
+          "unsim": 8099.77600517416,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "e1_incident: alinea vs none",
+          "sumo_mean": -150.88902777777747,
+          "sumo_sd": 63.47536766488972,
+          "unsim": -267.1615686754012,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "e1_incident: meter 600 vs none",
+          "sumo_mean": 315.16947222222245,
+          "sumo_sd": 60.28533601152237,
+          "unsim": 69.76006537009744,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "e1_incident: meter 450 vs none",
+          "sumo_mean": 2166.265722222222,
+          "sumo_sd": 114.36407029049246,
+          "unsim": 1323.4556381178736,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "e1_incident: meter 300 vs none",
+          "sumo_mean": 7769.270277777777,
+          "sumo_sd": 111.02124480751876,
+          "unsim": 7077.937095748366,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "two_routes: b1 2 lanes vs b1 1 lane",
+          "sumo_mean": -1659.026111111111,
+          "sumo_sd": 139.94151325567188,
+          "unsim": -155.06861111111135,
+          "significant": true,
+          "same_sign": true
+        },
+        {
+          "effect": "braess: bridge open vs bridge closed",
+          "sumo_mean": 2151.5245833333333,
+          "sumo_sd": 233.6285262551026,
+          "unsim": 229.79688888889143,
+          "significant": true,
+          "same_sign": true
+        }
+      ]
+    },
+    {
+      "kind": "primary",
+      "test": "Braess paradox sign (bridge open minus closed)",
+      "value": "SUMO +2151.5 veh-h, UNsim +229.8",
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_normal_none",
+      "value": -0.1814606528189704,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_normal_none M8",
+      "value": 0.0009864192152391205,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_normal_none M8",
+      "value": 15.799999999999997,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_normal_alinea",
+      "value": -0.23939382872066428,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_normal_alinea M8",
+      "value": 0.0002646268982726685,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_normal_alinea M8",
+      "value": 5.5,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_normal_meter600",
+      "value": -0.1960837207810815,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_normal_meter600 M8",
+      "value": -0.0006094605215974935,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_normal_meter600 M8",
+      "value": 21.4,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_normal_meter450",
+      "value": -0.27489193241667065,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_normal_meter450 M8",
+      "value": "queued in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_normal_meter450 M8",
+      "value": "queue in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_normal_meter300",
+      "value": -0.11185222408255946,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_normal_meter300 M8",
+      "value": "queued in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_normal_meter300 M8",
+      "value": "queue in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_incident_none",
+      "value": -0.15739948981420482,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_incident_none M8",
+      "value": 0.0018650166950824332,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_incident_none M8",
+      "value": 39.6,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_incident_alinea",
+      "value": -0.17093263396184666,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_incident_alinea M8",
+      "value": 0.0013743170663773618,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_incident_alinea M8",
+      "value": 7.5,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_incident_meter600",
+      "value": -0.17550802443321734,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_incident_meter600 M8",
+      "value": 0.001445821819339388,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_incident_meter600 M8",
+      "value": 38.8,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_incident_meter450",
+      "value": -0.19702753836454368,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_incident_meter450 M8",
+      "value": 1.4494391611385993e-05,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_incident_meter450 M8",
+      "value": 2.4000000000000057,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS e1_incident_meter300",
+      "value": -0.12830044731267987,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge e1_incident_meter300 M8",
+      "value": -0.004670002827233621,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset e1_incident_meter300 M8",
+      "value": -7.799999999999997,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS two_routes_1lane",
+      "value": -0.7918265897346783,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge two_routes_1lane b1",
+      "value": 0.35997534086876937,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset two_routes_1lane b1",
+      "value": 0.7999999999999998,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS two_routes_2lanes",
+      "value": -0.607703737277557,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge two_routes_2lanes b1",
+      "value": "queued in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset two_routes_2lanes b1",
+      "value": "queue in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS braess_closed",
+      "value": -0.8391291365337977,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge braess_closed A1-A",
+      "value": "queued in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset braess_closed A1-A",
+      "value": "queue in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge braess_closed B1-E",
+      "value": "queued in SUMO only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset braess_closed B1-E",
+      "value": -0.40000000000000036,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS braess_open",
+      "value": -0.8570448734305128,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge braess_open A1-A",
+      "value": 0.17223765586823392,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset braess_open A1-A",
+      "value": -14.8,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge braess_open B1-E",
+      "value": 0.3677250047252114,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset braess_open B1-E",
+      "value": -0.40000000000000036,
+      "pass": true
+    },
+    {
+      "kind": "secondary",
+      "test": "TTS daganzo",
+      "value": -0.5008617586322834,
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "discharge daganzo b1",
+      "value": "queued in UNsim only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "queue onset daganzo b1",
+      "value": "queue in UNsim only",
+      "pass": false
+    },
+    {
+      "kind": "secondary",
+      "test": "GEH < 5 share, braess",
+      "value": 0.14102564102564102,
+      "pass": false,
+      "n_bins": 234
+    },
+    {
+      "kind": "secondary",
+      "test": "GEH < 5 share, daganzo",
+      "value": 0.0,
+      "pass": false,
+      "n_bins": 72
+    },
+    {
+      "kind": "secondary",
+      "test": "GEH < 5 share, e1_incident",
+      "value": 0.7428571428571429,
+      "pass": false,
+      "n_bins": 805
+    },
+    {
+      "kind": "secondary",
+      "test": "GEH < 5 share, e1_normal",
+      "value": 0.8938053097345132,
+      "pass": true,
+      "n_bins": 791
+    },
+    {
+      "kind": "secondary",
+      "test": "GEH < 5 share, two_routes",
+      "value": 0.2152777777777778,
+      "pass": false,
+      "n_bins": 144
+    }
+  ],
+  "cases": {
+    "e1_normal_none": {
+      "family": "e1_normal",
+      "setting": "none",
+      "tau": 1.415,
+      "sumo_tts_mean": 7889.679333333332,
+      "sumo_tts_sd": 193.18385722409317,
+      "unsim_tts": 6458.012970974326,
+      "unsim_tts_average_density": null,
+      "relative": -0.1814606528189704,
+      "sumo_waiting_veh_h": 1159.6004722222222,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 222.13505595999885,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3600.124096996473,
+          "sumo_discharge": 3596.5763649610003,
+          "unsim_onset_min": 52,
+          "sumo_onset_min": 36.2,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_normal_alinea": {
+      "family": "e1_normal",
+      "setting": "alinea",
+      "tau": 1.415,
+      "sumo_tts_mean": 8218.517916666668,
+      "sumo_tts_sd": 173.79257393852333,
+      "unsim_tts": 6251.055446186457,
+      "unsim_tts_average_density": null,
+      "relative": -0.23939382872066428,
+      "sumo_waiting_veh_h": 1847.1424722222223,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 233.92837797999383,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3600.124671519605,
+          "sumo_discharge": 3599.1722337350425,
+          "unsim_onset_min": 52,
+          "sumo_onset_min": 46.5,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_normal_meter600": {
+      "family": "e1_normal",
+      "setting": "meter 600",
+      "tau": 1.415,
+      "sumo_tts_mean": 7689.344666666666,
+      "sumo_tts_sd": 143.06744139282952,
+      "unsim_tts": 6181.589354058501,
+      "unsim_tts_average_density": null,
+      "relative": -0.1960837207810815,
+      "sumo_waiting_veh_h": 1894.9099999999999,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 225.75899907000712,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3600.127635000889,
+          "sumo_discharge": 3602.323108721693,
+          "unsim_onset_min": 55,
+          "sumo_onset_min": 33.6,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_normal_meter450": {
+      "family": "e1_normal",
+      "setting": "meter 450",
+      "tau": 1.415,
+      "sumo_tts_mean": 9458.371000000001,
+      "sumo_tts_sd": 104.00862740082282,
+      "unsim_tts": 6858.341118296203,
+      "unsim_tts_average_density": null,
+      "relative": -0.27489193241667065,
+      "sumo_waiting_veh_h": 5906.905750000001,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 160.59729050000607,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": null,
+          "sumo_discharge": 3609.010480626661,
+          "unsim_onset_min": null,
+          "sumo_onset_min": 63.1,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_normal_meter300": {
+      "family": "e1_normal",
+      "setting": "meter 300",
+      "tau": 1.415,
+      "sumo_tts_mean": 16391.17877777778,
+      "sumo_tts_sd": 5.909462927825166,
+      "unsim_tts": 14557.788976148486,
+      "unsim_tts_average_density": null,
+      "relative": -0.11185222408255946,
+      "sumo_waiting_veh_h": 13779.478472222221,
+      "sumo_unfinished": 2223.8,
+      "sumo_teleports": 0,
+      "sumo_seconds": 136.67435855000514,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": null,
+          "sumo_discharge": 3385.875,
+          "unsim_onset_min": null,
+          "sumo_onset_min": 109.42857142857143,
+          "sumo_seeds_queued": 7
+        }
+      ]
+    },
+    "e1_incident_none": {
+      "family": "e1_incident",
+      "setting": "none",
+      "tau": 1.415,
+      "sumo_tts_mean": 10497.516194444444,
+      "sumo_tts_sd": 193.18399681605104,
+      "unsim_tts": 8845.212501122536,
+      "unsim_tts_average_density": null,
+      "relative": -0.15739948981420482,
+      "sumo_waiting_veh_h": 2813.848,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 255.33453448000364,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3598.9748359868368,
+          "sumo_discharge": 3592.275182797589,
+          "unsim_onset_min": 79,
+          "sumo_onset_min": 39.4,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_incident_alinea": {
+      "family": "e1_incident",
+      "setting": "alinea",
+      "tau": 1.415,
+      "sumo_tts_mean": 10346.627166666667,
+      "sumo_tts_sd": 216.24628392030615,
+      "unsim_tts": 8578.050932447135,
+      "unsim_tts_average_density": null,
+      "relative": -0.17093263396184666,
+      "sumo_waiting_veh_h": 2919.4476944444446,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 273.75666342000767,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3598.9748359868368,
+          "sumo_discharge": 3594.0354916734636,
+          "unsim_onset_min": 79,
+          "sumo_onset_min": 71.5,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_incident_meter600": {
+      "family": "e1_incident",
+      "setting": "meter 600",
+      "tau": 1.415,
+      "sumo_tts_mean": 10812.685666666666,
+      "sumo_tts_sd": 145.7810056967933,
+      "unsim_tts": 8914.972566492634,
+      "unsim_tts_average_density": null,
+      "relative": -0.17550802443321734,
+      "sumo_waiting_veh_h": 3418.5887222222227,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 285.7780467399978,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3598.4761349684777,
+          "sumo_discharge": 3593.2808910531776,
+          "unsim_onset_min": 79,
+          "sumo_onset_min": 40.2,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_incident_meter450": {
+      "family": "e1_incident",
+      "setting": "meter 450",
+      "tau": 1.415,
+      "sumo_tts_mean": 12663.781916666665,
+      "sumo_tts_sd": 139.07150057732923,
+      "unsim_tts": 10168.66813924041,
+      "unsim_tts_average_density": null,
+      "relative": -0.19702753836454368,
+      "sumo_waiting_veh_h": 6821.417416666666,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 239.05135859999572,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3597.5345155365603,
+          "sumo_discharge": 3597.4823722182423,
+          "unsim_onset_min": 79,
+          "sumo_onset_min": 76.6,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "e1_incident_meter300": {
+      "family": "e1_incident",
+      "setting": "meter 300",
+      "tau": 1.415,
+      "sumo_tts_mean": 18266.786472222222,
+      "sumo_tts_sd": 108.23528084256172,
+      "unsim_tts": 15923.149596870902,
+      "unsim_tts_average_density": null,
+      "relative": -0.12830044731267987,
+      "sumo_waiting_veh_h": 14475.331861111112,
+      "sumo_unfinished": 2224.1,
+      "sumo_teleports": 0,
+      "sumo_seconds": 178.1916480300046,
+      "bottlenecks": [
+        {
+          "bottleneck": "M8",
+          "unsim_discharge": 3595.6034362374703,
+          "sumo_discharge": 3612.4736986233484,
+          "unsim_onset_min": 79,
+          "sumo_onset_min": 86.8,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "two_routes_1lane": {
+      "family": "two_routes",
+      "setting": "b1 1 lane",
+      "tau": 1.338,
+      "sumo_tts_mean": 2692.5562222222225,
+      "sumo_tts_sd": 72.70385857976754,
+      "unsim_tts": 560.5186111111115,
+      "unsim_tts_average_density": 726.4075000000022,
+      "relative": -0.7918265897346783,
+      "sumo_waiting_veh_h": 1746.563388888889,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 26.67320064000669,
+      "bottlenecks": [
+        {
+          "bottleneck": "b1",
+          "unsim_discharge": 1800.0,
+          "sumo_discharge": 1323.5534100567863,
+          "unsim_onset_min": 4,
+          "sumo_onset_min": 3.2,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "two_routes_2lanes": {
+      "family": "two_routes",
+      "setting": "b1 2 lanes",
+      "tau": 1.338,
+      "sumo_tts_mean": 1033.530111111111,
+      "sumo_tts_sd": 78.16762618329275,
+      "unsim_tts": 405.4500000000001,
+      "unsim_tts_average_density": 405.4500000000001,
+      "relative": -0.607703737277557,
+      "sumo_waiting_veh_h": 309.1047222222222,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 18.64443306999747,
+      "bottlenecks": [
+        {
+          "bottleneck": "b1",
+          "unsim_discharge": null,
+          "sumo_discharge": 2146.869598023196,
+          "unsim_onset_min": null,
+          "sumo_onset_min": 4.1,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "braess_closed": {
+      "family": "braess",
+      "setting": "bridge closed",
+      "tau": 1.338,
+      "sumo_tts_mean": 4341.132083333333,
+      "sumo_tts_sd": 60.090159972340885,
+      "unsim_tts": 698.3616666666669,
+      "unsim_tts_average_density": 738.6187777777798,
+      "relative": -0.8391291365337977,
+      "sumo_waiting_veh_h": 2753.6349444444445,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 40.01975959000411,
+      "bottlenecks": [
+        {
+          "bottleneck": "A1-A",
+          "unsim_discharge": null,
+          "sumo_discharge": 1604.6213666416272,
+          "unsim_onset_min": null,
+          "sumo_onset_min": 40.0,
+          "sumo_seeds_queued": 10
+        },
+        {
+          "bottleneck": "B1-E",
+          "unsim_discharge": null,
+          "sumo_discharge": 1304.0209184734344,
+          "unsim_onset_min": 9,
+          "sumo_onset_min": 9.4,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "braess_open": {
+      "family": "braess",
+      "setting": "bridge open",
+      "tau": 1.338,
+      "sumo_tts_mean": 6492.656666666668,
+      "sumo_tts_sd": 213.0518245705238,
+      "unsim_tts": 928.1585555555583,
+      "unsim_tts_average_density": 1130.3916111111134,
+      "relative": -0.8570448734305128,
+      "sumo_waiting_veh_h": 4747.994694444445,
+      "sumo_unfinished": 0.0,
+      "sumo_teleports": 0,
+      "sumo_seconds": 52.4886431299994,
+      "bottlenecks": [
+        {
+          "bottleneck": "A1-A",
+          "unsim_discharge": 1799.9999999999989,
+          "sumo_discharge": 1535.5248067567018,
+          "unsim_onset_min": 3,
+          "sumo_onset_min": 17.8,
+          "sumo_seeds_queued": 10
+        },
+        {
+          "bottleneck": "B1-E",
+          "unsim_discharge": 1799.9999999999989,
+          "sumo_discharge": 1316.0540267826977,
+          "unsim_onset_min": 11,
+          "sumo_onset_min": 11.4,
+          "sumo_seeds_queued": 10
+        }
+      ]
+    },
+    "daganzo": {
+      "family": "daganzo",
+      "setting": "as is",
+      "tau": 1.338,
+      "sumo_tts_mean": 8908.89763888889,
+      "sumo_tts_sd": 17.814584415258604,
+      "unsim_tts": 4446.771500000003,
+      "unsim_tts_average_density": 4446.771500000003,
+      "relative": -0.5008617586322834,
+      "sumo_waiting_veh_h": 8005.716055555556,
+      "sumo_unfinished": 839.5,
+      "sumo_teleports": 0,
+      "sumo_seconds": 34.59756886000105,
+      "bottlenecks": [
+        {
+          "bottleneck": "b1",
+          "unsim_discharge": 1797.269333333333,
+          "sumo_discharge": null,
+          "unsim_onset_min": 1,
+          "sumo_onset_min": null,
+          "sumo_seeds_queued": 0
+        }
+      ]
+    }
+  },
+  "verdict": "screening only; SUMO in the loop",
+  "code_version": {
+    "commit": "78222c67af4b3091a8212f22b4927874b47da32c",
+    "dirty": true,
+    "source_sha256": "83d50174f6b5ad8c043b5fd23b8ee18b6beff2714daab27d6e8ef5b0ab8ab06a"
+  }
+}
