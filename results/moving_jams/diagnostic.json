@@ -1,9 +1,9 @@
 {
   "experiment": "moving jams: closure chain under no drop, drop='ltm' and drop='moving'",
   "code": {
-    "commit": "aad0839aa8c8e4fc2c12613999092c486388f8fe",
+    "commit": "9e382e45d3e0b937d2eb9fdff17c57850f9e29e6",
     "dirty": true,
-    "source_sha256": "26032c8a45b50648c2122879504a805001136a3c8a969e0d9a7e0a5e83801a57"
+    "source_sha256": "667290ca83693ec46b110fcf51ec80022ef598d5c1eded9a6456381fa6f3552c"
   },
   "date": "2026-12-02",
   "setup": {
@@ -160,7 +160,7 @@
       "last_step_with_jam_min": 59.833333333333336
     },
     "moving": {
-      "tts_veh_h": 867.8037034580402,
+      "tts_veh_h": 867.8037034580401,
       "jam_by_minute": {
         "9": null,
         "10": null,
@@ -192,35 +192,35 @@
         "25": {
           "congested_from_km": 6.0,
           "congested_to_km": 7.5,
-          "excess_veh": 450.0
+          "excess_veh": 450.0000000000002
         },
         "30": {
           "congested_from_km": 4.5,
           "congested_to_km": 6.5,
-          "excess_veh": 450.0000000000001
+          "excess_veh": 450.0000000000002
         },
         "40": {
           "congested_from_km": 2.5,
           "congested_to_km": 4.0,
-          "excess_veh": 449.9961735167994
+          "excess_veh": 449.99617351679944
         },
         "50": {
           "congested_from_km": 0.0,
           "congested_to_km": 2.0,
-          "excess_veh": 449.9999985082369
+          "excess_veh": 449.99999850823633
         },
         "59": null
       },
       "outflow_veh_h_by_5min": {
         "15-20": 5400.0,
         "20-25": 5400.0,
-        "25-30": 5400.0,
-        "30-35": 5400.0,
+        "25-30": 5399.999999999997,
+        "30-35": 5400.000000000003,
         "35-40": 5400.0,
         "40-45": 5400.0000036864,
         "45-50": 5400.000006635521,
-        "50-55": 5400.000007579238,
-        "55-60": 5400.000007050752
+        "50-55": 5400.000007579243,
+        "55-60": 5400.0000070507685
       },
       "last_step_with_jam_min": 57.0
     }

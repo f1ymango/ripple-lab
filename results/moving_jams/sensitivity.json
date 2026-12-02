@@ -1,37 +1,49 @@
 {
   "experiment": "moving jams: coasting density sensitivity",
   "code": {
-    "commit": "aad0839aa8c8e4fc2c12613999092c486388f8fe",
+    "commit": "9e382e45d3e0b937d2eb9fdff17c57850f9e29e6",
     "dirty": true,
-    "source_sha256": "26032c8a45b50648c2122879504a805001136a3c8a969e0d9a7e0a5e83801a57"
+    "source_sha256": "667290ca83693ec46b110fcf51ec80022ef598d5c1eded9a6456381fa6f3552c"
   },
   "date": "2026-12-02",
   "results": {
     "k_S 30 veh/km/lane": {
       "share_of_jam_density": 0.2,
-      "e1_normal_tts_veh_h": 6579.790485853686,
-      "e1_incident_tts_veh_h": 9055.371644989094,
+      "e1_normal_tts_veh_h": 6579.7904858537595,
+      "e1_incident_tts_veh_h": 9055.37164494859,
       "m7_tail_speed_kmh": {
-        "measured": -45.0000000000005,
+        "measured": -36.36363636363616,
         "theory": -36.36363636363635
+      },
+      "tail_speed_inflow_1900_kmh": {
+        "measured": -23.966942148760413,
+        "theory": -23.96694214876032
       }
     },
     "k_S 40 veh/km/lane": {
       "share_of_jam_density": 0.26666666666666666,
-      "e1_normal_tts_veh_h": 6579.790485853686,
-      "e1_incident_tts_veh_h": 9055.371644930248,
+      "e1_normal_tts_veh_h": 6579.7904858537595,
+      "e1_incident_tts_veh_h": 9055.371644810171,
       "m7_tail_speed_kmh": {
-        "measured": -25.714285714285484,
+        "measured": -24.99999999999949,
         "theory": -25.0
+      },
+      "tail_speed_inflow_1900_kmh": {
+        "measured": -19.047937584578992,
+        "theory": -19.047619047619047
       }
     },
     "k_S 60 veh/km/lane": {
       "share_of_jam_density": 0.4,
-      "e1_normal_tts_veh_h": 6579.790485853686,
-      "e1_incident_tts_veh_h": 9055.37164481255,
+      "e1_normal_tts_veh_h": 6579.790485853812,
+      "e1_incident_tts_veh_h": 9055.371644506227,
       "m7_tail_speed_kmh": {
-        "measured": -19.999999999999826,
+        "measured": -19.31880008471999,
         "theory": -19.31818181818182
+      },
+      "tail_speed_inflow_1900_kmh": {
+        "measured": -16.404693945713195,
+        "theory": -16.4079822616408
       }
     },
     "note": "k_S = 20 veh/km/lane (-50%) equals the critical density, where the coasting state no longer bounds the backward shock speed; -25% is reported instead"

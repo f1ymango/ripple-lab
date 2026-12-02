@@ -1,9 +1,9 @@
 {
   "experiment": "moving jams: E1 and route choice: drop='ltm' against drop='moving'",
   "code": {
-    "commit": "aad0839aa8c8e4fc2c12613999092c486388f8fe",
+    "commit": "9e382e45d3e0b937d2eb9fdff17c57850f9e29e6",
     "dirty": true,
-    "source_sha256": "26032c8a45b50648c2122879504a805001136a3c8a969e0d9a7e0a5e83801a57"
+    "source_sha256": "667290ca83693ec46b110fcf51ec80022ef598d5c1eded9a6456381fa6f3552c"
   },
   "date": "2026-12-02",
   "results": {
@@ -13,7 +13,7 @@
         "link_steps_at_discharge_rate": 17224
       },
       "moving": {
-        "tts_veh_h": 6579.790485853686,
+        "tts_veh_h": 6579.7904858537595,
         "link_steps_at_discharge_rate": 18541
       }
     },
@@ -23,8 +23,8 @@
         "link_steps_at_discharge_rate": 22152
       },
       "moving": {
-        "tts_veh_h": 9055.371644930248,
-        "link_steps_at_discharge_rate": 22495
+        "tts_veh_h": 9055.371644810171,
+        "link_steps_at_discharge_rate": 22491
       }
     },
     "two_routes": {

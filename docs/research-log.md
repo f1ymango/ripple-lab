@@ -531,10 +531,34 @@ saturation are reported as found
 | **Phase 2 (world model)** | **Opened 2 Dec 2026** (project lead): exit is E3 within declared tolerance on held-out cities and at least 100x faster than UXsim; 11-row checklist, first row the plan and literature note | [compass](../COMPASS.md#phase-2-exit), [roadmap](roadmap.md#phase-2--world-model-about-36-months) |
 | Phase 2 plan and literature note (world model, E3 design) | Done 2 Dec 2026, approved by the project lead: UNsim truth, UXsim yardstick and speed reference; whole-city split with Hong Kong held out; tolerances T1–T6 proposed from E2 and v1.1; CPU timing protocol; own message passing on Flax NNX (jraph archived) | [note](phase2-plan-world-model.md) |
 | UXsim adapter (mesoscopic engine, same scenario spec) | Stage 1 done 2 Dec 2026: U1–U6, U8, U9 pass in both modes; U7 not met (platoon granularity; U7b added and passes); UNsim agreement within about 1% without route choice, about 20% apart on `two_routes` and `braess_dynamic` (route split); C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions; S1–S4, T1–T2, V1–V3 pass in both modes (S2, S4 near their limits); agreement within about 1% with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, swinging to +13% to +65% with the stop line capped (post-hoc sensitivity), recorded for E3's yardstick | [write-up](uxsim-adapter.md), [results](../results/uxsim_adapter/), [adapter](../ripple_lab/engine_uxsim.py), [tests](../tests/test_engine_uxsim.py) |
-| Moving jams (van der Gun link model, `drop="moving"`) | Done 2 Dec 2026: link Algorithms 4–6 of van der Gun, Pel and van Arem (2017) on S2's node model, fixed splits and route choice; M1–M11 pass (M3 −13.6364 km/h, M4 5,400 veh/h, M7 −25.7 km/h against −25.0, M9 within 0.08%). `drop="ltm"` keeps the queue head at a cleared closure; `moving` lets the jam travel intact. E1 TTS +1.9% / +2.4% against `ltm`; route-choice networks unchanged. E1 is insensitive to the coasting density; a growing jam's tail runs up to one step per piece fast (+24% at k_S = 30), open | [plan and results](moving-jams-plan.md), [results](../results/moving_jams/), [tests](../tests/test_moving_jams.py) |
+| Moving jams (van der Gun link model, `drop="moving"`) | Done 2 Dec 2026: link Algorithms 4–6 of van der Gun, Pel and van Arem (2017) on S2's node model, fixed splits and route choice; M1–M11 pass (M3 −13.6364 km/h, M4 5,400 veh/h, M7 −25.7 km/h against −25.0, M9 within 0.08%). `drop="ltm"` keeps the queue head at a cleared closure; `moving` lets the jam travel intact. E1 TTS +1.9% / +2.4% against `ltm`; route-choice networks unchanged. E1 is insensitive to the coasting density. Tail error fixed 2 Dec 2026 (fractional onset time for the coasting constraint, project lead's decision): tails at shock speed to 0.04% at and below capacity (were +3% to +24%), M7 −25.000 km/h | [plan and results](moving-jams-plan.md), [results](../results/moving_jams/), [tests](../tests/test_moving_jams.py) |
 
 ## Update log
 
+- **2026-12-02** — Moving jams: tail error fixed with a fractional T
+  (project lead's decision;
+  [plan section 9](moving-jams-plan.md#9-fractional-t-decided-2-dec-2026)).
+  - **Tests declared first:**
+    - F1: growing-jam tail speed within ±3% of shock theory, at 2,000 and
+      1,900 veh/h/lane, k_S 30, 40, 60.
+    - F2: M1–M11 unchanged.
+    - F3: full suite.
+  - **Three runs before they passed** (all recorded; no test changed):
+    1. T alone left `ltm`'s whole-step node caps holding from the step's
+       start (+24% remained at k_S 30).
+    2. With the caps from the onset, F1 passed, but M1 failed by 1.6
+       vehicles at zero drop: a later T switched off a look-back that
+       UNsim applies.
+  - **Final:** the paper's integer T stays for the look-back and
+    dissolution. A second, fractional T_c drives only the coasting
+    constraint, read on an exit curve kinked at the onset.
+  - **Results:**
+    - F1: all six cases at shock speed to 0.04% (were +2.9% to +23.8%).
+    - M1–M11 pass. M7 is now −25.000 km/h (was −25.7). Every other known
+      answer is unchanged.
+    - E1 and route-choice TTS are unchanged.
+    - Full suite: 258 passed, 5 xfailed.
+  - **Next:** the scenario generators and the E3 write-up.
 - **2026-12-02** — Moving jams implemented (Phase 2, L0;
   [plan and results](moving-jams-plan.md#8-results-2-dec-2026)).
   `drop="moving"` runs van der Gun, Pel and van Arem's (2017) link

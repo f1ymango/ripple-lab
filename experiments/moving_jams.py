@@ -7,7 +7,8 @@ Pel and van Arem (2017), as UNsim's ``drop="moving"`` (docs/moving-jams-plan.md)
 2. Known answers M2-M11 as measured (the pass/fail checks are in
    tests/test_moving_jams.py; this records the values).
 3. E1 and the route-choice scenarios: ``drop="ltm"`` against ``drop="moving"``.
-4. Sensitivity to the coasting density (decision 2 of the plan).
+4. Sensitivity to the coasting density (decision 2 of the plan), with the
+   tail speeds of growing jams at and below capacity (section 9).
 
 Run from lab/:  python -m experiments.moving_jams
 Writes results/moving_jams/ (JSON and a time-space figure).
@@ -95,9 +96,11 @@ def _jam(inflow_lane: float, dt: float = DT, cell: float = 0.5, share: float | N
     return eng, eng.run(drop="moving")
 
 
-def _tail_speed(eng, run, k_s: float) -> float:
+def _tail_speed(eng, run, k_s: float, k_in: float = K_C) -> float:
+    """Speed of a growing jam's tail (km/h), between km 1 and 8: where density
+    rises through the middle of the inflow's and the coasting density."""
     k, centres = density(eng, run)
-    return front_speed(crossings(k, (K_C + k_s) / 2, int(10 * 60 / DT), down=False), centres, DT, 1.0, 8.0)
+    return front_speed(crossings(k, (k_in + k_s) / 2, int(10 * 60 / DT), down=False), centres, DT, 1.0, 8.0)
 
 
 def known_answers() -> dict:
@@ -184,6 +187,10 @@ def sensitivity() -> dict:
         e7, r7 = _jam(CAP, share=share)
         q_s = W_D * (K_J - k_s)
         row["m7_tail_speed_kmh"] = {"measured": _tail_speed(e7, r7, k_s), "theory": (CAP - q_s) / (K_C - k_s)}
+        # below capacity the tail shock is slower than the fastest backward speed (plan section 9, F1)
+        e8, r8 = _jam(1900.0, share=share)
+        row["tail_speed_inflow_1900_kmh"] = {"measured": _tail_speed(e8, r8, k_s, 1900.0 / SPEED),
+                                             "theory": (1900.0 - q_s) / (1900.0 / SPEED - k_s)}
         out[f"k_S {k_s:g} veh/km/lane"] = row
     out["note"] = "k_S = 20 veh/km/lane (-50%) equals the critical density, where the coasting state no longer bounds the backward shock speed; -25% is reported instead"
     return out

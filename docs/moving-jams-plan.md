@@ -305,7 +305,120 @@ many steps per piece: 7.2 steps on E1's class at 10 s, hence M7's 3%. It is
 large when it needs few. Head speeds (M3, M10) are exact, because
 dissolution works with fractional times. A fractional T (the shock's
 arrival time) would remove the effect but departs from the paper, so it is
-left as a decision for the project lead.
+left as a decision for the project lead. *Resolved in section 9; the
+table above is from before the fix.*
+
+## 9. Fractional T (decided 2 Dec 2026)
+
+The project lead chose to fix the tail error with a fractional T.
+
+**Change, as declared.** A link held by its downstream link no longer
+takes T = the step's start (their Algorithm 7). Its T is the time within
+the step at which the downstream link's receiving constraint started to
+bind.
+- For each receiving constraint of a moving link that is active by the
+  step's end:
+  - Take the line through the constraint's cumulative value at the
+    step's start and end.
+  - Find where it meets the demand directed at the link (N(x₀, k) plus
+    that demand over the step).
+  - The meeting time is no earlier than the constraint's activation
+    time: T + L/(|w|Δt) for the coasting constraint, T + L/(w_D Δt) for
+    the congested look-back.
+  - The inflow capacity binds from the step's start.
+- The earliest of these is the downstream link's onset. A held link takes
+  the earliest onset among its overloaded downstream links.
+- If none is overloaded (the link is held by a merge's priorities), the
+  step's start is kept.
+- A link limited by its own exit capacity keeps T = the step's start
+  (closures begin on step boundaries).
+
+This departs from the paper's integer T.
+
+**Before the change** (measured on the M7 chain, tail between km 1 and 8;
+theory is the shock between the inflow state and the coasting state):
+
+| Inflow (veh/h/lane) | k_S 30 | k_S 40 | k_S 60 |
+|---|---:|---:|---:|
+| 2,000 (shock at the fastest backward speed) | +23.8% | +2.9% | +3.5% |
+| 1,900 (slower shock) | +7.3% | +5.0% | +9.7% |
+
+**Declared tests, before running:**
+
+| # | Setup | Pass |
+|---|---|---|
+| F1 | The six cases above | tail speed within ±3% of shock theory |
+| F2 | M1–M11 | pass at their declared tolerances, unchanged |
+| F3 | The full test suite | passes |
+
+The results files, E1 and the route-choice TTS, and the coasting-density
+sensitivity are rerun and reported. They are not tested.
+
+**How it went.** Three runs before the declared tests passed. Each
+change is recorded here; no test or tolerance was changed.
+
+1. **T alone.** F1 passed at capacity for k_S 40 and 60 (+0.1%, −0.0%).
+   It failed for the other four cases: +23.8% at capacity with k_S 30,
+   and +7.2%, +5.0% and +9.7% at 1,900.
+   - The cause is in `drop="ltm"`'s node rules, which the moving model
+     keeps. When a receiving constraint starts to bind late in a step,
+     the receiving link is overloaded, so its inflow is capped at q_m for
+     the whole step.
+   - The held link's outflow is likewise capped at q_a for the whole
+     step. Holding starts at the step's start after all.
+2. **The node caps from the onset.**
+   - A held link sends D until its exit-side onset θ and q_a after it:
+     a cap of θ D + (1 − θ) q_a.
+   - An overloaded link takes in the demand directed at it until its own
+     onset and q_m after it.
+
+   F1 then passed: at capacity within ±0.1%, at 1,900 between +1.2%
+   and +2.4%. But the full suite failed M1 on E1's incident variant.
+   With zero drop, `moving` differed from UNsim by 1.6 vehicles
+   (1×10⁻⁴ of the largest count; TTS equal to 10⁻¹⁰).
+   - UNsim always applies the congested look-back. Our Algorithm 5
+     applies it once T can have reached the entry.
+   - With an integer T, that switch falls on the step where UNsim's
+     look-back can first bind, so the two agree. A later, fractional T
+     left out a look-back that UNsim applies.
+3. **The fractional time only where UNsim has nothing.**
+   - T stays the paper's integer time for the congested look-back and
+     for dissolution.
+   - A second time, T_c, carries the fractional onset for the coasting
+     constraint, the part of the model UNsim does not have. It follows T
+     when dissolution moves T past it.
+   - The exit curve is read with a kink at T_c: straight from the step's
+     start to N(x_L, T_c), then straight to the step's end. Straight
+     across the step it would read low there, because the link sent its
+     full demand until the onset. This removed the 1–2% left at 1,900.
+
+**Final change.** The coasting constraint (activation, anchor and onset)
+runs on T_c and the kinked exit curve. The node caps start at the onset.
+Everything else is as before. Both onset shares are zero unless a moving
+link's receiving constraint starts to bind inside a step. `drop="ltm"`
+is unchanged.
+
+Code: `JaxModel._onset`, `_drop_from_onset` and `_exit`, and the T_c and
+n_c fields of `MovingState`, in
+[`engine_unsim.py`](../ripple_lab/engine_unsim.py).
+
+**Results** ([`sensitivity.json`](../results/moving_jams/sensitivity.json)
+and [`known_answers.json`](../results/moving_jams/known_answers.json)):
+
+| Inflow (veh/h/lane) | k_S 30 | k_S 40 | k_S 60 |
+|---|---:|---:|---:|
+| 2,000: measured / theory (km/h) | −36.364 / −36.364 | −25.000 / −25.000 | −19.319 / −19.318 |
+| 1,900: measured / theory (km/h) | −23.967 / −23.967 | −19.048 / −19.048 | −16.405 / −16.408 |
+
+- **F1** passes: every case is within 0.04% (declared ±3%).
+- **F2** passes:
+  - M1 is equal to UNsim to 2×10⁻¹⁴.
+  - M7 is now −25.000 km/h (was −25.7).
+  - M2–M6 and M8–M11 are unchanged, apart from floating-point noise.
+- **F3** passes: 258 passed, 5 xfailed.
+- **E1 and route choice:** TTS is unchanged (6,580 and 9,055 veh-h for
+  E1; the route-choice networks equal `ltm`). Their queues grow by the
+  congested look-back, which keeps the integer T.
 
 ## Sources
 

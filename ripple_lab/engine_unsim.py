@@ -874,6 +874,8 @@ class MovingState(NamedTuple):
     n_sigma: Any  # ... counted from the departures at sigma
     tau: Any  # end of the discharge constraint (INF while congested)
     b_old: Any  # min over [T, window start] of N(x_L, s) - q_D s: congestion older than the window
+    T_c: Any  # the coasting constraint's T: fractional, the onset within the step (plan section 9)
+    n_c: Any  # N(x_L, T_c), where the exit curve has its kink
 
 
 class JaxModel:
@@ -958,6 +960,7 @@ class JaxModel:
                                           ratios[j.name] if ratios else 1.0)
                     has_next[i.id] = True
         self.direct, self.has_next = jnp.array(direct), jnp.array(has_next)
+        self.adj = jnp.array(direct > 0)  # adj[j, i]: link i sends to link j
         # links whose hold at a node starts the drop: not signal approaches
         self.can_drop = jnp.array(has_next & ~engine.signal_approach)
         self.no_cap = jnp.full(n, INF)
@@ -1032,7 +1035,7 @@ class JaxModel:
         if not self.moving:
             return flag
         inf, z = jnp.full(n, INF), jnp.zeros(n)
-        return MovingState(flag=flag, T=inf, t0=jnp.full(n, -INF), sigma=z, n_sigma=z, tau=z, b_old=inf)
+        return MovingState(flag=flag, T=inf, t0=jnp.full(n, -INF), sigma=z, n_sigma=z, tau=z, b_old=inf, T_c=inf, n_c=z)
 
     def flags(self, dropped):
         """Per link: at its discharge rate (from the drop state)."""
@@ -1127,13 +1130,19 @@ class JaxModel:
         inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
         if self.drop:
             held = self.can_drop & (outflow < D - TOL)
-            over = self.direct @ D > R + TOL
-            D = jnp.where(held, jnp.minimum(D, qa), D)
-            R = jnp.where(over, jnp.minimum(R, qm), R)
+            directed = self.direct @ D
+            over = directed > R + TOL
+            if self.moving:
+                th_in, th_out = self._onset(ms, carry, k, directed, over, p)
+                send = D
+                D, R = self._drop_from_onset(D, R, held, over, directed, qa, qm, th_in, th_out)
+            else:
+                D = jnp.where(held, jnp.minimum(D, qa), D)
+                R = jnp.where(over, jnp.minimum(R, qm), R)
             inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
             held = held | (self.can_drop & (outflow < D - TOL))
             if self.moving:
-                dropped = self._moving_update(ms, flag | held, carry, k, held, cap_held, dt * outflow)
+                dropped = self._moving_update(ms, flag | held, carry, k, held, cap_held, dt * outflow, k + th_out, send)
             else:
                 dropped = dropped | held
         arr_w = jnp.concatenate([carry.cum_arrival_w[:, 1:], (carry.cum_arrival_w[:, -1] + dt * inflow)[:, None]], 1)
@@ -1156,6 +1165,19 @@ class JaxModel:
         s = self.jnp.clip(s, kf - Wn, kf)
         return self.ud.interp_batch(w, Wn - (kf - s))
 
+    def _exit(self, ms, dep, kf, s):
+        """N(x_L, s) from the departure window, with the kink at the onset
+        T_c: in the step holding it, the exit curve runs straight to
+        N(x_L, T_c) and on from there, not straight across the step."""
+        jnp = self.jnp
+        T, n_T = ms.T_c, ms.n_c
+        fl = jnp.floor(jnp.minimum(T, kf))
+        d0, d1 = self._at(dep, kf, fl), self._at(dep, kf, fl + 1)
+        a, b = jnp.maximum(T - fl, 1e-12), jnp.maximum(fl + 1 - T, 1e-12)
+        bent = jnp.where(s <= T, d0 + (n_T - d0) * (s - fl) / a, n_T + (d1 - n_T) * (s - T) / b)
+        inside = (T < kf) & (s > fl) & (s < fl + 1)
+        return jnp.where(inside, bent, self._at(dep, kf, s))
+
     def _dissolve(self, ms, carry, k):
         """Algorithm 6: mark congestion at the link exit as dissolved.
 
@@ -1175,7 +1197,7 @@ class JaxModel:
         ws = kf - Wn
         rows = jnp.arange(n)
         tol = TOL * dt
-        T, t0, tau, b_old = ms.T, ms.t0, ms.tau, ms.b_old
+        T, t0, tau, b_old, T_c, n_c = ms.T, ms.t0, ms.tau, ms.b_old, ms.T_c, ms.n_c
         for _ in range(self.dissolve_rounds):
             act = self.mv & (T <= kf)
             t0n = jnp.where(act, jnp.maximum(t0, jnp.ceil(T - self.off_u - 1e-9)), t0)
@@ -1194,11 +1216,16 @@ class JaxModel:
             s_bad = jnp.where(jnp.any(bad, axis=1), jnp.maximum(s_bad, s0), INF)
             reach = t0n + self.off_u
             done = ok & (s_bad >= jnp.minimum(reach, kf)) & (reach >= kf)
-            T = jnp.where(done, INF, jnp.where(ok, jnp.minimum(s_bad, jnp.minimum(reach, kf)), T))
+            T_new = jnp.where(done, INF, jnp.where(ok, jnp.minimum(s_bad, jnp.minimum(reach, kf)), T))
+            # the coasting anchor follows dissolution once it passes the onset
+            past = ok & ~done & (T_new > T_c)
+            n_c = jnp.where(past, self._exit(ms._replace(T_c=T_c, n_c=n_c), dep, kf, T_new), n_c)
+            T_c = jnp.where(done, INF, jnp.where(past, T_new, T_c))
+            T = T_new
             tau = jnp.where(done, reach, tau)
             b_old = jnp.where(ok, INF, b_old)  # T is in the window now, or gone
             t0 = jnp.where(go & ~done, t0n + 1, t0n)
-        return ms._replace(T=T, t0=t0, tau=tau, b_old=b_old)
+        return ms._replace(T=T, t0=t0, tau=tau, b_old=b_old, T_c=T_c, n_c=n_c)
 
     def _moving_links(self, ms, carry, k, D, R, free, qa, p):
         """Algorithms 4 and 5 on moving links: sending flow (UNsim's, capped by
@@ -1219,25 +1246,83 @@ class JaxModel:
         cap_held = self.mv & (link_send > p.capacity_out + TOL)
         t_w = kf + 1 - self.off_wd
         r_w = (self._at(dep, kf, t_w) + self.params.kappa * L - arr_now) / dt
-        t1 = jnp.maximum(ms.T, t_w)
-        r_s = (self._at(dep, kf, t1) + self.qs * dt * (kf + 1 - t1) + self.ks * L - arr_now) / dt
+        t1 = jnp.maximum(ms.T_c, t_w)
+        r_s = (self._exit(ms, dep, kf, t1) + self.qs * dt * (kf + 1 - t1) + self.ks * L - arr_now) / dt
         Rm = jnp.minimum(self.link_state.q_star, p.capacity_in)
         Rm = jnp.where(ms.T <= t_w, jnp.minimum(Rm, r_w), Rm)
-        Rm = jnp.where(ms.T <= kf + 1 - self.off_w, jnp.minimum(Rm, r_s), Rm)
+        Rm = jnp.where(ms.T_c <= kf + 1 - self.off_w, jnp.minimum(Rm, r_s), Rm)
         R = jnp.where(self.mv, jnp.maximum(Rm, 0.0), R)
         return D, R, cap_held
 
-    def _moving_update(self, ms, flag, carry, k, held, cap_held, out_veh):
-        """After the node model: a held link's exit is congested from now
-        (T), and its outflow is held to q_D from the end of this step (sigma),
-        until dissolution sets tau. Congestion leaving the window is summarised
-        in b_old."""
+    def _onset(self, ms, carry, k, directed, over, p):
+        """Where in this step (a share of it) holding begins: (inflow side,
+        exit side) per link. A departure from their Algorithm 7, which takes
+        the step's start (plan section 9).
+
+        Inflow side, for each moving link: every receiving constraint active
+        by the step's end is taken as the line through its cumulative values
+        at the step's start and end, and met with N(x0, k) plus the demand
+        directed at the link, no earlier than the constraint's activation.
+        The inflow capacity binds from the step's start, as does everything on
+        other links. Exit side: the earliest inflow-side onset among the
+        overloaded links a link sends to, or the step's start if there is
+        none (a merge's priorities). The exit side gives a held link's T."""
+        jnp, cfg = self.jnp, self.config
+        dt, L = cfg.deltat, cfg.link_lengths
+        kf = jnp.asarray(k, dtype=cfg.dtype)
+        dep, n0 = carry.cum_departure_w, carry.cum_arrival_w[:, -1]
+        need, T = directed * dt, ms.T
+
+        def meet(c0, c1, start):
+            gap, closing = c0 - n0, need - (c1 - c0)
+            pos = closing > TOL * dt
+            th = jnp.where(gap <= 0.0, 0.0, jnp.where(pos, gap / jnp.where(pos, closing, 1.0), INF))
+            th = jnp.maximum(th, start - kf)
+            return jnp.where(th <= 1.0 + 1e-9, th, INF)
+
+        def look_back(t):  # congested branch from the exit
+            return self._at(dep, kf, t - self.off_wd) + self.params.kappa * L
+
+        def coasting(t):  # coasting state from the separating shock
+            t1 = jnp.maximum(ms.T_c, t - self.off_wd)
+            return self._exit(ms, dep, kf, t1) + self.qs * dt * (t - t1) + self.ks * L
+
+        rate = jnp.minimum(self.link_state.q_star, p.capacity_in)
+        th = jnp.where(directed > rate + TOL, 0.0, INF)
+        th = jnp.where(T <= kf + 1 - self.off_wd,
+                       jnp.minimum(th, meet(look_back(kf), look_back(kf + 1), T + self.off_wd)), th)
+        th = jnp.where(ms.T_c <= kf + 1 - self.off_w,
+                       jnp.minimum(th, meet(coasting(kf), coasting(kf + 1), ms.T_c + self.off_w)), th)
+        th_in = jnp.clip(jnp.where(self.mv & (th < INF / 2), th, 0.0), 0.0, 1.0)
+        first = jnp.min(jnp.where(self.adj & over[:, None], th_in[:, None], INF), axis=0)
+        return th_in, jnp.where(first < INF / 2, first, 0.0)
+
+    def _drop_from_onset(self, D, R, held, over, directed, qa, qm, th_in, th_out):
+        """The node rules of drop="ltm" from the onset instead of the step's
+        start: a held link sends D until th_out and q_a after it; an
+        overloaded link takes in what is directed at it until th_in and q_m
+        after it. Both shares are zero unless a moving link's receiving
+        constraint starts to bind within the step."""
+        jnp = self.jnp
+        D = jnp.where(held, jnp.minimum(D, th_out * D + (1 - th_out) * qa), D)
+        R = jnp.where(over, jnp.minimum(R, th_in * directed + (1 - th_in) * qm), R)
+        return D, R
+
+    def _moving_update(self, ms, flag, carry, k, held, cap_held, out_veh, onset, send):
+        """After the node model: a held link's exit is congested from the
+        onset (T, fractional; it sent ``send`` until then), and its outflow is
+        held to q_D from the end of this step (sigma), until dissolution sets
+        tau. A link held by its own exit capacity is congested from the step's
+        start. Congestion leaving the window is summarised in b_old."""
         jnp, cfg = self.jnp, self.config
         Wn, dt = cfg.window_size, cfg.deltat
         kf = jnp.asarray(k, dtype=cfg.dtype)
         dep = carry.cum_departure_w
         hm = self.mv & held
         T = jnp.where(hm | cap_held, jnp.minimum(ms.T, kf), ms.T)
+        T_c = jnp.where(cap_held, jnp.minimum(ms.T_c, kf), jnp.where(hm, jnp.minimum(ms.T_c, onset), ms.T_c))
+        at_c = dep[:, -1] + jnp.minimum((T_c - kf) * dt * send, out_veh)
+        n_c = jnp.where(T_c < ms.T_c, at_c, ms.n_c)
         sigma = jnp.where(hm, kf + 1, ms.sigma)
         n_sigma = jnp.where(hm, dep[:, -1] + out_veh, ms.n_sigma)
         tau = jnp.where(hm, INF, ms.tau)
@@ -1247,7 +1332,8 @@ class JaxModel:
         b_b = dep[:, 1] - self.qd * dt * (kf + 1 - Wn)
         b_old = jnp.where(leaving, jnp.minimum(ms.b_old, jnp.minimum(b_a, b_b)), ms.b_old)
         flag = jnp.where(self.mv, kf + 2 <= tau, flag)
-        return MovingState(flag=flag, T=T, t0=ms.t0, sigma=sigma, n_sigma=n_sigma, tau=tau, b_old=b_old)
+        return MovingState(flag=flag, T=T, t0=ms.t0, sigma=sigma, n_sigma=n_sigma, tau=tau, b_old=b_old,
+                           T_c=T_c, n_c=n_c)
 
     def _duo_step(self, carry, dropped, k, p, fraction_k=None, need=None):
         """One route-choice step (R2): UNsim's DUO step (``duo_simulation_step``)
@@ -1309,13 +1395,19 @@ class JaxModel:
         res = nodes(D, R)
         if self.drop:
             held = self.has_next & (res[2] < D - TOL)
-            over = self._directed(D, k, dep_cur, carry, route_match) > R + TOL
-            D = jnp.where(held, jnp.minimum(D, qa), D)
-            R = jnp.where(over, jnp.minimum(R, qm), R)
+            directed = self._directed(D, k, dep_cur, carry, route_match)
+            over = directed > R + TOL
+            if self.moving:
+                th_in, th_out = self._onset(ms, carry, k, directed, over, p)
+                send = D
+                D, R = self._drop_from_onset(D, R, held, over, directed, qa, qm, th_in, th_out)
+            else:
+                D = jnp.where(held, jnp.minimum(D, qa), D)
+                R = jnp.where(over, jnp.minimum(R, qm), R)
             res = nodes(D, R)
             held = held | (self.has_next & (res[2] < D - TOL))
             if self.moving:
-                dropped = self._moving_update(ms, flag | held, carry, k, held, cap_held, dt * res[2])
+                dropped = self._moving_update(ms, flag | held, carry, k, held, cap_held, dt * res[2], k + th_out, send)
             else:
                 dropped = dropped | held
         inflow_d, outflow_d, outflows, new_dq, new_absorbed, cd_new, out_new = res

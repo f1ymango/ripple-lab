@@ -148,6 +148,21 @@ def test_m7_jam_above_q_d_grows_by_the_coasting_state():
     assert front_speed(tail, centres, DT, 1.0, 8.0) == pytest.approx(shock, rel=0.10)
 
 
+@pytest.mark.parametrize("inflow", [2000.0, 1900.0])
+@pytest.mark.parametrize("k_s", [30.0, 40.0, 60.0])
+def test_f1_growing_jam_tail_at_shock_speed(inflow, k_s):
+    # plan section 9: the fractional T removes the one-step-per-piece lead
+    sc = closure_chain(inflow)
+    sc["physics"]["coasting_density"] = k_s / K_J
+    engine = Engine(sc, DT, horizon_s=3600.0)
+    k, centres = density(engine, engine.run(drop="moving"))
+    k_in = inflow / 100.0  # free branch at 100 km/h
+    q_s = W_D * (K_J - k_s)
+    shock = (inflow - q_s) / (k_in - k_s)
+    tail = crossings(k, (k_in + k_s) / 2, int(10 * 60 / DT), down=False)
+    assert front_speed(tail, centres, DT, 1.0, 8.0) == pytest.approx(shock, rel=0.03)
+
+
 def test_m9_discretisation(jam_at_q_d):
     base_engine, base = jam_at_q_d
     ref_speed, ref_tts = _head_speed(base_engine, base), base.metrics["total_time_spent_veh_h"]
