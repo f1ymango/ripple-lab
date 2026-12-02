@@ -26,6 +26,7 @@ dependencies = ["numpy>=2.0", "scipy>=1.11", "matplotlib>=3.8", "unsim==0.16.0",
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 env = ["gymnasium>=1.0", "pettingzoo>=1.24"]  # ripple_lab.env (benchmark environments)
+uxsim = ["uxsim==1.15.1"]  # ripple_lab.engine_uxsim (mesoscopic engine; pinned: the adapter reads its internals)
 
 [project.urls]
 Homepage = "https://github.com/f1ymango/ripple-lab"

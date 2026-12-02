@@ -12,11 +12,12 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   about 3–6 months. **Opened 2 Dec 2026** (scope, exit and checklist
   approved by the project lead).
 - **Current focus (set 2 Dec 2026):** the Phase 2 plan is approved
-  ([note](docs/phase2-plan-world-model.md)). Next, in the approved order:
-  the UXsim adapter (it measures its Python and C++ modes on our scenarios
-  before the timing protocol relies on either), then moving jams before any
-  dataset is generated, then the scenario generators and the E3 write-up
-  with its numbers fixed before training.
+  ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
+  and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal
+  networks its yardstick carries about 20% converter uncertainty, recorded
+  for E3. Next, in the approved order: moving jams before any dataset is generated,
+  then the scenario generators and the E3 write-up with its numbers fixed
+  before training.
 - **Phase 1:** closed 2 Dec 2026, v0.1.0 released; its record is
   [below](#phase-1-record-closed-2-dec-2026).
 - **Scope:** generate a rollout dataset across many networks with randomised
@@ -56,7 +57,7 @@ mesoscopic engine"), stated so each can be tested:
 |---|---|---|
 | Phase 2 plan and literature note: world-model literature (conservation-structured graph models, uncertainty), E3 design with tolerances and timing protocol declared, train / held-out city split, JAX graph-network library chosen (licence checked) | L2 | Done 2 Dec 2026: approved by the project lead (UNsim truth, UXsim yardstick and speed reference; held-out Hong Kong, a Dutch city and a pattern-different city; T1–T3 and T6 decide the exit; CPU timing at N = 1,000; own message passing on Flax NNX) ([note](docs/phase2-plan-world-model.md), [decision](docs/phase2-plan-world-model.md#decision-2-dec-2026)) |
 | Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Five scenarios plus three signal scenarios; generators not started |
-| UXsim mesoscopic adapter, same scenario spec (licence checked); needed as the speed reference for the exit (carried from Phase 1) | L0 | Not started |
+| UXsim mesoscopic adapter, same scenario spec (licence checked); needed as the speed reference for the exit (carried from Phase 1) | L0 | Stage 1 done 2 Dec 2026 (UXsim 1.15.1, MIT): known answers pass except U7 (platoon granularity, recorded); matches UNsim within about 1% without route choice, about 20% apart on the two route-choice networks; C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions pass their known answers in both modes; within about 1% of UNsim with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, sensitive to the stop-line setting (+13% to +65% capped, post hoc), recorded for E3 ([write-up](docs/uxsim-adapter.md)) |
 | Moving jams (inverted-lambda link model) (carried from Phase 1) | L0 | Not started |
 | Feedback speed-limit (VSL) controller (carried from Phase 1) | L0 | Not started |
 | Perimeter (MFD gating) and static closure-search controllers (carried from Phase 1) | L0 | Not started |
@@ -158,7 +159,7 @@ checklist above (project lead, 2 Dec 2026).
 | Speed limits | L0 | Done: UNsim (capacity c(v), both paths; unsimulated crossing delay reported) and SUMO via TraCI ([write-up](docs/speed-limits-unsim.md)) |
 | Signals (fixed-time, actuated, max-pressure) | L0 | Done: UNsim, both paths, spec v0.2; known answers K1-K8 pass ([write-up](docs/signals-literature-and-plan.md)); not yet in the benchmark environments |
 | Moving jams (inverted-lambda link model) | L0 | Not started |
-| Mesoscopic (UXsim) and SUMO adapters, same scenario spec | L0 | SUMO done (E2); UXsim not started |
+| Mesoscopic (UXsim) and SUMO adapters, same scenario spec | L0 | SUMO done (E2); UXsim done 2 Dec 2026, Phase 2 ([write-up](docs/uxsim-adapter.md)) |
 | Scenario library (textbook, grids, OSM districts, incidents) | benchmark | Five scenarios so far (adds two routes, Daganzo spillback, dynamic Braess) |
 | Reference controllers (fixed-time, actuated, max-pressure, ALINEA, VSL, perimeter, closure search) | L0 | ALINEA, fixed-time (Webster), actuated, max-pressure (Kouvelas MP1, MP2); VSL feedback, perimeter and closure search not started |
 | Ripple map v1 by perturbation (instant vs adapted) | L3 | Run: exit test not met (adapted ranks agree; signs and footprints miss levers on non-binding links) ([write-up](docs/ripple-map-v1.md#results-1-dec-2026)) |

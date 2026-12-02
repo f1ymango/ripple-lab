@@ -131,6 +131,16 @@ simplifying it:
   are zipper merges. Lane-level junction layout is not in the spec, so
   merges of more lanes into fewer lose capacity in SUMO
   ([e2-engine-agreement.md](e2-engine-agreement.md)).
+- **UXsim** (`ripple_lab.engine_uxsim`): one link per UNsim piece; one
+  global reaction time reproduces the reference link class's capacity and
+  the other links are capped; `fixed_splits` as origin–destination demand
+  on diverge-only networks, or as one enforced route per platoon where there
+  are turning fractions at general nodes; `dynamic_user_optimum` as UXsim's
+  DUO (no logit, no multipoint); lane closures and ramp meters; signals
+  through the same signal state machine as UNsim (red sets the approach's
+  outflow capacity to zero); speed limits as a change of free speed, so the
+  slower crossing is simulated. Refuses the capacity drop unless told to
+  ignore it ([uxsim-adapter.md](uxsim-adapter.md)).
 
 The tests ([`tests/test_scenario.py`](../tests/test_scenario.py)) check that
 both example files reproduce the hard-coded E0 and E1 inputs exactly,

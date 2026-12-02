@@ -20,13 +20,12 @@ claim is made about real roads. The API may change between versions.
 | Levers | Ramp metering with ramp storage, lane closures, speed limits, signals (fixed-time, actuated, max-pressure) |
 | Behaviour | Fixed turning fractions or dynamic route choice from scenario files; multiplicative demand noise |
 | Reference controllers | ALINEA ramp metering; fixed-time (Webster split), actuated, and max-pressure (Kouvelas et al. MP1, MP2) signals |
-| Cross-check | SUMO adapter running the same scenario files (microscopic verification) |
+| Cross-check | SUMO adapter running the same scenario files (microscopic verification); UXsim adapter (mesoscopic; signals, speed limits, turning fractions, meters, closures) ([write-up](docs/uxsim-adapter.md)) |
 | Scenarios | JSON files following the [Ripple scenario specification](docs/scenario-spec.md) (GMNS-based): Braess, two routes, Daganzo spillback, a motorway corridor, signal scenarios |
 | Benchmark | Gymnasium and PettingZoo environments, scoring with a ramp-storage guardrail, leaderboard format and baseline rows ([format](docs/benchmark-format.md)) |
 | Ripple map | Each lever's effect on every link, instantly and after drivers re-route, by perturbation |
 
-**Not yet** (planned for the next phase): moving jams, a mesoscopic (UXsim)
-adapter, feedback speed-limit, perimeter and closure-search controllers, a
+**Not yet** (planned for Phase 2): moving jams, feedback speed-limit, perimeter and closure-search controllers, a
 wider scenario library (grids, real districts, incidents), and signal levers
 in the benchmark environments.
 
@@ -39,7 +38,7 @@ git clone https://github.com/f1ymango/ripple-lab.git
 cd ripple-lab
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e ".[dev,env]"
+pip install -e ".[dev,env,uxsim]"
 python -m pytest                   # about 5 minutes on a laptop CPU
 ```
 

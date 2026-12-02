@@ -28,7 +28,7 @@ and roadmap: [docs/roadmap.md](docs/roadmap.md). Experiments in order:
 ## Commands
 
 ```bash
-pip install -e ".[dev,env]"
+pip install -e ".[dev,env,uxsim]"
 python -m pytest              # about 5 minutes; SUMO tests skip without SUMO
 python -m experiments.<name>  # writes results/<name>/
 ```

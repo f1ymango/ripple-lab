@@ -1,0 +1,176 @@
+{
+ "experiment": "UXsim vs UNsim, stage 2 levers",
+ "uxsim": "1.15.1",
+ "code": {
+  "commit": "49486fdd5b7278025ad03ca6230690da2ebf7681",
+  "dirty": true,
+  "source_sha256": "565a59051f1481325f3d2d014b05517cd30a076c74162b45d562e7fc377e6bf5"
+ },
+ "date": "2026-12-02",
+ "results": {
+  "signal_isolated_webster_ft": {
+   "unsim": {
+    "total_time_spent_veh_h": 10.515115740741606,
+    "road_veh_h": 10.515115740741606,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 0.0,
+    "vehicles_left_at_horizon": 4.547473508864641e-13,
+    "limit_delay_veh_h": 0.0
+   },
+   "uxsim": {
+    "total_time_spent_veh_h": 10.466044444444444,
+    "road_veh_h": 10.261688888888889,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 0.20435555555555554,
+    "vehicles_left_at_horizon": 0.0,
+    "capacity_drop_ignored": false
+   },
+   "tts_rel": -0.004666738579684138,
+   "tts_within_15pct": true,
+   "uxsim_dt_s": 1.52,
+   "deltan": 1,
+   "unsim_python_path_s": 0.40636789999553,
+   "uxsim_stepped_s": 1.0838209000066854,
+   "sensitivity_capped_approaches": {
+    "tts_veh_h": 10.529377777777777,
+    "tts_rel": 0.0013563366669289145
+   }
+  },
+  "signal_grid_2x2_ft1": {
+   "unsim": {
+    "total_time_spent_veh_h": 809.5000871913724,
+    "road_veh_h": 283.1094697530848,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 526.3906174382876,
+    "vehicles_left_at_horizon": 0.0,
+    "limit_delay_veh_h": 0.0
+   },
+   "uxsim": {
+    "total_time_spent_veh_h": 703.4184222222223,
+    "road_veh_h": 273.1190888888889,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 430.2993333333333,
+    "vehicles_left_at_horizon": 0.0,
+    "capacity_drop_ignored": false
+   },
+   "tts_rel": -0.13104589690312352,
+   "tts_within_15pct": true,
+   "uxsim_dt_s": 1.52,
+   "deltan": 1,
+   "unsim_python_path_s": 1.5223998000001302,
+   "uxsim_stepped_s": 15.89383970000199,
+   "sensitivity_capped_approaches": {
+    "tts_veh_h": 1054.0908666666667,
+    "tts_rel": 0.3021504053494575
+   }
+  },
+  "signal_grid_2x2_mp1": {
+   "unsim": {
+    "total_time_spent_veh_h": 154.74663641974084,
+    "road_veh_h": 154.74663641974084,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 0.0,
+    "vehicles_left_at_horizon": 0.0,
+    "limit_delay_veh_h": 0.0
+   },
+   "uxsim": {
+    "total_time_spent_veh_h": 152.09204444444444,
+    "road_veh_h": 149.81035555555556,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 2.2816888888888887,
+    "vehicles_left_at_horizon": 0.0,
+    "capacity_drop_ignored": false
+   },
+   "tts_rel": -0.01715444055337001,
+   "tts_within_15pct": true,
+   "uxsim_dt_s": 1.52,
+   "deltan": 1,
+   "unsim_python_path_s": 1.4841364000021713,
+   "uxsim_stepped_s": 15.56547300000966,
+   "sensitivity_capped_approaches": {
+    "tts_veh_h": 174.95073333333335,
+    "tts_rel": 0.13056243018290958
+   }
+  },
+  "signal_city_grid_webster_ft": {
+   "unsim": {
+    "total_time_spent_veh_h": 565.3858440497821,
+    "road_veh_h": 473.24630815915043,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 92.1395358906317,
+    "vehicles_left_at_horizon": 3.637978807091713e-10,
+    "limit_delay_veh_h": 0.0
+   },
+   "uxsim": {
+    "total_time_spent_veh_h": 521.5622444444444,
+    "road_veh_h": 443.8328222222222,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 77.72942222222223,
+    "vehicles_left_at_horizon": 0.0,
+    "capacity_drop_ignored": false
+   },
+   "tts_rel": -0.07751096011077174,
+   "tts_within_15pct": true,
+   "uxsim_dt_s": 1.52,
+   "deltan": 1,
+   "unsim_python_path_s": 3.816299900005106,
+   "uxsim_stepped_s": 36.862169800006086,
+   "sensitivity_capped_approaches": {
+    "tts_veh_h": 934.9042888888889,
+    "tts_rel": 0.6535686181887688
+   }
+  },
+  "signal_city_grid_mp1": {
+   "unsim": {
+    "total_time_spent_veh_h": 675.9590491729527,
+    "road_veh_h": 427.16886274993226,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 248.79018642302051,
+    "vehicles_left_at_horizon": 4.874891601502895e-10,
+    "limit_delay_veh_h": 0.0
+   },
+   "uxsim": {
+    "total_time_spent_veh_h": 549.3225111111111,
+    "road_veh_h": 419.8092222222222,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 129.5132888888889,
+    "vehicles_left_at_horizon": 0.0,
+    "capacity_drop_ignored": false
+   },
+   "tts_rel": -0.1873435058185604,
+   "tts_within_15pct": false,
+   "uxsim_dt_s": 1.52,
+   "deltan": 1,
+   "unsim_python_path_s": 3.827362099997117,
+   "uxsim_stepped_s": 31.078662700005225,
+   "sensitivity_capped_approaches": {
+    "tts_veh_h": 765.6556666666667,
+    "tts_rel": 0.13269534242267955
+   }
+  },
+  "e1_normal_limit_80": {
+   "unsim": {
+    "total_time_spent_veh_h": 3483.887067708893,
+    "road_veh_h": 3483.887067708893,
+    "ramp_queue_veh_h": 0.0,
+    "origin_queue_veh_h": 0.0,
+    "vehicles_left_at_horizon": 0.0,
+    "limit_delay_veh_h": 73.75775455555606
+   },
+   "uxsim": {
+    "total_time_spent_veh_h": 3601.3666666666663,
+    "road_veh_h": 3532.2625,
+    "ramp_queue_veh_h": 22.152499999999662,
+    "origin_queue_veh_h": 46.95166666666667,
+    "vehicles_left_at_horizon": 0.0,
+    "capacity_drop_ignored": false
+   },
+   "unsim_tts_plus_limit_delay": 3557.644822264449,
+   "tts_rel": 0.01228954732316101,
+   "tts_within_15pct": true,
+   "discharge_unsim_veh_h": 3999.999999999986,
+   "discharge_uxsim_veh_h": 3998.4437527790133,
+   "discharge_rel": -0.0003890618052431183
+  }
+ }
+}

@@ -530,9 +530,48 @@ saturation are reported as found
 | Public release (Ripple Lab v0.1, own repository) | Done 2 Dec 2026: this repository, history carried, v0.1.0 tagged | [plan](public-release-plan.md), [commit map](provenance-commit-map.md) |
 | **Phase 2 (world model)** | **Opened 2 Dec 2026** (project lead): exit is E3 within declared tolerance on held-out cities and at least 100x faster than UXsim; 11-row checklist, first row the plan and literature note | [compass](../COMPASS.md#phase-2-exit), [roadmap](roadmap.md#phase-2--world-model-about-36-months) |
 | Phase 2 plan and literature note (world model, E3 design) | Done 2 Dec 2026, approved by the project lead: UNsim truth, UXsim yardstick and speed reference; whole-city split with Hong Kong held out; tolerances T1–T6 proposed from E2 and v1.1; CPU timing protocol; own message passing on Flax NNX (jraph archived) | [note](phase2-plan-world-model.md) |
+| UXsim adapter (mesoscopic engine, same scenario spec) | Stage 1 done 2 Dec 2026: U1–U6, U8, U9 pass in both modes; U7 not met (platoon granularity; U7b added and passes); UNsim agreement within about 1% without route choice, about 20% apart on `two_routes` and `braess_dynamic` (route split); C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions; S1–S4, T1–T2, V1–V3 pass in both modes (S2, S4 near their limits); agreement within about 1% with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, swinging to +13% to +65% with the stop line capped (post-hoc sensitivity), recorded for E3's yardstick | [write-up](uxsim-adapter.md), [results](../results/uxsim_adapter/), [adapter](../ripple_lab/engine_uxsim.py), [tests](../tests/test_engine_uxsim.py) |
 
 ## Update log
 
+- **2026-12-02** — UXsim adapter, stage 2 (Phase 2, L0;
+  [write-up](uxsim-adapter.md#54-stage-2-results-2-dec-2026)). Signals use
+  the same signal state machine as UNsim, and red sets the approach's
+  outflow to zero. Speed limits change the free speed. Turning fractions
+  give each platoon an enforced route from a deterministic allocator.
+  - **Known answers** (declared first): S1–S4, T1–T2 and V1–V3 pass in both
+    modes. S2 (+4.8% of ±5%) and S4 (+9.8% of ±10%) are near their limits.
+  - **Bugs fixed:** UXsim's C++ wrapper can stop advancing when stepped
+    (float rounding of step to time to step); a closure dropped by the
+    rewrite (caught by the rerun; regression test added); stage 1's numbers
+    are unchanged on rerun.
+  - **Against UNsim:** E1 with 80 km/h on `speed_lane_drop` +1.2% (UNsim
+    TTS plus its limit delay); isolated signal −0.5%; free-flow turning
+    counts within 1%. Oversaturated signal grids: −1.7% to −18.7% TTS as
+    declared. Capping the stop line at capacity (post hoc, disclosed)
+    swings them to +13% to +65%. UXsim's stop line discharges up to a
+    vehicle per step unless capped, so the yardstick on oversaturated signal
+    networks carries about 20% or more converter uncertainty, to be
+    reported apart in E3.
+  - **Next:** moving jams, in the approved order.
+- **2026-12-02** — UXsim adapter, stage 1 (Phase 2, L0;
+  [write-up](uxsim-adapter.md)). UXsim 1.15.1 (MIT) runs scenario files
+  through the UNsim parser, one link per piece.
+  - **Diagram:** UXsim's capacity follows from one global reaction time, so
+    that time is set to reproduce the reference link class exactly, and the
+    other links are capped.
+  - **Known answers** (declared first): U1–U6, U8 and U9 pass in both modes.
+    U7 (off-ramp shares over a 30 min window) is not met: one platoon is
+    5.5% of the flow. A whole-run U7b, added afterwards, passes.
+  - **Bugs fixed while building:** demand lost by UXsim's per-window platoon
+    count, and the origin queue at nodes that are also destinations.
+  - **Against UNsim (no capacity drop):** E1 normal +1.2% TTS and −0.1%
+    discharge; incident −1.1%; Daganzo spillback +0.1%. On `two_routes`
+    −21.9% and on `braess_dynamic` +20.2%: UXsim splits routes differently,
+    which is the route-choice gap deferred to Phase 3.
+  - **Speed:** C++ mode is 30–97x faster than Python (median of 5). The
+    C++ `threads` option is slower at these sizes.
+  - **Next:** stage 2 (signals, speed limits, turning fractions).
 - **2026-12-02** — Phase 2 plan and literature note (L2), approved by the
   project lead ([note](phase2-plan-world-model.md)).
   - **Literature:** no published surrogate combines four things: a dynamic
