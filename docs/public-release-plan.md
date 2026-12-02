@@ -2,7 +2,8 @@
 
 **Date:** 2 Dec 2026. **Phase 1 exit step** ("Release publicly", roadmap
 section 9). **Status:** plan accepted by the project lead (2 Dec 2026), with all
-recommendations Q1-Q7; nothing outward has been done.
+recommendations Q1-Q7. Steps A-C done 2 Dec 2026: this repository, v0.1.0.
+Step D (the parent repository's pointer) is a pull request there.
 
 **Decided so far (project lead, 2 Dec 2026):** `lab/` moves to its own
 repository at public release; the Phase 1 checklist rows still open carry

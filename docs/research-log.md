@@ -526,11 +526,20 @@ saturation are reported as found
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs the project lead's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop and merge-ratio estimates from real data (NDW, I-24) | Not started (Phase 4 track); merge ratio added after the E2b diagnosis | [data survey](data-sources.md) |
-| Decide whether `lab/` gets its own repository | Decided 2 Dec 2026 (project lead): moves to its own repository at public release |
-| Public release (Ripple Lab v0.1, own repository) | Plan accepted 2 Dec 2026 (all recommendations Q1-Q7); step A (prepare) done 2 Dec 2026 | [plan](public-release-plan.md) | [proposal](roadmap.md#repository) |
+| Decide whether `lab/` gets its own repository | Decided 2 Dec 2026 (project lead): moves to its own repository at public release | [proposal](roadmap.md#repository) |
+| Public release (Ripple Lab v0.1, own repository) | Done 2 Dec 2026: this repository, history carried, v0.1.0 tagged | [plan](public-release-plan.md), [commit map](provenance-commit-map.md) |
 
 ## Update log
 
+- **2026-12-02** — Ripple Lab v0.1.0 released as its own repository
+  (`f1ymango/ripple-lab`), moved from `lab/` of `f1ymango/ripple` with its
+  history ([plan](public-release-plan.md)). New front page; the experiment
+  log, tracker and this update log moved here from the README; packaging,
+  CI, citation metadata and contributor guidance added. A fresh install
+  passes the full suite (195 passed, 3 xfailed) and the README quick start.
+  Result files from before the move map to this repository's commits through
+  the [commit map](provenance-commit-map.md). Phase 1 is closed; Phase 2 is
+  next.
 - **2026-12-02** — Literature baselines criterion closed (project lead:
   option a, narrower claim): the Kouvelas et al. (2014) design is reproduced
   in direction; the city grid, MP2's oscillation and actuated near

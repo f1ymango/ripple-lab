@@ -7,7 +7,8 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
 ## Where we are
 
 - **Phase:** 1 — Ripple Lab v0.1: engine and benchmark (L0 physics engine
-  and local loops, plus the benchmark around it).
+  and local loops, plus the benchmark around it). **Closed 2 Dec 2026**
+  (exit criteria met, v0.1.0 released); Phase 2 not yet opened.
 - **Phase 1 exit:** E2 tolerances met (done); literature baselines
   reproduced in direction (closed 2 Dec 2026 with a narrower claim: the
   Kouvelas design, [decision](docs/signals-literature-and-plan.md#decision-2-dec-2026));
@@ -59,10 +60,10 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   UXsim adapter, VSL feedback, perimeter and closure search controllers,
   scenario library, signals in the benchmark environments) carry into
   Phase 2.
-  Next: the roadmap's "release publicly" step
-  ([plan](docs/public-release-plan.md), accepted 2 Dec 2026 with all
-  recommendations: `f1ymango/ripple-lab`, v0.1.0, no PyPI yet, history
-  carried), then Phase 2.
+  Released 2 Dec 2026 as v0.1.0 in its own repository, `f1ymango/ripple-lab`
+  ([plan](docs/public-release-plan.md); no PyPI yet). **Phase 1 is closed.**
+  Next: the project lead opens Phase 2 (world model; roadmap section 9) and
+  its checklist, which starts with the rows carried over above.
   Aligning route-choice dynamics between UNsim and SUMO remains open.
 - **E2 (roadmap section 5):** "Do the fast engines agree with SUMO enough to
   search with?" Cross-engine comparison, tolerances declared in advance. If
