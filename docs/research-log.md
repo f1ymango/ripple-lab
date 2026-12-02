@@ -531,9 +531,26 @@ saturation are reported as found
 | **Phase 2 (world model)** | **Opened 2 Dec 2026** (project lead): exit is E3 within declared tolerance on held-out cities and at least 100x faster than UXsim; 11-row checklist, first row the plan and literature note | [compass](../COMPASS.md#phase-2-exit), [roadmap](roadmap.md#phase-2--world-model-about-36-months) |
 | Phase 2 plan and literature note (world model, E3 design) | Done 2 Dec 2026, approved by the project lead: UNsim truth, UXsim yardstick and speed reference; whole-city split with Hong Kong held out; tolerances T1–T6 proposed from E2 and v1.1; CPU timing protocol; own message passing on Flax NNX (jraph archived) | [note](phase2-plan-world-model.md) |
 | UXsim adapter (mesoscopic engine, same scenario spec) | Stage 1 done 2 Dec 2026: U1–U6, U8, U9 pass in both modes; U7 not met (platoon granularity; U7b added and passes); UNsim agreement within about 1% without route choice, about 20% apart on `two_routes` and `braess_dynamic` (route split); C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions; S1–S4, T1–T2, V1–V3 pass in both modes (S2, S4 near their limits); agreement within about 1% with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, swinging to +13% to +65% with the stop line capped (post-hoc sensitivity), recorded for E3's yardstick | [write-up](uxsim-adapter.md), [results](../results/uxsim_adapter/), [adapter](../ripple_lab/engine_uxsim.py), [tests](../tests/test_engine_uxsim.py) |
+| Moving jams (van der Gun link model, `drop="moving"`) | Plan approved 2 Dec 2026 by the project lead: van der Gun, Pel and van Arem (2017) link Algorithms 4–6 on S2's node model, as a new mode; known answers M1–M11 declared; coasting density 0.27 of jam density; one drop value; the Phase 2 dataset uses it. Implementation to do | [plan](moving-jams-plan.md) |
 
 ## Update log
 
+- **2026-12-02** — Moving jams: plan approved by the project lead
+  ([plan](moving-jams-plan.md)).
+  - **Literature:** van der Gun, Pel and van Arem (2017) read in full. Their
+    link model (inverted-lambda diagram, coasting state, dissolution rule) is
+    the half S2 left out. Han et al. (2016) is cell-based and not adopted;
+    its empirical jam head speeds (15–20 km/h) and jam outflow (about 30%
+    below capacity) are kept for comparison.
+  - **Decisions:** a new `drop="moving"` mode beside `drop="ltm"`; coasting
+    density 0.27 of jam density (40 veh/km/lane on E1's class); one drop
+    value for both discharge rates; the Phase 2 dataset uses the new mode,
+    with closures, incidents and ramp surges as triggers.
+  - **Declared before code:** M1–M11 (zero-drop equivalence, standing
+    queue, moving jam head speed −w_D and outflow q_D, stable, dissolving and
+    growing jams, conservation, discretisation, detachment at a merge,
+    gradients).
+  - **Next:** implementation, in the plan's order.
 - **2026-12-02** — UXsim adapter, stage 2 (Phase 2, L0;
   [write-up](uxsim-adapter.md#54-stage-2-results-2-dec-2026)). Signals use
   the same signal state machine as UNsim, and red sets the approach's

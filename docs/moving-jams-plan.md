@@ -1,0 +1,202 @@
+# Moving jams: plan, literature and declared tests
+
+Phase 2, layer L0; checklist row "Moving jams (inverted-lambda link model)".
+Drafted 2 Dec 2026, **before any code**. **Approved as drafted by the project
+lead on 2 Dec 2026** (all four decisions in section 5, as proposed).
+The approved order puts this row before any dataset is generated, because it
+changes the training truth ([plan](phase2-plan-world-model.md), section 5).
+
+## 1. What is missing today
+
+S2 ([write-up](ltm-capacity-drop-s2.md)) took the **node** half of van der
+Gun, Pel and van Arem (2017):
+- a link that cannot send its demand drops to its accelerating discharge rate
+  from that step on;
+- an overloaded outgoing link accepts at most its merging discharge rate.
+
+It kept UNsim's **triangular link model**. So:
+- queue heads stay at bottlenecks;
+- a queue that detaches from a bottleneck cannot grow, because its inflow can
+  never exceed its outflow;
+- stop-and-go waves cannot form or propagate.
+
+The flag `dropped` already persists across steps, per link. It holds the
+discharge rate from the breakdown until a simple release: the link's
+free-flow demand no longer exceeds the discharge rate. The link half of the
+paper is what this row adds.
+
+## 2. Literature
+
+- **van der Gun, Pel and van Arem (2017, TR-B 98)** is the model to follow.
+  Accepted manuscript, read in full (TU Delft repository).
+  - **Diagram (section 4.1, their Fig. 6):** an inverted lambda. The free
+    branch runs up to capacity (k_C, q_C). The congested branch runs from the
+    queue discharge state (k_D, q_D) to jam density, and (k_D, q_D) also lies
+    on the free branch. So traffic leaving a queue is in free flow at the
+    lower rate q_D. That is what lets a queue's head move upstream.
+  - **The coasting state (k_S, q_S), section 4.2.** It is a fixed point on the
+    congested branch with k_C < k_S < k_J. Without it, the onset of a jam can
+    create backward shocks of infinite speed (their discussion of Lu et al.
+    2009, Schreiter et al. 2010). It is the state inside a newly created
+    stop-and-go wave. A larger k_S gives shorter, denser waves. The congested
+    branch must be linear between k_D and k_S.
+  - **Link algorithms (section 5):**
+    - Sending flow (Algorithm 4): after the breakdown time τ, outflow is
+      capped at q_D.
+    - Receiving flow (Algorithm 5): after the separating-shock time T at the
+      link exit, the inflow is limited by the coasting state emanating from
+      that shock, plus the usual congested-branch constraint.
+    - Algorithm 6 marks congestion as dissolved, by checking forward paths at
+      rate q_D, and then resets τ and T.
+    - The cost per link per step is the same order as the triangular model.
+      With a triangular free branch and a linear congested branch, the
+      searches over characteristics reduce to single look-backs, as in
+      UNsim today.
+  - **Node model (section 6, Algorithm 7):** Tampère et al. (2011) extended
+    with the two discharge rates, and no memory at nodes. This is what S2
+    already runs. They require q_D ≤ q_E ≤ q_C for each link (accelerating ≤
+    merging ≤ capacity).
+  - **Examples (section 7):**
+    - A highway with two on-ramps, where a low on-ramp flow starts a
+      stop-and-go wave. A standing queue's head detaches and moves upstream
+      once a ramp queue clears.
+    - The A13 corridor, with 15% accelerating and 10% merging drops: moving
+      and standing queues, oscillations from interacting bottlenecks, and
+      waves triggering standing queues at upstream bottlenecks.
+    - Shocks stay crisp (the LTM's small numerical error is kept).
+  - **No formal convergence test is reported;** the claims are theorems
+    (consistency with the triangular case when (k_D, q_D) = (k_C, q_C)) and
+    qualitative examples.
+- **Han, Yuan, Hegyi and Hoogendoorn (2016, TRR 2560)** extend a
+  cell-transmission model, not the LTM: a discharging cell's supply drops
+  with the density difference to its upstream cell (fitted on M42 data). It
+  is a different, cell-based mechanism and is not adopted. Its empirical
+  targets are useful:
+  - jam heads travel upstream at 15–20 km/h;
+  - outflow from a jam wave is about 30% below free-flow capacity (A13,
+    4 Sep 2012: about 6,000 against 8,000 veh/h).
+- **First-order models need a trigger.** Han et al. and van der Gun both
+  model the propagation of jams, not their spontaneous formation (which is
+  stochastic; Laval and Leclercq explain it microscopically). Jams here start
+  at merges, lane drops, closures and signals, or from a perturbation of
+  demand.
+- **Why it matters for the project:**
+  - SPECIALIST-type speed control (Hegyi et al. 2008; A12 field test,
+    Hegyi and Hoogendoorn 2010) acts on moving jams.
+  - A moving queue that meters a downstream bottleneck can change which
+    metering plans are good.
+  - The world model trained in Phase 2 should see these dynamics if the
+    truth has them.
+
+## 3. Proposed model
+
+- **Diagram per piece:**
+  - triangular free branch, as now (u, q_C, k_C = q_C/u);
+  - queue discharge state q_D = (1 − d_acc) q_C, at k_D = q_D/u;
+  - one linear congested branch from (k_D, q_D) to (k_J, 0), with backward
+    wave speed w_D = q_D / (k_J − k_D). This is slightly slower than today's
+    w = q_C / (k_J − k_C);
+  - coasting state (k_S, q_S) on that branch.
+  - Under a speed limit, the free branch takes the limit's slope as now, and
+    q_D is the drop applied to c(v), as in S2 today.
+- **Link model:**
+  - Algorithms 4–6, specialised to that diagram, in the JAX step (fixed
+    splits and DUO paths);
+  - persistent per-link state: τ (the existing `dropped`, extended to a
+    time), T and the dissolution bookkeeping of Algorithm 6, all in the
+    carry;
+  - the step stays one jitted function.
+- **Node model:** S2's, unchanged, with q_E from d_merge.
+- **A new mode, not a replacement:** `drop="moving"` next to S2's
+  `drop="ltm"`. Every recorded S2–S5 and E-series result stays reproducible.
+  The Phase 2 dataset would use `drop="moving"`.
+- **Not in scope:**
+  - spontaneous jam formation;
+  - drops on signal approaches (excluded today, as in S2);
+  - SPECIALIST itself (reference-controllers row);
+  - matching SUMO or UXsim. Neither has this drop, so E2 and the UXsim
+    yardstick are unchanged and do not test it.
+
+## 4. Known answers (declared before any code)
+
+Pieces of 0.5 km and steps of 10 s unless stated. Single-class chains with
+E1's freeway class: 100 km/h, 2,000 veh/h/lane, 150 veh/km/lane, d = 10%.
+So q_D = 1,800, k_D = 18, w_D = 13.64 km/h.
+
+| # | Test | Pass if |
+|---|---|---|
+| M1 | Zero drop: `drop="moving"` with d = 0 reproduces UNsim's triangular step | cumulative curves to 1e-9, E1 normal and incident, fixed splits and DUO |
+| M2 | Standing queue at a 3 → 2 lane drop (E1-like chain): discharge | (1 − d) × 2 × 2,000 = 3,600 veh/h within ±1%; the same as `drop="ltm"` within ±1% |
+| M3 | Moving jam: a 3-lane chain, full closure of the last piece for 5 min, then reopened, with constant inflow q_D per lane. Head speed | −w_D = −13.64 km/h within ±5%, from the times the jam head leaves successive pieces |
+| M4 | The same jam: outflow from its head | q_D per lane within ±1% |
+| M5 | The same jam, inflow exactly q_D: the jam neither grows nor shrinks | vehicles in the jam constant within ±2% over 20 min |
+| M6 | Inflow below q_D (1,200 veh/h/lane): the jam dissolves from its tail | dissolution time within ±10% of shock theory (tail shock between the inflow state and the jam state) |
+| M7 | Inflow at capacity (2,000 veh/h/lane): the jam grows by emanating the coasting state | tail speed within ±10% of the shock speed between the inflow state and (k_S, q_S) |
+| M8 | Conservation | every node and step to 1e-9; no negative occupancy or flow |
+| M9 | Discretisation | jam head speed and TTS of M3 change by less than 2% between (dt 10 s, piece 0.5 km), (5 s, 0.5 km) and (5 s, 0.25 km) |
+| M10 | Detachment: on a merge, a standing queue forms while the ramp is busy; when ramp demand stops, the queue's head moves upstream (van der Gun section 7.1) | the head leaves the merge piece within one step of the ramp demand ending, then moves at −w_D within ±5% |
+| M11 | JAX gradients through a run with a moving jam | finite, and within 5% of central finite differences on 3 meter settings (smooth regions) |
+
+**Expected directions** (reported, not pass conditions):
+- E1 normal and incident: TTS with `drop="moving"` at least that of
+  `drop="ltm"`. Queue heads may now leave the lane drop, but the discharge
+  rate is the same.
+- Stop-and-go waves appear on E1 only if something triggers them. The
+  lane-drop queue may stay standing. Which happens will be reported, not
+  forced.
+- The head speed of 13.6 km/h is below the 15–20 km/h of Han et al. It
+  follows from E1's diagram, and is not tuned.
+
+## 5. Decisions for the project lead
+
+1. **Follow van der Gun et al. (2017)** in full (link Algorithms 4–6 on top
+   of S2's node model), as a new `drop="moving"` mode. *Alternative:* replace
+   `drop="ltm"`. That is simpler, but old results would no longer reproduce
+   from current code without pinning.
+2. **Coasting state.** Proposed: k_S = 40 veh/km/lane on E1's class, so
+   q_S = 1,500 veh/h/lane and the fastest backward shock is −25 km/h. In the
+   spec as `physics.coasting_density` (veh/km/lane, a fraction of jam density
+   for other classes: 40/150 = 0.27 of k_J). A ±50% sensitivity is reported
+   once.
+3. **Two drops.** Keep one `capacity_drop` for both, as now (d_acc = d_merge
+   = 10%). Or add `capacity_drop_merging`, as the A13 example used (15% and
+   10%). Proposed: one value now, and the field later if an experiment needs
+   it (as S2 recorded).
+4. **Dataset.** The Phase 2 dataset uses `drop="moving"`, with lane closures,
+   incidents and ramp surges as the triggers. No synthetic perturbations
+   unless an experiment needs them.
+
+**Decision (2 Dec 2026):** approved as drafted:
+1. a new `drop="moving"` mode beside `drop="ltm"`;
+2. coasting density 40 veh/km/lane on E1's class (0.27 of jam density),
+   with a ±50% sensitivity;
+3. one `capacity_drop` for both discharge rates;
+4. the Phase 2 dataset uses `drop="moving"`, triggered by closures,
+   incidents and ramp surges.
+
+## 6. Order of work after approval
+
+1. Diagnostic: what `drop="ltm"` does today on the M3 setup (to show the
+   difference; reported, not tested).
+2. Link model in the JAX step (fixed splits), then M1, M2, M8.
+3. M3–M7, M9, M10.
+4. DUO path, M1 on route-choice scenarios, M11.
+5. Spec field, write-up with results, and COMPASS, tracker and update log.
+
+## Sources
+
+- van der Gun, J. P. T., Pel, A. J., van Arem, B. (2017). Extending the Link
+  Transmission Model with non-triangular fundamental diagrams and capacity
+  drops. *TR-B* 98, 154–178. Accepted manuscript:
+  [TU Delft repository](https://repository.tudelft.nl/record/uuid:321f2f62-9232-41f4-82db-325ca074cd87).
+  Conference version (2016, DTA Sydney):
+  [repository](https://repository.tudelft.nl/record/uuid:0ca37201-a0fc-47b4-994f-f3dbf2de8698).
+- Han, Y., Yuan, Y., Hegyi, A., Hoogendoorn, S. (2016). New extended
+  discrete first-order model to reproduce propagation of jam waves. *TRR*
+  2560, 108–118. [Accepted manuscript](https://pure.tudelft.nl/ws/portalfiles/portal/10502816/New_Extended_Discrete_First_Order_Model_to_Reproduce_Propagation_of_Jam_Waves_TRR.pdf).
+- Hegyi, A., Hoogendoorn, S. P. (2010). Dynamic speed limit control to
+  resolve shock waves on freeways: field test results of the SPECIALIST
+  algorithm. *ITSC 2010*, 519–524.
+  [Infoscience](https://infoscience.epfl.ch/record/155496).
+- Tampère, C. M. J., Corthout, R., Cattrysse, D., Immers, L. H. (2011). A
+  generic class of first order node models. *TR-B* 45, 289–309.
