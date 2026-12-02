@@ -528,9 +528,23 @@ saturation are reported as found
 | Capacity-drop and merge-ratio estimates from real data (NDW, I-24) | Not started (Phase 4 track); merge ratio added after the E2b diagnosis | [data survey](data-sources.md) |
 | Decide whether `lab/` gets its own repository | Decided 2 Dec 2026 (project lead): moves to its own repository at public release | [proposal](roadmap.md#repository) |
 | Public release (Ripple Lab v0.1, own repository) | Done 2 Dec 2026: this repository, history carried, v0.1.0 tagged | [plan](public-release-plan.md), [commit map](provenance-commit-map.md) |
+| **Phase 2 (world model)** | **Opened 2 Dec 2026** (project lead): exit is E3 within declared tolerance on held-out cities and at least 100x faster than UXsim; 11-row checklist, first row the plan and literature note | [compass](../COMPASS.md#phase-2-exit), [roadmap](roadmap.md#phase-2--world-model-about-36-months) |
 
 ## Update log
 
+- **2026-12-02** — Phase 2 (world model) opened; scope, exit and checklist
+  approved by the project lead ([compass](../COMPASS.md#phase-2-exit)).
+  Exit: (1) E3, surrogate error within tolerances declared before training,
+  on cities held out whole; (2) at least 100x faster than UXsim on the same
+  scenarios by a declared timing protocol. The checklist carries the open
+  Phase 1 rows (scenario library, UXsim adapter, moving jams, VSL feedback,
+  perimeter and closure search, signals in the environments) and adds the
+  rollout dataset, the conservation-structured graph model, E3 and the
+  gradient ripple map. Deferred items given homes: the max-pressure tuning
+  study and UNsim–SUMO route-choice alignment go to Phase 3 before E4; SUMO
+  closure, drop and merge-priority calibration stay on the Phase 4 track
+  (rule 8 holds until then). First step: the Phase 2 plan and literature
+  note.
 - **2026-12-02** — Ripple Lab v0.1.0 released as its own repository
   (`f1ymango/ripple-lab`), moved from `lab/` of `f1ymango/ripple` with its
   history ([plan](public-release-plan.md)). New front page; the experiment
