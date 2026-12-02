@@ -490,6 +490,32 @@ step is the project lead's choice.
 
 ![E2b drop by road](results/e2b/fig_e2b_drop_by_road.png)
 
+## Signals and literature baselines
+
+**Question** (Phase 1 exit): are literature baselines reproduced in
+direction, e.g. max-pressure ahead of fixed-time under congestion?
+**Write-up:** [`docs/signals-literature-and-plan.md`](docs/signals-literature-and-plan.md)
+(literature, plan, directions declared before any run, results).
+**Output:** [`results/signals/`](results/signals/) from
+[`experiments/signals_baselines.py`](experiments/signals_baselines.py);
+signals in [`signals.py`](ripple_lab/signals.py) and the UNsim engine,
+tests in [`tests/test_signals.py`](tests/test_signals.py).
+
+| Check | Result |
+|---|---|
+| Known answers K1-K8 (uniform delay, saturation discharge, spillback, both paths agree) | all pass |
+| Kouvelas design, 2x2 grid: fixed-time carries only its own demand; MP stays below it; MP1 ≤ MP2 | pass (10 of 10 seeds) |
+| MP stable on both demands | MP1 pass; MP2 oscillates (fail by the rule) |
+| Actuated ahead of fixed-time at v/c ≤ 0.5 | pass |
+| MP1 ahead of Webster fixed-time at moderate congestion, 3x3 grid | **fail**: −20%; ahead at high demand (+13%) |
+
+**Decision (project lead, 2 Dec 2026):** closed with a narrower claim, the
+Kouvelas design reproduced in direction; the city grid, MP2 and actuated near
+saturation are reported as found
+([decision](docs/signals-literature-and-plan.md#decision-2-dec-2026)).
+
+![2x2 grid](results/signals/fig_signals_grid_2x2.png)
+
 ## Tracker
 
 | Item | Status | Evidence |
@@ -520,13 +546,40 @@ step is the project lead's choice.
 | Benchmark environments (Gymnasium, PettingZoo), metrics, leaderboard format | v0.1 done: exact match to the engine; E1 baseline rows incl. queue override; best compliant baseline ALINEA + override (normal); none compliant on the incident | [format](docs/benchmark-format.md), [env](ripple_lab/env.py), [tests](tests/test_env.py), [leaderboard](results/benchmark/leaderboard.json) |
 | Ripple map v1 (instant vs adapted) against SUMO perturbation | Run, all 61 levers: exit test not met. Instant / adapted: sign 0.55 / 0.70, ρ 0.69 / 0.77, footprint overlap 0.31 / 0.41; mostly UNsim seeing no effect from lanes on links that are not binding | [write-up](docs/ripple-map-v1.md), [results](results/ripple_v1/), [tests](tests/test_ripple_dynamic.py) |
 | Ripple map v1.1: field closure capacity, drop on, "verify" flag, fresh test | Closed with a narrower claim (project lead, 2 Dec 2026). Run, 70 fresh levers: declared test not met. Confident levers pass (instant / adapted: sign 0.85 / 0.84, ρ 0.88 / 0.89, Jaccard 0.62 / 0.58); flag recall 0.57 / 0.67 (needs 0.8). SUMO closures discharge 1,800 veh/h/lane (field 1,400-1,450) | [write-up](docs/ripple-map-v1-1.md), [results](results/ripple_v1_1/), [tests](tests/test_closure_capacity.py) |
+| Signals (fixed-time, actuated, max-pressure) and the literature-baselines exit test | Built and run 2 Dec 2026: K1-K8 pass; Kouvelas design reproduced (D1, D2, D4, D5); MP2 misses the stability rule; MP1 behind Webster fixed-time at moderate demand on the city grid (−20%), ahead at high (+13%). Proposed reading not met; closed with a narrower claim (project lead, 2 Dec 2026) | [write-up](docs/signals-literature-and-plan.md), [results](results/signals/), [tests](tests/test_signals.py) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs the project lead's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop and merge-ratio estimates from real data (NDW, I-24) | Not started (Phase 4 track); merge ratio added after the E2b diagnosis | [data survey](docs/data-sources.md) |
-| Decide whether `lab/` gets its own repository | At Phase 1 exit | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
+| Decide whether `lab/` gets its own repository | Decided 2 Dec 2026 (project lead): moves to its own repository at public release |
+| Public release (Ripple Lab v0.1, own repository) | Plan accepted 2 Dec 2026 (all recommendations Q1-Q7); step A (prepare) next | [plan](docs/public-release-plan.md) | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
 
 ## Update log
 
+- **2026-12-02** — Literature baselines criterion closed (project lead:
+  option a, narrower claim): the Kouvelas et al. (2014) design is reproduced
+  in direction; the city grid, MP2's oscillation and actuated near
+  saturation are reported as found; a max-pressure tuning study goes to a
+  later phase. All three Phase 1 exit criteria are closed. Rule 7 landscape
+  re-check added to the roadmap (section 6): the gap holds; new neighbours
+  LightSim, Sim2Signal, GNN-MPC under incidents, a GCN-LSTM incident-response
+  evaluator, and Tennessee's I-24 decision support. Project lead: `lab/`
+  moves to its own repository at public release; open checklist rows carry
+  into Phase 2.
+- **2026-12-02** — Signals (L0) for the last Phase 1 exit criterion,
+  literature baselines in direction (project lead: build signals, no SUMO).
+  Literature and plan with directions declared first; then built: scenario
+  spec v0.2 signal levers, per-incoming-link turning fractions at junctions,
+  signal schedules as per-step capacities on both engine paths (signal
+  approaches exempt from the capacity drop), fixed-time (Webster split),
+  actuated, and Kouvelas et al.'s MP1 and MP2. Known answers K1-K8 pass
+  (uniform delay exact on both paths). The Kouvelas 2x2 design is
+  reproduced: each fixed-time plan carries only its own demand, MP1 carries
+  both (154 vs 810-1,420 veh-h), MP1 below MP2 in 10 of 10 seeds. Not met:
+  MP2 oscillates (growth up to 4.6%, "undecided"); on a 3x3 city grid MP1
+  every 45 s is behind Webster fixed-time at moderate demand (−20%) and
+  ahead at high (+13%); MP1 every 20 s is ahead at both (post hoc).
+  Actuated beats fixed-time at low demand but does not match it at v/c
+  0.95-1.0. Decision on the criterion is the project lead's.
 - **2026-12-02** — Ripple map v1.1 (L3): UNsim gives closed lanes the FHWA
   work-zone capacity (scenario option, off by default), runs with the
   capacity drop, and flags levers it calls zero on links near capacity.

@@ -9,7 +9,9 @@ Tracker: [README.md](README.md#tracker).
 - **Phase:** 1 — Ripple Lab v0.1: engine and benchmark (L0 physics engine
   and local loops, plus the benchmark around it).
 - **Phase 1 exit:** E2 tolerances met (done); literature baselines
-  reproduced in direction (not yet shown); ripple map matches SUMO
+  reproduced in direction (closed 2 Dec 2026 with a narrower claim: the
+  Kouvelas design, [decision](docs/signals-literature-and-plan.md#decision-2-dec-2026));
+  ripple map matches SUMO
   perturbation on the test set (closed 2 Dec 2026 with a narrower claim:
   confident levers only, [decision](docs/ripple-map-v1-1.md#decision-2-dec-2026)).
 - **Current focus (set 2 Dec 2026):** E2 closed. Declared verdict "fit for
@@ -33,11 +35,34 @@ Tracker: [README.md](README.md#tracker).
   1,400-1,450).
   Decided by the project lead (2 Dec 2026): option (a), the narrower claim;
   option (c), SUMO closure and drop calibration, goes to the real-data track.
-  Next: the project lead decides how to meet or re-scope the remaining exit
-  criterion, literature baselines in direction (its example, max-pressure
-  ahead of fixed-time, needs signals, which are not started). Leaning
-  (2 Dec 2026, not yet decided): build signals and the reference baselines
-  rather than re-scope the criterion.
+  Decided by the project lead (2 Dec 2026): meet the remaining exit
+  criterion, literature baselines in direction, by building signals (no
+  SUMO in the comparison). Built and run the same day
+  ([write-up](docs/signals-literature-and-plan.md#6-results-2-dec-2026)):
+  known answers K1-K8 pass; the Kouvelas et al. (2014) design is reproduced
+  (fixed-time carries only its own demand, MP1 carries both, MP below
+  mismatched fixed-time, MP1 below MP2); MP2 oscillates and misses the
+  stability rule; on the 3x3 city grid MP1 is **behind** Webster fixed-time
+  at moderate demand (−20%) and ahead at high (+13%), with a strong
+  dependence on the MP decision interval (post hoc). Proposed reading not
+  met (D3 for MP2, D6).
+  Decided by the project lead (2 Dec 2026): option (a), the narrower claim
+  (Kouvelas design reproduced; city grid, MP2 and actuated near saturation
+  reported as found). A declared max-pressure tuning study goes to a later
+  phase.
+  **All three Phase 1 exit criteria are now closed.** Rule 7 re-check done
+  ([roadmap section 6](../docs/next-phase-scope-and-roadmap-2026-11-28.md#6-existing-solutions-and-their-gaps)):
+  the gap holds; new neighbours LightSim (signals benchmark), a GCN-LSTM
+  incident-response evaluator (I-4) and GNN-MPC under incidents.
+  Decided by the project lead (2 Dec 2026): `lab/` moves to its own
+  repository at public release; the checklist rows still open (moving jams,
+  UXsim adapter, VSL feedback, perimeter and closure search controllers,
+  scenario library, signals in the benchmark environments) carry into
+  Phase 2.
+  Next: the roadmap's "release publicly" step
+  ([plan](docs/public-release-plan.md), accepted 2 Dec 2026 with all
+  recommendations: `f1ymango/ripple-lab`, v0.1.0, no PyPI yet, history
+  carried), then Phase 2.
   Aligning route-choice dynamics between UNsim and SUMO remains open.
 - **E2 (roadmap section 5):** "Do the fast engines agree with SUMO enough to
   search with?" Cross-engine comparison, tolerances declared in advance. If
@@ -57,11 +82,11 @@ Tracker: [README.md](README.md#tracker).
 | Dynamic route choice from scenario files | L0 | Done (R1, R2) |
 | E2: UNsim vs SUMO agreement, tolerances declared first (needs a SUMO adapter) | benchmark | Done: fit for search by the declared rule (after E2b's SUMO drop); metering gains reported with merge-priority sensitivity (rule 8); route-choice networks still differ |
 | Speed limits | L0 | Done: UNsim (capacity c(v), both paths; unsimulated crossing delay reported) and SUMO via TraCI ([write-up](docs/speed-limits-unsim.md)) |
-| Signals (fixed-time, actuated, max-pressure) | L0 | Not started |
+| Signals (fixed-time, actuated, max-pressure) | L0 | Done: UNsim, both paths, spec v0.2; known answers K1-K8 pass ([write-up](docs/signals-literature-and-plan.md)); not yet in the benchmark environments |
 | Moving jams (inverted-lambda link model) | L0 | Not started |
 | Mesoscopic (UXsim) and SUMO adapters, same scenario spec | L0 | SUMO done (E2); UXsim not started |
 | Scenario library (textbook, grids, OSM districts, incidents) | benchmark | Five scenarios so far (adds two routes, Daganzo spillback, dynamic Braess) |
-| Reference controllers (fixed-time, actuated, max-pressure, ALINEA, VSL, perimeter, closure search) | L0 | ALINEA only |
+| Reference controllers (fixed-time, actuated, max-pressure, ALINEA, VSL, perimeter, closure search) | L0 | ALINEA, fixed-time (Webster), actuated, max-pressure (Kouvelas MP1, MP2); VSL feedback, perimeter and closure search not started |
 | Ripple map v1 by perturbation (instant vs adapted) | L3 | Run: exit test not met (adapted ranks agree; signs and footprints miss levers on non-binding links) ([write-up](docs/ripple-map-v1.md#results-1-dec-2026)) |
 | Ripple map v1.1: closure capacity from the literature, capacity drop on, low-confidence flag, fresh test with tolerances declared first (project lead, 1 Dec 2026) | L3 | Done 2 Dec 2026, narrower claim (project lead): declared test not met (flag recall short). Confident levers pass (sign 0.85 / 0.84, ρ 0.88 / 0.89, Jaccard 0.62 / 0.58); flag recall 0.57 / 0.67 (needs 0.8) ([write-up](docs/ripple-map-v1-1.md#results-2-dec-2026)) |
 | Gymnasium/PettingZoo environment API, metrics, leaderboard format | benchmark | v0.1 done: `RippleEnv`, `RippleParallelEnv`, scoring with storage guardrail, baseline rows ([format](docs/benchmark-format.md)) |
