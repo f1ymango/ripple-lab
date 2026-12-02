@@ -11,9 +11,12 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   Roadmap [section 9](docs/roadmap.md#phase-2--world-model-about-36-months),
   about 3–6 months. **Opened 2 Dec 2026** (scope, exit and checklist
   approved by the project lead).
-- **Current focus:** the first checklist row, the Phase 2 plan and
-  literature note: E3's metrics, horizon, truth engine, city split,
-  tolerances and timing protocol are declared before any data is generated.
+- **Current focus (set 2 Dec 2026):** the Phase 2 plan is approved
+  ([note](docs/phase2-plan-world-model.md)). Next, in the approved order:
+  the UXsim adapter (it measures its Python and C++ modes on our scenarios
+  before the timing protocol relies on either), then moving jams before any
+  dataset is generated, then the scenario generators and the E3 write-up
+  with its numbers fixed before training.
 - **Phase 1:** closed 2 Dec 2026, v0.1.0 released; its record is
   [below](#phase-1-record-closed-2-dec-2026).
 - **Scope:** generate a rollout dataset across many networks with randomised
@@ -51,14 +54,14 @@ mesoscopic engine"), stated so each can be tested:
 
 | Item | Layer | Status |
 |---|---|---|
-| Phase 2 plan and literature note: world-model literature (conservation-structured graph models, uncertainty), E3 design with tolerances and timing protocol declared, train / held-out city split, JAX graph-network library chosen (licence checked) | L2 | Not started |
+| Phase 2 plan and literature note: world-model literature (conservation-structured graph models, uncertainty), E3 design with tolerances and timing protocol declared, train / held-out city split, JAX graph-network library chosen (licence checked) | L2 | Done 2 Dec 2026: approved by the project lead (UNsim truth, UXsim yardstick and speed reference; held-out Hong Kong, a Dutch city and a pattern-different city; T1–T3 and T6 decide the exit; CPU timing at N = 1,000; own message passing on Flax NNX) ([note](docs/phase2-plan-world-model.md), [decision](docs/phase2-plan-world-model.md#decision-2-dec-2026)) |
 | Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Five scenarios plus three signal scenarios; generators not started |
 | UXsim mesoscopic adapter, same scenario spec (licence checked); needed as the speed reference for the exit (carried from Phase 1) | L0 | Not started |
 | Moving jams (inverted-lambda link model) (carried from Phase 1) | L0 | Not started |
 | Feedback speed-limit (VSL) controller (carried from Phase 1) | L0 | Not started |
 | Perimeter (MFD gating) and static closure-search controllers (carried from Phase 1) | L0 | Not started |
 | Signal levers in the Gymnasium/PettingZoo environments (carried from Phase 1) | benchmark | Not started; signals exist in the engine (spec v0.2) |
-| Rollout dataset: randomised rollouts from the macroscopic (UNsim) and mesoscopic (UXsim) engines over many real and synthetic networks, demands, incidents and lever settings; merge priority randomised over at least 0.75–0.95 while uncalibrated (rule 8) | L2 | Not started |
+| Rollout dataset: randomised UNsim rollouts (the training truth; UXsim rollouts on the held-out scenarios as the cross-engine yardstick, project lead 2 Dec 2026) over many real and synthetic networks, demands, incidents and lever settings; merge priority randomised over at least 0.75–0.95 while uncalibrated (rule 8) | L2 | Not started |
 | Conservation-structured graph model with uncertainty: predicts inter-cell flows, updates counts by conservation (known-answer test: vehicles neither created nor lost) | L2 | Not started |
 | E3: surrogate on held-out cities against the declared tolerances; speed against UXsim by the declared protocol | L2 | Not started |
 | Gradient-based ripple map against perturbation (sign, rank, footprint, as in v1.1; reference engine and tolerances declared first) | L3 | Not started |

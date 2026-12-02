@@ -529,9 +529,31 @@ saturation are reported as found
 | Decide whether `lab/` gets its own repository | Decided 2 Dec 2026 (project lead): moves to its own repository at public release | [proposal](roadmap.md#repository) |
 | Public release (Ripple Lab v0.1, own repository) | Done 2 Dec 2026: this repository, history carried, v0.1.0 tagged | [plan](public-release-plan.md), [commit map](provenance-commit-map.md) |
 | **Phase 2 (world model)** | **Opened 2 Dec 2026** (project lead): exit is E3 within declared tolerance on held-out cities and at least 100x faster than UXsim; 11-row checklist, first row the plan and literature note | [compass](../COMPASS.md#phase-2-exit), [roadmap](roadmap.md#phase-2--world-model-about-36-months) |
+| Phase 2 plan and literature note (world model, E3 design) | Done 2 Dec 2026, approved by the project lead: UNsim truth, UXsim yardstick and speed reference; whole-city split with Hong Kong held out; tolerances T1–T6 proposed from E2 and v1.1; CPU timing protocol; own message passing on Flax NNX (jraph archived) | [note](phase2-plan-world-model.md) |
 
 ## Update log
 
+- **2026-12-02** — Phase 2 plan and literature note (L2), approved by the
+  project lead ([note](phase2-plan-world-model.md)).
+  - **Literature:** no published surrogate combines four things: a dynamic
+    rollout, conditioning on lever settings, conservation by construction,
+    and a test on whole held-out cities. Closest are the MATSim Paris GNN
+    (Natterer et al., 2025) and an incident STGCN (Saroj et al., 2026), whose
+    error rises from 9.7% to 13.6% on withheld locations. Hard conservation
+    cuts out-of-distribution error about 10x in a cellular-automaton study
+    (Bragone and Barreau, 2026).
+  - **Truth and split:** UNsim is the training truth, with UXsim as the
+    speed reference and cross-engine yardstick. Cities are held out whole:
+    Hong Kong, one Dutch city, and one city with a different street pattern.
+  - **Exit 1:** decided by J within ±15% in 90% of held-out scenarios,
+    ranking ρ ≥ 0.8, ΔJ sign ≥ 0.8, and exact conservation. Link-level error
+    is measured against the UNsim–UXsim gap, and interval coverage against
+    85–95%; both are reported but do not decide the exit.
+  - **Timing:** CPU on both sides, UXsim in its fastest mode on all cores,
+    throughput at 1,000 candidates.
+  - **Library:** jraph was archived in May 2025, so message passing is our
+    own code on Flax NNX.
+  - **Next:** the UXsim adapter, then moving jams before any dataset.
 - **2026-12-02** — Phase 2 (world model) opened; scope, exit and checklist
   approved by the project lead ([compass](../COMPASS.md#phase-2-exit)).
   Exit: (1) E3, surrogate error within tolerances declared before training,
