@@ -38,6 +38,8 @@ LAG_BIN = 0.5  # veh-h in one bin: when a link starts to feel the lever
 FLIP_ABS, FLIP_REL = 2.0, 0.02  # sign-flip: both effects above max(abs, rel * J)
 NAIVE = {"lane-1": +1, "lane-1@30": +1, "close": +1, "lane+1": -1}
 ENTRY = "entry"  # pseudo-link: vehicles waiting to enter at origins
+NEAR_CAP = 0.85  # v1.1 "verify" flag: lever link's peak 5-minute flow / capacity
+CAP_LEVERS = ("lane-1", "lane+1", "lane-1@30")
 
 
 # ---------------------------------------------------------------- levers
@@ -215,6 +217,15 @@ class LeverEffect:
     lever: tuple[str, str]
     instant: ModeEffect
     adapted: ModeEffect
+    near_capacity: float | None = None  # v1.1: baseline peak 5-min flow / tighter capacity (capacity levers)
+
+    def verify(self, mode: str) -> bool:
+        """v1.1 low-confidence flag: UNsim sees (almost) no effect, but the
+        lever's link runs near the capacity it has with or without the lever,
+        where lane changing (not in the link model) matters."""
+        eff = getattr(self, mode)
+        return bool(self.near_capacity is not None and eff.dJ is not None and abs(eff.dJ) <= FOOT_ABS
+                    and self.near_capacity >= NEAR_CAP)
 
     @property
     def flags(self) -> dict[str, bool]:
@@ -244,31 +255,67 @@ class RippleMap:
         return rows
 
 
-def unsim_run(sc, record=None, replay=None):
+def unsim_run(sc, record=None, replay=None, drop: bool = False):
+    """One UNsim run. ``drop``: the LTM capacity drop of the scenario's
+    physics (JAX path), for fixed-split scenarios only; with a zero drop the
+    Python path is used (the same run, R2)."""
     e = _TreeEngine(sc, record=record, replay=replay)
+    if drop and e.capacity_drop > 0:
+        if e.route_choice != "fix":
+            raise ValueError("ripple map: route trees are replayed on the Python path, which has no LTM drop")
+        return e.run(drop="ltm")
     return e.run()
 
 
-def ripple_map(sc: dict, levers: list[tuple[str, str]], name: str = "") -> RippleMap:
-    """Ripple map v1 on UNsim (Python path, no capacity drop)."""
+def near_capacity(run, sc, psc, lever, drop: bool) -> float | None:
+    """Peak 5-minute inflow of the lever link's pieces in the baseline run,
+    over the tighter of the link's capacities with and without the lever
+    (lanes x per-lane capacity, closure capacity under a closure)."""
+    if lever[0] not in CAP_LEVERS:
+        return None
+    e = run.engine
+    pe = _TreeEngine(psc)
+    use_drop = drop and e.capacity_drop > 0
+    n = int(round(300 / e.dt))
+    worst = 0.0
+    for pc in e.pieces[lever[1]]:
+        q = np.diff(run.arr[e.index[pc.name]]) / e.dt * 3600
+        m = len(q) // n
+        peak = float(q[: m * n].reshape(m, n).mean(axis=1).max()) if m else 0.0
+        caps = [pc.lanes * pc.lane_capacity]
+        pp = pe.piece_of[pc.name]
+        closed = [lanes for name, _, _, lanes in pe.closures if name == pc.name]
+        if closed:
+            k = min(closed)
+            caps.append(k * pe.closed_lane_capacity(pp, k, use_drop))
+        else:
+            caps.append(pp.lanes * pp.lane_capacity)
+        worst = max(worst, peak / min(caps))
+    return worst
+
+
+def ripple_map(sc: dict, levers: list[tuple[str, str]], name: str = "", drop: bool = False) -> RippleMap:
+    """Ripple map on UNsim. v1: Python path, no capacity drop. v1.1:
+    ``drop=True`` (the scenario's LTM drop, fixed splits) and the
+    ``near_capacity`` measure behind the "verify" flag."""
     trees: dict = {}
-    base = unsim_run(sc, record=trees)
+    base = unsim_run(sc, record=trees, drop=drop)
     J0 = base.metrics["total_time_spent_veh_h"]
     m0 = link_minutes(base, sc)
     fixed = sc["behaviour"]["model"] == "fixed_splits"
     out = []
     for lever in levers:
         psc = perturb(sc, lever)
-        ra = unsim_run(psc)
+        ra = unsim_run(psc, drop=drop)
         adapted = describe(sc, lever, m0, link_minutes(ra, psc), J0, ra.metrics["total_time_spent_veh_h"])
         if fixed:
             instant = adapted
         elif lever[0] == "close":
             instant = ModeEffect(None, note="blocked: held routes use the removed link")
         else:
-            ri = unsim_run(psc, replay=trees)
+            ri = unsim_run(psc, replay=trees, drop=drop)
             instant = describe(sc, lever, m0, link_minutes(ri, psc), J0, ri.metrics["total_time_spent_veh_h"])
-        eff = LeverEffect(lever, instant, adapted)
+        eff = LeverEffect(lever, instant, adapted, near_capacity(base, sc, psc, lever, drop))
         eff.threshold = max(FLIP_ABS, FLIP_REL * J0)
         out.append(eff)
     return RippleMap(name or sc.get("name", ""), J0, out)

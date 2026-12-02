@@ -519,6 +519,7 @@ step is the project lead's choice.
 | Speed limits in the UNsim engine (and SUMO via TraCI) | Done: known answers hold; crossing delay under a limit reported, not simulated | [write-up](docs/speed-limits-unsim.md), [tests](tests/test_speed_limits.py) |
 | Benchmark environments (Gymnasium, PettingZoo), metrics, leaderboard format | v0.1 done: exact match to the engine; E1 baseline rows incl. queue override; best compliant baseline ALINEA + override (normal); none compliant on the incident | [format](docs/benchmark-format.md), [env](ripple_lab/env.py), [tests](tests/test_env.py), [leaderboard](results/benchmark/leaderboard.json) |
 | Ripple map v1 (instant vs adapted) against SUMO perturbation | Run, all 61 levers: exit test not met. Instant / adapted: sign 0.55 / 0.70, ρ 0.69 / 0.77, footprint overlap 0.31 / 0.41; mostly UNsim seeing no effect from lanes on links that are not binding | [write-up](docs/ripple-map-v1.md), [results](results/ripple_v1/), [tests](tests/test_ripple_dynamic.py) |
+| Ripple map v1.1: field closure capacity, drop on, "verify" flag, fresh test | Closed with a narrower claim (project lead, 2 Dec 2026). Run, 70 fresh levers: declared test not met. Confident levers pass (instant / adapted: sign 0.85 / 0.84, ρ 0.88 / 0.89, Jaccard 0.62 / 0.58); flag recall 0.57 / 0.67 (needs 0.8). SUMO closures discharge 1,800 veh/h/lane (field 1,400-1,450) | [write-up](docs/ripple-map-v1-1.md), [results](results/ripple_v1_1/), [tests](tests/test_closure_capacity.py) |
 | Upstream proposal: per-step link and node capacities in UNsim | To do (needs the project lead's OK to post) | |
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop and merge-ratio estimates from real data (NDW, I-24) | Not started (Phase 4 track); merge ratio added after the E2b diagnosis | [data survey](docs/data-sources.md) |
@@ -526,6 +527,20 @@ step is the project lead's choice.
 
 ## Update log
 
+- **2026-12-02** — Ripple map v1.1 (L3): UNsim gives closed lanes the FHWA
+  work-zone capacity (scenario option, off by default), runs with the
+  capacity drop, and flags levers it calls zero on links near capacity.
+  Fresh test (v1 networks at 1.15 x demand plus the E1 incident, 70 levers,
+  tolerances declared first): not met. The confident levers pass in both
+  modes (sign 0.85 / 0.84, rank 0.88 / 0.89, footprint 0.62 / 0.58), but
+  the flag catches 4 of 7 / 4 of 6 of UNsim's misses (needs 80%). The
+  missed ones are mostly SUMO lane-connection changes at Daganzo's diverge;
+  E1 `lane-1 M4` flips sign because of UNsim's drop (SUMO paired without
+  one). SUMO's closures discharge 1,800 veh/h per open lane, against
+  1,400-1,450 in the field: on closure levers SUMO is not the reference.
+  Decided: the exit criterion closes with a narrower claim (confident
+  levers only; flagged levers and lane levers at a diverge or merge need
+  SUMO); SUMO closure and drop calibration go to the real-data track.
 - **2026-12-01** — Ripple map v1 (L3): UNsim's ripple map (ΔJ, footprint,
   reach, lag; instant and adapted) against 10-seed SUMO perturbation on
   four scenarios, 61 levers. UNsim's known answers hold. Against SUMO the

@@ -68,6 +68,9 @@ from .scenario import CorridorScenario, ScenarioError
 INF = 1e10
 TOL = 1e-7  # veh/s: a link "could not send" when its outflow falls this far below its demand
 RAMPS = ("on_ramp", "off_ramp")
+# long-term freeway work-zone capacity, pc/h per open lane, by (normal lanes,
+# open lanes): FHWA Traffic Analysis Toolbox Vol. XII, ch. 4, Table 28 (HCM 2010)
+FHWA_WORK_ZONE = {(2, 1): 1400.0, (3, 2): 1450.0, (3, 1): 1450.0, (4, 3): 1500.0, (4, 2): 1450.0, (4, 1): 1350.0}
 SEP = "#"
 
 
@@ -128,6 +131,9 @@ class Engine:
         cell = phys.get("cell_length")
         p = phys.get("merge_priority")
         self.capacity_drop = float(phys.get("capacity_drop", 0.0))
+        self.closure_capacity = phys.get("closure_capacity")
+        if self.closure_capacity not in (None, "fhwa_long_term"):
+            raise ScenarioError(f"closure_capacity must be 'fhwa_long_term' or absent, not {self.closure_capacity!r}")
         links = {l["link_id"]: l for l in sc["link"]}
         self.links = links
 
@@ -347,6 +353,24 @@ class Engine:
             f[self.index[name]] = self.lane_capacity_at(pc, v) / pc.lane_capacity
         return f
 
+    def closed_lane_capacity(self, pc: Piece, lanes_open: int, drop: bool) -> float:
+        """Capacity (veh/h) per open lane of a piece under a lane closure.
+
+        Without ``physics.closure_capacity``: the piece's own lane capacity.
+        With ``"fhwa_long_term"``: the long-term freeway work-zone capacity by
+        normal -> open lanes (FHWA Traffic Analysis Toolbox Vol. XII, Table
+        28, from HCM 2010), read as a queue discharge rate: with the capacity
+        drop on, the capacity is that rate / (1 - drop), so the dropped
+        discharge equals the table. Never above the piece's own lane capacity.
+        Cars only, so pc/h = veh/h (docs/ripple-map-v1-1.md)."""
+        if self.closure_capacity is None or lanes_open >= pc.lanes or lanes_open <= 0:
+            return pc.lane_capacity
+        key = (pc.lanes, lanes_open)
+        if key not in FHWA_WORK_ZONE:
+            raise ScenarioError(f"no work-zone capacity for {pc.lanes} -> {lanes_open} lanes ({pc.name})")
+        q = FHWA_WORK_ZONE[key] / ((1 - self.capacity_drop) if drop else 1.0)
+        return min(pc.lane_capacity, q)
+
     def lanes_at(self, t: float) -> dict[str, int]:
         """Open lanes on closed pieces at time t."""
         out: dict[str, int] = {}
@@ -418,6 +442,8 @@ class Engine:
                 if pc.facility in RAMPS:
                     continue
                 lane_q = self.lane_capacity_at(pc, limited[pc.name]) if pc.name in limited else pc.lane_capacity
+                if pc.name in closed:
+                    lane_q = min(lane_q, self.closed_lane_capacity(pc, closed[pc.name], bool(ctm_drop)))
                 q = (closed.get(pc.name, pc.lanes)) * lane_q / 3600
                 lk = L[idx[pc.name]]
                 cap = q if (pc.name in closed or pc.name in limited) else INF
@@ -503,7 +529,8 @@ class Engine:
     def _over_critical(self, lk, T: int, closed: dict) -> bool:
         pc = self.piece_of[lk.name]
         k = (lk.cum_arrival[T] - lk.cum_departure[T]) / (pc.length_km * 1000)
-        q = closed.get(pc.name, pc.lanes) * pc.lane_capacity / 3600
+        n = closed.get(pc.name, pc.lanes)
+        q = n * self.closed_lane_capacity(pc, n, True) / 3600
         return k > q / (pc.free_speed / 3.6)
 
     def observe(self, W, T: int) -> Observation:
@@ -722,7 +749,7 @@ class JaxModel:
             pc = engine.piece_of[name]
             k0, k1 = int(math.ceil(start / engine.dt - 1e-9)), int(math.ceil(end / engine.dt - 1e-9))
             i = engine.index[name]
-            q = lanes * pc.lane_capacity / 3600
+            q = lanes * engine.closed_lane_capacity(pc, lanes, self.drop) / 3600
             cap_out[i, k0:k1] = np.minimum(cap_out[i, k0:k1], q)
             cap_in[i, k0:k1] = np.minimum(cap_in[i, k0:k1], q)
         self.cap_out, self.cap_in = jnp.array(cap_out), jnp.array(cap_in)
