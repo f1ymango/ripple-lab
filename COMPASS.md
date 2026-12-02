@@ -2,7 +2,7 @@
 
 Read this before choosing the next step. Update it whenever a step closes or
 the focus changes. Roadmap: [docs/roadmap.md](docs/roadmap.md).
-Tracker: [README.md](README.md#tracker).
+Tracker: [docs/research-log.md](docs/research-log.md#tracker).
 
 ## Where we are
 

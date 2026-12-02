@@ -611,7 +611,7 @@ its own repository at public release.*
 
 - ~~Agree this scope~~ — done, section 10.
 - ~~**E0** (Braess detection)~~ — passed 28 Nov 2026; see
-  [`lab/README.md`](../README.md#e0-braess-detection).
+  [the research log](research-log.md#e0-braess-detection).
 - Data anchor survey — first pass in
   [`lab/docs/data-sources.md`](data-sources.md); recommends the
   Netherlands (NDW), which publishes matrix-sign (speed limit and lane) states.
@@ -624,7 +624,7 @@ its own repository at public release.*
   GMNS; the E0 and E1 scenarios are files that reproduce the experiments
   exactly.
 - ~~Minimal dynamic engine and **E1**~~ — done 28 Nov 2026; see
-  [`lab/README.md`](../README.md#e1-ramp-metering-headroom-problems-a-and-c).
+  [the research log](research-log.md#e1-ramp-metering-headroom-problems-a-and-c).
   Local ALINEA metering saves about 4% of delay; the same peak without a
   capacity drop costs 2.6× less, so breakdown prevention is where the headroom
   is. **E1b** (done): an optimal-control lower bound confirms about 63% of

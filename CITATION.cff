@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Ripple Lab, please cite it as below."
+title: "Ripple Lab: an open laboratory for network-wide, behaviour-aware traffic control"
+type: software
+authors:
+  - name: "Ripple contributors"
+version: 0.1.0
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/f1ymango/ripple-lab"
+keywords:
+  - traffic simulation
+  - traffic control
+  - benchmark
+  - link transmission model
+references:
+  - type: software
+    title: UNsim
+    authors:
+      - family-names: Seo
+        given-names: Toru
+    repository-code: "https://github.com/toruseo/UNsim"
