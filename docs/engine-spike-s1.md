@@ -127,7 +127,7 @@ keep all UNsim access behind one adapter module so switching is cheap if the
 project stalls. This moves Ripple Lab from PyTorch to JAX.
 
 **Decision (29 Nov 2026): A.** Recorded as decision 6 in the
-[roadmap](../../docs/next-phase-scope-and-roadmap-2026-11-28.md#decisions-28-nov-2026).
+[roadmap](roadmap.md#decisions-28-nov-2026).
 
 ## First steps after the decision
 

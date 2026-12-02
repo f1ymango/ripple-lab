@@ -4,9 +4,9 @@ Research code for Ripple's post-competition phase: **network-wide,
 behaviour-aware traffic control**. The aim is to know what any change does to
 the whole network after people react, and to use that to keep the network
 moving. Scope, method and roadmap:
-[`docs/next-phase-scope-and-roadmap-2026-11-28.md`](../docs/next-phase-scope-and-roadmap-2026-11-28.md).
+[`docs/roadmap.md`](docs/roadmap.md).
 
-This folder is separate from the [2026 alpha](../PROJECT_STATUS.md) in `src/`.
+This folder is separate from the [2026 alpha](https://github.com/f1ymango/ripple/blob/main/PROJECT_STATUS.md) in `src/`.
 It has its own dependencies and environment, and makes no claim about the
 alpha or about real roads. Everything here is simulation unless stated
 otherwise.
@@ -520,7 +520,7 @@ saturation are reported as found
 
 | Item | Status | Evidence |
 |---|---|---|
-| Scope, method, roadmap agreed | Done | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md) |
+| Scope, method, roadmap agreed | Done | [proposal](docs/roadmap.md) |
 | Lab package and environment | Done | this folder |
 | E0 Braess detection | Passed | [results](results/e0/e0_braess.json), [tests](tests/test_ripple.py) |
 | Data-anchor survey (first pass) | Done; checks open | [data-sources.md](docs/data-sources.md) |
@@ -531,7 +531,7 @@ saturation are reported as found
 | Tool and literature survey | Done | [tool-survey.md](docs/tool-survey.md) |
 | **Phase 0** | **Closed 29 Nov 2026** | exit test met: E0 passed; E1/E1b show ≈63% avoidable delay |
 | Phase 1 first step: S1 engine spike (UNsim) | Done: matches CTM; gradient descent reaches the LP bound; drop missing | [write-up](docs/engine-spike-s1.md), [results](results/s1/), [tests](tests/test_engine_unsim.py) |
-| Phase 1 engine decision | Decided: build on UNsim (JAX) | [options](docs/engine-spike-s1.md#options-for-the-phase-1-engine), [roadmap decision 6](../docs/next-phase-scope-and-roadmap-2026-11-28.md#decisions-28-nov-2026) |
+| Phase 1 engine decision | Decided: build on UNsim (JAX) | [options](docs/engine-spike-s1.md#options-for-the-phase-1-engine), [roadmap decision 6](docs/roadmap.md#decisions-28-nov-2026) |
 | UNsim adapter reading scenario files | Done | [engine_unsim.py](ripple_lab/engine_unsim.py), [tests](tests/test_engine_unsim.py) |
 | S2: LTM capacity drop (van der Gun et al., 2017) | Done: no ghost queue; grid-independent; CTM gap explained | [write-up](docs/ltm-capacity-drop-s2.md), [results](results/s2/), [tests](tests/test_engine_unsim.py) |
 | S3: metering optimiser that sees breakdowns | Done: CMA-ES + polish −35% vs ALINEA (normal); plans fragile open-loop | [write-up](docs/metering-with-drop-s3.md), [results](results/s3/), [tests](tests/test_engine_unsim.py) |
@@ -551,7 +551,7 @@ saturation are reported as found
 | E1c tighter bound (MILP with drop), predictive control, HERO | Deferred to Phase 3 | |
 | Capacity-drop and merge-ratio estimates from real data (NDW, I-24) | Not started (Phase 4 track); merge ratio added after the E2b diagnosis | [data survey](docs/data-sources.md) |
 | Decide whether `lab/` gets its own repository | Decided 2 Dec 2026 (project lead): moves to its own repository at public release |
-| Public release (Ripple Lab v0.1, own repository) | Plan accepted 2 Dec 2026 (all recommendations Q1-Q7); step A (prepare) next | [plan](docs/public-release-plan.md) | [proposal](../docs/next-phase-scope-and-roadmap-2026-11-28.md#repository) |
+| Public release (Ripple Lab v0.1, own repository) | Plan accepted 2 Dec 2026 (all recommendations Q1-Q7); step A (prepare) next | [plan](docs/public-release-plan.md) | [proposal](docs/roadmap.md#repository) |
 
 ## Update log
 

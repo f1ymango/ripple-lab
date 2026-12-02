@@ -1,7 +1,7 @@
 # Ripple Lab compass
 
 Read this before choosing the next step. Update it whenever a step closes or
-the focus changes. Roadmap: [docs/next-phase-scope-and-roadmap-2026-11-28.md](../docs/next-phase-scope-and-roadmap-2026-11-28.md).
+the focus changes. Roadmap: [docs/roadmap.md](docs/roadmap.md).
 Tracker: [README.md](README.md#tracker).
 
 ## Where we are
@@ -51,7 +51,7 @@ Tracker: [README.md](README.md#tracker).
   reported as found). A declared max-pressure tuning study goes to a later
   phase.
   **All three Phase 1 exit criteria are now closed.** Rule 7 re-check done
-  ([roadmap section 6](../docs/next-phase-scope-and-roadmap-2026-11-28.md#6-existing-solutions-and-their-gaps)):
+  ([roadmap section 6](docs/roadmap.md#6-existing-solutions-and-their-gaps)):
   the gap holds; new neighbours LightSim (signals benchmark), a GCN-LSTM
   incident-response evaluator (I-4) and GNN-MPC under incidents.
   Decided by the project lead (2 Dec 2026): `lab/` moves to its own
