@@ -1,0 +1,83 @@
+{
+  "experiment": "moving jams: known answers M2-M11, measured",
+  "code": {
+    "commit": "aad0839aa8c8e4fc2c12613999092c486388f8fe",
+    "dirty": true,
+    "source_sha256": "26032c8a45b50648c2122879504a805001136a3c8a969e0d9a7e0a5e83801a57"
+  },
+  "date": "2026-12-02",
+  "results": {
+    "M2_lane_drop_discharge_veh_h": {
+      "ltm": 3600.000000000001,
+      "moving": 3600.000000000001
+    },
+    "M2_target_veh_h": 3600.0,
+    "M3_head_speed_kmh": {
+      "measured": -13.636367571136992,
+      "theory": -13.636363636363637
+    },
+    "M4_head_outflow_veh_h": {
+      "measured": 5400.00000172032,
+      "theory": 5400.0
+    },
+    "M5_jam_vehicles_min_20_40": {
+      "min": 447.2035200000007,
+      "max": 450.0,
+      "max_relative_change": 0.006214399999998399
+    },
+    "M6_lifetime_after_reopening_min": {
+      "measured": 8.833333333333334,
+      "theory": 8.799999999999999
+    },
+    "M7_tail_speed_kmh": {
+      "measured": -25.714285714285484,
+      "theory": -25.0
+    },
+    "M9_discretisation": {
+      "dt 10 s, piece 0.5 km": {
+        "head_speed_kmh": -13.636367571136992,
+        "tts_veh_h": 867.8037034580402
+      },
+      "dt 5 s, piece 0.5 km": {
+        "head_speed_kmh": -13.636363636363656,
+        "tts_veh_h": 868.5305555555555
+      },
+      "dt 5 s, piece 0.25 km": {
+        "head_speed_kmh": -13.636469561029607,
+        "tts_veh_h": 868.528008395325
+      }
+    },
+    "M10_merge_detachment": {
+      "ltm": {
+        "last_ramp_step": 121,
+        "merge_outflow_veh_h_around_it": [
+          4399.999999999982,
+          4399.999999999982,
+          4399.999999999982,
+          5400.0,
+          5400.0,
+          5400.0
+        ],
+        "queue_density": 54.66666666666697,
+        "front_speed_kmh": -15.36584750421047,
+        "merge_piece_density_10_min_later": 33.0,
+        "tts_veh_h": 633.5835431687187
+      },
+      "moving": {
+        "last_ramp_step": 121,
+        "merge_outflow_veh_h_around_it": [
+          4399.999999999982,
+          4399.999999999982,
+          4399.999999999982,
+          5400.0,
+          5400.0,
+          5400.0
+        ],
+        "queue_density": 42.4444444444448,
+        "front_speed_kmh": -13.636363662809922,
+        "merge_piece_density_10_min_later": 18.0,
+        "tts_veh_h": 629.3576171289224
+      }
+    }
+  }
+}

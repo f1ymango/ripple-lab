@@ -3,6 +3,9 @@
 Phase 2, layer L0; checklist row "Moving jams (inverted-lambda link model)".
 Drafted 2 Dec 2026, **before any code**. **Approved as drafted by the project
 lead on 2 Dec 2026** (all four decisions in section 5, as proposed).
+**Implemented 2 Dec 2026**: M1–M11 pass; implementation notes in
+[section 7](#7-implementation-2-dec-2026), results in
+[section 8](#8-results-2-dec-2026).
 The approved order puts this row before any dataset is generated, because it
 changes the training truth ([plan](phase2-plan-world-model.md), section 5).
 
@@ -182,6 +185,127 @@ So q_D = 1,800, k_D = 18, w_D = 13.64 km/h.
 3. M3–M7, M9, M10.
 4. DUO path, M1 on route-choice scenarios, M11.
 5. Spec field, write-up with results, and COMPASS, tracker and update log.
+
+## 7. Implementation (2 Dec 2026)
+
+Code: `JaxModel._dissolve`, `_moving_links` and `_moving_update` in
+[`engine_unsim.py`](../ripple_lab/engine_unsim.py), on both the fixed-split
+step and the route-choice (DUO) step. Builders and measurements:
+[`jam_scenarios.py`](../ripple_lab/jam_scenarios.py). Tests:
+[`test_moving_jams.py`](../tests/test_moving_jams.py). Script:
+[`experiments/moving_jams.py`](../experiments/moving_jams.py).
+
+- **Which links.** Road pieces that can drop (they have a next link and are
+  not signal approaches) take the inverted-lambda model. Ramp stubs and
+  signal approaches keep `drop="ltm"`'s triangular links and drop rule.
+- **Single look-backs.** Every free-flow state travels at u and every
+  congested state at −w_D, so Algorithm 4 is UNsim's sending flow plus the
+  discharge cap N(x_L, σ) + q_D (t − σ) while t ≤ τ. Algorithm 5 is the
+  inflow capacity, the congested look-back along −w_D once T can have
+  reached the entry, and the coasting constraint N(x_L, t₁) + q_S (t − t₁) +
+  k_S L once the fastest backward shock (their eq. 25: 25 km/h on E1's
+  class) can have.
+- **State per link,** carried through the scan: T, the forward-path time t₀
+  of Algorithm 6, σ with N(x_L, σ), and τ. A held link sets T to now (if
+  unset), σ to the end of the step and τ to infinity. A road piece whose
+  exit is limited by its own capacity (a closure on it) also sets T, so its
+  queue is seen upstream, but not σ and τ, as in S2.
+- **Dissolution (Algorithm 6)** tries one forward path per round and sweeps
+  all exit times in the window at once. Rounds per step: the free-flow
+  crossing time in steps plus two; any rest carries to the next step.
+  Congestion older than the window is kept as one number, the minimum of
+  N(x_L, s) − q_D s over it. That is exact: the sweep stops at the first
+  exit time below the threshold, which lies at or before that minimum.
+  Dissolution uses each piece's normal q_D (closures and limits change the
+  discharge cap, not this test).
+- **Window.** UNsim's carry window is lengthened to cover the slower
+  congested look-back (L / w_D).
+- **Spec.** `physics.coasting_density` is the coasting density as a share
+  of jam density, default 40/150, so 40 veh/km/lane on E1's class
+  ([spec](scenario-spec.md)). The plan named the field; it holds a share,
+  not veh/km/lane, so one value fits every class.
+
+## 8. Results (2 Dec 2026)
+
+Output: [`results/moving_jams/`](../results/moving_jams/) (diagnostic,
+measured known answers, corridors, sensitivity, and a time-space figure).
+
+**Diagnostic (step 1).** On the M3 chain, `drop="ltm"` keeps the queue head
+at the former closure (km 9.5) for the rest of the hour. It discharges
+5,400 veh/h, equal to the inflow, so its 450 extra vehicles never leave.
+The jam-density block does move upstream, but behind it the queue spreads
+at the triangular congested density (33 veh/km/lane) over the whole chain.
+Without any drop, the head moves upstream at about 15 km/h while
+discharging 6,000 veh/h, and the jam is gone by minute 53. Under
+`drop="moving"` the jam travels intact at 13.6 km/h with free flow at q_D
+downstream ([figure](../results/moving_jams/fig_closure_chain.png)).
+
+**Known answers.** All pass (`tests/test_moving_jams.py`, 20 tests):
+
+| # | Measured | Declared |
+|---|---|---|
+| M1 | E1 normal and incident, two routes, dynamic Braess: equal to UNsim to 2×10⁻¹⁰ veh with the new code active | 1e-9 |
+| M2 | 3,600.0 veh/h, the same as `drop="ltm"` (TTS equal) | 3,600 ±1% |
+| M3 | −13.6364 km/h | −13.64 ±5% |
+| M4 | 5,400.0 veh/h | q_D per lane ±1% |
+| M5 | 0.6% largest change over minutes 20–40 | ±2% |
+| M6 | lifetime 8.83 min after the reopening (theory 8.80) | ±10% |
+| M7 | −25.7 km/h (theory −25.0) | ±10% |
+| M8 | every node and step to 1e-9; nothing negative (two jams, lane drop, E1 incident) | 1e-9 |
+| M9 | head speed equal to 0.001%, TTS within 0.08% across the three grids | <2% |
+| M10 | merge outflow 4,400 → 5,400 veh/h the step after the last ramp vehicle; head at −13.6364 km/h | one step; ±5% |
+| M11 | gradients finite; directional derivatives within 10⁻⁴ of central differences at fractions 0.9, 0.7, 0.5 | 5% |
+
+Readings of the declared tests:
+- M1's "to 1e-9" was read relative to the largest cumulative count, as in
+  S2 and R2.
+- M6's time was measured from the reopening, the stricter reading.
+- M10's "leaves the merge piece within one step" was read as the merge
+  piece discharging at q_D within one step. At 13.6 km/h the head needs 13
+  steps to cross a 0.5 km piece. The piece's density ten minutes later
+  shows the difference: 18 under `moving`, 33 (still queued) under `ltm`.
+- One check was added that was not declared: the jitted loss equals the
+  stepped run's TTS plus its charge for vehicles left at the horizon.
+
+**E1 and route choice** (expected direction: `moving` ≥ `ltm`):
+
+| Scenario | TTS `ltm` (veh-h) | TTS `moving` (veh-h) |
+|---|---:|---:|
+| E1 normal | 6,458 | 6,580 (+1.9%) |
+| E1 incident | 8,845 | 9,055 (+2.4%) |
+| Two routes (10% drop) | 751.0 | 751.0 |
+| Dynamic Braess, bridge (10% drop) | 1,275.7 | 1,275.7 |
+
+On the two route-choice networks the queues stand at their bottlenecks, so
+the counts, and with them the route costs, are the same.
+
+**Coasting density sensitivity** (decision 2):
+- −50% (20 veh/km/lane) equals the critical density, where the coasting
+  state no longer bounds the backward shock speed. The model refuses it,
+  so −25% (30) is reported instead.
+- E1's TTS is the same at 30, 40 and 60. Its mainline inflow never exceeds
+  q_D, so no coasting state is emitted (their Corollary 1).
+- The growing jam of M7 shows a discretisation effect:
+
+| k_S (veh/km/lane) | Tail speed (km/h) | Shock theory | Error |
+|---|---:|---:|---:|
+| 30 | −45.0 | −36.4 | +24% |
+| 40 | −25.7 | −25.0 | +3% |
+| 60 | −20.0 | −19.3 | +4% |
+
+**Finding: a growing jam's tail runs ahead by up to one step per piece.**
+The measured speeds are exactly L / (Δt (⌈L / (|w| Δt)⌉ − 1)):
+- The coasting constraint starts in the step in which the fastest backward
+  shock reaches the entry.
+- The upstream link is then held in that step, and its T is the step's
+  start, as in their Algorithm 7.
+
+So each piece gains up to one step. The error is small when the shock needs
+many steps per piece: 7.2 steps on E1's class at 10 s, hence M7's 3%. It is
+large when it needs few. Head speeds (M3, M10) are exact, because
+dissolution works with fractional times. A fractional T (the shock's
+arrival time) would remove the effect but departs from the paper, so it is
+left as a decision for the project lead.
 
 ## Sources
 

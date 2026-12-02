@@ -126,7 +126,7 @@ class RippleEnv(gym.Env):
         jm = self._model()
         e = self.engine
         n = jm.config.n_links
-        self.carry, self.dropped = jm.init_carry(), jm.jnp.zeros(n, bool)
+        self.carry, self.dropped = jm.init_carry(), jm.init_drop()
         self.k0 = 0
         self.meter = np.array([e.piece_of[x].lanes * e.piece_of[x].lane_capacity for x in e.meters.values()])
         self.limits = e.no_limits()

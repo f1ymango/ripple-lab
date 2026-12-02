@@ -1,0 +1,47 @@
+{
+  "experiment": "moving jams: E1 and route choice: drop='ltm' against drop='moving'",
+  "code": {
+    "commit": "aad0839aa8c8e4fc2c12613999092c486388f8fe",
+    "dirty": true,
+    "source_sha256": "26032c8a45b50648c2122879504a805001136a3c8a969e0d9a7e0a5e83801a57"
+  },
+  "date": "2026-12-02",
+  "results": {
+    "e1_normal": {
+      "ltm": {
+        "tts_veh_h": 6458.012970974326,
+        "link_steps_at_discharge_rate": 17224
+      },
+      "moving": {
+        "tts_veh_h": 6579.790485853686,
+        "link_steps_at_discharge_rate": 18541
+      }
+    },
+    "e1_incident": {
+      "ltm": {
+        "tts_veh_h": 8845.212501122536,
+        "link_steps_at_discharge_rate": 22152
+      },
+      "moving": {
+        "tts_veh_h": 9055.371644930248,
+        "link_steps_at_discharge_rate": 22495
+      }
+    },
+    "two_routes": {
+      "ltm": {
+        "tts_veh_h": 750.9783333332989
+      },
+      "moving": {
+        "tts_veh_h": 750.9783333332938
+      }
+    },
+    "braess_dynamic": {
+      "ltm": {
+        "tts_veh_h": 1275.733333333335
+      },
+      "moving": {
+        "tts_veh_h": 1275.7333333333338
+      }
+    }
+  }
+}

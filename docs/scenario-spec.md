@@ -108,7 +108,11 @@ Levers say what *can* be controlled; an experiment chooses the controller.
 
 ## Physics, objective, observation
 
-`physics`: `cell_length` (km), `capacity_drop` (fraction), `merge_priority`.
+`physics`: `cell_length` (km), `capacity_drop` (fraction), `merge_priority`,
+`coasting_density` (UNsim `drop="moving"` only: the density of the coasting
+state as a share of each link's jam density, default 40/150 ≈ 0.27, so
+40 veh/km/lane on E1's freeway class; it must lie above the critical
+density; [plan](moving-jams-plan.md)).
 `objective`: `primary` (`total_time_spent` or `total_travel_time`) and
 `guardrails` (v0.1: `ramp_storage`). `observation`: `mode` (`oracle`).
 

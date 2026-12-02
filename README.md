@@ -16,7 +16,7 @@ claim is made about real roads. The API may change between versions.
 
 | Part | What it does |
 |---|---|
-| Engine | Link transmission model on [UNsim](https://github.com/toruseo/UNsim) (Python and JAX paths), extended with a capacity drop, per-step link and node capacities, and restart from any state |
+| Engine | Link transmission model on [UNsim](https://github.com/toruseo/UNsim) (Python and JAX paths), extended with a capacity drop (standing queues, or moving jams with the inverted-lambda link model, [plan and results](docs/moving-jams-plan.md)), per-step link and node capacities, and restart from any state |
 | Levers | Ramp metering with ramp storage, lane closures, speed limits, signals (fixed-time, actuated, max-pressure) |
 | Behaviour | Fixed turning fractions or dynamic route choice from scenario files; multiplicative demand noise |
 | Reference controllers | ALINEA ramp metering; fixed-time (Webster split), actuated, and max-pressure (Kouvelas et al. MP1, MP2) signals |
@@ -25,7 +25,7 @@ claim is made about real roads. The API may change between versions.
 | Benchmark | Gymnasium and PettingZoo environments, scoring with a ramp-storage guardrail, leaderboard format and baseline rows ([format](docs/benchmark-format.md)) |
 | Ripple map | Each lever's effect on every link, instantly and after drivers re-route, by perturbation |
 
-**Not yet** (planned for Phase 2): moving jams, feedback speed-limit, perimeter and closure-search controllers, a
+**Not yet** (planned for Phase 2): feedback speed-limit, perimeter and closure-search controllers, a
 wider scenario library (grids, real districts, incidents), and signal levers
 in the benchmark environments.
 

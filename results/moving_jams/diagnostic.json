@@ -1,0 +1,228 @@
+{
+  "experiment": "moving jams: closure chain under no drop, drop='ltm' and drop='moving'",
+  "code": {
+    "commit": "aad0839aa8c8e4fc2c12613999092c486388f8fe",
+    "dirty": true,
+    "source_sha256": "26032c8a45b50648c2122879504a805001136a3c8a969e0d9a7e0a5e83801a57"
+  },
+  "date": "2026-12-02",
+  "setup": {
+    "length_km": 10.0,
+    "piece_km": 0.5,
+    "lanes": 3,
+    "dt_s": 10.0,
+    "horizon_s": 3600.0,
+    "closure": "last piece, lanes_open 0, minutes 10-15",
+    "inflow_veh_h": 5400.0,
+    "free_speed_kmh": 100.0,
+    "lane_capacity": 2000.0,
+    "jam_density": 150.0,
+    "capacity_drop": 0.1,
+    "jam_rule": "piece density above k_C = 20 veh/km/lane"
+  },
+  "expected_moving": {
+    "head_speed_kmh": -13.636363636363637,
+    "outflow_veh_h": 5400.0
+  },
+  "results": {
+    "none": {
+      "tts_veh_h": 701.917079524592,
+      "jam_by_minute": {
+        "9": null,
+        "10": null,
+        "12": {
+          "congested_from_km": 9.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 179.99999999999955
+        },
+        "15": {
+          "congested_from_km": 8.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 449.99999999999983
+        },
+        "16": {
+          "congested_from_km": 8.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 439.99999999999966
+        },
+        "18": {
+          "congested_from_km": 7.5,
+          "congested_to_km": 9.0,
+          "excess_veh": 416.99999999999955
+        },
+        "20": {
+          "congested_from_km": 7.0,
+          "congested_to_km": 8.5,
+          "excess_veh": 393.99999999999994
+        },
+        "25": {
+          "congested_from_km": 6.0,
+          "congested_to_km": 7.0,
+          "excess_veh": 334.99999999999727
+        },
+        "30": {
+          "congested_from_km": 4.5,
+          "congested_to_km": 6.0,
+          "excess_veh": 278.99999999999864
+        },
+        "40": {
+          "congested_from_km": 2.5,
+          "congested_to_km": 3.5,
+          "excess_veh": 163.99999999999955
+        },
+        "50": {
+          "congested_from_km": 0.0,
+          "congested_to_km": 1.0,
+          "excess_veh": 49.0
+        },
+        "59": null
+      },
+      "outflow_veh_h_by_5min": {
+        "15-20": 5963.999999999994,
+        "20-25": 5999.999999999987,
+        "25-30": 5999.999999999997,
+        "30-35": 5999.9999999999645,
+        "35-40": 5999.999999999945,
+        "40-45": 5999.999999999945,
+        "45-50": 5999.999999999945,
+        "50-55": 5999.999999999973,
+        "55-60": 5996.574948430221
+      },
+      "last_step_with_jam_min": 52.833333333333336
+    },
+    "ltm": {
+      "tts_veh_h": 867.8037037037038,
+      "jam_by_minute": {
+        "9": null,
+        "10": null,
+        "12": {
+          "congested_from_km": 9.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 180.0
+        },
+        "15": {
+          "congested_from_km": 8.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "16": {
+          "congested_from_km": 8.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "18": {
+          "congested_from_km": 7.5,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "20": {
+          "congested_from_km": 7.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "25": {
+          "congested_from_km": 6.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "30": {
+          "congested_from_km": 4.5,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "40": {
+          "congested_from_km": 2.5,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "50": {
+          "congested_from_km": 0.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "59": {
+          "congested_from_km": 0.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 427.5
+        }
+      },
+      "outflow_veh_h_by_5min": {
+        "15-20": 5400.0,
+        "20-25": 5400.0,
+        "25-30": 5400.0,
+        "30-35": 5400.0,
+        "35-40": 5400.0,
+        "40-45": 5400.0,
+        "45-50": 5400.0,
+        "50-55": 5400.0,
+        "55-60": 5400.0
+      },
+      "last_step_with_jam_min": 59.833333333333336
+    },
+    "moving": {
+      "tts_veh_h": 867.8037034580402,
+      "jam_by_minute": {
+        "9": null,
+        "10": null,
+        "12": {
+          "congested_from_km": 9.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 180.0
+        },
+        "15": {
+          "congested_from_km": 8.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "16": {
+          "congested_from_km": 8.0,
+          "congested_to_km": 9.5,
+          "excess_veh": 450.0
+        },
+        "18": {
+          "congested_from_km": 7.5,
+          "congested_to_km": 9.0,
+          "excess_veh": 450.0
+        },
+        "20": {
+          "congested_from_km": 7.0,
+          "congested_to_km": 8.5,
+          "excess_veh": 450.0
+        },
+        "25": {
+          "congested_from_km": 6.0,
+          "congested_to_km": 7.5,
+          "excess_veh": 450.0
+        },
+        "30": {
+          "congested_from_km": 4.5,
+          "congested_to_km": 6.5,
+          "excess_veh": 450.0000000000001
+        },
+        "40": {
+          "congested_from_km": 2.5,
+          "congested_to_km": 4.0,
+          "excess_veh": 449.9961735167994
+        },
+        "50": {
+          "congested_from_km": 0.0,
+          "congested_to_km": 2.0,
+          "excess_veh": 449.9999985082369
+        },
+        "59": null
+      },
+      "outflow_veh_h_by_5min": {
+        "15-20": 5400.0,
+        "20-25": 5400.0,
+        "25-30": 5400.0,
+        "30-35": 5400.0,
+        "35-40": 5400.0,
+        "40-45": 5400.0000036864,
+        "45-50": 5400.000006635521,
+        "50-55": 5400.000007579238,
+        "55-60": 5400.000007050752
+      },
+      "last_step_with_jam_min": 57.0
+    }
+  }
+}

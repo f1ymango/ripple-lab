@@ -531,10 +531,38 @@ saturation are reported as found
 | **Phase 2 (world model)** | **Opened 2 Dec 2026** (project lead): exit is E3 within declared tolerance on held-out cities and at least 100x faster than UXsim; 11-row checklist, first row the plan and literature note | [compass](../COMPASS.md#phase-2-exit), [roadmap](roadmap.md#phase-2--world-model-about-36-months) |
 | Phase 2 plan and literature note (world model, E3 design) | Done 2 Dec 2026, approved by the project lead: UNsim truth, UXsim yardstick and speed reference; whole-city split with Hong Kong held out; tolerances T1–T6 proposed from E2 and v1.1; CPU timing protocol; own message passing on Flax NNX (jraph archived) | [note](phase2-plan-world-model.md) |
 | UXsim adapter (mesoscopic engine, same scenario spec) | Stage 1 done 2 Dec 2026: U1–U6, U8, U9 pass in both modes; U7 not met (platoon granularity; U7b added and passes); UNsim agreement within about 1% without route choice, about 20% apart on `two_routes` and `braess_dynamic` (route split); C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions; S1–S4, T1–T2, V1–V3 pass in both modes (S2, S4 near their limits); agreement within about 1% with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, swinging to +13% to +65% with the stop line capped (post-hoc sensitivity), recorded for E3's yardstick | [write-up](uxsim-adapter.md), [results](../results/uxsim_adapter/), [adapter](../ripple_lab/engine_uxsim.py), [tests](../tests/test_engine_uxsim.py) |
-| Moving jams (van der Gun link model, `drop="moving"`) | Plan approved 2 Dec 2026 by the project lead: van der Gun, Pel and van Arem (2017) link Algorithms 4–6 on S2's node model, as a new mode; known answers M1–M11 declared; coasting density 0.27 of jam density; one drop value; the Phase 2 dataset uses it. Implementation to do | [plan](moving-jams-plan.md) |
+| Moving jams (van der Gun link model, `drop="moving"`) | Done 2 Dec 2026: link Algorithms 4–6 of van der Gun, Pel and van Arem (2017) on S2's node model, fixed splits and route choice; M1–M11 pass (M3 −13.6364 km/h, M4 5,400 veh/h, M7 −25.7 km/h against −25.0, M9 within 0.08%). `drop="ltm"` keeps the queue head at a cleared closure; `moving` lets the jam travel intact. E1 TTS +1.9% / +2.4% against `ltm`; route-choice networks unchanged. E1 is insensitive to the coasting density; a growing jam's tail runs up to one step per piece fast (+24% at k_S = 30), open | [plan and results](moving-jams-plan.md), [results](../results/moving_jams/), [tests](../tests/test_moving_jams.py) |
 
 ## Update log
 
+- **2026-12-02** — Moving jams implemented (Phase 2, L0;
+  [plan and results](moving-jams-plan.md#8-results-2-dec-2026)).
+  `drop="moving"` runs van der Gun, Pel and van Arem's (2017) link
+  Algorithms 4–6 on S2's node model. Their characteristic searches become
+  single look-backs on a triangular free branch and a linear congested
+  branch. It works with fixed splits and with route choice.
+  - **Diagnostic first:** on a cleared full closure, `drop="ltm"` keeps the
+    queue head at the closure (outflow 5,400 = inflow, 450 vehicles never
+    leave); `moving` moves the jam intact at 13.6 km/h.
+  - **Known answers M1–M11 pass** as declared. Readings recorded:
+    - M1 is relative to the largest count.
+    - M6 is timed from the reopening.
+    - M10's "leaves within one step" is read as the merge piece
+      discharging at q_D within one step.
+    - One undeclared consistency check was added (jitted loss equals the
+      stepped run).
+  - **E1:** TTS +1.9% (normal) and +2.4% (incident) against `ltm`, the
+    declared direction; the route-choice networks are unchanged.
+  - **Sensitivity:** −50% coasting density equals k_C, so −25% is reported.
+    E1 does not depend on it (inflow stays below q_D).
+  - **Finding:** a growing jam's tail runs up to one step per piece fast:
+    T is set at the start of the step the shock arrives in, as in
+    Algorithm 7. That is +3% at the approved k_S and +24% at k_S = 30.
+    Head speeds are exact. A fractional T would fix it; decision open.
+  - **Spec:** `physics.coasting_density`, as a share of jam density
+    (default 40/150).
+  - **Next:** the decision on the tail error, then the scenario generators
+    and the E3 write-up.
 - **2026-12-02** — Moving jams: plan approved by the project lead
   ([plan](moving-jams-plan.md)).
   - **Literature:** van der Gun, Pel and van Arem (2017) read in full. Their

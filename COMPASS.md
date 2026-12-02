@@ -15,10 +15,11 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal
   networks its yardstick carries about 20% converter uncertainty, recorded
-  for E3. Moving-jams plan approved ([plan](docs/moving-jams-plan.md)); next, its
-  implementation before any dataset is generated,
-  then the scenario generators and the E3 write-up with its numbers fixed
-  before training.
+  for E3. Moving jams done: `drop="moving"` (van der Gun et al. link model)
+  passes M1–M11 ([plan and results](docs/moving-jams-plan.md)); a growing
+  jam's tail runs up to one step per piece fast, open for a decision. Next,
+  the scenario generators and the E3 write-up with its numbers fixed before
+  training.
 - **Phase 1:** closed 2 Dec 2026, v0.1.0 released; its record is
   [below](#phase-1-record-closed-2-dec-2026).
 - **Scope:** generate a rollout dataset across many networks with randomised
@@ -59,7 +60,7 @@ mesoscopic engine"), stated so each can be tested:
 | Phase 2 plan and literature note: world-model literature (conservation-structured graph models, uncertainty), E3 design with tolerances and timing protocol declared, train / held-out city split, JAX graph-network library chosen (licence checked) | L2 | Done 2 Dec 2026: approved by the project lead (UNsim truth, UXsim yardstick and speed reference; held-out Hong Kong, a Dutch city and a pattern-different city; T1–T3 and T6 decide the exit; CPU timing at N = 1,000; own message passing on Flax NNX) ([note](docs/phase2-plan-world-model.md), [decision](docs/phase2-plan-world-model.md#decision-2-dec-2026)) |
 | Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Five scenarios plus three signal scenarios; generators not started |
 | UXsim mesoscopic adapter, same scenario spec (licence checked); needed as the speed reference for the exit (carried from Phase 1) | L0 | Stage 1 done 2 Dec 2026 (UXsim 1.15.1, MIT): known answers pass except U7 (platoon granularity, recorded); matches UNsim within about 1% without route choice, about 20% apart on the two route-choice networks; C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions pass their known answers in both modes; within about 1% of UNsim with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, sensitive to the stop-line setting (+13% to +65% capped, post hoc), recorded for E3 ([write-up](docs/uxsim-adapter.md)) |
-| Moving jams (inverted-lambda link model) (carried from Phase 1) | L0 | Plan approved 2 Dec 2026: van der Gun et al. (2017) link model on S2's node model as a new `drop="moving"` mode; known answers M1–M11 declared; coasting density 0.27 of jam density; one drop value. Implementation not started ([plan](docs/moving-jams-plan.md)) |
+| Moving jams (inverted-lambda link model) (carried from Phase 1) | L0 | Done 2 Dec 2026: van der Gun et al. (2017) link model on S2's node model as `drop="moving"` (fixed splits and route choice); M1–M11 pass (head speed −13.64 km/h and outflow q_D exact, zero-drop equal to UNsim, gradients match finite differences). E1 TTS +1.9% (normal) and +2.4% (incident) against `drop="ltm"`. Open: a growing jam's tail runs up to one step per piece fast (+3% at k_S = 40, +24% at 30), a fractional T would fix it ([plan and results](docs/moving-jams-plan.md#8-results-2-dec-2026)) |
 | Feedback speed-limit (VSL) controller (carried from Phase 1) | L0 | Not started |
 | Perimeter (MFD gating) and static closure-search controllers (carried from Phase 1) | L0 | Not started |
 | Signal levers in the Gymnasium/PettingZoo environments (carried from Phase 1) | benchmark | Not started; signals exist in the engine (spec v0.2) |
@@ -159,7 +160,7 @@ checklist above (project lead, 2 Dec 2026).
 | E2: UNsim vs SUMO agreement, tolerances declared first (needs a SUMO adapter) | benchmark | Done: fit for search by the declared rule (after E2b's SUMO drop); metering gains reported with merge-priority sensitivity (rule 8); route-choice networks still differ |
 | Speed limits | L0 | Done: UNsim (capacity c(v), both paths; unsimulated crossing delay reported) and SUMO via TraCI ([write-up](docs/speed-limits-unsim.md)) |
 | Signals (fixed-time, actuated, max-pressure) | L0 | Done: UNsim, both paths, spec v0.2; known answers K1-K8 pass ([write-up](docs/signals-literature-and-plan.md)); not yet in the benchmark environments |
-| Moving jams (inverted-lambda link model) | L0 | Plan approved 2 Dec 2026, Phase 2 ([plan](docs/moving-jams-plan.md)) |
+| Moving jams (inverted-lambda link model) | L0 | Done 2 Dec 2026, Phase 2 ([plan and results](docs/moving-jams-plan.md)) |
 | Mesoscopic (UXsim) and SUMO adapters, same scenario spec | L0 | SUMO done (E2); UXsim done 2 Dec 2026, Phase 2 ([write-up](docs/uxsim-adapter.md)) |
 | Scenario library (textbook, grids, OSM districts, incidents) | benchmark | Five scenarios so far (adds two routes, Daganzo spillback, dynamic Braess) |
 | Reference controllers (fixed-time, actuated, max-pressure, ALINEA, VSL, perimeter, closure search) | L0 | ALINEA, fixed-time (Webster), actuated, max-pressure (Kouvelas MP1, MP2); VSL feedback, perimeter and closure search not started |
