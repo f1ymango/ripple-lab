@@ -1,4 +1,4 @@
-# Ripple scenario specification v0.1
+# Ripple scenario specification v0.1 (v0.2 adds signals)
 
 A scenario is one JSON file that says everything an experiment needs to know
 about a road system: the network, demand, behaviour, events, levers, objective
@@ -19,7 +19,7 @@ See [`tool-survey.md`](tool-survey.md) for why.
 
 | Key | Required | Meaning |
 |---|---|---|
-| `ripple_scenario` | yes | Spec version, `"0.1"`. |
+| `ripple_scenario` | yes | Spec version, `"0.1"`, or `"0.2"` for signal levers. |
 | `name`, `description` | no | Human-readable. |
 | `config` | yes | Units. v0.1 fixes them: `{"long_length": "km", "short_length": "m", "speed": "km/h", "time": "min", "flow": "veh/h", "crs": "local_km"}`. |
 | `node` | yes | GMNS nodes. |
@@ -92,6 +92,17 @@ start).
 | `ramp_meter` | `link_id` (an on-ramp), optional `measure` segments | corridor |
 | `speed_limit` | `area` segments, `measure` segments | corridor, UNsim, SUMO |
 | `capacity`, `closure` | `link_id` | static (ripple scan) |
+| `signal` (v0.2) | `node_id`; `stages: [{stage_id, link_ids}]` covering every incoming link of the node exactly once; `intergreen_s`, `min_green_s`; optional `max_green_s`, `cycle_s` | UNsim |
+
+**Signals (v0.2, `"ripple_scenario": "0.2"`).** Phasing is approach-based: all
+movements from an incoming link move in the same stage, at the link's
+`capacity` (the saturation flow). Protected turns need separate bay links.
+Signal times must be whole numbers of the engine step. Junctions with several
+incoming and outgoing links read `fixed_splits` per incoming link (give the
+shares from each incoming link to all but one outgoing link); signals need
+`fixed_splits` behaviour in v0.2. Builders and plan:
+[`ripple_lab/signal_scenarios.py`](../ripple_lab/signal_scenarios.py),
+[signals-literature-and-plan.md](signals-literature-and-plan.md).
 
 Levers say what *can* be controlled; an experiment chooses the controller.
 
@@ -127,7 +138,7 @@ including simulated metrics, and that malformed scenarios are rejected.
 
 ## Planned for later versions
 
-Signals and phases (GMNS has `signal_*` tables), turn movements, dynamic user
+Lane-group signal phases (GMNS has `signal_*` tables), turn movements, dynamic user
 equilibrium, partial re-routing compliance, time-of-day sets (GMNS `link_tod`), partial
 observation models, crowd spaces, and conversion to and from GMNS CSV files
 and UNsim inputs.

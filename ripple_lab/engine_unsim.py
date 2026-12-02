@@ -47,9 +47,17 @@ UNsim's triangular link model, in :meth:`JaxModel.step` (evidence in
 docs/ltm-capacity-drop-s2.md). ``drop="ctm"`` bolts on the corridor engine's
 rule instead, for comparison only; it creates a ghost queue.
 
-Not yet modelled: moving jams (van der Gun's inverted-lambda link model),
-speed limits, signals; gradients through route choice with the drop are
-unchecked.
+* ``signal`` levers (spec v0.2) become per-step outflow capacities of
+  the stage's incoming links: capacity on green, zero on red and in the
+  intergreen (:mod:`ripple_lab.signals`). Junctions with several incoming
+  and outgoing links take per-incoming-link turning fractions from the fixed
+  splits (UNsim's general node, the incremental node model). Signal
+  approaches are exempt from the capacity drop: a red light is not a
+  breakdown, and saturation flow is already a discharge-from-standstill rate
+  (docs/signals-literature-and-plan.md).
+
+Not yet modelled: moving jams (van der Gun's inverted-lambda link model);
+gradients through route choice with the drop are unchecked.
 """
 
 from __future__ import annotations
@@ -64,6 +72,7 @@ import numpy as np
 
 from .corridor import Result, State, summarise
 from .scenario import CorridorScenario, ScenarioError
+from .signals import SignalSpec, SignalState
 
 INF = 1e10
 TOL = 1e-7  # veh/s: a link "could not send" when its outflow falls this far below its demand
@@ -97,9 +106,20 @@ class Observation:
     # (carry, dropped, step) of the JAX run, for model-based controllers
     # (drop="ltm" only): a perfect state estimate
     state: tuple | None = None
+    # per scenario road link (UNsim engine): vehicles that have reached the
+    # stop line and not left, N_U(t - L/v_f) - N_D(t), summed over the
+    # link's pieces; the flow reaching the stop line in the last step (veh/h);
+    # and vehicles on the link
+    link_queue: dict[str, float] = field(default_factory=dict)
+    link_arrival: dict[str, float] = field(default_factory=dict)
+    link_vehicles: dict[str, float] = field(default_factory=dict)
+    # signal lever_id -> (stage, in intergreen, seconds of the current green)
+    signals: dict[str, tuple[int, bool, float]] = field(default_factory=dict)
+    # origin node -> vehicles waiting to enter the network (vertical queue)
+    origin_queue: dict[str, float] = field(default_factory=dict)
 
 
-Controller = Callable[[Observation], dict[str, float]]  # lever_id -> meter rate (veh/h) or speed limit (km/h)
+Controller = Callable[[Observation], dict[str, float]]  # lever_id -> meter rate (veh/h), speed limit (km/h) or signal stage
 
 
 class Engine:
@@ -164,25 +184,42 @@ class Engine:
             out_links[l["from_node_id"]].append(l["link_id"])
             in_links[l["to_node_id"]].append(l["link_id"])
 
-        # diverge ratios from fixed splits
+        # turning fractions from fixed splits, per incoming link: diverge
+        # ratios at one-in nodes, a turning-fraction matrix at general nodes
         shares: dict[str, dict[str, float]] = {}
         for s in sc["behaviour"].get("splits", []):
             node = links[s["from_link_id"]]["to_node_id"]
             if s["to_link_id"] not in out_links[node]:
                 raise ScenarioError(f"split {s['from_link_id']}->{s['to_link_id']}: links do not meet")
-            shares.setdefault(node, {})[s["to_link_id"]] = float(s["share"])
+            shares.setdefault(s["from_link_id"], {})[s["to_link_id"]] = float(s["share"])
         self.diverge: dict[str, dict[str, float]] = {}
+        self.turning: dict[str, dict[str, dict[str, float]]] = {}  # node -> in piece -> out piece -> share
+        self.turn: dict[tuple[str, str], float] = {}  # (in link, out link) -> share, scenario links
         for node, outs in out_links.items():
-            if len(outs) < 2 or self.route_choice != "fix":
+            if self.route_choice != "fix" or not outs:
                 continue
-            given = shares.get(node, {})
-            rest = [o for o in outs if o not in given]
-            if len(rest) != 1:
+            for inl in in_links[node]:
+                if len(outs) == 1:
+                    self.turn[(inl, outs[0])] = 1.0
+                    continue
+                given = shares.get(inl, {})
+                rest = [o for o in outs if o not in given]
+                if len(rest) != 1:
+                    raise ScenarioError(f"node {node!r}: give split shares from {inl!r} for all but one outgoing link")
+                ratio = {**given, rest[0]: 1.0 - sum(given.values())}
+                if min(ratio.values()) < -1e-12:
+                    raise ScenarioError(f"node {node!r}: split shares from {inl!r} exceed 1")
+                self.turn.update({(inl, o): max(r, 0.0) for o, r in ratio.items()})
+            if len(outs) < 2:
+                continue
+            if not in_links[node]:
                 raise ScenarioError(f"node {node!r}: give split shares for all but one outgoing link")
-            ratio = {**given, rest[0]: 1.0 - sum(given.values())}
-            if min(ratio.values()) < 0:
-                raise ScenarioError(f"node {node!r}: split shares exceed 1")
-            self.diverge[node] = {self.pieces[o][0].name: r for o, r in ratio.items()}
+            if len(in_links[node]) == 1:
+                inl = in_links[node][0]
+                self.diverge[node] = {self.pieces[o][0].name: self.turn[(inl, o)] for o in outs}
+            else:
+                self.turning[node] = {self.pieces[i][-1].name: {self.pieces[o][0].name: self.turn[(i, o)] for o in outs}
+                                      for i in in_links[node]}
 
         # merge priority: mainline pieces p/(1-p) against 1 for on-ramps
         self.priority = {pc.name: (1.0 if pc.facility == "on_ramp" or p is None else p / (1 - p))
@@ -219,6 +256,7 @@ class Engine:
         # levers
         self.meters: dict[str, str] = {}  # lever_id -> on-ramp piece name
         self.speed_levers: dict[str, list[str]] = {}  # lever_id -> road piece names in its area
+        self.signals: dict[str, SignalSpec] = {}  # lever_id -> stages of incoming links
         self.unsupported_levers = []
         for lever in sc.get("levers", []):
             if lever["type"] == "ramp_meter":
@@ -231,6 +269,16 @@ class Engine:
                 if any(pc.facility in RAMPS for pc in area):
                     raise ScenarioError(f"speed_limit {lever['lever_id']!r}: the area must be road, not ramps")
                 self.speed_levers[lever["lever_id"]] = [pc.name for pc in area]
+            elif lever["type"] == "signal":
+                try:
+                    spec = SignalSpec.from_lever(lever, self.dt)
+                except ValueError as err:
+                    raise ScenarioError(str(err)) from None
+                for links_k in spec.stages:
+                    for l in links_k:
+                        if links[l].get("facility_type", "road") in RAMPS:
+                            raise ScenarioError(f"signal {spec.lever_id!r}: {l!r} is a ramp")
+                self.signals[spec.lever_id] = spec
             else:
                 self.unsupported_levers.append(lever["lever_id"])
 
@@ -246,6 +294,19 @@ class Engine:
         # vehicles each metered ramp can store (rpl_storage; unlimited if absent)
         self.meter_storage = {lever: float(self.links[self.piece_of[name].link_id].get("rpl_storage", math.inf))
                               for lever, name in self.meters.items()}
+        # road links: storage (vehicles at jam density) and each piece's
+        # free-flow traversal in steps, for stop-line queues
+        self.road_links = [l["link_id"] for l in sc["link"] if l.get("facility_type", "road") not in RAMPS]
+        self.link_storage = {l: sum(pc.lanes * pc.length_km for pc in self.pieces[l])
+                             * float(self.links[l].get("rpl_jam_density", 150.0)) for l in self.road_links}
+        self.tau = {pc.name: pc.length_km / pc.free_speed * 3600 / self.dt for pc in self.all_pieces}
+        # per signal and stage, the UNsim rows (last piece of each link) it opens
+        self.signal_rows = {lv: [[self.index[self.pieces[l][-1].name] for l in st] for st in spec.stages]
+                            for lv, spec in self.signals.items()}
+        self.signal_approach = np.zeros(len(self.index), bool)
+        for rows in self.signal_rows.values():
+            for st in rows:
+                self.signal_approach[st] = True
 
     # ------------------------------------------------------------------ helpers
     def pieces_on(self, seg: dict) -> list[Piece]:
@@ -272,7 +333,7 @@ class Engine:
                   logit_temperature=self.logit_temperature)
         xy = {n["node_id"]: (n.get("x_coord", 0.0), n.get("y_coord", 0.0)) for n in self.sc["node"]}
         for node, (x, y) in xy.items():
-            W.addNode(node, x=x, y=y, diverge_ratio=self.diverge.get(node))
+            W.addNode(node, x=x, y=y, diverge_ratio=self.diverge.get(node), turning_fractions=self.turning.get(node))
         for l in self.sc["link"]:
             pcs = self.pieces[l["link_id"]]
             (x0, y0), (x1, y1) = xy[l["from_node_id"]], xy[l["to_node_id"]]
@@ -371,6 +432,40 @@ class Engine:
         q = FHWA_WORK_ZONE[key] / ((1 - self.capacity_drop) if drop else 1.0)
         return min(pc.lane_capacity, q)
 
+    def link_states(self, arr_at, dep_now) -> tuple[dict, dict, dict]:
+        """Stop-line queue, stop-line arrival flow (veh/h) and vehicles per
+        road link. ``arr_at(row, back)``: cumulative arrivals ``back`` steps
+        before now (fractional, 0 before the start); ``dep_now(row)``:
+        cumulative departures now."""
+        queue, arrival, vehicles = {}, {}, {}
+        for l in self.road_links:
+            q = a = v = 0.0
+            for pc in self.pieces[l]:
+                i, tau = self.index[pc.name], self.tau[pc.name]
+                reached = arr_at(i, tau)
+                q += max(reached - dep_now(i), 0.0)
+                v += arr_at(i, 0.0) - dep_now(i)
+            a = (reached - arr_at(i, tau + 1)) / self.dt * 3600  # at the last piece's end
+            queue[l], arrival[l], vehicles[l] = q, a, v
+        return queue, arrival, vehicles
+
+    def signal_states(self, states: dict[str, SignalState]) -> dict[str, tuple[int, bool, float]]:
+        return {lv: (st.stage, st.inter, st.green_elapsed() * self.dt) for lv, st in states.items()}
+
+    def signal_step(self, states: dict[str, SignalState], requests: dict) -> tuple[np.ndarray, list[int]]:
+        """Advance every signal one step; returns a per-row green mask (False
+        on a red signal approach) and each signal's green stage (-1 in the
+        intergreen)."""
+        mask = np.ones(len(self.index), bool)
+        shown = []
+        for lv, spec in self.signals.items():
+            g = states[lv].step(spec, requests.get(lv))
+            shown.append(-1 if g is None else g)
+            for k, rows in enumerate(self.signal_rows[lv]):
+                if k != g:
+                    mask[rows] = False
+        return mask, shown
+
     def lanes_at(self, t: float) -> dict[str, int]:
         """Open lanes on closed pieces at time t."""
         out: dict[str, int] = {}
@@ -382,8 +477,11 @@ class Engine:
     # ------------------------------------------------------------------ Python mode
     def run(self, controller: Controller | None = None, control_period_s: float = 60.0,
             drop: str | None = None, storage: bool = False) -> "Run":
-        """Simulate. ``controller`` returns meter rates (veh/h) by lever_id;
-        meters it does not mention keep their last rate.
+        """Simulate. ``controller`` returns meter rates (veh/h), speed limits
+        (km/h) or signal stages by lever_id; levers it does not mention keep
+        their last value. Signals advance every step under the latest
+        requested stage (:class:`~ripple_lab.signals.SignalState`); with
+        signals, set ``control_period_s`` to the controller's decision step.
 
         ``drop`` selects the capacity drop, of size ``physics.capacity_drop``:
 
@@ -417,6 +515,7 @@ class Engine:
                  for lever, name in self.meters.items()}
         meter_rec, next_control = [], 0.0
         limits, limit_rec = self.no_limits(), []
+        sig, requests, sig_rec = {lv: SignalState.start(sp) for lv, sp in self.signals.items()}, {}, []
         feeders = {}
         if ctm_drop:
             for pc in self.all_pieces:
@@ -434,9 +533,10 @@ class Engine:
             closed = self.lanes_at(t)
             control_now = controller is not None and t >= next_control
             if control_now:
-                acts = controller(self.observe(W, T))
+                acts = controller(self.observe(W, T, sig))
                 meter.update({k: v for k, v in acts.items() if k in self.meters})
                 limits.update({k: float(v) for k, v in acts.items() if k in self.speed_levers})
+                requests.update({k: int(v) for k, v in acts.items() if k in self.signals})
             limited = self.limits_by_piece(limits)
             for pc in self.all_pieces:
                 if pc.facility in RAMPS:
@@ -456,6 +556,11 @@ class Engine:
                     cap = self.piece_of[self.meters[lever]].lanes * self.piece_of[self.meters[lever]].lane_capacity
                     L[idx[self.meters[lever]]].capacity_out = float(np.clip(rate, 0.0, cap)) / 3600
                 next_control = t + control_period_s
+            if self.signals:
+                green, shown = self.signal_step(sig, requests)
+                for i in np.nonzero(~green)[0]:
+                    L[i].capacity_out = 0.0
+                sig_rec.append(shown)
             meter_rec.append([meter[k] for k in self.meters])
             limit_rec.append([limits[k] for k in self.speed_levers])
             self.advance(W)
@@ -466,12 +571,18 @@ class Engine:
         queues = np.concatenate([np.zeros((len(self.origin_nodes), 1)), hist[:, :-1]], axis=1)
         return Run(self, arr, dep, queues, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
                    final_queue=float(hist[:, -1].sum()), seconds=seconds,
-                   speed_limit=np.array(limit_rec).reshape(self.tsize, len(self.speed_levers)))
+                   speed_limit=np.array(limit_rec).reshape(self.tsize, len(self.speed_levers)),
+                   signal_stage=np.array(sig_rec, int).reshape(self.tsize, len(self.signals)))
 
     def _run_jax(self, controller: Controller | None, control_period_s: float, storage: bool = False) -> "Run":
         jm = self.jax("rate", control_period_s, drop=True, storage=storage)
         jnp = jm.jnp
         n_per = jm.steps_per_period if controller is not None else self.tsize
+        sig, requests, sig_rec = {lv: SignalState.start(sp) for lv, sp in self.signals.items()}, {}, []
+        next_control = 0.0
+        if self.signals:
+            n_per = 1  # signals change capacities step by step
+        green = jnp.ones(jm.config.n_links)
         meter = np.array([self.piece_of[n].lanes * self.piece_of[n].lane_capacity for n in self.meters.values()])
         limits, limit_rec = self.no_limits(), []
         carry, dropped = jm.init_carry(), jnp.zeros(jm.config.n_links, bool)
@@ -480,15 +591,23 @@ class Engine:
         k0 = 0
         while k0 < self.tsize:
             n = min(n_per, self.tsize - k0)
-            if controller is not None:
-                rates = controller(self._observe_carry(carry, k0, jm, dropped))
+            call = controller is not None and (not self.signals or k0 * self.dt >= next_control - 1e-9)
+            if call and self.signals:
+                next_control = k0 * self.dt + control_period_s
+            if call:
+                rates = controller(self._observe_carry(carry, k0, jm, dropped, sig))
+                requests.update({k: int(v) for k, v in rates.items() if k in self.signals})
                 for j, lever in enumerate(self.meters):
                     if lever in rates:
                         meter[j] = float(np.clip(rates[lever], 0.0, self.piece_of[self.meters[lever]].lanes
                                                  * self.piece_of[self.meters[lever]].lane_capacity))
                 limits.update({k: float(v) for k, v in rates.items() if k in self.speed_levers})
+            if self.signals:
+                mask, shown = self.signal_step(sig, requests)
+                green = jnp.array(mask, dtype=jnp.float64)
+                sig_rec.append(shown)
             carry, dropped, outs, fl = jm.chunk(n)(carry, dropped, k0, jnp.array(meter, dtype=jnp.float64),
-                                                   jnp.array(self.limit_factors(limits)))
+                                                   jnp.array(self.limit_factors(limits)), green)
             flows_in.append(np.array(outs.inflow_rates))
             flows_out.append(np.array(outs.outflow_rates))
             queues.append(np.array(outs.demand_queue))
@@ -504,11 +623,12 @@ class Engine:
         q = np.concatenate([np.zeros((hist.shape[0], 1)), hist[:, :-1]], axis=1)
         run = Run(self, arr, dep, q, np.array(meter_rec).reshape(self.tsize, len(self.meters)),
                   final_queue=float(hist[:, -1].sum()), seconds=seconds,
-                  speed_limit=np.array(limit_rec).reshape(self.tsize, len(self.speed_levers)))
+                  speed_limit=np.array(limit_rec).reshape(self.tsize, len(self.speed_levers)),
+                  signal_stage=np.array(sig_rec, int).reshape(self.tsize, len(self.signals)))
         run.dropped = np.concatenate(flags).T  # (links, steps)
         return run
 
-    def _observe_carry(self, carry, T: int, jm: "JaxModel", dropped=None) -> Observation:
+    def _observe_carry(self, carry, T: int, jm: "JaxModel", dropped=None, sig=None) -> Observation:
         arr = np.array(carry.cum_arrival_w)
         dep_now = np.array(carry.cum_departure_w[:, -1])
         dq = np.array(carry.demand_queue)
@@ -524,7 +644,19 @@ class Engine:
             waiting[lever] = float(dq[self.node_index[origin]] + max(occ[i] - just_in[i], 0.0))
             r = rate_of.get(origin)
             demand[lever] = float(r[T] * 3600) if r is not None and T < len(r) else 0.0  # none after the horizon
-        return Observation(T * self.dt, density, waiting, demand, state=(carry, dropped, T))
+        Wn = arr.shape[1] - 1  # column Wn is now, column Wn - b is b steps ago
+
+        def arr_at(i, back):
+            if back > T:
+                return 0.0
+            x = Wn - back
+            lo = int(math.floor(x))
+            return float(arr[i, lo] + (x - lo) * (arr[i, min(lo + 1, Wn)] - arr[i, lo]))
+
+        queue, arrival, vehicles = self.link_states(arr_at, lambda i: float(dep_now[i]))
+        return Observation(T * self.dt, density, waiting, demand, state=(carry, dropped, T), link_queue=queue,
+                           link_arrival=arrival, link_vehicles=vehicles, signals=self.signal_states(sig or {}),
+                           origin_queue={o: float(dq[self.node_index[o]]) for o in self.origin_nodes})
 
     def _over_critical(self, lk, T: int, closed: dict) -> bool:
         pc = self.piece_of[lk.name]
@@ -533,7 +665,7 @@ class Engine:
         q = n * self.closed_lane_capacity(pc, n, True) / 3600
         return k > q / (pc.free_speed / 3.6)
 
-    def observe(self, W, T: int) -> Observation:
+    def observe(self, W, T: int, sig=None) -> Observation:
         L = W.LINKS
         density = {}
         for pc in self.all_pieces:
@@ -552,7 +684,21 @@ class Engine:
             waiting[lever] = before + max(on - just_in, 0.0)
             r = rate_of.get(self.ramp_origin_of[lever])
             demand[lever] = float(r[T] * 3600) if r is not None else 0.0
-        return Observation(T * self.dt, density, waiting, demand)
+
+        def arr_at(i, back):
+            x = T - back
+            if x < 0:
+                return 0.0
+            lo = int(math.floor(x))
+            hi = min(lo + 1, T)
+            ca = L[i].cum_arrival
+            return float(ca[lo] + (x - lo) * (ca[hi] - ca[lo]))
+
+        queue, arrival, vehicles = self.link_states(arr_at, lambda i: float(L[i].cum_departure[T]))
+        oq = {o: (float(W.NODES[self.node_index[o]].demand_queue_history[T - 1]) if T > 0 else 0.0)
+              for o in self.origin_nodes}
+        return Observation(T * self.dt, density, waiting, demand, link_queue=queue, link_arrival=arrival,
+                           link_vehicles=vehicles, signals=self.signal_states(sig or {}), origin_queue=oq)
 
     # ------------------------------------------------------------------ JAX mode
     def jax(self, control: str = "fraction", control_period_s: float = 60.0, drop: bool = False,
@@ -632,6 +778,7 @@ class Run:
     metrics: dict = field(default_factory=dict)
     dropped: np.ndarray | None = None  # (links, steps): link at its discharge rate (drop="ltm" only)
     speed_limit: np.ndarray | None = None  # (steps, speed levers) km/h, in the order of engine.speed_levers
+    signal_stage: np.ndarray | None = None  # (steps, signals) green stage, -1 in the intergreen
 
     def __post_init__(self):
         e, T, h = self.engine, self.engine.tsize, self.engine.dt / 3600
@@ -780,11 +927,15 @@ class JaxModel:
         has_next = np.zeros(n, bool)
         for nd in W.NODES:
             ratios = engine.diverge.get(nd.name)
+            turning = engine.turning.get(nd.name)
             for i in nd.inlinks.values():
                 for j in nd.outlinks.values():
-                    direct[j.id, i.id] = ratios[j.name] if ratios else 1.0
+                    direct[j.id, i.id] = (turning[i.name][j.name] if turning else
+                                          ratios[j.name] if ratios else 1.0)
                     has_next[i.id] = True
         self.direct, self.has_next = jnp.array(direct), jnp.array(has_next)
+        # links whose hold at a node starts the drop: not signal approaches
+        self.can_drop = jnp.array(has_next & ~engine.signal_approach)
         self.no_cap = jnp.full(n, INF)
 
         # ramp storage guardrail: per meter, its storage (veh), its origin node
@@ -886,12 +1037,12 @@ class JaxModel:
         D = D * share
         inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
         if self.drop:
-            held = self.has_next & (outflow < D - TOL)
+            held = self.can_drop & (outflow < D - TOL)
             over = self.direct @ D > R + TOL
             D = jnp.where(held, jnp.minimum(D, qa), D)
             R = jnp.where(over, jnp.minimum(R, qm), R)
             inflow, outflow, dq, absorbed = ud.compute_node_transfers(k, D, R, fake, p, cfg)
-            dropped = dropped | held | (self.has_next & (outflow < D - TOL))
+            dropped = dropped | held | (self.can_drop & (outflow < D - TOL))
         arr_w = jnp.concatenate([carry.cum_arrival_w[:, 1:], (carry.cum_arrival_w[:, -1] + dt * inflow)[:, None]], 1)
         dep_w = jnp.concatenate([carry.cum_departure_w[:, 1:],
                                  (carry.cum_departure_w[:, -1] + dt * outflow)[:, None]], 1)
@@ -998,15 +1149,17 @@ class JaxModel:
         return jnp.zeros(cfg.n_links, dtype=cfg.dtype).at[safe_out.reshape(-1)].add(to_link.reshape(-1))
 
     def chunk(self, n_steps: int):
-        """Jitted: run n_steps from step k0 with fixed meter rates (veh/h) and
-        per-link speed-limit capacity factors (c(v) / capacity; 1 = no limit).
+        """Jitted: run n_steps from step k0 with fixed meter rates (veh/h),
+        per-link speed-limit capacity factors (c(v) / capacity; 1 = no limit)
+        and a per-link green mask (0 closes a red signal approach; all ones
+        without signals).
         Returns (carry, dropped, StepOutput stacked, dropped per step)."""
         if n_steps not in self._chunks:
             import jax
 
             jnp = self.jnp
 
-            def run(carry, dropped, k0, rates, factors):
+            def run(carry, dropped, k0, rates, factors, green):
                 def body(c, k):
                     carry, dropped = c
                     # speed limits: lanes open x c(v), on both sides of the link
@@ -1014,6 +1167,7 @@ class JaxModel:
                     cap = jnp.where(lim, jnp.minimum(self.cap_out[:, k], self.full_cap) * factors, self.cap_out[:, k])
                     cap_in = jnp.where(lim, jnp.minimum(self.cap_in[:, k], self.full_cap) * factors, self.cap_in[:, k])
                     cap = cap.at[self.meter_rows].set(jnp.minimum(cap[self.meter_rows], rates / 3600))
+                    cap = jnp.where(green > 0.5, cap, 0.0)
                     carry, dropped, out, _ = self.step(carry, dropped, k, cap, cap_in_k=cap_in)
                     return (carry, dropped), (out, dropped)
 

@@ -1,0 +1,147 @@
+{
+  "ripple_scenario": "0.2",
+  "name": "isolated signalised junction",
+  "config": {
+    "long_length": "km",
+    "short_length": "m",
+    "speed": "km/h",
+    "time": "min",
+    "flow": "veh/h",
+    "crs": "local_km"
+  },
+  "node": [
+    {
+      "node_id": "W"
+    },
+    {
+      "node_id": "J"
+    },
+    {
+      "node_id": "E"
+    },
+    {
+      "node_id": "S"
+    },
+    {
+      "node_id": "N"
+    }
+  ],
+  "link": [
+    {
+      "link_id": "a",
+      "from_node_id": "W",
+      "to_node_id": "J",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.5,
+      "lanes": 1,
+      "free_speed": 50.0,
+      "capacity": 1800.0,
+      "rpl_jam_density": 150.0
+    },
+    {
+      "link_id": "b",
+      "from_node_id": "J",
+      "to_node_id": "E",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.5,
+      "lanes": 1,
+      "free_speed": 50.0,
+      "capacity": 1800.0,
+      "rpl_jam_density": 150.0
+    },
+    {
+      "link_id": "c",
+      "from_node_id": "S",
+      "to_node_id": "J",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.5,
+      "lanes": 1,
+      "free_speed": 50.0,
+      "capacity": 1800.0,
+      "rpl_jam_density": 150.0
+    },
+    {
+      "link_id": "d",
+      "from_node_id": "J",
+      "to_node_id": "N",
+      "directed": true,
+      "facility_type": "road",
+      "length": 0.5,
+      "lanes": 1,
+      "free_speed": 50.0,
+      "capacity": 1800.0,
+      "rpl_jam_density": 150.0
+    }
+  ],
+  "demand": [
+    {
+      "origin_node_id": "W",
+      "destination_node_id": "E",
+      "profile": {
+        "minutes": [
+          0.0,
+          30.0
+        ],
+        "veh_h": [
+          600.0,
+          600.0
+        ]
+      }
+    },
+    {
+      "origin_node_id": "S",
+      "destination_node_id": "N",
+      "profile": {
+        "minutes": [
+          0.0,
+          30.0
+        ],
+        "veh_h": [
+          300.0,
+          300.0
+        ]
+      }
+    }
+  ],
+  "behaviour": {
+    "model": "fixed_splits",
+    "splits": [
+      {
+        "from_link_id": "a",
+        "to_link_id": "d",
+        "share": 0.0
+      },
+      {
+        "from_link_id": "c",
+        "to_link_id": "b",
+        "share": 0.0
+      }
+    ]
+  },
+  "levers": [
+    {
+      "lever_id": "J",
+      "type": "signal",
+      "node_id": "J",
+      "stages": [
+        {
+          "stage_id": "west",
+          "link_ids": [
+            "a"
+          ]
+        },
+        {
+          "stage_id": "south",
+          "link_ids": [
+            "c"
+          ]
+        }
+      ],
+      "intergreen_s": 5.0,
+      "min_green_s": 5.0
+    }
+  ]
+}

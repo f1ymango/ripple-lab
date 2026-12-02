@@ -1,4 +1,4 @@
-"""Ripple scenario specification v0.1: load, validate and convert to engines.
+"""Ripple scenario specification v0.1 and v0.2: load, validate and convert to engines.
 
 A scenario is one JSON file describing a road network, its demand, how
 travellers behave, what can happen (events), what can be controlled (levers),
@@ -31,6 +31,7 @@ from .corridor import Corridor, Demand, Incident, OffRamp, OnRamp, Profile
 from .network import Link, Network
 
 SPEC_VERSION = "0.1"
+SPEC_VERSIONS = ("0.1", "0.2")  # v0.2 adds signal levers
 UNITS = {"long_length": "km", "short_length": "m", "speed": "km/h", "time": "min", "flow": "veh/h",
          "crs": "local_km"}
 FACILITIES = {"freeway", "on_ramp", "off_ramp", "road"}
@@ -68,8 +69,8 @@ def from_dict(raw: dict, variant: str | None = None) -> dict:
 
 
 def validate(sc: dict) -> None:
-    if sc.get("ripple_scenario") != SPEC_VERSION:
-        raise ScenarioError(f"ripple_scenario must be {SPEC_VERSION!r}")
+    if sc.get("ripple_scenario") not in SPEC_VERSIONS:
+        raise ScenarioError(f"ripple_scenario must be one of {SPEC_VERSIONS}")
     if sc.get("config", {}) != UNITS:
         raise ScenarioError(f"config must declare the v0.1 units exactly: {UNITS}")
     nodes = {n["node_id"] for n in sc.get("node", [])}
@@ -106,6 +107,7 @@ def validate(sc: dict) -> None:
         raise ScenarioError(f"behaviour.model must be one of {', '.join(BEHAVIOURS)}")
     if behaviour == "dynamic_user_optimum":
         _validate_duo(sc)
+    _validate_signals(sc, links)
 
 
 def _validate_duo(sc: dict) -> None:
@@ -126,6 +128,32 @@ def _validate_duo(sc: dict) -> None:
     for d in sc.get("demand", []):
         if d.get("destination_node_id") is None:
             raise ScenarioError("dynamic_user_optimum needs a destination_node_id on every demand row")
+
+
+def _validate_signals(sc: dict, links: dict) -> None:
+    """v0.2 ``signal`` levers: stages of incoming links at one node."""
+    signals = [lv for lv in sc.get("levers", []) if lv.get("type") == "signal"]
+    if signals and sc["ripple_scenario"] == "0.1":
+        raise ScenarioError("signal levers need ripple_scenario '0.2'")
+    seen_nodes = set()
+    for lv in signals:
+        node = lv.get("node_id")
+        if node in seen_nodes:
+            raise ScenarioError(f"node {node!r} has more than one signal lever")
+        seen_nodes.add(node)
+        incoming = {l for l, d in links.items() if d["to_node_id"] == node}
+        stages = lv.get("stages") or []
+        if len(stages) < 2:
+            raise ScenarioError(f"signal {lv.get('lever_id')!r}: give at least two stages")
+        served = [l for st in stages for l in st.get("link_ids", [])]
+        if sorted(served) != sorted(incoming) or len(set(served)) != len(served):
+            raise ScenarioError(f"signal {lv.get('lever_id')!r}: every incoming link of {node!r} must be in "
+                                f"exactly one stage (approach-based phasing)")
+        for key in ("intergreen_s", "min_green_s"):
+            if not float(lv.get(key, -1)) >= 0:
+                raise ScenarioError(f"signal {lv.get('lever_id')!r}: {key} must be given and non-negative")
+        if sc.get("behaviour", {}).get("model") != "fixed_splits":
+            raise ScenarioError("signals need fixed_splits behaviour (turning fractions) in v0.2")
 
 
 def _segments(sc: dict):

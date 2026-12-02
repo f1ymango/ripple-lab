@@ -148,7 +148,8 @@ class RippleEnv(gym.Env):
         n = min(jm.steps_per_period, e.tsize - self.k0)
         self.carry, self.dropped, outs, _ = jm.chunk(n)(self.carry, self.dropped, self.k0,
                                                         jnp.array(self.meter, dtype=jnp.float64),
-                                                        jnp.array(e.limit_factors(self.limits)))
+                                                        jnp.array(e.limit_factors(self.limits)),
+                                                        jnp.ones(jm.config.n_links))
         tts, delay = self._account(np.array(outs.inflow_rates), np.array(outs.outflow_rates),
                                    np.array(outs.demand_queue)[:, np.array(jm.origin_nodes)])
         self.totals["total_time_spent_veh_h"] += tts
