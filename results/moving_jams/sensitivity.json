@@ -1,18 +1,18 @@
 {
   "experiment": "moving jams: coasting density sensitivity",
   "code": {
-    "commit": "9e382e45d3e0b937d2eb9fdff17c57850f9e29e6",
+    "commit": "39ed8af87b32b2c2988be29acc97c4fc40f8dee0",
     "dirty": true,
-    "source_sha256": "667290ca83693ec46b110fcf51ec80022ef598d5c1eded9a6456381fa6f3552c"
+    "source_sha256": "d99d4da984017a70d908fd49532f25628b01d494d248a59d7a850fc5beb21587"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "results": {
     "k_S 30 veh/km/lane": {
-      "share_of_jam_density": 0.2,
+      "share_from_critical_to_jam_density": 0.07692307692307693,
       "e1_normal_tts_veh_h": 6579.7904858537595,
       "e1_incident_tts_veh_h": 9055.37164494859,
       "m7_tail_speed_kmh": {
-        "measured": -36.36363636363616,
+        "measured": -36.363636363636154,
         "theory": -36.36363636363635
       },
       "tail_speed_inflow_1900_kmh": {
@@ -21,7 +21,7 @@
       }
     },
     "k_S 40 veh/km/lane": {
-      "share_of_jam_density": 0.26666666666666666,
+      "share_from_critical_to_jam_density": 0.15384615384615385,
       "e1_normal_tts_veh_h": 6579.7904858537595,
       "e1_incident_tts_veh_h": 9055.371644810171,
       "m7_tail_speed_kmh": {
@@ -34,11 +34,11 @@
       }
     },
     "k_S 60 veh/km/lane": {
-      "share_of_jam_density": 0.4,
+      "share_from_critical_to_jam_density": 0.3076923076923077,
       "e1_normal_tts_veh_h": 6579.790485853812,
       "e1_incident_tts_veh_h": 9055.371644506227,
       "m7_tail_speed_kmh": {
-        "measured": -19.31880008471999,
+        "measured": -19.31880008471998,
         "theory": -19.31818181818182
       },
       "tail_speed_inflow_1900_kmh": {

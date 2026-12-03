@@ -77,7 +77,9 @@ from .signals import SignalSpec, SignalState
 INF = 1e10
 TOL = 1e-7  # veh/s: a link "could not send" when its outflow falls this far below its demand
 RAMPS = ("on_ramp", "off_ramp")
-COASTING_SHARE = 40.0 / 150.0  # drop="moving": coasting density / jam density (docs/moving-jams-plan.md)
+# drop="moving": coasting density as a share of the way from critical to jam density;
+# 20/130 gives 40 veh/km/lane on E1's class (docs/scenario-generators-plan.md, decision 1)
+COASTING_SHARE = 20.0 / 130.0
 # long-term freeway work-zone capacity, pc/h per open lane, by (normal lanes,
 # open lanes): FHWA Traffic Analysis Toolbox Vol. XII, ch. 4, Table 28 (HCM 2010)
 FHWA_WORK_ZONE = {(2, 1): 1400.0, (3, 2): 1450.0, (3, 1): 1450.0, (4, 3): 1500.0, (4, 2): 1450.0, (4, 1): 1350.0}
@@ -152,7 +154,8 @@ class Engine:
         cell = phys.get("cell_length")
         p = phys.get("merge_priority")
         self.capacity_drop = float(phys.get("capacity_drop", 0.0))
-        # drop="moving": density of the coasting state, as a share of each link's jam density
+        # drop="moving": density of the coasting state, as a share of the way from each
+        # link's critical density to its jam density
         self.coasting_share = float(phys.get("coasting_density", COASTING_SHARE))
         self.closure_capacity = phys.get("closure_capacity")
         if self.closure_capacity not in (None, "fhwa_long_term"):
@@ -1004,9 +1007,9 @@ class JaxModel:
         qd = (1 - e.capacity_drop) * qc
         kd = qd / u
         wd = qd / (kj - kd)
-        ks = e.coasting_share * kj
-        qs = wd * (kj - ks)
         kc = qc / u
+        ks = kc + e.coasting_share * (kj - kc)
+        qs = wd * (kj - ks)
         if np.any(mv & (ks <= kc)):
             raise ScenarioError("coasting density must lie above the critical density on every road piece")
         # fastest backward information (their eq. 25): from capacity to the

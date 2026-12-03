@@ -532,8 +532,62 @@ saturation are reported as found
 | Phase 2 plan and literature note (world model, E3 design) | Done 2 Dec 2026, approved by the project lead: UNsim truth, UXsim yardstick and speed reference; whole-city split with Hong Kong held out; tolerances T1–T6 proposed from E2 and v1.1; CPU timing protocol; own message passing on Flax NNX (jraph archived) | [note](phase2-plan-world-model.md) |
 | UXsim adapter (mesoscopic engine, same scenario spec) | Stage 1 done 2 Dec 2026: U1–U6, U8, U9 pass in both modes; U7 not met (platoon granularity; U7b added and passes); UNsim agreement within about 1% without route choice, about 20% apart on `two_routes` and `braess_dynamic` (route split); C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions; S1–S4, T1–T2, V1–V3 pass in both modes (S2, S4 near their limits); agreement within about 1% with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, swinging to +13% to +65% with the stop line capped (post-hoc sensitivity), recorded for E3's yardstick | [write-up](uxsim-adapter.md), [results](../results/uxsim_adapter/), [adapter](../ripple_lab/engine_uxsim.py), [tests](../tests/test_engine_uxsim.py) |
 | Moving jams (van der Gun link model, `drop="moving"`) | Done 2 Dec 2026: link Algorithms 4–6 of van der Gun, Pel and van Arem (2017) on S2's node model, fixed splits and route choice; M1–M11 pass (M3 −13.6364 km/h, M4 5,400 veh/h, M7 −25.7 km/h against −25.0, M9 within 0.08%). `drop="ltm"` keeps the queue head at a cleared closure; `moving` lets the jam travel intact. E1 TTS +1.9% / +2.4% against `ltm`; route-choice networks unchanged. E1 is insensitive to the coasting density. Tail error fixed 2 Dec 2026 (fractional onset time for the coasting constraint, project lead's decision): tails at shock speed to 0.04% at and below capacity (were +3% to +24%), M7 −25.000 km/h | [plan and results](moving-jams-plan.md), [results](../results/moving_jams/), [tests](../tests/test_moving_jams.py) |
+| Scenario generators: synthetic grids, OSM districts (Phase 2, benchmark) | Plan approved 3 Dec 2026 (all five decisions). Stage 1 done 3 Dec 2026: coasting density measured from k_C (E1 keeps 40; M1–M11, F1 pass); seeded n×n grids in two families (route choice; signals with fixed splits) with gravity demand; S1–S6 and S9 pass, S5 on 36 grids; warm run time 0.15–2.2 s for 3×3 to 10×10 at a 5 s step. Route-choice grids lock from demand level 1.05 under both drops (`drop="moving"` once at 1.00, as its paper implies: explained, not an engine fault); small signal grids gridlock under every link model | [plan and results](scenario-generators-plan.md#6-stage-1-results-3-dec-2026), [results](../results/scenario_generators/), [generators](../ripple_lab/generators.py), [tests](../tests/test_generators.py) |
 
 ## Update log
+
+- **2026-12-03** — Scenario generators, stage 1 done
+  ([results](scenario-generators-plan.md#6-stage-1-results-3-dec-2026)).
+  - **Decision 1 in the engine:** the coasting density is a share of the
+    way from k_C to k_J (default 20/130). E1 keeps k_S = 40 (S9), and M1–M11
+    and F1 pass unchanged.
+  - **Grids:** `generators.grid(seed, n, family, demand_vc)` builds seeded
+    n×n grids with arterials every third line, in two families: route
+    choice, and signals with fixed splits and a Webster plan. Gravity
+    demand is scaled to v/c 1 (or a degree of saturation of 1 for signals).
+  - **Tests:** S1–S6 and S9 pass. S5 passes on 36 grids (twenty declared,
+    16 timing). S6 is run on route-choice grids only, since red time is
+    by design.
+  - **Run time:** warm 0.15–2.0 s (route choice) and 0.66–2.2 s (signals)
+    for 3×3 to 10×10, 60 minutes simulated. First runs with compilation
+    take 3.7–16 s. A 5 s step everywhere but one grid.
+  - **Findings:**
+    - A route-choice 3×3 grid gridlocks under `drop="moving"` only (TTS
+      1,306.5 against 190.5 under `"ltm"`; 634.8 vehicles left waiting).
+    - **Explained** (`cliff.json`):
+      - A 14 veh/h hold on an arterial carrying 0.4% above q_D emits the
+        coasting state (van der Gun et al. 2017, eq. 29; Corollary 1 was
+        checked against the code).
+      - One step of reduced intake then holds the upstream link under
+        Algorithm 7, and the breakdown spreads.
+      - Every route-choice grid tried (3×3 to 6×6) locks from demand
+        level 1.05 under `"ltm"` as well. It is a capacity cliff, not an
+        engine fault. The dataset row's demand draw for grids must take
+        it into account.
+    - Small signal grids (3×3, 4×4) gridlock identically under every link
+      model.
+  - `results/moving_jams/` was regenerated under decision 1. Every value is
+    identical (at most 4e-16 relative). Only the provenance changed, and
+    the share key in `sensitivity.json`, which is now measured from k_C.
+
+- **2026-12-03** — Scenario generators: plan approved by the project lead
+  as drafted ([plan](scenario-generators-plan.md)).
+  - **Finding first:** the approved coasting density (40/150 of jam
+    density) is refused on 30 km/h roads (k_S ≤ k_C). On 50 km/h roads it
+    gives a 71 km/h backward speed, forcing steps under 8 s on 150 m blocks.
+  - **Decisions:**
+    1. The coasting density is measured from k_C to k_J, default 20/130,
+       so E1's class keeps 40.
+    2. Two grid families: route choice without signals, and signals with
+       fixed splits.
+    3. OSM districts use route choice, with signal tags kept as metadata.
+    4. OSMnx is an optional extra, with a pinned Overpass snapshot. The
+       converted networks stay out of git until the release question is
+       decided.
+    5. Pilot cities: Barcelona, Paris and Tokyo.
+  - **Declared before code:** S1–S9 (determinism, validity, grid counts,
+    connectivity, conservation, a free-flow TTS known answer, OSM lane-km,
+    UXsim loading, E1 unchanged).
 
 - **2026-12-02** — Moving jams: tail error fixed with a fractional T
   (project lead's decision;

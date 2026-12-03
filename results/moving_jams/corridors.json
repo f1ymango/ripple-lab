@@ -1,11 +1,11 @@
 {
   "experiment": "moving jams: E1 and route choice: drop='ltm' against drop='moving'",
   "code": {
-    "commit": "9e382e45d3e0b937d2eb9fdff17c57850f9e29e6",
+    "commit": "39ed8af87b32b2c2988be29acc97c4fc40f8dee0",
     "dirty": true,
-    "source_sha256": "667290ca83693ec46b110fcf51ec80022ef598d5c1eded9a6456381fa6f3552c"
+    "source_sha256": "d99d4da984017a70d908fd49532f25628b01d494d248a59d7a850fc5beb21587"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "results": {
     "e1_normal": {
       "ltm": {

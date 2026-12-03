@@ -223,7 +223,11 @@ step and the route-choice (DUO) step. Builders and measurements:
 - **Spec.** `physics.coasting_density` is the coasting density as a share
   of jam density, default 40/150, so 40 veh/km/lane on E1's class
   ([spec](scenario-spec.md)). The plan named the field; it holds a share,
-  not veh/km/lane, so one value fits every class.
+  not veh/km/lane, so one value fits every class. *Changed 3 Dec 2026: a
+  share of jam density did not fit urban classes. The field is now a share
+  of the way from critical to jam density, default 20/130, which keeps
+  E1's 40 veh/km/lane
+  ([decision 1](scenario-generators-plan.md#5-decisions-for-the-project-lead)).*
 
 ## 8. Results (2 Dec 2026)
 

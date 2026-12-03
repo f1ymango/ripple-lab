@@ -177,8 +177,8 @@ def sensitivity() -> dict:
     out = {}
     raw = json.loads((SCEN / "e1_corridor.json").read_text())
     for k_s in COASTING:
-        share = k_s / JAM
-        row = {"share_of_jam_density": share}
+        share = (k_s - K_C) / (JAM - K_C)  # from critical to jam density
+        row = {"share_from_critical_to_jam_density": share}
         for v in (None, "incident"):
             r = copy.deepcopy(raw)
             r["physics"]["coasting_density"] = share

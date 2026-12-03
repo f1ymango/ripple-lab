@@ -18,9 +18,13 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   for E3. Moving jams done: `drop="moving"` (van der Gun et al. link model)
   passes M1–M11 ([plan and results](docs/moving-jams-plan.md)); growing
   jams' tails now move at shock speed (fractional onset time, decided by
-  the project lead; section 9 of the plan). Next,
-  the scenario generators and the E3 write-up with its numbers fixed before
-  training.
+  the project lead; section 9 of the plan). Scenario generators: plan
+  approved; stage 1 (synthetic grids) done. The route-choice grids have a
+  capacity cliff: they lock from a demand level of 1.05 under both drops,
+  and `drop="moving"` once at 1.00, following its paper
+  ([plan and results](docs/scenario-generators-plan.md#6-stage-1-results-3-dec-2026)).
+  Next, stage 2 (OSM districts), then the E3 write-up with its numbers
+  fixed before training.
 - **Phase 1:** closed 2 Dec 2026, v0.1.0 released; its record is
   [below](#phase-1-record-closed-2-dec-2026).
 - **Scope:** generate a rollout dataset across many networks with randomised
@@ -59,7 +63,7 @@ mesoscopic engine"), stated so each can be tested:
 | Item | Layer | Status |
 |---|---|---|
 | Phase 2 plan and literature note: world-model literature (conservation-structured graph models, uncertainty), E3 design with tolerances and timing protocol declared, train / held-out city split, JAX graph-network library chosen (licence checked) | L2 | Done 2 Dec 2026: approved by the project lead (UNsim truth, UXsim yardstick and speed reference; held-out Hong Kong, a Dutch city and a pattern-different city; T1–T3 and T6 decide the exit; CPU timing at N = 1,000; own message passing on Flax NNX) ([note](docs/phase2-plan-world-model.md), [decision](docs/phase2-plan-world-model.md#decision-2-dec-2026)) |
-| Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Five scenarios plus three signal scenarios; generators not started |
+| Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Five scenarios plus three signal scenarios. Generators: plan approved 3 Dec 2026 (coasting density from k_C; route-choice and signal grid families; OSM districts with route choice; pilot Barcelona, Paris, Tokyo). Stage 1 done 3 Dec 2026: seeded n×n grids, S1–S6 and S9 pass, S5 on 36 grids; warm run time 0.15–2.2 s for 3×3 to 10×10 (60 min simulated, 5 s step). Route-choice grids lock from demand level 1.05 under both drops (`drop="moving"` once at 1.00, as its paper implies); the dataset row must choose its demand draw for grids with this in view. Stage 2 (OSM districts) next ([plan and results](docs/scenario-generators-plan.md#6-stage-1-results-3-dec-2026)) |
 | UXsim mesoscopic adapter, same scenario spec (licence checked); needed as the speed reference for the exit (carried from Phase 1) | L0 | Stage 1 done 2 Dec 2026 (UXsim 1.15.1, MIT): known answers pass except U7 (platoon granularity, recorded); matches UNsim within about 1% without route choice, about 20% apart on the two route-choice networks; C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions pass their known answers in both modes; within about 1% of UNsim with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, sensitive to the stop-line setting (+13% to +65% capped, post hoc), recorded for E3 ([write-up](docs/uxsim-adapter.md)) |
 | Moving jams (inverted-lambda link model) (carried from Phase 1) | L0 | Done 2 Dec 2026: van der Gun et al. (2017) link model on S2's node model as `drop="moving"` (fixed splits and route choice); M1–M11 pass (head speed −13.64 km/h and outflow q_D exact, zero-drop equal to UNsim, gradients match finite differences). E1 TTS +1.9% (normal) and +2.4% (incident) against `drop="ltm"`. Tail error fixed 2 Dec 2026 with a fractional onset time for the coasting constraint: growing-jam tails at shock speed to 0.04% (were up to +24%), zero-drop still equal to UNsim, E1 unchanged ([plan and results](docs/moving-jams-plan.md#9-fractional-t-decided-2-dec-2026)) |
 | Feedback speed-limit (VSL) controller (carried from Phase 1) | L0 | Not started |

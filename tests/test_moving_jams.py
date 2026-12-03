@@ -153,7 +153,7 @@ def test_m7_jam_above_q_d_grows_by_the_coasting_state():
 def test_f1_growing_jam_tail_at_shock_speed(inflow, k_s):
     # plan section 9: the fractional T removes the one-step-per-piece lead
     sc = closure_chain(inflow)
-    sc["physics"]["coasting_density"] = k_s / K_J
+    sc["physics"]["coasting_density"] = (k_s - K_C) / (K_J - K_C)
     engine = Engine(sc, DT, horizon_s=3600.0)
     k, centres = density(engine, engine.run(drop="moving"))
     k_in = inflow / 100.0  # free branch at 100 km/h
