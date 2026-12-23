@@ -47,6 +47,20 @@ gives exactly zero where a link has spare capacity that 25% would use up, and
 misses re-routing, so its rank and footprint may fail. If so, it is reported
 as a screen for binding links only.
 
-## Results
+## Results (24 Dec 2026, held-out cities, run once)
 
-Not yet run.
+[Results](../results/ripple_world/held-out.json).
+
+| | Levers (clear effect) | Sign | Rank, median | Footprint overlap (levers) | |
+|---|---|---|---|---|---|
+| narrow, by gradient | 360 (27) | 41% | 0.55 | 0.22 (26) | **fails all three** |
+| narrow, by perturbation | 360 (27) | 100% | 0.94 | 0.92 (26) | passes |
+| close, by perturbation | 167 (73) | 96% | 0.97 | 0.87 (110) | passes |
+
+As expected, the gradient is exactly zero for 330 of 360 levers: a link with
+spare capacity has no first-order effect, and a 25% cut is not a small change.
+It is right about the links that bind and blind to the others. It is also no
+cheaper. Compiled, the world model evaluates a lever on **every** inner link
+in 0.02 s (median district), against 28 s for 40 forward-mode gradients in
+JAX. The ripple map is therefore computed by perturbation; gradients are kept
+only as a tool for binding links.

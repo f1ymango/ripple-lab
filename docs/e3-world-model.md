@@ -118,6 +118,43 @@ Decided on the validation cities only; nothing in sections 3 and 4 changed.
 - Validation, for comparison: T1 99.7%, T2 0.996, T3 0.95, T5 90% (fitted),
   link counts 6% off UNsim (UXsim: 111%).
 
-## 6. Results
+## 6. Results (24 Dec 2026, held-out cities, run once)
 
-Not yet run.
+Nine districts of Hong Kong, Utrecht and Rome; 12 situations each, 16 lever
+settings per situation, 1,728 UNsim runs
+([results](../results/e3/held-out_unlearned.json),
+[speed](../results/e3/speed_held-out.json)).
+
+| Test | Declared | Result | |
+|---|---|---|---|
+| T1 J within 15% | at least 90% of runs | 99.6% (median error 0.07%, 90th percentile 1.3%; all 62 gridlocked runs within) | met |
+| T2 rank of settings, median | at least 0.8 | 1.00 (worst tenth of cases: 0.86) | met |
+| T3 sign of clear effects | at least 0.8 | 98.3% of 299 | met |
+| T4 against UXsim (reported) | no worse than UXsim | link counts 3.9% off UNsim (UXsim 105%), link travel times 2.2% (UXsim 37%) | met |
+| T5 coverage of 90% intervals (reported) | 85-95% | J 95.3%, link counts 96.6% | **not met**: the bars are slightly too wide |
+| T6 conservation | 1e-5 | 4.3e-6 | met |
+
+**Exit 1 (accuracy on unseen cities) is met.** Weakest district: Tuen Mun,
+96.4% of runs within 15%.
+
+**Exit 2 (100x UXsim's throughput) depends on which span is timed**, at
+N = 1,000 candidates, 45 simulated minutes, same machine:
+
+| District | links | World model, runs/s | UXsim simulation loop only | UXsim scenario to J |
+|---|---|---|---|---|
+| hongkong-aberdeen | 96 | 68,838 | 54x | 880x |
+| utrecht-centrum | 80 | 87,457 | 87x | 1,085x |
+| rome-termini | 185 | 26,388 | 54x | 1,527x |
+
+By section 4 of this document, which says the exit uses the shorter span, it
+is **not met** (54-87x). By the span approved on 2 Dec 2026 (scenario ready
+to J returned) it is met (880-1,527x). Section 4's wording was the stricter
+reading added by the delegate that night. Which one closes Phase 2 is left to
+the project lead.
+
+**What this does and does not show.** The world model reproduces UNsim, not
+real traffic. It shares UNsim's assumptions (link model, merge rule, everyone
+on the currently cheapest route), and that is why it transfers so well: it is
+a fast re-implementation of the same physics with a cheaper description of
+where drivers are heading, not a network that learned traffic from data. The
+agreement with UXsim, another simulator, is far looser.
