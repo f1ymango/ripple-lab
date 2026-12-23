@@ -133,7 +133,8 @@ def rollout(g: wc.Graph, r: Routes, arrivals, setting, correct=None, sweeps: int
     ``arrivals`` then start there too.
 
     Returns (world, vehicles on links (minutes, links), waiting (minutes,
-    origins), vehicle-hours per minute, shares (minutes, movements))."""
+    origins), vehicle-hours per minute, shares (minutes, movements),
+    cumulative vehicles that left each link (minutes, links))."""
     gate, open_, shut, advice = (jnp.asarray(x) for x in setting)
     caps = wc.capacities(g, gate, open_, shut)
     n = len(g.tf)
@@ -168,11 +169,11 @@ def rollout(g: wc.Graph, r: Routes, arrivals, setting, correct=None, sweeps: int
             entered = jnp.where(g.origin >= 0, core.up[-1] - up0, 0.0)
             w = carry_mix(w, core, entered, moved, goes, g, r, sweeps)
             k = k + size
-            rows.append((core.up[-1] - core.dn[-1], core.queue, hours, beta))
+            rows.append((core.up[-1] - core.dn[-1], core.queue, hours, beta, core.dn[-1]))
         ends = np.cumsum(blocks)
         at = [int(np.nonzero(ends == 12 * m)[0][0]) for m in range(1, PERIOD + 1)]  # blocks that end a minute
-        on, queue, spent, beta = (jnp.stack([rows[b][c] for b in at]) for c in range(4))
-        return w, (on, queue, jnp.diff(spent, prepend=0.0), beta)
+        on, queue, spent, beta, left = (jnp.stack([rows[b][c] for b in at]) for c in range(5))
+        return w, (on, queue, jnp.diff(spent, prepend=0.0), beta, left)
 
     w, rec = jax.lax.scan(period, w, jnp.arange(arrivals.shape[0] // 60))
     return (w,) + tuple(x.reshape((-1,) + x.shape[2:]) for x in rec)

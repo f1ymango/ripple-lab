@@ -48,7 +48,7 @@ def inputs(sc, r, seed, rate=1.0):
 def test_k1_conservation(net, seed):
     sc, g, r = net
     s, a = inputs(sc, r, seed)
-    w, on, queue, _, _ = play(g, r, s, a, loud(seed))
+    w, on, queue, *_ = play(g, r, s, a, loud(seed))
     up, dn = np.array(w.core.up[-1], float), np.array(w.core.dn[-1], float)
     entered, gone = up[g.origin >= 0].sum(), dn[g.exit].sum()
     total = a.sum(dtype=float)
@@ -59,7 +59,7 @@ def test_k1_conservation(net, seed):
 def test_k2_empty_stays_empty(net):
     sc, g, r = net
     s, a = inputs(sc, r, 0, rate=0.0)
-    _, on, queue, spent, _ = play(g, r, s, a, loud())
+    _, on, queue, spent, *_ = play(g, r, s, a, loud())
     assert float(jnp.abs(on).max()) == 0.0 and float(queue.max()) == 0.0 and float(spent.max()) == 0.0
 
 
@@ -68,7 +68,7 @@ def test_k3_a_closed_link_takes_nobody_in(net):
     s, a = inputs(sc, r, 3)
     k = int(settings.Network(sc).closable()[5])
     s[2][k, :] = 1.0
-    w, on, _, _, _ = play(g, r, s, a, loud())
+    w, on, *_ = play(g, r, s, a, loud())
     assert float(w.core.up[-1][k]) == 0.0 and float(on[:, k].max()) == 0.0
 
 
@@ -76,7 +76,7 @@ def test_k3_a_closed_link_takes_nobody_in(net):
 def test_k4_links_stay_between_empty_and_full(net, seed):
     sc, g, r = net
     s, a = inputs(sc, r, seed, rate=3.0)
-    _, on, _, _, beta = play(g, r, s, a, loud(seed))
+    _, on, _, _, beta, _ = play(g, r, s, a, loud(seed))
     assert float(on.min()) >= -1e-3
     assert float((on - g.store).max()) <= 1e-2
     out = np.zeros((beta.shape[0], len(g.tf)))
@@ -95,8 +95,8 @@ def test_k5_relabelling_links_changes_nothing(net):
     g2 = wc.Graph(*links, *wc.movements(new[g.mi][order], new[g.mj][order], len(perm)))
     r2 = r._replace(free_s=r.free_s[perm], kc=r.kc[perm], wave=r.wave[perm], ends_at=r.ends_at[perm])
     p = loud()
-    _, on, _, spent, _ = play(g, r, s, a, p)
-    _, on2, _, spent2, _ = play(g2, r2, tuple(x[perm] for x in s), a, p)
+    _, on, _, spent, *_ = play(g, r, s, a, p)
+    _, on2, _, spent2, *_ = play(g2, r2, tuple(x[perm] for x in s), a, p)
     np.testing.assert_allclose(np.array(spent), np.array(spent2), rtol=1e-3)
     np.testing.assert_allclose(np.array(on)[:, perm], np.array(on2), atol=0.2)
 

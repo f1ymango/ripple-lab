@@ -89,6 +89,35 @@ running. One held-out district per city, minutes 0-45.
 - **Exit 2** is met at 100x UXsim's throughput for N = 1,000. UNsim's own
   time is reported. GPU figures, if any, are reported apart.
 
-## 5. Results
+## 5. Frozen before the held-out run (24 Dec 2026, 05:40)
+
+Decided on the validation cities only; nothing in sections 3 and 4 changed.
+
+- **The model carries no learned correction.** The first physics core was
+  wrong in five ways (overnight log, finding 3). Repaired, it needs no
+  learning: on validation, networks trained for 12 minutes on the repaired
+  core gave T1 99.6% and 99.7% against 99.7% without, and a lower T2 (0.92
+  against 0.996). The simpler model is run. The question E3 asks, whether
+  **one** model serves unseen cities, stays the same; what has changed is that
+  its generality comes from physics and an explicit route response, not from
+  training. This departs from the plan of 2 Dec, which expected a trained
+  graph network.
+- **What the trained networks are for.** Four of them (two widths, two seeds)
+  give the error bars: the spread of their predictions around the model's,
+  plus a floor, times a factor that covers 90% on validation
+  (`experiments/e3_bands.py`; fitted on one validation city, the bars cover
+  85-94% on the other).
+- **T4 runs** are the do-nothing runs without an incident, because the UXsim
+  adapter has no counterpart to a partly blocked link here. Travel time is
+  minutes spent on a link per vehicle leaving it, over minutes 15-45, for
+  links at least 10 vehicles leave.
+- **Speed.** Section 4 stands. On validation the model runs about 13,000
+  45-minute rollouts per second on the largest district, 67x UXsim's bare
+  simulation loop there and more than 1,000x from scenario to J. The exit
+  uses the shorter span, so it may well not be met on large districts.
+- Validation, for comparison: T1 99.7%, T2 0.996, T3 0.95, T5 90% (fitted),
+  link counts 6% off UNsim (UXsim: 111%).
+
+## 6. Results
 
 Not yet run.
