@@ -4,11 +4,12 @@ route response and a learned correction (docs/e3-world-model.md).
 Once per route-update period (5 min) it finds, for every destination, the
 fastest way on from each link under the times drivers currently see (plus
 advice, plus a penalty on shut links). Every minute it splits each link's
-outflow by the destinations of the vehicles next in line on it:
+outflow by the destinations of the vehicles on it, a well-mixed tank:
 
     share[i -> j] = sum over destinations d of mix[i, d] x goes[i -> j, d]
 
-and the learned part (:mod:`ripple_lab.closure`) corrects these shares."""
+and the learned part (:mod:`ripple_lab.closure`), evaluated once per period,
+corrects these shares and the links' capacities."""
 
 from __future__ import annotations
 
@@ -82,17 +83,12 @@ def onward(cost, g: wc.Graph, r: Routes, hops: int = 80):
 class World(NamedTuple):
     core: wc.State
     mix: Any  # (links, destinations) composition of the vehicles leaving each link
-    seen: Any  # (MEMORY, links) cumulative vehicles entered at the last minute ends, newest last
-    by: Any  # (MEMORY, links, destinations) the same by destination
-
-
-MEMORY = 24  # minutes of entries remembered; older vehicles count as the oldest
+    load: Any  # (links, destinations) vehicles on each link by destination
 
 
 def start(g: wc.Graph, r: Routes) -> World:
     n, D = r.ends_at.shape
-    z = jnp.zeros((MEMORY, n), jnp.float32)
-    return World(wc.empty(g, r.od.shape[0]), jnp.full((n, D), 1.0 / D, jnp.float32), z, jnp.zeros((MEMORY, n, D), jnp.float32))
+    return World(wc.empty(g, r.od.shape[0]), jnp.full((n, D), 1.0 / D, jnp.float32), jnp.zeros((n, D), jnp.float32))
 
 
 def split(mix, goes, g: wc.Graph):
@@ -104,45 +100,31 @@ def split(mix, goes, g: wc.Graph):
     return jnp.where(tot > 1e-6, b / jnp.maximum(tot, 1e-6), 1.0 / k)
 
 
-def _entered_by(seen, by, count):
-    """Vehicles by destination among the first ``count`` to enter each link:
-    linear between minute ends (first in, first out)."""
-    n = count.shape[0]
-    k = jnp.clip(jnp.sum(seen < count[None], axis=0), 1, seen.shape[0] - 1)
-    rows = jnp.arange(n)
-    a, b = seen[k - 1, rows], seen[k, rows]
-    f = jnp.clip((count - a) / jnp.maximum(b - a, 1e-6), 0.0, 1.0)[:, None]
-    return by[k - 1, rows] * (1 - f) + by[k, rows] * f
-
-
-def carry_mix(w: World, core, entered, moved, goes, g: wc.Graph, r: Routes, sweeps: int):
-    """Destinations after a minute, first in, first out on every link.
-    Vehicles may cross several links within the minute, so the entries of the
-    minute and the exits they feed are found together in a few sweeps."""
+def carry_mix(w: World, core, entered, moved, goes, g: wc.Graph, r: Routes, sweeps: int) -> World:
+    """Destinations after a minute. Each link is a mixed tank: the vehicles
+    that leave have the composition of all that were on it or entered.
+    Vehicles may cross several links within the minute, so inflows and the
+    tanks they come from are found together in a few sweeps. (Tracking first
+    in, first out was tried and predicted no better: the overnight log.)"""
     n = w.mix.shape[0]
     fresh = jnp.where(g.origin[:, None] >= 0, r.od[g.origin] * entered[:, None], 0.0)
-    before = _entered_by(w.seen, w.by, w.core.dn[-1])
-    seen = jnp.concatenate([w.seen[1:], core.up[-1][None]])
     mix = w.mix
     for _ in range(sweeps):
         part = mix[g.mi] * goes
         part = part * (moved / jnp.maximum(jnp.sum(part, axis=1), 1e-9))[:, None]
-        by = jnp.concatenate([w.by[1:], (w.by[-1] + fresh + jax.ops.segment_sum(part, g.mj, n))[None]])
-        left = jnp.maximum(_entered_by(seen, by, core.dn[-1]) - before, 0.0)
-        size = jnp.sum(left, axis=1, keepdims=True)
-        mix = jnp.where(size > 1e-3, left / jnp.maximum(size, 1e-3), w.mix)
-    # the minute to come: the vehicles next in line, as many as left in this one
-    ahead = jnp.minimum(core.dn[-1] + jnp.maximum(core.dn[-1] - w.core.dn[-1], 1.0), core.up[-1])
-    nxt = jnp.maximum(_entered_by(seen, by, ahead) - _entered_by(seen, by, core.dn[-1]), 0.0)
-    size = jnp.sum(nxt, axis=1, keepdims=True)
-    return World(core, jnp.where(size > 0.05, nxt / jnp.maximum(size, 0.05), mix), seen, by)
+        total = w.load + fresh + jax.ops.segment_sum(part, g.mj, n)
+        size = jnp.sum(total, axis=1, keepdims=True)
+        mix = jnp.where(size > 1e-4, total / jnp.maximum(size, 1e-4), w.mix)
+    return World(core, mix, mix * (core.up[-1] - core.dn[-1])[:, None])
 
 
 def rollout(g: wc.Graph, r: Routes, arrivals, setting, correct=None, sweeps: int = 5, steps_per_min: int = 12,
             w: World | None = None, period0: int = 0):
     """Predict every minute. ``arrivals`` (steps, origins); ``setting`` =
-    (gate, open_, shut, advice), each (links, periods). ``correct(features)``
-    -> movement logit corrections, or None for no learning.
+    (gate, open_, shut, advice), each (links, periods). ``correct``: the
+    learned part (:func:`ripple_lab.closure.correct`), or None for none.
+    ``w``, ``period0``: start from this state in this period, on a period's
+    first minute; ``arrivals`` then start there too.
 
     Returns (world, vehicles on links (minutes, links), waiting (minutes,
     origins), vehicle-hours per minute, shares (minutes, movements))."""
@@ -151,36 +133,43 @@ def rollout(g: wc.Graph, r: Routes, arrivals, setting, correct=None, sweeps: int
     n = len(g.tf)
     w = start(g, r) if w is None else w
     h = 5.0 / 3600
+    advice, shut = jnp.asarray(advice), jnp.asarray(shut)
+    still = jnp.ones(len(g.mi), jnp.float32), jnp.ones(n, jnp.float32)  # no correction
 
     def minute(c, t):
-        w, goes, V, cost = c
+        w, plan = c
         p = period0 + t // 5
-        on = w.core.up[-1] - w.core.dn[-1]
-        seen = crossing_s(on, g, r)
+        seen = crossing_s(w.core.up[-1] - w.core.dn[-1], g, r)
 
         def replan(_):
             cost = seen + advice[:, p] + AVOID_S * shut[:, p]
             goes, V = onward(jax.lax.stop_gradient(cost), g, r)
-            return goes, V, cost
+            if correct is None:
+                return goes, still[0], still[1], still[1]
+            return (goes,) + correct(w, V, cost, seen, split(w.mix, goes, g), p, caps, g, r)
 
-        goes, V, cost = jax.lax.cond(t % 5 == 0, replan, lambda _: (goes, V, cost), None)
+        plan = jax.lax.cond(t % 5 == 0, replan, lambda _: plan, None)
+        goes, lean, sends, takes = plan
         beta = split(w.mix, goes, g)
+        c_out, c_in, c_acc = (c[:, p] for c in caps)
         if correct is not None:
-            beta = correct(w, goes, V, cost, seen, beta, p, caps, g, r)
+            b = beta * lean
+            tot = jax.ops.segment_sum(b, g.mi, n)[g.mi]
+            beta = jnp.where(tot > 1e-6, b / jnp.maximum(tot, 1e-6), beta)
+            c_out, c_in, c_acc = c_out * sends, c_in * takes, c_acc * sends
 
         def one(c, k):
             s, moved, spent = c
             spent = spent + (jnp.sum(s.up[-1] - s.dn[-1]) + jnp.sum(s.queue)) * h
-            s, m = wc.step(s, g, beta, arrivals[k], caps[0][:, p], caps[1][:, p], caps[2][:, p])
+            s, m = wc.step(s, g, beta, arrivals[k], c_out, c_in, c_acc)
             return (s, moved + m, spent), None
 
         up0 = w.core.up[-1]
         (core, moved, spent), _ = jax.lax.scan(one, (w.core, jnp.zeros_like(beta), 0.0), t * steps_per_min + jnp.arange(steps_per_min))
         entered = jnp.where(g.origin >= 0, core.up[-1] - up0, 0.0)
         w = carry_mix(w, core, entered, moved, goes, g, r, sweeps)
-        return (w, goes, V, cost), (core.up[-1] - core.dn[-1], core.queue, spent, beta)
+        return (w, plan), (core.up[-1] - core.dn[-1], core.queue, spent, beta)
 
-    M, D = len(g.mi), r.ends_at.shape[1]
-    init = (w, jnp.zeros((M, D), jnp.float32), jnp.zeros((n, D), jnp.float32), jnp.zeros(n, jnp.float32))
-    (w, _, _, _), rec = jax.lax.scan(minute, init, jnp.arange(arrivals.shape[0] // steps_per_min))
+    init = (w, (jnp.zeros((len(g.mi), r.ends_at.shape[1]), jnp.float32), still[0], still[1], still[1]))
+    (w, _), rec = jax.lax.scan(minute, init, jnp.arange(arrivals.shape[0] // steps_per_min))
     return (w,) + rec

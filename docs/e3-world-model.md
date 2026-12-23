@@ -15,9 +15,9 @@ Two parts ([world_core.py](../ripple_lab/world_core.py),
 - **Response that is modelled or learned.** Once per 5 min: the fastest way
   on from every link under the times drivers see, plus advice and closures.
   Once per minute: how each link's outflow splits, from the destinations of
-  the vehicles next in line. A graph network then corrects the splits and the
-  links' discharge and storage from dimensionless local features
-  (`closure.py`). It starts at zero correction, so **the model without
+  the vehicles on it. A graph network then corrects the splits and the links'
+  sending and receiving capacities, once per 5 min, from dimensionless local
+  features (`closure.py`). It starts at zero correction, so **the model without
   learning is a declared baseline**, and learning has to beat it.
 
 Why this form: Bragone and Barreau (2026) found hard conservation to help
