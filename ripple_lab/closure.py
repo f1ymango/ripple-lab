@@ -60,7 +60,7 @@ def features(w: wm.World, cost, seen, beta, p, caps, g, r):
 def correct(params):
     """A ``correct`` argument for :func:`world_model.rollout`."""
 
-    def f(w, V, cost, seen, beta, p, caps, g, r):
+    def f(w, cost, seen, beta, p, caps, g, r):
         n = len(g.tf)
         x, e = features(w, cost, seen, beta, p, caps, g, r)
         h = jax.nn.gelu(_f(params["enc2"], jax.nn.gelu(_f(params["enc"], x))))

@@ -91,7 +91,8 @@ def test_k5_relabelling_links_changes_nothing(net):
     perm = np.random.default_rng(0).permutation(len(g.tf))  # new position k holds old link perm[k]
     new = np.argsort(perm)
     order = np.random.default_rng(1).permutation(len(g.mi))
-    g2 = wc.Graph(*(x[perm] for x in g[:6]), new[g.mi][order].astype(np.int32), new[g.mj][order].astype(np.int32))
+    links = [x[perm] for x in g[:g._fields.index("mi")]]
+    g2 = wc.Graph(*links, *wc.movements(new[g.mi][order], new[g.mj][order], len(perm)))
     r2 = r._replace(free_s=r.free_s[perm], kc=r.kc[perm], wave=r.wave[perm], ends_at=r.ends_at[perm])
     p = loud()
     _, on, _, spent, _ = play(g, r, s, a, p)

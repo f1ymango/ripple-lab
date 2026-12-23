@@ -54,3 +54,26 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    end in the JAX step, and the Python mode refuses networks where even a
    free-flow trip is longer than UNsim's limit (tests/test_route_search.py).
    All truth runs were made after this fix.
+2. **UNsim's merges are not even-handed with three or more feeders.** Where
+   one road leaves a junction, each feeder gets an equal share, but capacity
+   some feeders leave unused goes to the others in link order. The world
+   model copies this, since UNsim is its truth.
+3. **The truth is predictable, so errors are mistakes.** With each origin's
+   demand changed by about 0.1%, UNsim's own link counts move by 0.6% and
+   total time by 0.02% (median) on the eight hardest development districts
+   (`experiments/predictability.py`). The first world model was 18% off on
+   counts there. Following the first wrong link of each bad run to its cause
+   led to five repairs of the physics core, none of them learned: the
+   moving-jam queue states, the drop setting in within the step and lasting
+   until the queue is gone, finding 2, the moment within a step at which a
+   queue's tail arrives, and refreshing junction splits more often right
+   after a route update.
+4. **Learning did not help before the physics was right.** A pilot network
+   trained on the first core lowered its training loss but was worse than no
+   learning on the validation cities (94.9% of runs within 15%, against
+   96.5%). After the repairs the unlearned model is at 99.7%.
+5. **District checks** ([results](../results/scenario_generators/districts.json),
+   33 training and validation districts). S2, S4, S6, S7 and S8 pass. S5
+   (conservation to 1e-9 of the largest count) fails on five districts: the
+   largest gap at any junction and step is 1.3e-6 vehicles, and it closes by
+   the end of the run.

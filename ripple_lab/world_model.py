@@ -88,7 +88,13 @@ class World(NamedTuple):
 
 def start(g: wc.Graph, r: Routes) -> World:
     n, D = r.ends_at.shape
-    return World(wc.empty(g, r.od.shape[0]), jnp.full((n, D), 1.0 / D, jnp.float32), jnp.zeros((n, D), jnp.float32))
+    return World(wc.empty(g, r.od.shape[0]), jnp.zeros((n, D), jnp.float32), jnp.zeros((n, D), jnp.float32))
+
+
+PERIOD = 5  # minutes between route updates
+# engine steps between refreshes of the splits, within a period: often right
+# after a route update, when each link's mix of destinations changes fastest
+BLOCKS = (2,) * 6 + (4,) * 3 + (6, 6, 12, 12)
 
 
 def split(mix, goes, g: wc.Graph):
@@ -118,58 +124,55 @@ def carry_mix(w: World, core, entered, moved, goes, g: wc.Graph, r: Routes, swee
     return World(core, mix, mix * (core.up[-1] - core.dn[-1])[:, None])
 
 
-def rollout(g: wc.Graph, r: Routes, arrivals, setting, correct=None, sweeps: int = 5, steps_per_min: int = 12,
-            w: World | None = None, period0: int = 0):
-    """Predict every minute. ``arrivals`` (steps, origins); ``setting`` =
-    (gate, open_, shut, advice), each (links, periods). ``correct``: the
-    learned part (:func:`ripple_lab.closure.correct`), or None for none.
-    ``w``, ``period0``: start from this state in this period, on a period's
-    first minute; ``arrivals`` then start there too.
+def rollout(g: wc.Graph, r: Routes, arrivals, setting, correct=None, sweeps: int = 1, w: World | None = None,
+            period0: int = 0, blocks: tuple = BLOCKS):
+    """Predict every minute. ``arrivals`` (steps, origins), whole periods;
+    ``setting`` = (gate, open_, shut, advice), each (links, periods).
+    ``correct``: the learned part (:func:`ripple_lab.closure.correct`), or
+    None for none. ``w``, ``period0``: start from this state in this period;
+    ``arrivals`` then start there too.
 
     Returns (world, vehicles on links (minutes, links), waiting (minutes,
     origins), vehicle-hours per minute, shares (minutes, movements))."""
-    gate, open_, shut, advice = setting
+    gate, open_, shut, advice = (jnp.asarray(x) for x in setting)
     caps = wc.capacities(g, gate, open_, shut)
     n = len(g.tf)
     w = start(g, r) if w is None else w
     h = 5.0 / 3600
-    advice, shut = jnp.asarray(advice), jnp.asarray(shut)
-    still = jnp.ones(len(g.mi), jnp.float32), jnp.ones(n, jnp.float32)  # no correction
 
-    def minute(c, t):
-        w, plan = c
-        p = period0 + t // 5
+    def period(w, q):
+        p = period0 + q
         seen = crossing_s(w.core.up[-1] - w.core.dn[-1], g, r)
-
-        def replan(_):
-            cost = seen + advice[:, p] + AVOID_S * shut[:, p]
-            goes, V = onward(jax.lax.stop_gradient(cost), g, r)
-            if correct is None:
-                return goes, still[0], still[1], still[1]
-            return (goes,) + correct(w, V, cost, seen, split(w.mix, goes, g), p, caps, g, r)
-
-        plan = jax.lax.cond(t % 5 == 0, replan, lambda _: plan, None)
-        goes, lean, sends, takes = plan
-        beta = split(w.mix, goes, g)
+        cost = seen + advice[:, p] + AVOID_S * shut[:, p]
+        goes, _ = onward(jax.lax.stop_gradient(cost), g, r)
         c_out, c_in, c_acc = (c[:, p] for c in caps)
         if correct is not None:
-            b = beta * lean
-            tot = jax.ops.segment_sum(b, g.mi, n)[g.mi]
-            beta = jnp.where(tot > 1e-6, b / jnp.maximum(tot, 1e-6), beta)
+            lean, sends, takes = correct(w, cost, seen, split(w.mix, goes, g), p, caps, g, r)
             c_out, c_in, c_acc = c_out * sends, c_in * takes, c_acc * sends
+        k, hours, rows = q * 60, 0.0, []
+        for size in blocks:
+            beta = split(w.mix, goes, g)
+            if correct is not None:
+                b = beta * lean
+                tot = jax.ops.segment_sum(b, g.mi, n)[g.mi]
+                beta = jnp.where(tot > 1e-6, b / jnp.maximum(tot, 1e-6), beta)
 
-        def one(c, k):
-            s, moved, spent = c
-            spent = spent + (jnp.sum(s.up[-1] - s.dn[-1]) + jnp.sum(s.queue)) * h
-            s, m = wc.step(s, g, beta, arrivals[k], c_out, c_in, c_acc)
-            return (s, moved + m, spent), None
+            def one(c, k):
+                s, moved, spent = c
+                spent = spent + (jnp.sum(s.up[-1] - s.dn[-1]) + jnp.sum(s.queue)) * h
+                s, m = wc.step(s, g, beta, arrivals[k], c_out, c_in, c_acc)
+                return (s, moved + m, spent), None
 
-        up0 = w.core.up[-1]
-        (core, moved, spent), _ = jax.lax.scan(one, (w.core, jnp.zeros_like(beta), 0.0), t * steps_per_min + jnp.arange(steps_per_min))
-        entered = jnp.where(g.origin >= 0, core.up[-1] - up0, 0.0)
-        w = carry_mix(w, core, entered, moved, goes, g, r, sweeps)
-        return (w, plan), (core.up[-1] - core.dn[-1], core.queue, spent, beta)
+            up0 = w.core.up[-1]
+            (core, moved, hours), _ = jax.lax.scan(one, (w.core, jnp.zeros_like(beta), hours), k + jnp.arange(size))
+            entered = jnp.where(g.origin >= 0, core.up[-1] - up0, 0.0)
+            w = carry_mix(w, core, entered, moved, goes, g, r, sweeps)
+            k = k + size
+            rows.append((core.up[-1] - core.dn[-1], core.queue, hours, beta))
+        ends = np.cumsum(blocks)
+        at = [int(np.nonzero(ends == 12 * m)[0][0]) for m in range(1, PERIOD + 1)]  # blocks that end a minute
+        on, queue, spent, beta = (jnp.stack([rows[b][c] for b in at]) for c in range(4))
+        return w, (on, queue, jnp.diff(spent, prepend=0.0), beta)
 
-    init = (w, (jnp.zeros((len(g.mi), r.ends_at.shape[1]), jnp.float32), still[0], still[1], still[1]))
-    (w, _), rec = jax.lax.scan(minute, init, jnp.arange(arrivals.shape[0] // steps_per_min))
-    return (w,) + rec
+    w, rec = jax.lax.scan(period, w, jnp.arange(arrivals.shape[0] // 60))
+    return (w,) + tuple(x.reshape((-1,) + x.shape[2:]) for x in rec)

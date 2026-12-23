@@ -52,7 +52,7 @@ def _compiled(size, learned):
     if key not in _cache:
         def one(params, g, r, w, arrivals, *setting):
             correct = closure.correct(params) if learned else None
-            end, on, queue, spent, _ = wm.rollout(g, r, arrivals, setting, correct, sweeps=2, w=w)
+            end, on, queue, spent, _ = wm.rollout(g, r, arrivals, setting, correct, w=w)
             up, dn = end.core.up[-1], end.core.dn[-1]
             total = jnp.sum(arrivals)
             entered = jnp.sum(jnp.where(g.origin >= 0, up, 0.0))

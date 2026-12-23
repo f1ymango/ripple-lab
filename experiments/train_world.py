@@ -59,7 +59,7 @@ def sample_loss(params, g, r, arrivals, setting, shares, on, spent, w, s0):
     a = jax.lax.dynamic_slice_in_dim(arrivals, s0 * 12, AHEAD * 12)
     # shift the settings so that the rollout's period 0 is the start period
     pad = lambda x: jax.lax.dynamic_slice_in_dim(x, s0 // 5, AHEAD // 5, axis=1)  # noqa: E731
-    _, pred, _, sp, _ = wm.rollout(g, r, a, tuple(pad(x) for x in setting), closure.correct(params), sweeps=2, w=w)
+    _, pred, _, sp, _ = wm.rollout(g, r, a, tuple(pad(x) for x in setting), closure.correct(params), w=w)
     true = jax.lax.dynamic_slice_in_dim(on, s0, AHEAD)
     e_on = jnp.sum(jnp.abs(pred - true)) / jnp.maximum(jnp.sum(true), 20.0)
     Jt = spent[s0 + AHEAD] - spent[s0]
