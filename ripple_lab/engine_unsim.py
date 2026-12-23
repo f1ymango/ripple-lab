@@ -1505,7 +1505,7 @@ class JaxModel:
         """Jitted: run n_steps from step k0 with fixed meter rates (veh/h),
         per-link speed-limit capacity factors (c(v) / capacity; 1 = no limit)
         and a per-link green mask (0 closes a red signal approach; all ones
-        without signals).
+        without signals), one for all steps or one per step.
         Returns (carry, dropped, StepOutput stacked, dropped per step)."""
         if n_steps not in self._chunks:
             import jax
@@ -1520,7 +1520,7 @@ class JaxModel:
                     cap = jnp.where(lim, jnp.minimum(self.cap_out[:, k], self.full_cap) * factors, self.cap_out[:, k])
                     cap_in = jnp.where(lim, jnp.minimum(self.cap_in[:, k], self.full_cap) * factors, self.cap_in[:, k])
                     cap = cap.at[self.meter_rows].set(jnp.minimum(cap[self.meter_rows], rates / 3600))
-                    cap = jnp.where(green > 0.5, cap, 0.0)
+                    cap = jnp.where((green if green.ndim == 1 else green[k - k0]) > 0.5, cap, 0.0)
                     carry, dropped, out, _ = self.step(carry, dropped, k, cap, cap_in_k=cap_in)
                     return (carry, dropped), (out, self.flags(dropped))
 

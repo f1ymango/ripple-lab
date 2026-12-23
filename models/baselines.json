@@ -1,0 +1,16 @@
+{
+ "perimeter": {
+  "share": 1.0,
+  "kp": 1.0,
+  "ki": 0.25
+ },
+ "speed limits": {
+  "occupancy": 0.7,
+  "gain": 0.5,
+  "least": 30.0
+ },
+ "guidance": {
+  "k": 2.0,
+  "smooth": 0.5
+ }
+}
