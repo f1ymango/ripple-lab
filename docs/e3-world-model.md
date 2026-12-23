@@ -1,0 +1,94 @@
+# E3: does a world model trained on many networks predict unseen cities?
+
+**Phase 2, layer L2.** Written 24 Dec 2026, 03:50, before any training and
+before any held-out run was generated. Sections 1-4 are fixed; results go
+into section 5. Delegated decisions: [overnight log](overnight-2026-12-24.md).
+
+## 1. The model
+
+Two parts ([world_core.py](../ripple_lab/world_core.py),
+[world_model.py](../ripple_lab/world_model.py)):
+
+- **Physics that must hold.** An aggregate link transmission model at the
+  engine's 5 s step. Whatever leaves a link enters another, leaves the
+  network or stays, so vehicles are conserved for any parameters.
+- **Response that is modelled or learned.** Once per 5 min: the fastest way
+  on from every link under the times drivers see, plus advice and closures.
+  Once per minute: how each link's outflow splits, from the destinations of
+  the vehicles next in line. A graph network then corrects the splits and the
+  links' discharge and storage from dimensionless local features
+  (`closure.py`). It starts at zero correction, so **the model without
+  learning is a declared baseline**, and learning has to beat it.
+
+Why this form: Bragone and Barreau (2026) found hard conservation to help
+most out of distribution; the roadmap asks for learning only where physics is
+open (section 3); and the aggregate core with true splits reproduced the
+engine's total time within about 3% (90th percentile) on five training
+districts, so the splits are what matters.
+
+Uncertainty: an ensemble of four corrections, then conformal scaling on the
+validation cities.
+
+## 2. Truth runs
+
+UNsim, `drop="moving"`, route choice every 5 min, 5 s step, 60 min
+([rollout.py](../ripple_lab/rollout.py),
+[world_data.py](../experiments/world_data.py)). Demand is generated (G3).
+Demand levels 0.5-1.0 for about 80% of runs and 1.0-1.3 for 20%; each origin
+varies (20% between origins, 10% between periods, log-normal). Half the runs
+have an incident. Levers: entry gates, speed limits, lane closures, link
+closures with diversion, route advice ([settings.py](../ripple_lab/settings.py)).
+
+| Set | Networks | Runs |
+|---|---|---|
+| Training | 27 districts in 9 cities; 48 synthetic grids | 120 each; 40 each |
+| Validation (choices, early stopping, calibration) | 6 districts in 2 cities | 60 each, and 12 cases x 16 settings |
+| **Held out, used once** | 9 districts in Hong Kong, Utrecht, Rome | 12 cases x 16 settings each |
+| Reserve, for one retry | 6 districts in 3 cities | as held out |
+
+A **case** is one situation (demand, perhaps an incident) with 16 lever
+settings applied from minute 15: do nothing, then single levers of each kind
+in turn, every third paired with a second one.
+
+## 3. Declared tests
+
+The model starts from an empty network at minute 0 and is given demand,
+incident and lever settings, never a true state. The 30 min horizon is
+minutes 15-45; J is the time spent in that window (on links and waiting to
+enter). Minutes 15-30 and the full hour are reported.
+
+| # | Test on held-out cities | Pass |
+|---|---|---|
+| T1 | J within 15% of UNsim | at least 90% of runs |
+| T2 | Spearman correlation of dJ over a case's 15 settings | median at least 0.8 |
+| T3 | Sign of dJ, where the true dJ exceeds max(2 veh-h, 2% of J) | at least 0.8 |
+| T4 | Link counts and travel times, relative MAE on do-nothing runs | at most the UNsim-UXsim gap on the same runs |
+| T5 | 90% intervals for J and link counts | cover 85-95% |
+| T6 | Conservation: entered + waiting = demand; on links = in - out | to single precision (1e-5 of all vehicles) |
+
+**Exit 1** is met when T1, T2, T3 and T6 pass, as approved on 2 Dec 2026.
+Results are also given without learning, by city, and apart for runs with
+more than 50 vehicles stuck at the end.
+
+**Known-answer tests before training** (tests/test_world_model.py): K1
+conservation with random corrections; K2 an empty network stays empty; K3 a
+closed link takes nobody in; K4 no link sends more than it holds or exceeds
+its storage; K5 relabelling links changes nothing.
+
+## 4. Timing protocol (exit 2)
+
+Ryzen 7 9800X3D (8 cores, 16 threads), CPU on both sides, nothing else
+running. One held-out district per city, minutes 0-45.
+
+- UXsim 1.15.1, C++ mode, platoons of 5, one process per run on all cores.
+  Two spans are reported: simulation only (`exec_simulation`), and from a
+  ready scenario to J as declared on 2 Dec. **The exit uses the shorter one**,
+  the stricter reading.
+- World model: N = 1, 100, 1,000 candidate settings, throughput and latency,
+  compile time apart.
+- **Exit 2** is met at 100x UXsim's throughput for N = 1,000. UNsim's own
+  time is reported. GPU figures, if any, are reported apart.
+
+## 5. Results
+
+Not yet run.

@@ -43,3 +43,14 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    links discharge. This is the roadmap's rule that learning concentrates on
    the parts physics leaves open. Its value over the same core without
    learning is measured, not assumed.
+
+## Findings
+
+1. **UNsim's route search stops early on irregular networks.** It relaxes
+   sqrt(nodes) + 10 times, so a fastest way with more links than that is not
+   found. Found when the world model, which searches to the end, disagreed
+   with UNsim on two districts even at light demand (Toa Payoh: 2 of 24 runs
+   within 15%; City of London: 15 of 24). The adapter now searches to the
+   end in the JAX step, and the Python mode refuses networks where even a
+   free-flow trip is longer than UNsim's limit (tests/test_route_search.py).
+   All truth runs were made after this fix.
