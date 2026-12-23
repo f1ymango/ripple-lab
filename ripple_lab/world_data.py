@@ -46,12 +46,12 @@ def graph(sc: dict, dt: float = 5.0) -> tuple[wc.Graph, wm.Routes]:
     return wc.graph(sc, np.array([i for i, _ in moves]), np.array([j for _, j in moves]), dt), wm.routes(sc)
 
 
-def arrivals(sc: dict, level: np.ndarray, dt: float = 5.0) -> np.ndarray:
+def arrivals(sc: dict, level: np.ndarray, dt: float = 5.0, horizon_s: float = 3600.0) -> np.ndarray:
     """(runs, steps, origins): vehicles arriving per step under demand levels
-    (runs, origins, periods), over an hour."""
+    (runs, origins, periods)."""
     from .engine_unsim import Engine
 
-    e = Engine(sc, dt, 3600.0)
+    e = Engine(sc, dt, horizon_s)
     base = {o: np.zeros(e.tsize) for o in e.origin_nodes}
     for o, _, rate in e.origins:
         base[o] = base[o] + rate * dt

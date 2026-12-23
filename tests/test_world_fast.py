@@ -8,6 +8,7 @@ pytest.importorskip("ziglang")
 
 from ripple_lab import closure, settings  # noqa: E402
 from ripple_lab import world_core as wc  # noqa: E402
+from ripple_lab import world_data as data  # noqa: E402
 from ripple_lab import world_fast as wf  # noqa: E402
 from ripple_lab import world_model as wm  # noqa: E402
 from ripple_lab.generators import grid  # noqa: E402
@@ -43,3 +44,23 @@ def test_same_as_jax(learned):
     # single precision: a tie between two routes may fall either way in a run
     close = np.abs(end - on[:, -1]).max(1) < 0.5
     assert close.mean() >= 0.9
+
+
+def test_correction_reaches_the_measured_state():
+    """Corrected to its own state nothing changes; corrected to another run's
+    counts, the run moves most of the way there (demand stays its own)."""
+
+    sc = grid(1, 4, "route_choice")
+    g, r = data.graph(sc)
+    net, pre = settings.Network(sc), wf.prepare(g, r)
+    s = settings.neutral(net, 12)
+    x = tuple(np.asarray(v, np.float32)[None] for v in (s.gate, s.open_, s.shut, s.advice))
+    low, high = (data.arrivals(sc, k * np.asarray(s.level)[None]) for k in (0.6, 0.9))  # no entry queues
+    counts = lambda a: np.stack([np.zeros(len(g.tf))] + [wf.rollout(pre, a, x, minutes=5 * p)[1][0] for p in range(1, 5)])  # noqa: E731
+    quiet = np.zeros((5, len(net.origins)))
+    plain, _ = wf.rollout(pre, high, x)
+    same, _ = wf.rollout(pre, high, x, seen=(counts(high), quiet))
+    np.testing.assert_allclose(same, plain, rtol=2e-2)
+    off, _ = wf.rollout(pre, low, x)
+    pulled, _ = wf.rollout(pre, low, x, seen=(counts(high), quiet))
+    assert abs(pulled[0, 20] - plain[0, 20]) < 0.4 * abs(off[0, 20] - plain[0, 20])

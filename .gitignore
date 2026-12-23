@@ -13,3 +13,4 @@ dist/
 /data/jax_cache/
 /data/world_models/
 /data/*.log
+/data/policies/

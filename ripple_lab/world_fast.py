@@ -28,6 +28,7 @@ from . import world_core as wc
 from . import world_model as wm
 
 LANES = 16
+POLICY_F = 8  # measurements the local policy reads
 STEP_S = 5.0
 _F = np.float32
 SOURCE = Path(__file__).with_name("world_fast.c")
@@ -61,7 +62,7 @@ def library():
             raise RuntimeError(f"cannot compile {SOURCE.name} (install the 'fast' extra or set RIPPLE_CC): {done.stderr[-800:]}")
         os.replace(tmp, lib)
     dll = ctypes.CDLL(str(lib))
-    dll.rollout.argtypes = [ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 7
+    dll.rollout.argtypes = [ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 2 + [ctypes.c_void_p] * 2 + [ctypes.c_int32]
     dll.rollout.restype = None
     dll.memory.argtypes, dll.memory.restype = [ctypes.POINTER(_Net)], ctypes.c_int64
     return dll
@@ -97,7 +98,7 @@ def prepare(g: wc.Graph, r: wm.Routes) -> dict:
     new = np.argsort(place)
     J = len(outs)
     if max(len(x) for x in outs) > 64 or np.bincount(junction)[:J].max() > 64 or len(mi) > 0 and max(
-            sum(len(ways[k]) for k in np.nonzero(junction == c)[0]) for c in range(J)) > 1024:
+            sum(len(ways[k]) for k in np.nonzero(junction == c)[0]) for c in range(J)) > 1024 or r.od.shape[1] > 128:
         raise ValueError("a junction with more links than world_fast.c has room for")
     order = np.lexsort((mj, new[mi]))
     mi, mj = new[mi[order]], mj[order]
@@ -116,6 +117,22 @@ def prepare(g: wc.Graph, r: wm.Routes) -> dict:
                 up_at=ptr(np.ceil(tf).astype(int) + 3), dn_at=ptr(np.ceil(tw).astype(int) + 3))
 
 
+def doubted(pre: dict, rng, size: float) -> dict:
+    """The network with doubt about its physics: capacities and drivers' view of
+    travel times off by a log-normal factor per link (``size``), and any
+    capacity drop between none and the usual one doubled."""
+    n = len(pre["tf"])
+    out = dict(pre)
+    c = np.exp(rng.normal(0, size, n)).astype(_F)
+    for k in ("cap", "qs"):
+        out[k] = pre[k] * c
+    view = np.exp(rng.normal(0, 2 * size, n)).astype(_F)
+    for k in ("free_s", "wave"):
+        out[k] = pre[k] * view
+    out["drop"] = float(rng.uniform(0, 2 * wc.DROP))
+    return out
+
+
 def weights(params: dict) -> np.ndarray:
     """All weights in one row, in the order world_fast.c reads them."""
     flat = lambda q: [np.asarray(q["w"], _F).ravel(), np.asarray(q["b"], _F).ravel()]  # noqa: E731
@@ -126,12 +143,16 @@ def weights(params: dict) -> np.ndarray:
 
 
 def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: int | None = None,
-            threads: int | None = None):
+            threads: int | None = None, policy=None, start: int = 0, lines: bool = False, seen=None):
     """Time spent per candidate and minute (candidates, minutes) in vehicle-
     hours, and vehicles on links at the end. ``arrivals`` (candidates or 1,
     steps, origins); ``setting`` four (candidates, links, periods) arrays;
-    ``minutes`` whole periods. A last, partly filled group costs as much as a
-    full one."""
+    ``minutes`` whole periods. ``policy`` (candidates, weights): a local policy
+    per candidate (:mod:`ripple_lab.local_policy`), acting from period
+    ``start``. ``seen``: measured vehicles (on links, waiting at origins), two
+    arrays (periods so far + 1, links or origins) at the start of each period,
+    which correct every candidate's run. With ``lines``, also the longest wait at an origin (vehicles) per
+    candidate. A last, partly filled group costs as much as a full one."""
     dll = library()
     minutes = arrivals.shape[1] // 12 if minutes is None else minutes
     if minutes % wm.PERIOD:
@@ -148,11 +169,22 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     net = _Net(rows=int(pre["up_at"][-1] + pre["dn_at"][-1]), n=n, M=len(pre["mi"]), D=pre["od"].shape[1],
                O=pre["od"].shape[0], J=len(pre["in_ptr"]) - 1, periods=minutes // wm.PERIOD, blocks=len(size),
                hidden=0 if w is None else params["enc"]["w"].shape[1], rounds=0 if w is None else len(params["rounds"]),
-               node_rounds=wc.ROUNDS, drop=wc.DROP, eps=wc.EPS, avoid=wm.AVOID_S, step_s=STEP_S, none=wc.NONE,
+               node_rounds=wc.ROUNDS, drop=pre.get("drop", wc.DROP), eps=wc.EPS, avoid=wm.AVOID_S, step_s=STEP_S, none=wc.NONE,
                net=None if w is None else ptr(w), size=ptr(size), **{k: ptr(pre[k]) for k in _ARRAYS if k != "size"})
-    spent, on = np.empty((N, minutes), _F), np.empty((N, n), _F)
+    spent, on, line = np.empty((N, minutes), _F), np.empty((N, n), _F), np.empty(N, _F)
+    hidden = 0
+    if policy is not None:
+        policy = plain(policy)
+        hidden, odd = divmod(policy.shape[1] - 2 * (POLICY_F + 1), POLICY_F + 3)
+        if odd or hidden < 0 or policy.shape[1] > 512:
+            raise ValueError("not the weights of a local policy")
     room = dll.memory(ctypes.byref(net))
-    data = [ptr(arrivals)] + [ptr(x) for x in setting] + [ptr(spent), ptr(on)]
+    data = [ptr(arrivals)] + [ptr(x) for x in setting] + [ptr(spent), ptr(on), ptr(line), None if policy is None else ptr(policy), hidden, start]
+    if seen is not None:
+        seen = [plain(x) for x in seen]
+        data += [ptr(seen[0]), ptr(seen[1]), len(seen[0]) - 1]
+    else:
+        data += [None, None, 0]
 
     def group(k):
         dll.rollout(ctypes.byref(net), _work(room), N, k, len(arrivals), setting[0].shape[2], *data)
@@ -164,4 +196,4 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
             group(k)
     else:
         list(_pool(threads).map(group, starts))
-    return spent, on
+    return (spent, on, line) if lines else (spent, on)

@@ -5,7 +5,9 @@ and lever settings (docs/e3-world-model.md, "Truth runs").
 one jitted function of plain arrays, so runs that differ only in numbers
 share a compilation and can be vectorised. A run's inputs (:class:`Setting`):
 
-* ``level`` (origins x periods): multiplies each origin's scenario demand;
+* ``level`` (origins x periods, or origins x destinations x periods,
+  destinations as in :attr:`Batch.dests`):
+  multiplies the scenario's demand;
 * ``gate`` (links x periods): share of capacity an entry link may release,
   as a ramp meter does. A gate is not a breakdown: no capacity drop at it;
 * ``open_`` (links x periods): share of a link's capacity open, on both of
@@ -52,14 +54,25 @@ class Curves(NamedTuple):
 
 
 class Batch:
-    """A route-choice scenario compiled for many settings."""
+    """A route-choice scenario compiled for many settings. ``major``: merge
+    priority of the largest road into each junction, against 1 - major for the
+    others (default: UNsim's equal shares)."""
 
-    def __init__(self, sc: dict, dt_s: float = 5.0, horizon_s: float = 3600.0, moving: bool = True):
+    def __init__(self, sc: dict, dt_s: float = 5.0, horizon_s: float = 3600.0, moving: bool = True,
+                 major: float | None = None):
         self.e = Engine(sc, dt_s, horizon_s)
         if self.e.route_choice == "fix":
             raise ValueError("Batch runs route-choice scenarios")
         if self.e.closures or self.e.meters:
             raise ValueError("give events and levers as a Setting, not in the scenario")
+        if major is not None:  # at every junction the road with most capacity goes first (rule 8's sensitivity)
+            size = {l["link_id"]: l["lanes"] * l["capacity"] for l in sc["link"]}
+            into: dict = {}
+            for l in sc["link"]:
+                into.setdefault(l["to_node_id"], []).append(l["link_id"])
+            for group in into.values():
+                first = max(group, key=lambda k: size[k])
+                self.e.priority[first] = major / (1 - major)
         self.jm = self.e.jax("rate", 60.0, drop=True, moving=moving)
         jm, e = self.jm, self.e
         self.jax, self.jnp = jm.jax, jm.jnp
@@ -73,6 +86,8 @@ class Batch:
         if self.T % self.every or self.per % self.every:
             raise ValueError("the horizon and the route-update interval must be whole numbers of 30 s records")
         self.origins = e.origin_nodes
+        named = {i: name for name, i in e.node_index.items()}
+        self.dests = [named[int(i)] for i in np.array(jm.config.dest_node_ids)[:jm.config.n_dests]]
         ends = {l["link_id"]: (l["from_node_id"], l["to_node_id"]) for l in sc["link"]}
         self.moves = [(i, j) for i, a in enumerate(self.links) for j, b in enumerate(self.links)
                       if ends[a][1] == ends[b][0]]
@@ -82,19 +97,24 @@ class Batch:
         self.origin_rows = [int(np.nonzero(np.array(jm.origin_ids) == e.node_index[o])[0][0]) for o in self.origins]
         self.one = self.jax.jit(self._run)
         self.many = self.jax.jit(self.jax.vmap(self._run))
+        # one period (state, setting, period) -> (state, its records): feedback
+        # control changes the setting's later periods between calls
+        self.advance = self.jax.jit(self._advance)
 
     def neutral(self) -> Setting:
         one, zero = np.ones((self.n, self.periods)), np.zeros((self.n, self.periods))
         return Setting(np.ones((len(self.origins), self.periods)), one, one.copy(), zero, zero.copy())
 
-    def _run(self, s: Setting) -> Curves:
+    def _recorder(self, s: Setting):
+        """The scan body of one run: 30 s of engine steps, then a record."""
         jnp, jm, T = self.jnp, self.jm, self.T
         ud, cfg = jm.ud, jm.config
-        steps = lambda x: jnp.repeat(x, self.per, axis=1)[:, :T]  # noqa: E731
+        steps = lambda x: jnp.repeat(x, self.per, axis=-1)[..., :T]  # noqa: E731
         m = copy.copy(jm)  # the engine's step, reading this run's arrays
         rows = jnp.array([self.e.node_index[o] for o in self.origins])
         od = jm.params.od_demand_rate
-        od = od.at[rows].multiply(steps(s.level)[:, None, :])
+        level = steps(s.level)
+        od = od.at[rows].multiply(level if level.ndim == 3 else level[:, None, :])
         toll = (s.advice + AVOID * s.shut)[:, :cfg.n_toll_steps]
         m.params = jm.params._replace(od_demand_rate=od, demand_rate=jnp.sum(od[:, :cfg.n_dests, :], axis=1), toll=toll)
         m.od_cum, m.od_cum_agg = ud._origin_cumulative_demand(m.params, cfg, jm.origin_ids)
@@ -123,6 +143,18 @@ class Batch:
             carry, _, spent, turn = c
             return c, Curves(carry.cum_arrival_w[:, -1], carry.cum_departure_w[:, -1], carry.demand_queue[node_o], turn, spent)
 
-        start = (jm.init_carry(), jm.init_drop(), jnp.zeros(()), jnp.zeros(len(self.moves)))
-        _, rec = self.jax.lax.scan(record, start, jnp.arange(T // self.every))
+        return record
+
+    def begin(self):
+        """The state of an empty network, for :attr:`advance`."""
+        jnp = self.jnp
+        return self.jm.init_carry(), self.jm.init_drop(), jnp.zeros(()), jnp.zeros(len(self.moves))
+
+    def _run(self, s: Setting) -> Curves:
+        jnp = self.jnp
+        _, rec = self.jax.lax.scan(self._recorder(s), self.begin(), jnp.arange(self.T // self.every))
         return Curves(*(jnp.concatenate([jnp.zeros((1,) + x.shape[1:]), x]) for x in rec))
+
+    def _advance(self, state, s: Setting, p):
+        n = self.per // self.every
+        return self.jax.lax.scan(self._recorder(s), state, p * n + self.jnp.arange(n))
