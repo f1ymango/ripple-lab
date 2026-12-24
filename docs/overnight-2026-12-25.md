@@ -68,3 +68,8 @@ step found, in order.
     days does not already say (excess error 0.050 by replaying, 0.050 to 0.074 with a network), so it is dropped: the dials are set by
     replaying. The network at the junctions does earn its place in practice: 27% of the possible gain against 23% for the best rule without a
     network. That rule is added to the exam as a rival, because it is the honest comparison for the network.
+11. **First rehearsal of the step 2 exam** (05:31, 48 cities on the six validation districts, four watched days). Vehicles misplaced
+    30 minutes ahead: usual belief 64%, dials by replaying 52%, with the junctions learned too 44%, truth 24%. The learned belief is
+    31% better than the usual one [−42, −19] and 15% better than replaying the dials alone [−25, −7]. **But the network at the
+    junctions is no better than the best rule without a network** (+0.1% [−5.6, +7.1]). So far the gain comes from watching and
+    replaying, not from the network. A diagnosis of the rest of the gap to the truth is running.
