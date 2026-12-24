@@ -201,12 +201,13 @@ max-pressure tuning, signals on route-choice districts, route-choice alignment
 with SUMO, SUMO verification of plans, and any contact with measured traffic.
 
 **What the local rule learned, 24 Dec 2026** (Phase 3, L4; started on the
-project lead's word after the overnight report). A readable core was found, *steer drivers away
-from streets that lead into full streets*, but it is a third to two thirds of
-the learned rule's gain, not all of it. The simulators' drivers all switch routes at once every five
+project lead's word after the overnight report). On UNsim one readable number gives half to 70%
+of the learned rule's gain, but which one hangs on the drivers: avoid the
+full street if few of them look again, the street that leads into it if all do.
+On UXsim no one-number rule holds up. The simulators' drivers all switch routes at once every five
 minutes; with 30% of them looking again the E4 rule's gain falls from 16% to
 10% on UNsim and from 8% to 3% on UXsim. A rule trained with mixed drivers
-holds 13 to 16% on UNsim, and gains nothing more on UXsim. Plans still add no clear gain over
+holds 12 to 16% on UNsim, and gains nothing more on UXsim. Plans still add no clear gain over
 their rule on held-out cities ([write-up](docs/rule-study.md)). Gains that work through
 drivers' routes should from now on be reported with at least two shares of
 drivers who look again (proposed as a rule; the project lead decides).

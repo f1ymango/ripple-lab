@@ -37,16 +37,17 @@ Drivers still *follow* advice fully when they look. Following less was E4's
 
 ## 2. What was found on the training cities (exploratory)
 
-World model, training districts only. **These searches were run from scratch
-scripts and are not recorded in `results/`**; `python -m
-experiments.rule_study explore` is written to repeat the main comparisons and has
-not been run yet. Until it has, read this section as the reason for the choices
-below, not as a result.
+World model, 324 days on the training districts. First searched with scratch
+scripts; the comparisons were repeated and recorded afterwards (`python -m
+experiments.rule_study explore`, [results](../results/rule/explore.json)). The
+formula searches behind the last point were not.
 
 - Taking the gates away from the learned rule changes nothing; it works through
   advice alone.
 - A penalty on streets that lead into full streets was the best single
-  measurement. A penalty on the full street itself did harm at most strengths.
+  measurement. A penalty on the full street itself did no good **with all drivers
+  looking again** (between −2% and +19%). *Corrected 24 Dec: with fewer it does as well
+  or better; see section 8.*
 - The same small penalty on every street, blind to traffic, brought much of the
   gain on days that lock up and none on the others. With fewer drivers looking
   again its stronger versions cost far more than they saved.
@@ -118,11 +119,11 @@ Total time against doing nothing with the same drivers, 95% interval, better / w
 
 What this says:
 
-1. **There is a readable core: steer drivers away from streets that lead into
-   full streets.** One number, no training, a gain in all four settings (with
+1. **With one rule for every setting, the best single number is: steer drivers away
+   from streets that lead into full streets.** *(Section 8 corrects this point.)* One number, no training, a gain in all four settings (with
    30% on UXsim its interval only reaches zero), and on
-   UNsim one day of 288 made worse. On the training districts a penalty on
-   the full street itself did harm at most strengths (section 2).
+   UNsim one day of 288 made worse. On the training districts, with all
+   drivers looking again, a penalty on the full street itself did not help (section 2).
 2. **It is not the whole rule.** The learned rule gains about one and a half to
    three and a half times as much. What the other 193 weights add has not been
    put into words.
@@ -249,10 +250,37 @@ districts, 16 days each that no run has used (days 48 to 63), both cities, all d
 
 Expected: both met on UNsim; UXsim open.
 
+**Results**, 144 days per setting ([UNsim, all](../results/rule/held-out_unsim_switch1-from48.json),
+[UNsim, 30%](../results/rule/held-out_unsim_switch0.3-from48.json),
+[UXsim, all](../results/rule/held-out_uxsim_switch1-from48.json),
+[UXsim, 30%](../results/rule/held-out_uxsim_switch0.3-from48.json)), better / worse days:
+
+| Rule | UNsim, all | UNsim, 30% | UXsim, all | UXsim, 30% |
+|---|---|---|---|---|
+| look ahead | **−5.4%** [−14.1, −0.7], 27 / 0 | −2.8% [−7.8, −0.4], 20 / 0 | +4.6% [−2.1, +18.6], 29 / 22 | +0.1% [−0.6, +0.8], 17 / 14 |
+| avoid the full street | +0.9% [−4.7, +11.0], 19 / 26 | **−8.6%** [−17.7, −3.0], 41 / 0 | −1.4% [−4.4, +1.5], 34 / 33 | −0.3% [−1.4, +0.5], 18 / 18 |
+| mixed rule | −10.1% [−19.8, −3.2], 46 / 18 | −12.3% [−21.8, −5.7], 59 / 3 | −7.4% [−13.2, −2.7], 70 / 9 | −0.3% [−3.0, +5.3], 49 / 9 |
+
+| # | Verdict |
+|---|---|
+| R10 | **Met** by its letter. On UNsim clearly: −5.9% against *look ahead* [−11.2, −2.3]. On UXsim by 0.4%, which cannot be told from zero, and neither rule gains there |
+| R11 | **Not met.** Met on UNsim (their difference reaches zero); on UXsim *look ahead* is the worse one |
+
+- **Which street to avoid hangs on the drivers.** If few look again, the full
+  one; if all swing at once, sending them off the full street empties it and
+  fills the next, and the street before it is the better signal. The second
+  half is an explanation, not something tested here.
+- **On UNsim, with 30%, one number gives 70% of the learned rule's gain** and
+  made none of 144 days worse.
+- **On UXsim no one-number rule holds up.** *Look ahead* gained 3.3% on section
+  4's days and lost 4.6% on these, one of which locks up under it.
+- **The mixed rule's gain on UXsim with 30% is not safe either**: −2.4%, −2.8%
+  and now −0.3%, with one day 60% worse.
+
 ## 9. What is open
 
-- Record section 2 (`explore`).
 - Section 5 with all drivers looking again.
-- Whether a rule that sees further than one street does better.
+- One formula that suits both kinds of drivers: which one a city has could be
+  measured, and the rule chosen by it.
 - Why the gain on UXsim is so much smaller with 30%, and a rule trained on both engines.
 - What the learned rule does beyond looking ahead.
