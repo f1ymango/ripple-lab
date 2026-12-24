@@ -215,7 +215,20 @@ having as a safety net where a rule goes badly wrong, as in Prague Nové Město;
 one district is not evidence enough. The mixed rule's gain did repeat on fresh days in both
 cities.
 
-## 7. What is open
+## 7. Does seeing further help?
+
+*Written before the run, 24 Dec 2026, 18:20.* The rule reads one street ahead.
+Two more measurements: the mean fullness of the streets ahead, and the same
+one street further, where each way counts with the fuller of itself and what
+follows it. From the mixed rule, the same extra training (3.5 minutes, two
+seeds) with and without the two. World model, 10 to 100% of the drivers
+looking again; judged on fresh days of the training districts and on the
+validation districts. No held-out city.
+
+Expected: the rule that sees further is better on both sets for both seeds. If
+not, the extra measurements are not taken up.
+
+## 8. What is open
 
 - Record section 2 (`explore`).
 - Section 5 with all drivers looking again.
