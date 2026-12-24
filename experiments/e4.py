@@ -198,6 +198,7 @@ def main():
     p.add_argument("--city", default="unsim")
     p.add_argument("--sets", default="main")
     p.add_argument("--major", type=float, default=None, help="the city's priority for the larger road at a junction")
+    p.add_argument("--first", type=int, default=0, help="number of the first day of each district")
     p.add_argument("--switch", type=float, default=1.0, help="the city's share of drivers who look again at every update")
     p.add_argument("--workers", type=int, default=14)
     p.add_argument("--record", action="store_true")
@@ -217,12 +218,12 @@ def main():
         Path("results/e4/tuning.json").write_text(json.dumps({"code": code_version(), "chosen": best, "grid": record}, indent=1) + "\n", encoding="utf-8")
         print(best, f"{time.time() - t0:.0f} s")
         return
-    sets = {"main": MAIN, "alone": ALONE, "sensors": SENSORS, "follow": FOLLOW, "drivers": DRIVERS}
+    sets = {"main": MAIN, "alone": ALONE, "sensors": SENSORS, "follow": FOLLOW, "drivers": DRIVERS, "plans": DRIVERS[:2]}
     labels = list(dict.fromkeys(["nothing"] + [c for s in a.sets.split(",") for c in sets.get(s, (s,))]))
-    rows = play(a.split, labels, a.days, a.city, workers=a.workers, major=a.major, switch=a.switch)
+    rows = play(a.split, labels, a.days, a.city, workers=a.workers, first=a.first, major=a.major, switch=a.switch)
     t, J, days, draws = table(rows)
     show(t)
-    out = {"split": a.split, "city": a.city, "major": a.major, "switch": a.switch, "table": t, "rows": rows}
+    out = {"split": a.split, "city": a.city, "first": a.first, "major": a.major, "switch": a.switch, "table": t, "rows": rows}
     singles = [c for c in ("perimeter", "speed limits", "guidance", "closure") if c in t]
     if singles:
         best = min(singles, key=lambda c: t[c]["total"])
@@ -243,7 +244,7 @@ def main():
         from ripple_lab.provenance import code_version
 
         out["code"] = code_version()
-        path = Path("results/e4") / f"{a.split}_{a.city}{'' if a.major is None else f'-major{a.major}'}{'' if a.switch == 1 else f'-switch{a.switch:g}'}_{a.sets.replace(',', '-')}.json"
+        path = Path("results/e4") / f"{a.split}_{a.city}{'' if a.major is None else f'-major{a.major}'}{'' if a.switch == 1 else f'-switch{a.switch:g}'}{'' if a.first == 0 else f'-from{a.first}'}_{a.sets.replace(',', '-')}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
