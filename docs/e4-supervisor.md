@@ -102,37 +102,40 @@ the larger road 0.75, 0.85 and 0.95, unknown to the planner (rule 8); and E6,
 sensors added one at a time: history only, entry counts, incident reports,
 occupancy (the local rule needs it and is off without it), the trip pattern, everything.
 
-## 4. Chosen on training and validation cities
+## 4. Chosen on training and validation cities (frozen 24 Dec 2026, 09:40)
 
 Nothing here used a held-out district.
 
-- **Baseline gains**, 27 training districts, 2 days each, on UNsim: perimeter
-  set point at the critical number of vehicles, kp 1, ki 0.25 (-3.6%); speed
-  limits (-0.2%, no setting did better); guidance gain 2 on the mean of the
-  present and the last delay (-8.3%). Most other settings made traffic worse:
-  strong gating by up to 26%, and guidance on the present delay alone sends
+- **Baseline gains**, 27 training districts, 2 days each, for each city
+  ([every setting tried](../results/e4/tuning.json), chosen ones in
+  `models/baselines.json`). Most settings made traffic worse on UNsim: strong
+  gating by up to a quarter, and guidance on the present delay alone sends
   everyone to the same detour, the overreaction Ben-Akiva, de Palma and Kaysi
-  described in 1991. Settings: `models/baselines.json`.
+  described in 1991.
 - **The local rule**: three runs of 20 minutes with 16 hidden units; the best on
   the validation districts is kept (-13.8% inside the world model; a four-minute
   pilot reached -13.6%, so this form is trained out).
-- **Doubt in the physics**, seven training districts, 42 days per engine. Without
-  it the supervisor harmed 12 of 42 days on UXsim (total -1.5%); with 20% per
-  link, 3 (total -7.4%). On UNsim the same doubt costs 2 of 42 points of gain.
-- **Trust in the local rule**, validation, 48 days per engine:
+- **Doubt in the physics.** Without it an early supervisor harmed 12 of 42
+  training days on UXsim; with 20% per link, 3. On UNsim the same doubt cost 2 of
+  42 points of gain. (Exploratory runs, not recorded in `results/`.)
+- **Trust, patience and the queue rule** were settled on validation days: the
+  local rule is trusted more than plans; a running plan goes on unless it clearly
+  loses; the queue rule holds for the average guess (demanding it of every guess
+  vetoed good plans and halved the gain).
 
-| | UNsim | UXsim |
-|---|---|---|
-| best single lever | -9.7% (closure) | -23.8% (perimeter; 22 days worse, interval from -46% to +21%) |
-| local rule alone | -16.3% (20 days better, 3 worse) | -17.8% (40 better, 3 worse) |
-| supervisor, rule and plans on equal terms | -26.8% (18 better, 0 worse) | -16.4% (21 better, 7 worse) |
-| **supervisor, trusting the rule** (chosen) | -26.1% (23 better, 1 worse) | -19.7% (37 better, 3 worse) |
+Validation, 48 days per city, frozen configuration
+([UNsim](../results/e4/validation_unsim_main.json),
+[UXsim](../results/e4/validation_uxsim_main.json)):
 
-**Ablations and sensors** run on the first 8 of the 16 days per district.
+VALIDATION_TABLE
 
-**Expected on held-out cities:** X1 to X3 pass. X4 passes, but against the best
-single lever on UXsim the difference will probably not be clear.
+These choices were made on these days, so the numbers are optimistic.
 
+**Fewer days for the extras.** Ablations, sensors, advice not followed and
+junction priority run on the first 8 of the 16 days per district.
+
+**Expected on held-out cities:** X1 to X3 pass, X4 passes. Against its own local
+rule the supervisor is probably better on UNsim and no better on UXsim.
 
 ## 5. Results
 
