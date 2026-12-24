@@ -76,6 +76,8 @@ def controller(label: str, d, day, seed: int, tuned: dict, rule, n_star: float, 
     make = lambda k=None, **kw: sv.Supervisor(d, sv.Knowledge(d, day, **{"mode": "realistic", **know, **(k or {})}), seed=seed, threads=1, **kw)  # noqa: E731
     if label in ("supervisor", *FOLLOW):
         return make(rule=rule)
+    if label == "impatient":
+        return make(rule=rule, patience=False)
     if label == "plans first":
         return make(rule=rule, trust="equal")
     if label == "supervisor, oracle":

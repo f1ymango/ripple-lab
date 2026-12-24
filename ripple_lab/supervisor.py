@@ -166,15 +166,17 @@ class Supervisor:
     too. Otherwise HOLD: nothing is done. A running plan is only replaced by one
     better by a quarter of the margin. With ``trust="rule"`` the local rule alone
     needs only not to lose clearly, and any other plan must beat it by a full
-    margin: a feedback rule corrects itself where the world model errs. Plans may not let any entry queue grow
-    longer than ``line`` vehicles beyond its longest without action."""
+    margin: a feedback rule corrects itself where the world model errs. Plans may not let the queue at any entry
+    grow longer, on average over the guesses, than ``line`` vehicles beyond its
+    longest without action. With ``patience`` a running plan goes on while it still
+    gains on average and does not lose clearly in the worst quarter."""
 
     def __init__(self, district: District, knowledge: Knowledge, kinds=KINDS, rule=None, seed: int = 0,
                  screen_days: int = 3, size: int = 128, generations: int = 6, most: int = 12, line: float = 30.0,
-                 margin: tuple = (2.0, 0.01), trust: str = "rule", threads: int | None = None):
+                 margin: tuple = (2.0, 0.01), trust: str = "rule", patience: bool = True, threads: int | None = None):
         self.d, self.know, self.kinds, self.rule = district, knowledge, kinds, rule
         self.rng = np.random.default_rng([seed, 11])
-        self.margin, self.trust = margin, trust
+        self.margin, self.trust, self.patience = margin, trust, patience
         self.screen_days, self.size, self.generations, self.most, self.line, self.threads = screen_days, size, generations, most, line, threads
         n, P = district.n, dy.PERIODS
         self.done = [np.ones((n, P), np.float32), np.ones((n, P), np.float32), np.zeros((n, P), np.float32), np.zeros((n, P), np.float32),
@@ -218,8 +220,8 @@ class Supervisor:
 
         def score(plans, days=tuple(range(min(self.screen_days, K)))):
             J, line = self.cost(guess, p, plans, days)  # the first plan is to do nothing
-            limit = pool.setdefault(("line", days), line[0] + self.line)
-            J = np.where((line > limit[None]).any((1, 2)), np.inf, J.mean(1))
+            usual = pool.setdefault(("line", days), line[0])
+            J = np.where((line - usual).mean(1).max(1) > self.line, np.inf, J.mean(1))
             if len(days) == min(self.screen_days, K):
                 pool.update(zip(plans, J))
             return J
@@ -229,13 +231,15 @@ class Supervisor:
         found = sorted((x for x in pool.items() if x[0][:1] != ("line",)), key=lambda x: x[1])[:16]
         final = [(), self.plan, *(a for a, _ in found)] + ([(self.singles[-1],)] if self.rule is not None else [])
         J, line = self.cost(guess, p, final, list(range(K)))
-        J = np.where((line > line[0] + self.line).any(2), np.inf, J)
+        J = np.where(((line - line[0]).mean(1).max(1) > self.line)[:, None], np.inf, J)
         gain = J[0] - J  # (plans, days)
         tail = max(1, K // 4)
         worst = np.sort(gain, axis=1)[:, :tail].mean(1)
         margin = max(self.margin[0], self.margin[1] * J[0].mean())
         value = np.minimum(gain.mean(1), gain.mean(1) * 0.5 + worst * 0.5)
         ok = (gain.mean(1) > margin) & (worst > 0)
+        if self.plan and self.patience:
+            ok[1] |= (gain.mean(1)[1] > 0) & (worst[1] > -margin)
         alone = [k for k, x in enumerate(final) if [a.kind for a in x] == ["rule"]]
         if self.trust == "rule" and self.rule is not None:
             ok[alone] |= (gain.mean(1)[alone] > -margin / 2) & (worst[alone] > -2 * margin)
