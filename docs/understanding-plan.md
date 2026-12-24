@@ -3,8 +3,9 @@
 **Date:** 24 Dec 2026. **Status:** step 1 approved by the project lead the same
 day; its runs and pass marks are in [section 7](#7-step-1-exact-runs-and-pass-marks),
 fixed before it ran. **Step 1 ran the same day and is not passed**: no city met all
-four conditions ([section 8](#8-step-1-results-24-dec-2026)). Steps 2 and 3 are
-proposals, and wait.
+four conditions ([section 8](#8-step-1-results-24-dec-2026)). The question
+is asked again on new days ([section 9](#9-step-1b-the-question-asked-again-on-new-days)).
+Steps 2 and 3 are proposals, and wait.
 **Place:** L2 (world model) and L4 (supervisor); proposed as the step before
 Phase 3 opens. **Why:** the project's purpose as refined on 24 Dec 2026
 ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)).
@@ -284,3 +285,54 @@ too few to show. Two ways on, both for the project lead to decide:
    and city would show it in about 97% of repeats; it is probably smaller, since the
    question was picked after seeing these numbers.
 2. **Rework the planner first**, starting from the days it makes far worse than no control.
+
+## 9. Step 1b: the question asked again on new days
+
+*Written 24 Dec 2026 after step 1 and before its code and any run of it. Approved by the
+project lead the same day. Step 1 stays on record as not passed, whatever comes out here.*
+
+**Question.** Over the four cities together, does a planner that knows how each one
+behaves make better traffic than the same planner with its usual belief? Step 1
+suggested this question, so its days are not used again and are not pooled
+with the new ones.
+
+**The same as in step 1:** the four cities and their values, the 33 training and validation
+districts, UNsim, the planner, its rule, the noise. Nothing in the planner or the
+predictor is changed in between.
+
+**Different:**
+
+- **Days 68 to 75**, eight per district instead of four, which no run has used:
+  264 days per city, 1,056 in all.
+- **Four controllers:** nothing, the reflex, *usual belief*, *truth*. The two without
+  the rule are dropped; they gave their answer, and it halves the time.
+- **One verdict**, not four, so the interval is the ordinary 95%. The total time is added up over
+  the cities. Districts are resampled, then their days, and a drawn
+  day counts in all four cities at once, because the same district and the
+  same demand are not independent evidence.
+
+**Is the truth true?** As in step 1, per city. A city that fails is left out of the sums; with
+fewer than three left there is no verdict.
+
+**Pass**; all four conditions, over the cities together:
+
+| # | Condition |
+|---|---|
+| Q1 | *truth* has at least 3% less total time than *usual belief* |
+| Q2 | the 95% interval of that difference excludes zero |
+| Q3 | *truth* has no more total time than *the reflex* |
+| Q4 | leaving out any one district, and leaving out any one city, *truth* still has less total time than *usual belief* |
+
+Reported as well, without a mark: each city by itself, the three cities without C (whose
+drop of 30% is stronger than measured ones), the median day, and the days made more than 10%
+worse than no control.
+
+**What each answer means, fixed now:**
+
+- **Pass:** knowing how a city behaves improves its flow, for this planner in UNsim's
+  worlds of these four kinds. Step 2, learning it by watching, is then worth proposing in detail.
+- **Not passed:** the planner is reworked before any learning. The question is not put a
+  third time to this planner.
+
+Expected: a pass with a smaller gain than step 1's −8.5%, perhaps −4 to −6%, since the
+question was picked for looking good there. Q4 is the likeliest to fail, because A carried most of it.
