@@ -1,6 +1,8 @@
 # E7: does understanding a city, learned by watching it, improve its flow?
 
-**Date:** 24 Dec 2026. **Status: proposed, not approved, nothing has run.**
+**Date:** 24 Dec 2026. **Status:** step 1 approved by the project lead the same
+day; its runs and pass marks are in [section 7](#7-step-1-exact-runs-and-pass-marks),
+fixed before it ran. Steps 2 and 3 are proposals.
 **Place:** L2 (world model) and L4 (supervisor); proposed as the step before
 Phase 3 opens. **Why:** the project's purpose as refined on 24 Dec 2026
 ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)).
@@ -35,7 +37,8 @@ in full. Closing the phase on it would leave the learned part untested.
 
 ## 2. What others have found
 
-Read as search summaries only; to be read in full before section 4 is fixed.
+Read as search summaries only; to be read in full before steps 2 and 3 are
+fixed. Step 1 contains no learning and does not lean on them.
 
 - **Better prediction need not mean better control.** Lambert et al. (2020,
   [arXiv 2002.04523](https://arxiv.org/abs/2002.04523)) named this objective
@@ -152,4 +155,63 @@ first thing to follow it is a world whose rules we did not write, UXsim or SUMO.
 3. **Which unseen cities for step 3?** Hong Kong, Utrecht and Rome have been
    used for several experiments. The reserve (Rotterdam, Lisbon, Taipei) has
    never been run. Proposed: use the reserve, once, for step 3 only.
-4. **Step 1 now?** It needs none of the other answers.
+4. **Step 1 now?** It needs none of the other answers. *Yes (24 Dec 2026).*
+
+## 7. Step 1: exact runs and pass marks
+
+*Written 24 Dec 2026, before the code for it existed and before any run.*
+
+**Question.** If the planner simply knew how this city behaves, would traffic be
+better for it?
+
+**Four cities**, each unusual in one way only. The value is at the far end of
+the range step 2 would draw from: if knowing does not help where the usual belief
+is most wrong, it is unlikely to help closer in.
+
+| City | Hidden behaviour | In the city | Usual belief |
+|---|---|---|---|
+| A | share of drivers who look again every five minutes | 10% | all |
+| B | how much of the shown advice drivers take into account | 20% | all of it |
+| C | how much a queue lowers a road's discharge | 30% | 10%, in doubt between 0 and 20% |
+| D | priority of the largest road into a junction | 0.95 | equal shares |
+
+- D needs a dial the predictor does not have. It gets one for this step, so that there is
+  a truth to tell. Step 2's candidates would not have it.
+- In C a jam's edge moves faster, and 357 of the 5,421 streets are too short
+  for the engine's step of 5 s. They are made longer, by 11 m (median) and at
+  most 24 m, in the city and in the planner's map alike.
+
+**Controllers**, all on the same days with the same measurement noise:
+
+1. doing nothing;
+2. the reflex: the mixed rule of the [rule study](rule-study.md);
+3. *usual belief*: the planner over that rule, without link closures (*open roads* there);
+4. *truth*: the same planner with the city's value in all twelve of its guesses. Demand,
+   incidents and all else stay as uncertain as for 3;
+5. and 6., reported only: 3 and 4 without the rule underneath, to see
+   whether the rule hides what the planner knows.
+
+**Days.** All 27 training and 6 validation districts, 4 days each that no run has
+used (days 64 to 67): 132 days per city, on UNsim. No held-out or reserve city. The
+mixed rule was trained on 27 of these districts, which favours the reflex.
+
+**First, is the truth true?** Told the whole day and the city's value, the predictor must foresee
+UNsim's total time for *doing nothing* and for *the reflex* with a median error of
+at most 2%, and in total miss by less than the usual belief does. A city that fails
+this is not judged: its planner was not told the truth.
+
+**Pass**, per city; all four conditions:
+
+| # | Condition |
+|---|---|
+| P1 | *truth* has at least 3% less total time than *usual belief* |
+| P2 | the interval of that difference excludes zero. Four cities are four chances, so the interval is 98.75%, not 95% (districts and days resampled) |
+| P3 | *truth* has no more total time than *the reflex* |
+| P4 | leaving out any one district, *truth* still has less total time than *usual belief*. In the rule study one district made a gain that did not come back |
+
+**Step 1 passes if at least one city passes.** If none does, understanding
+cannot help this planner as it is, and steps 2 and 3 wait for a better one.
+
+Expected: A passes, because advice pushes far fewer drivers than the planner thinks. B
+is similar but weaker, since advice is then a poor lever for anybody. C and D
+open: they change where queues grow, not what the levers do.
