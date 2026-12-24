@@ -493,3 +493,48 @@ near, in UNsim's worlds, for this planner. It says nothing of ordinary days, on 
 difference, nor of learning: the planner is told. Calm days are run afterwards as a check for harm.
 
 Expected: a pass, with a gain between 8 and 20%. City A will show the most.
+
+## 13. The test near a jam: result (25 Dec 2026)
+
+Run once, as declared: 680 days, 2,720 runs, one code version ([results](../results/understanding/real_half1.json),
+[script](../experiments/understanding_real.py)). The truth was true in all four cities (median errors 0.2 to 1.4%).
+
+**Passed**, all four conditions.
+
+| # | Condition | Result | |
+|---|---|---|---|
+| Q1 | at least 3% less total time than *usual belief* | **−15.3%** | met |
+| Q2 | 95% interval excludes zero | −23.5 to −7.4% | met |
+| Q3 | no more than *the reflex* | −19.6% [−26.1, −12.8] | met |
+| Q4 | holds without any one district, any one city | −12.3% without Berlin-Charlottenburg; −7.7% without A | met |
+
+| City | Days | Reflex | Usual belief | Truth | Truth against usual belief |
+|---|---|---|---|---|---|
+| A, few look again | 157 | −7.6% | −1.0% | −33.5% | −32.8% |
+| B, advice hardly followed | 145 | −27.0% | −34.0% | −36.6% | −4.0% |
+| C, strong capacity drop | 238 | −20.2% | −28.7% | −36.4% | −10.7% |
+| D, largest road goes first | 140 | −8.2% | −14.9% | −19.8% | −5.7% |
+| **All** (against no control) | 680 | −16.5% | −20.8% | **−32.9%** | **−15.3%** |
+
+- Days made more than 10% worse than no control: reflex 70, usual belief 44, truth 8.
+- Recomputed from the stored rows with separate code: the same total; no day was used before. 32 of 33 districts
+  gain; Toronto-Downtown loses (+22%), mostly by one day on which the truth drove 3,098 veh-h, the usual belief 958
+  and no control 5,663.
+- **The gain is no longer in a few days only.** The median day gains 2.5%, and the truth is better by over 1% on
+  423 days and worse on 95. Without the five largest differences the gain is 11.5%, without the hundred
+  largest 3.7%.
+
+**What it says.** Near a jam, knowing how a city behaves improves its flow, for this planner, in UNsim's worlds of these four
+kinds. It is the third time the question was asked. The first two planners could not show it, and these answers
+stand. The change came from repairs settled on used days, and the pass from days nobody had driven.
+
+**What it does not say.** Nothing of ordinary days, of other simulators, of real roads, or of learning: here the planner is *told*.
+
+### Two checks, fixed before they ran
+
+1. **Is it the knowledge or the settings?** The two planners differ also in their version (doubt or not). On 200 of the
+   680 days, 50 per city drawn at random, each belief is driven with the other's version. If it is the
+   knowledge, the truth beats the usual belief also **with equal settings, both ways round**: at least 3% less total time
+   each. If only one way round holds, the result is one of knowledge and settings together and is reported so.
+2. **Calm days.** 200 of the screened days of the same dates that are *not* near a jam, 50 per city. No harm: the
+   truth has at most 0.5% more total time than no control and at most 1% more than the usual belief.

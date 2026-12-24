@@ -33,3 +33,7 @@ step found, in order.
    belief, each having what suits it best. On calm days the repaired planner with the truth has 1.8% less total
    time than before.
 4. **The real test is fixed** (02:50): [section 12](understanding-plan.md#12-the-test-near-a-jam), 680 unused days.
+5. **The test near a jam is passed** (04:22): −15.3% [−23.5, −7.4], all four conditions
+   ([section 13](understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)). The sealed half of the days is not needed for a
+   repeat and stays sealed for step 3.
+6. **Two checks before step 2** (04:35): each belief with the other's settings, and calm days.

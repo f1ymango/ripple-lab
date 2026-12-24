@@ -1,6 +1,8 @@
 """E7, the test on days near a jam (docs/understanding-plan.md, section 12).
 
     python -m experiments.understanding_real --half 1 --record
+    python -m experiments.understanding_real --check crossed --record   # each belief with the other's version
+    python -m experiments.understanding_real --check calm --record      # days not near a jam: harm?
 
 The same planner told the truth and with its usual belief, each with the repairs
 that suit it best, against no control and the reflex."""
@@ -97,14 +99,60 @@ def judge(rows, draws=10_000, level=0.95) -> dict:
     return out
 
 
+def simple(rows, pairs):
+    """Total time of one planner under another over the same days, with a 95% interval by district."""
+    J = {}
+    for r in rows:
+        J.setdefault(r["controller"], {})[(r["city"], r["district"], r["day"])] = r["J"]
+    keys = sorted(J["nothing"])
+    of, rng = np.array([k[1] for k in keys]), np.random.default_rng(0)
+    where = [np.flatnonzero(of == n) for n in sorted(set(of))]
+    draws = [np.concatenate([where[i] for i in rng.integers(0, len(where), len(where))]) for _ in range(4000)]
+    x = {c: np.array([v[k] for k in keys]) for c, v in J.items()}
+    out = {f"{a} against {b}": [float(x[a].sum() / x[b].sum() - 1), [float(q) for q in np.quantile([x[a][p].sum() / x[b][p].sum() - 1 for p in draws], (0.025, 0.975))]]
+           for a, b in pairs}
+    return {"days": len(keys), **out, "days over 10% worse than nothing": {c: int((v > 1.1 * x["nothing"]).sum()) for c, v in x.items()}}
+
+
+def cross(a):
+    city, name, seed = a
+    return [{"city": city, "district": name, "day": seed, "controller": f"{b}, {v}", "J": ue.job((city, name, seed, v, b, ue.REPAIRS[v]))["J"]}
+            for b, v in (("truth", VERSION["usual belief"]), ("usual belief", VERSION["truth"]))]
+
+
+def check(what, per_city, workers):
+    screen = json.loads((un.OUT / "edge_screen.json").read_text(encoding="utf-8"))["all"]
+    days = ue.pick([x for x in screen if x[2] % 100 in HALF[1]], what == "crossed", per_city)
+    with ProcessPoolExecutor(workers) as ex:
+        rows = [r for x in ex.map(cross if what == "crossed" else job, days) for r in x]
+    if what == "crossed":
+        mine = {tuple(k) for k in days}
+        rows += [r for r in json.loads((un.OUT / "real_half1.json").read_text(encoding="utf-8"))["rows"] if (r["city"], r["district"], r["day"]) in mine]
+        pairs = [("truth", "usual belief"), ("truth", "usual belief, " + VERSION["truth"]), ("truth, " + VERSION["usual belief"], "usual belief"),
+                 ("truth, " + VERSION["usual belief"], "truth"), ("usual belief, " + VERSION["truth"], "usual belief")]
+    else:
+        pairs = [("truth", "nothing"), ("truth", "usual belief"), ("truth", "reflex"), ("usual belief", "nothing"), ("reflex", "nothing")]
+    return {"verdict": simple(rows, pairs), "rows": rows}
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--half", type=int, choices=list(HALF), required=True)
+    p.add_argument("--half", type=int, choices=list(HALF))
+    p.add_argument("--check", choices=["crossed", "calm"])
+    p.add_argument("--per-city", type=int, default=50)
     p.add_argument("--level", type=float, default=0.95)
     p.add_argument("--workers", type=int, default=14)
     p.add_argument("--record", action="store_true")
     a = p.parse_args()
     t0 = time.time()
+    if a.check:
+        res = check(a.check, a.per_city, a.workers)
+        for k, v in res["verdict"].items():
+            print(k, json.dumps(v), flush=True)
+        print(f"{time.time() - t0:.0f} s")
+        if a.record:
+            un.save(f"real_{a.check}", {"versions": VERSION, **res})
+        return
     found = json.loads((un.OUT / "edge_screen.json").read_text(encoding="utf-8"))["days"]
     jobs = [tuple(x[:3]) for x in found if x[2] % 100 in HALF[a.half]]
     log = Path(f"data/rule/real_half{a.half}.jsonl")  # what is done so far, should the run break off
