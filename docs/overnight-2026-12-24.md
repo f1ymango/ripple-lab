@@ -143,6 +143,17 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    been said in words; tuned gains still lie at the edge of the grid, which
    finding 9 had called fixed.
 
+12. **E4 repeats.** Both main held-out runs were repeated from a clean copy of the
+   frozen commit, with the nine districts rebuilt from the map extracts
+   ([comparison](../results/e4/repeat.json)). In the six districts whose streets
+   came out the same, all 768 runs per city give the recorded total time to the
+   last digit. In the other three (Mong Kok, Termini, Aberdeen: one or two
+   streets of another class, finding 10) single days change by up to 29% on
+   UNsim and 43% on UXsim, and the supervisor's total hardly: -28.5% instead of
+   -28.4%, and -6.4% instead of -6.1%. The recorded runs stay the result. The clean copy
+   also showed that several processes compiling the world model at once stopped
+   a first run on Windows; fixed, with a test.
+
 ## Literature read or consulted that night
 
 Read in full or in large part:
