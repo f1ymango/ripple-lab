@@ -79,7 +79,54 @@ table.
 
 ## 4. Results
 
-*Not run yet.*
+Run once, 24 Dec 2026, 144 days per setting ([UNsim, all](../results/rule/held-out_unsim_switch1.json),
+[UNsim, 30%](../results/rule/held-out_unsim_switch0.3.json),
+[UXsim, all](../results/rule/held-out_uxsim_switch1.json),
+[UXsim, 30%](../results/rule/held-out_uxsim_switch0.3.json)).
+Total time against doing nothing with the same drivers, 95% interval, better / worse days:
+
+| Rule | UNsim, all look again | UNsim, 30% | UXsim, all | UXsim, 30% |
+|---|---|---|---|---|
+| local rule | **−15.9%** [−29.5, −4.3], 46 / 9 | −10.3% [−20.4, −1.6], 54 / 4 | −7.7% [−11.3, −4.5], 97 / 8 | −2.8% [−4.9, −1.2], 73 / 10 |
+| mixed rule | −15.1% [−29.0, −4.2], 46 / 20 | **−13.4%** [−22.9, −6.5], 61 / 5 | −7.1% [−10.3, −4.5], 91 / 8 | −2.4% [−4.1, −0.7], 60 / 11 |
+| look ahead | −10.3% [−22.6, −1.2], 26 / 1 | −3.1% [−7.3, −0.7], 20 / 0 | −3.3% [−6.1, −1.0], 53 / 16 | −0.8% [−1.7, +0.0], 21 / 7 |
+| look ahead, stay short | −8.6% [−19.8, −0.2], 21 / 6 | +0.1% [−2.3, +2.2], 8 / 14 | −4.8% [−8.1, −1.8], 78 / 12 | −1.9% [−3.3, −0.4], 57 / 9 |
+| same everywhere | −5.6% [−16.4, +1.5], 19 / 25 | +0.7% [−4.1, +4.6], 8 / 31 | −4.9% [−8.3, −2.1], 73 / 13 | −1.6% [−3.2, −0.1], 48 / 13 |
+| *doing nothing, vehicle-hours* | *49,252* | *45,787* | *41,484* | *37,598* |
+
+| # | Verdict |
+|---|---|
+| R1 | **Met.** −10.3%, interval excludes zero |
+| R2 | **Not met.** *Look ahead* helps with 30% (−3.1%, interval excludes zero); with *stay short* it does not (+0.1%) |
+| R3 | **Met**, narrowly: −5.6% with all, its interval reaching zero, and +0.7% with 30%. On UXsim the blind penalty still gains 1.6% |
+| R4 | **Not met.** The local rule keeps 65% of its gain on UNsim. On UXsim, which was not part of the test, it keeps 37% |
+| R5 | **Met.** With 30%: −3.5% against the local rule, interval −8.0% to -0.5%; with all, +1.0% |
+| R6 | **Not met.** The two-number formula reaches 54% of the local rule's gain with all drivers and none of it with 30%; *look ahead* alone reaches 65% and 30% |
+| R7 | **Met.** All four intervals exclude zero |
+
+What this says:
+
+1. **There is a readable core: steer drivers away from streets that lead into
+   full streets.** One number, no training, a gain in all four settings (with
+   30% on UXsim its interval only reaches zero), and on
+   UNsim one day of 288 made worse. On the training districts a penalty on
+   the full street itself is worth much less, or does harm (section 2).
+2. **It is not the whole rule.** The learned rule gains about one and a half to
+   three and a half times as much. What the other 193 weights add has not been
+   put into words.
+3. **The second number did not travel.** Preferring short ways was chosen on
+   training days and failed on UNsim with 30%.
+4. **How drivers switch matters as much as the rule.** With 30% looking again,
+   doing nothing costs 7% less on UNsim and 9% less on UXsim than with all of
+   them; on UXsim that is more than any rule here saves. Part of what E4 cured
+   was a stampede that the simulators' drivers cause themselves.
+5. **On UXsim the gain with 30% is small** (2 to 3%), and training with mixed
+   drivers did not raise it. That training used the world model, which shares
+   UNsim's physics.
+6. **The size of a gain hangs on a few days.** The local rule saves 15.9% on
+   these 144 days and 27.6% on E4's, in the same cities; two days lock up
+   here against five there. The five days with the largest gain hold 63% of it here and
+   43% there. The median day gains nothing on UNsim.
 
 ## 5. Does the supervisor gain from doubting its drivers?
 
@@ -96,3 +143,22 @@ looking again (`python -m experiments.e4 run --sets drivers --switch 0.3
 --record`). A rehearsal, with no claim beyond it. Expected: with 30%, the
 doubting planner has a lower total than the sure one in both cities; with all
 drivers it loses at most 2%. Whether either beats its own rule is open.
+
+## 6. Do plans beat their own rule once drivers are slower to switch?
+
+*Written 24 Dec 2026, 17:42, after the first of section 5's runs and before
+any run below.* That run (UNsim, validation, 30%) had the sure planner 16%
+below the rule it builds on, the first time plans clearly added something, and the
+doubting planner, against expectation, no better than the rule. Chosen after
+seeing it, so it needs a new test.
+
+Nine held-out districts, 16 days each that no run has used (days 32 to 47),
+30% of the drivers looking again, UNsim and UXsim: doing nothing, the mixed
+rule, and the sure planner over it (*open roads*).
+
+| # | Test | Pass |
+|---|---|---|
+| R8 | Plans add to their rule | on UNsim: *open roads* below *mixed rule*, interval excluding zero |
+| R9 | They do no harm elsewhere | on UXsim: *open roads* not more than 1% above *mixed rule*, and not more worse days |
+
+Expected: R8 met with a smaller gain than 16%; R9 open.
