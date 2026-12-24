@@ -563,3 +563,56 @@ changes the truth by +3.8% [−1.7, +10.7].
 
 At most +0.5% against no control was asked, and at most +1% against the usual belief (−2.0% [−3.2, −1.0]). The gain was not a condition
 set beforehand, so it is an observation, not a passed test.
+
+## 14. Step 2: learning it by watching
+
+*Written and committed before the exam ran (25 Dec 2026). Everything below was settled on imagined cities and on the validation
+districts (Prague, Toronto); what was tried on the way is in the [log](overnight-2026-12-25.md), decisions 7 to 16.
+Code: [`watching.py`](../ripple_lab/watching.py), [`learned_belief.py`](../ripple_lab/learned_belief.py),
+[experiment](../experiments/watching.py).*
+
+**The city.** Four behaviours at once, each the usual one in a quarter of the cities, else drawn from its range: the share of drivers
+who look again (0.1 to 1), how much of the advice they count (0 to 1), the capacity drop (0 to 0.3), how firmly the largest road
+goes first (0.5, equal, to 0.95). At 55% of the junctions where roads compete, the largest road is a tie that the engine breaks in its own way,
+so who goes first there can only be found by watching.
+
+**What is seen.** 24 days with random trials (advice, a gate or a speed limit). Every five minutes, with noise: vehicles on every link (10%),
+vehicles that left it and that arrived (5%), vehicles waiting to enter. Not seen: each day's own trip pattern, or anything that is hidden.
+
+**Changed from the draft in section 4,** with the reason:
+
+- *Whole days instead of the last 30 minutes.* Behaviour belongs to a city and stays; and the decisions that matter near a jam fall in
+  the first half hour, before 30 minutes have been watched.
+- *A fifth candidate, e.* See below.
+
+**Candidates.**
+
+| | Belief | How it is formed |
+|---|---|---|
+| a | *usual* | nothing learned |
+| b | *replayed* | the three dials (share, advice, drop) that replay the watched days best, by search. It has no dial for the junctions |
+| c | *named* | networks that read the record and name the dials; they were told the answers in 1,050 imagined cities |
+| d | *network* | two small networks choose the dials and, at every junction, who goes first and how firmly: the choice they expect to be least wrong on later days. They learned that in the same imagined cities from their own prediction errors, and were never told what was hidden |
+| e | *watched* | the same choices without a network: what foresees the watched days best, 5 and 30 minutes ahead; at a junction, a road goes first if the evidence holds from day to day (mean plus one standard error below zero). Dials, junctions, then both again |
+| | *truth* | told |
+
+e learns too, and only from its prediction errors, but it does so in the city itself and without a neural network. On 48 validation cities it was
+clearly ahead: 28.7% of the vehicles misplaced, against 34.1% for d, 37.3% for b, 41.1% for c, 56.0% for a and 18.7% for the truth. **So
+e is the candidate that goes on to step 3 if it passes; d is judged by the same conditions and reported beside it.** If d fails and e passes, the
+answer of section 4 holds: understanding by calibration works, and a neural network is not needed for it.
+
+**Exam.** UNsim, the nine districts of Hong Kong, Utrecht and Rome, 12 cities each with their own hidden behaviours: 108 cities, once. On
+six other days of each, starting from the measurements at minutes 10, 20 and 30, every belief foresees the vehicles on every link 30 minutes
+later. Demand, trip pattern and actions of these days are told to all alike, so that only the belief differs. Measure: the share of all vehicles
+that is misplaced, at most all of them; days with fewer than 50 vehicles at that time do not count. Mean over cities; 95% intervals by
+resampling districts, then their cities.
+
+| # | Condition | Pass |
+|---|---|---|
+| L1 | It foresees better than the usual belief | at least 20% fewer vehicles misplaced than *a*, interval excluding zero |
+| L2 | It loses nothing where replaying has all the dials it needs | in cities with equal rights, at most 5% more than *b* |
+| L3 | It is better where replaying has no dial | in cities where the largest road goes first with 0.7 or more, fewer than *b*, interval excluding zero |
+| L4 | What was hidden can be read back | rank correlation of at least 0.8 with the hidden value, for each of the four. For the right of way: how much more firmly the belief lets the largest roads go first than the others (mean logarithm) |
+
+**All four are needed.** Reported without a condition: *c*, the truth, and e after only 4, 8 and 16 days. Whatever the result, it says nothing yet
+about the flow of traffic: that is step 3.

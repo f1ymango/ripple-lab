@@ -488,7 +488,7 @@ enum { POLICY_F = 8, POLICY_MOST = 512, MOST_D = 128 }; /* measurements and most
 int64_t memory(const Net *N) {
     Work w;
     size_t steps = (size_t)N->periods * 60;
-    return layout(N, &w, (char *)64) + 128 + sizeof(V) * (steps * N->O + 5 * (size_t)N->n * (N->periods + 1) + 5 * N->periods + POLICY_MOST + N->O + 8);
+    return layout(N, &w, (char *)64) + 128 + sizeof(V) * (steps * N->O + (size_t)N->n * (5 * N->periods + 7) + 5 * N->periods + POLICY_MOST + 2 * N->O + 8);
 }
 
 /* The local policy: from eight measurements at a link to the advice shown for
@@ -518,11 +518,11 @@ static inline void act(const V *restrict q, int H, const V *restrict x, V *restr
  * surplus ones leave in the same way. The destinations on a link keep their
  * shares. On a link this run has not used, drivers are
  * taken to head where all trips do, as far as the link leads there. */
-static void correction(const Net *N, Work *w, const float *seen, const float *waiting, int k) {
+static void correction(const Net *N, Work *w, const V *seen, const V *waiting, int k) {
     const int D = N->D;
     for (int i = 0; i < N->n; i++) {
-        V on = w->U[i] - w->Q[i], want = all(seen[N->place[i]]), more = want - on, s = {0};
-        if (seen[N->place[i]] < 1e-2f && !any(on > all(1e-2f))) continue;
+        V on = w->U[i] - w->Q[i], want = seen[i], more = want - on, s = {0};
+        if (!any(want >= all(1e-2f)) && !any(on > all(1e-2f))) continue;
         V *restrict mix = w->mix + i * D, *restrict load = w->load + i * D;
         int32_t *here = w->seen + i * D;
         for (int q = 0; q < w->met[i]; q++) s += mix[here[q]];
@@ -561,7 +561,7 @@ static void correction(const Net *N, Work *w, const float *seen, const float *wa
             load[d] = pick(s > all(1e-2f), load[d] / most(s, all(1e-2f)), mix[d]) * on;
         }
     }
-    for (int o = 0; o < N->O; o++) w->queue[o] = all(waiting[o]);
+    for (int o = 0; o < N->O; o++) w->queue[o] = waiting[o];
 }
 
 /* Store a run's memory in ``past``, or bring it back. */
@@ -585,11 +585,13 @@ static void keep_or_take(void *past, int store, char *body, size_t size, V *befo
  * ``shared`` periods are the same for all candidates: a call with past_known = 0
  * runs them and stores them in ``past`` (memory(N) bytes, no results); calls
  * with past_known = 1 go on from there. slow [count][n][wide], or 0: hours
- * added to the time spent for every vehicle entering a link. work has memory(N) bytes. */
+ * added to the time spent for every vehicle entering a link. records: 1, or count if every
+ * candidate has its own seen and waiting. trace [count][P][2][n], or 0: vehicles on each link
+ * at the end of every period and vehicles that left it within. work has memory(N) bytes. */
 void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demands, int32_t wide, const float *arrivals_,
              const float *gate_, const float *open_, const float *shut_, const float *advice_, float *spent_, float *on_, float *line_,
              const float *policy_, int32_t H, int32_t from, const float *seen_, const float *waiting_, int32_t known, void *past, int32_t past_known, int32_t shared,
-             const float *slow_) {
+             const float *slow_, int32_t records, float *trace_) {
 #if defined(__x86_64__)
     /* fractions of a vehicle below 1e-38 count as none: they cost 100 times as much */
     unsigned int mode = _mm_getcsr();
@@ -608,7 +610,8 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
       *spent = room(&p, minutes * v), *line = room(&p, O * v), /* the longest wait at each origin */
       *policy = room(&p, policy_ ? (size_t)policy_size(H) * v : 0), *before = room(&p, n * v), *late = room(&p, n * v),
       *said = room(&p, n * v), *full = room(&p, n * v),
-      *slow = room(&p, slow_ ? (size_t)n * P * v : 0), *entered = room(&p, n * v);
+      *slow = room(&p, slow_ ? (size_t)n * P * v : 0), *entered = room(&p, n * v), *now = room(&p, n * v), *wait = room(&p, O * v),
+      *left = room(&p, n * v);
     if (policy_) gather(policy_, count, policy_size(H), 1, 1, k0, 0, policy);
     memset(before, 0, n * v);
     memset(late, 0, n * v);
@@ -646,7 +649,15 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
             keep_or_take(past, 1, base, body, before, late, said, spent, line, n, minutes, O);
             break;
         }
-        if (per > 0 && per <= known) correction(N, &w, seen_ + (size_t)per * n, waiting_ + (size_t)per * O, k);
+        if (per > 0 && per <= known) {
+            for (int b = 0; b < L; b++) {
+                size_t r = records == 1 ? 0 : (size_t)(k0 + b < records ? k0 + b : records - 1) * (known + 1);
+                for (int i = 0; i < n; i++) now[i][b] = seen_[(r + per) * n + N->place[i]];
+                for (int o = 0; o < O; o++) wait[o][b] = waiting_[(r + per) * O + o];
+            }
+            correction(N, &w, now, wait, k);
+        }
+        if (trace_) memcpy(left, w.Q, n * v);
         for (int i = 0; i < n; i++) {
             V x = most(w.U[i] - w.Q[i], all(1e-6f));
             V slow = N->wave[i] * x / most(N->store[i] - x, all(1e-3f * N->store[i]));
@@ -795,6 +806,14 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
         }
         if (slow_) /* the slower crossing under a speed limit, which the link model leaves out */
             for (int i = 0; i < n; i++) spent[5 * per + 4] += (w.U[i] - entered[i]) * slow[i * P + per];
+        if (trace_)
+            for (int b = 0; b < L && k0 + b < count; b++) {
+                float *to = trace_ + ((size_t)(k0 + b) * P + per) * 2 * n;
+                for (int i = 0; i < n; i++) {
+                    to[N->place[i]] = w.U[i][b] - w.Q[i][b];
+                    to[n + N->place[i]] = w.Q[i][b] - left[i][b];
+                }
+            }
     }
     for (int b = 0; b < L && k0 + b < count; b++) {
         for (int t = 0; t < minutes; t++) spent_[(size_t)(k0 + b) * minutes + t] = spent[t][b];

@@ -67,7 +67,7 @@ def library():
                 raise
     dll = ctypes.CDLL(str(lib))
     dll.rollout.argtypes = ([ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 2 + [ctypes.c_void_p] * 2
-                                 + [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, ctypes.c_void_p])
+                                 + [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_void_p])
     dll.rollout.restype = None
     dll.memory.argtypes, dll.memory.restype = [ctypes.POINTER(_Net)], ctypes.c_int64
     return dll
@@ -160,7 +160,7 @@ def weights(params: dict) -> np.ndarray:
 
 
 def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: int | None = None,
-            threads: int | None = None, policy=None, start: int = 0, lines: bool = False, seen=None, shared: int = 0, said=None):
+            threads: int | None = None, policy=None, start: int = 0, lines: bool = False, seen=None, shared: int = 0, said=None, trace: bool = False):
     """Time spent per candidate and minute (candidates, minutes) in vehicle-
     hours, and vehicles on links at the end. ``arrivals`` (candidates or 1,
     steps, origins); ``setting`` four (candidates, links, periods) arrays,
@@ -171,11 +171,13 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     ``start``; ``said`` (links,): minutes of advice it showed just before, which it
     remembers (default none). ``seen``: measured vehicles (on links, waiting at origins), two
     arrays (periods so far + 1, links or origins) at the start of each period,
-    which correct every candidate's run. ``pre["share"]``: share of the drivers who
+    which correct every candidate's run; with a first axis of its own each candidate
+    reads its own record. ``pre["share"]``: share of the drivers who
     look at the times again every period (default all); more of the kind in
     :func:`told`. ``shared``: the first so many periods
     are the same for all candidates and are run once; a policy must not start
-    earlier. With ``lines``, also the longest wait (vehicles) at each origin per
+    earlier. With ``trace``, last of all (candidates, periods, 2, links): vehicles on each
+    link at the end of every period, and vehicles that left it within. With ``lines``, also the longest wait (vehicles) at each origin per
     candidate. A last, partly filled group costs as much as a full one."""
     dll = library()
     minutes = arrivals.shape[1] // 12 if minutes is None else minutes
@@ -209,21 +211,28 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     data = [ptr(arrivals)] + [ptr(x) for x in setting] + [ptr(spent), ptr(on), ptr(line), None if policy is None else ptr(policy), hidden, start]
     if seen is not None:
         seen = [plain(x) for x in seen]
-        data += [ptr(seen[0]), ptr(seen[1]), len(seen[0]) - 1]
+        data += [ptr(seen[0]), ptr(seen[1]), seen[0].shape[-2] - 1]
     else:
         data += [None, None, 0]
 
+    records = len(seen[0]) if seen is not None and seen[0].ndim == 3 else 1
+    if records > 1 and (shared or records != N):
+        raise ValueError("one record per candidate, and no shared past")
+    if trace and shared:
+        raise ValueError("the shared past is not traced")
+    traced = np.empty((N, net.periods, 2, n), _F) if trace else None
+    last = [None if slow is None else ptr(slow), records, None if traced is None else ptr(traced)]
     past = None
     if shared:
         if policy is not None and start < shared:
             raise ValueError("the policy acts within the shared past")
         past = np.empty(room + 256, np.uint8)
         dll.rollout(ctypes.byref(net), _work(room), N, 0, len(arrivals), setting[0].shape[2], *data, ptr(past), 0, shared,
-                    None if slow is None else ptr(slow))
+                    *last)
 
     def group(k):
         dll.rollout(ctypes.byref(net), _work(room), N, k, len(arrivals), setting[0].shape[2], *data,
-                    None if past is None else ptr(past), 1, shared, None if slow is None else ptr(slow))
+                    None if past is None else ptr(past), 1, shared, *last)
 
     threads = threads or os.cpu_count()
     starts = range(0, N, LANES)
@@ -232,4 +241,4 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
             group(k)
     else:
         list(_pool(threads).map(group, starts))
-    return (spent, on, line) if lines else (spent, on)
+    return (spent, on) + ((line,) if lines else ()) + ((traced,) if trace else ())

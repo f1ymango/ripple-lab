@@ -15,3 +15,4 @@ dist/
 /data/*.log
 /data/policies/
 /data/rule/
+/data/watching/

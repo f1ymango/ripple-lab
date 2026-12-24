@@ -100,3 +100,27 @@ def test_many_processes_can_compile_at_once(tmp_path):
     for j in jobs:
         _, err = j.communicate(timeout=300)
         assert j.returncode == 0, err
+
+
+def test_a_trace_and_records_of_their_own():
+    """The trace ends where the run ends and its departures add up. Two candidates that read
+    two records run as if each had been alone with its own."""
+    sc = grid(1, 4, "route_choice")
+    g, r = data.graph(sc)
+    net = settings.Network(sc)
+    s = settings.neutral(net, 12)
+    a = data.arrivals(sc, np.stack([np.asarray(s.level), 1.2 * np.asarray(s.level)]))
+    two = [np.repeat(np.asarray(x, np.float32)[None], 2, 0) for x in (s.gate, s.open_, s.shut, s.advice)]
+    pre = wf.prepare(g, r)
+    _, on, trace = wf.rollout(pre, a, two, trace=True)
+    np.testing.assert_allclose(trace[:, -1, 0], on, atol=1e-3)
+    entry = np.flatnonzero(np.asarray(g.origin) >= 0)
+    away = trace[:, :, 1].sum(1)[:, entry]  # all that left the entries came in by them
+    assert (away <= a.sum(1)[:, np.asarray(g.origin)[entry]] * 1.001).all() and away.sum() > 100
+    rng, n, O = np.random.default_rng(0), len(g.tf), a.shape[2]
+    seen = np.concatenate([np.zeros((2, 1, n)), trace[:, :3, 0]], 1) * np.exp(rng.normal(0, 0.2, (2, 4, n)))
+    wait = rng.uniform(0, 5, (2, 4, O))
+    both = wf.rollout(pre, a, two, seen=(seen, wait), trace=True)[-1]
+    for k in (0, 1):
+        alone = wf.rollout(pre, a[k:k + 1], [x[k:k + 1] for x in two], seen=(seen[k], wait[k]), trace=True)[-1]
+        np.testing.assert_allclose(both[k], alone[0], rtol=1e-4, atol=1e-2)

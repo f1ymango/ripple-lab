@@ -92,3 +92,15 @@ step found, in order.
 
     On 24 stored validation cities, vehicles misplaced 30 minutes ahead: usual belief 57%, learned by rules 30%, truth 17%. New practice in
     1,260 imagined cities is running, for the networks to compete with those rules again.
+15. **The networks lose to plain evidence in the engine** (06:47, 48 stored validation cities, 24 watched days). Vehicles misplaced 30 minutes ahead:
+    usual belief 56%, replayed dials 37%, networks 34%, the same choices by rule 30.5%, truth 19%. In the imagined cities networks and rules were
+    equal (38% each), so the networks have learned something that holds only there. More practice (600 to 1,050 cities) changed nothing.
+16. **Junctions: evidence day by day, and one group at a time** (06:59). In cities with equal rights the evidence believed in some 200 priorities
+    that do not exist. Ruled out by a run: that the score was not a proper one (no change). Found: a few days with unusual trips decided. Asked to hold from
+    day to day, 21 remain at two standard errors. And "road k goes first" had been tried at all junctions at once, so neighbours muddied each other;
+    now no two junctions that share a link are tried together. Result on the same 48 cities: **28.7%**, half of the usual belief's 56%;
+    where the largest road goes first 31% instead of 47% for the replayed dials; nothing lost where rights are equal. One standard error
+    was kept, because two miss too many real priorities.
+    The networks were not given this new evidence; whether they would then catch up is open.
+17. **Which candidate goes on.** Fixed before the exam: the one without networks (e), as the better one on validation. The networks (d) are judged
+    by the same conditions and reported. Pass marks in section 14 of the plan.
