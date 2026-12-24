@@ -37,3 +37,22 @@ step found, in order.
    ([section 13](understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)). The sealed half of the days is not needed for a
    repeat and stays sealed for step 3.
 6. **Two checks before step 2** (04:35): each belief with the other's settings, and calm days.
+7. **Step 2, the design being built** (04:35; nothing of it is tested yet, and its pass marks are fixed before its exam).
+   - All four behaviours matter near a jam by themselves (truth against usual belief: A −33% [−50, −10], B −4% [−6, −3],
+     C −11% [−15, −7], D −6% [−10, −1]), so the learner has to find all four.
+   - At 55% of the 2,125 junctions where roads compete, the largest road is a tie, and the engine's choice among them is
+     arbitrary. No formula can know who goes first there; it has to be seen, junction by junction.
+   - **Changed from the plan:** a belief is formed from a few *watched days* with random trials, not from the last 30
+     minutes of the same day. Behaviour belongs to the city and stays; the decisions that matter fall in the first
+     half hour, before 30 minutes have been watched.
+   - *Surprise:* every five minutes the predictor starts from the measurements, runs one period on under a belief, and is compared
+     with the next measurement, in units of the noise.
+   - *Candidate d:* two small networks practise in thousands of imagined cities (the predictor itself with something hidden). Each
+     learns to foresee how wrong a belief will turn out on later days, from what replaying the watched days
+     showed: one for (share, follow, drop) of the whole city, one for who goes first at a junction. The belief held is
+     the one expected to be least wrong. They are never told what was hidden.
+   - *Candidate b:* the values of the three dials that replay the watched days best, by search. *Candidate c:* a network trained
+     with the answers. *a:* the usual belief.
+   - *Exam:* in the engine (UNsim), cities Hong Kong, Utrecht and Rome, all four behaviours drawn at random together; vehicles on every link
+     30 minutes ahead, on other days.
+   - The code is being written in a separate working copy, so that the running checks keep theirs.
