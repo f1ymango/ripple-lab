@@ -28,3 +28,8 @@ step found, in order.
 2. **The rival gets its best version too** (02:20). The planner with the usual belief is tried with the same
    repairs on the same days, and meets the truth in the version that has the least total time *for it*. Otherwise the
    test could be won by a repair that suits only the truth: doubt may be of use to somebody who is wrong.
+3. **The rival keeps its doubt** (02:45). The usual belief does best with "waiting counts" and with doubt (−10.7% against
+   no control; without doubt −7.1%). So in the test the two planners differ in their doubt as well as in their
+   belief, each having what suits it best. On calm days the repaired planner with the truth has 1.8% less total
+   time than before.
+4. **The real test is fixed** (02:50): [section 12](understanding-plan.md#12-the-test-near-a-jam), 680 unused days.

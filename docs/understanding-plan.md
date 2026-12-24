@@ -443,3 +443,53 @@ measures. The chosen one is then checked on 100 used days that are not at the ed
 not have more than 1% more total time than the planner before.
 
 These are days already seen, so nothing here is a result about understanding.
+
+### What the repairs do (25 Dec 2026)
+
+100 used days near a jam, total time against no control
+([truth](../results/understanding/edge_traps.json), [usual belief](../results/understanding/edge_traps_usual_belief.json)).
+Before the repairs: truth −23.9%, usual belief −10.4%, reflex −5.0%.
+
+| Repair | Truth | Usual belief |
+|---|---|---|
+| the rule's memory (in all below) | −23.9% | −9.6% |
+| waiting counts as a risk | −25.7% | **−10.7%** |
+| no doubt about the physics | −28.1% | −4.3% |
+| both | **−28.5%** | −7.1% |
+| waiting counts, six guesses in the search | −25.5% | not run |
+
+- **For the truth: both.** 6.1% [2.7, 9.6] less total time than before. On 100 calm used days it has 1.8%
+  less, so it does no harm there ([results](../results/understanding/edge_calm.json)).
+- **For the usual belief: waiting counts, doubt stays.** Doubt helps who is wrong and hampers who is
+  right. The choice for the truth was made before the usual belief was run.
+- The bug in the rule's memory was real and cost nothing measurable.
+
+## 12. The test near a jam
+
+*Written 25 Dec 2026, about 02:50, before its run; approved by the project lead the same night.*
+
+**Question.** On days near a jam, does a planner that knows how the city behaves make better traffic
+than the same planner with its usual belief?
+
+This is the third time a question of this kind is asked (sections 7 and 9). What is new is the planner,
+repaired on used days, and the choice of days. Whatever comes out, the first two answers stay.
+
+- **Days:** the screened ones (section 11) among days 76 to 87, which no planner has driven: 157, 145, 238 and 140
+  in cities A to D, 680 in all. The screened ones among days 88 to 99, 725, stay sealed for one last
+  run, should this one not pass.
+- **Controllers:** nothing, the reflex, and the planner over the reflex with *the truth* and with *the usual belief*,
+  each in the version that is best for it.
+- **Everything else as in section 9:** cities, districts, UNsim, noise, levers. Is the truth true?
+  Judged per city on these days, with the same limits; at least three cities must remain.
+- **Interval:** districts are resampled, then their days; a drawn day counts in every city where it is near a
+  jam. 95%.
+
+**Pass**, all four, over the cities together: Q1 to Q4 as in section 9 (at least 3% less total time
+than *usual belief*; interval excludes zero; no more than *the reflex*; holds without any one district and without
+any one city).
+
+**What a pass would and would not say.** It would say that knowing a city's behaviour improves its flow when a jam is
+near, in UNsim's worlds, for this planner. It says nothing of ordinary days, on which section 10 found no
+difference, nor of learning: the planner is told. Calm days are run afterwards as a check for harm.
+
+Expected: a pass, with a gain between 8 and 20%. City A will show the most.

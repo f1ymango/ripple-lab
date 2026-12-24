@@ -1,0 +1,996 @@
+{
+ "code": {
+  "commit": "a1b6b37a0f397a1c2c0b97f2220bc3b432e4a189",
+  "dirty": true,
+  "source_sha256": "7af4d0d39e66c2d827c6c1ccb155919406f5db464e5c3da5d84d718a0772b6d2"
+ },
+ "verdict": {
+  "waiting counts, sure, truth": {
+   "days": 100,
+   "against nothing": -0.041660814566241156,
+   "against the truth before": -0.017656869688261523,
+   "interval": [
+    -0.03210567724943189,
+    -0.006721362284655331
+   ],
+   "per city, against nothing": {
+    "A": -0.024944353468911218,
+    "B": -0.07320305817924955,
+    "C": -0.03951246107399531,
+    "D": -0.02897833908347769
+   },
+   "days over 10% worse than nothing": 0,
+   "days over 10% above the best before": 0
+  },
+  "before: nothing": {
+   "days": 100,
+   "against nothing": 0.0,
+   "against the truth before": 0.025047441702088946,
+   "interval": [
+    0.005072995600165386,
+    0.04895252691652004
+   ],
+   "per city, against nothing": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0
+   },
+   "days over 10% worse than nothing": 0,
+   "days over 10% above the best before": 11
+  },
+  "before: reflex": {
+   "days": 100,
+   "against nothing": -0.013846279589244004,
+   "against the truth before": 0.010854348232042677,
+   "interval": [
+    -0.007619804596341972,
+    0.03089599706963563
+   ],
+   "per city, against nothing": {
+    "A": -0.018901513319506624,
+    "B": -0.04970770933840141,
+    "C": -0.0010097554361427896,
+    "D": 0.015385819604650575
+   },
+   "days over 10% worse than nothing": 6,
+   "days over 10% above the best before": 8
+  },
+  "before: usual belief": {
+   "days": 100,
+   "against nothing": -0.029992127018823034,
+   "against the truth before": -0.005695911369759665,
+   "interval": [
+    -0.019156931289965224,
+    0.003999219856173843
+   ],
+   "per city, against nothing": {
+    "A": -0.023988133681579038,
+    "B": -0.0634810124421169,
+    "C": -0.014840558467112852,
+    "D": -0.016323341459915874
+   },
+   "days over 10% worse than nothing": 0,
+   "days over 10% above the best before": 1
+  },
+  "before: truth": {
+   "days": 100,
+   "against nothing": -0.024435397507551304,
+   "against the truth before": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "per city, against nothing": {
+    "A": -0.006503981741580622,
+    "B": -0.0660227341198022,
+    "C": -0.012926012814901244,
+    "D": -0.011404335577415381
+   },
+   "days over 10% worse than nothing": 1,
+   "days over 10% above the best before": 4
+  }
+ },
+ "rows": [
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110064,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 291.2842516682913,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110067,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 276.38558232548564,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110074,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 294.3876519080676,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110169,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 197.10653858732985,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110373,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 441.4028087362564,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "paris-italie",
+   "day": 110573,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 359.9701764004872,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110671,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 161.27997703911012,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "tokyo-asakusa",
+   "day": 110766,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 387.07944913252027,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "chicago-hydepark",
+   "day": 111170,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 197.62595667476538,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "london-brixton",
+   "day": 111466,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 263.82642174373166,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "london-brixton",
+   "day": 111475,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 279.69863698454117,
+   "holds": 3
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111670,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 275.0795530922049,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111772,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 185.61835325986087,
+   "holds": 2
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111870,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 372.2675320121671,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111871,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 364.90798314721525,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-fitzroy",
+   "day": 111972,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 381.9994552630407,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112174,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 485.0574840274696,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112366,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 111.14756994544119,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "singapore-orchard",
+   "day": 112469,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 281.2041517590823,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-orchard",
+   "day": 112470,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 343.59430403685934,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112568,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 260.0549464531363,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "toronto-downtown",
+   "day": 120073,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 522.2975547705587,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "prague-novemesto",
+   "day": 120368,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 259.89515003685733,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "prague-novemesto",
+   "day": 120374,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 257.370113582134,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "prague-vinohrady",
+   "day": 120567,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 227.45446189882358,
+   "holds": 3
+  },
+  {
+   "city": "B",
+   "district": "paris-etoile",
+   "day": 110365,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 616.4938109328363,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "tokyo-ginza",
+   "day": 110874,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 229.45212690722545,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "chicago-wickerpark",
+   "day": 111066,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 182.60695127671738,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "chicago-wickerpark",
+   "day": 111069,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 147.54086846180732,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111165,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 267.97820710003674,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111166,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 200.14598614137137,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111271,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 405.33069618854444,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "london-brixton",
+   "day": 111474,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 373.1123507094079,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111571,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 262.61790761474646,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "berlin-kreuzberg",
+   "day": 111771,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 155.5580817582808,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-kreuzberg",
+   "day": 111772,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 184.64622210767962,
+   "holds": 2
+  },
+  {
+   "city": "B",
+   "district": "melbourne-fitzroy",
+   "day": 111968,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 330.5086805766584,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112075,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 127.3212655796297,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112170,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 383.39061830946184,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-palermo",
+   "day": 112271,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 238.1522394825939,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112364,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 154.48836006614394,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112367,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 107.41330677719512,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112466,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 231.40106793488732,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "singapore-toapayoh",
+   "day": 112567,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 134.45442850526072,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112669,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 358.07702555527123,
+   "holds": 2
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120065,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 733.0767497830781,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-leslieville",
+   "day": 120266,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 394.30595121609997,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-leslieville",
+   "day": 120271,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 394.3775854967804,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120368,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 259.8911824851192,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120574,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 172.62788327548728,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110071,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 278.91458447372605,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110074,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 294.48373664757275,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110264,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 286.58686472643836,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110370,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 243.73082542302166,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110372,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 276.1604275004514,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-bastille",
+   "day": 110475,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 365.49356008969113,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "paris-italie",
+   "day": 110575,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 371.3562578264652,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110774,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 353.8684755988716,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110972,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 421.4688482804442,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "chicago-wickerpark",
+   "day": 111072,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 198.84061707537523,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "london-brixton",
+   "day": 111466,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 264.5307753392536,
+   "holds": 3
+  },
+  {
+   "city": "C",
+   "district": "berlin-mitte",
+   "day": 111566,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 254.52770642745358,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "berlin-kreuzberg",
+   "day": 111770,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 163.09648769341416,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "melbourne-fitzroy",
+   "day": 111970,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 284.16205199712863,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "melbourne-stkilda",
+   "day": 112071,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 97.26313307647834,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-palermo",
+   "day": 112274,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 171.09788787614343,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112371,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 100.98509580262471,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112464,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 358.7709130542781,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112466,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 231.40106793488732,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112470,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 343.29087014848983,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112567,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 134.7635676889716,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112573,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 119.89619684697293,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "toronto-downtown",
+   "day": 120071,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 591.1042372936204,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "prague-vinohrady",
+   "day": 120571,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 217.16183784635166,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "prague-vinohrady",
+   "day": 120575,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 182.62533729397072,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110067,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 276.38558232548564,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110075,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 305.95596066270343,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110173,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 233.79723706807295,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "paris-italie",
+   "day": 110564,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 364.88770549038423,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "tokyo-shibuya",
+   "day": 110673,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 156.52356793271764,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110867,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 209.2257952239746,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110973,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 557.0621462224165,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111268,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 287.5933404129791,
+   "holds": 5
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111273,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 215.37510272020333,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111274,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 238.43011896225102,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "london-city",
+   "day": 111375,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 305.0706424798485,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111469,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 317.68043298625025,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111567,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 164.64148179188624,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "berlin-charlottenburg",
+   "day": 111671,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 260.00374489947245,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111871,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 357.2919515474141,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111873,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 275.1286097640591,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112466,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 231.40106793488735,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112468,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 296.16752745544557,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "singapore-toapayoh",
+   "day": 112569,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 202.84831297614846,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112664,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 559.8658720159731,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120073,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 522.2975547705586,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "toronto-annex",
+   "day": 120168,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 358.03607862274924,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-annex",
+   "day": 120174,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 289.2441944941932,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "prague-novemesto",
+   "day": 120369,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 192.49347657564638,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "prague-vinohrady",
+   "day": 120565,
+   "planner": "waiting counts, sure",
+   "belief": "truth",
+   "J": 233.01443421983006,
+   "holds": 0
+  }
+ ]
+}
