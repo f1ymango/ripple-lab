@@ -37,10 +37,22 @@ Drivers still *follow* advice fully when they look. Following less was E4's
 
 ## 2. What was found on the training cities (exploratory)
 
-World model, training districts only; `python -m experiments.rule_study
-explore` repeats it ([results](../results/rule/explore.json)).
+World model, training districts only. **These searches were run from scratch
+scripts and are not recorded in `results/`**; `python -m
+experiments.rule_study explore` is written to repeat the main comparisons and has
+not been run yet. Until it has, read this section as the reason for the choices
+below, not as a result.
 
-*To be filled from the recorded run.*
+- Taking the gates away from the learned rule changes nothing; it works through
+  advice alone.
+- A penalty on streets that lead into full streets was the best single
+  measurement. A penalty on the full street itself did harm at most strengths.
+- The same small penalty on every street, blind to traffic, brought much of the
+  gain on days that lock up and none on the others. With fewer drivers looking
+  again its stronger versions cost far more than they saved.
+- More measurements in a straight line fitted the days they were chosen on and
+  lost it on fresh days; two (look ahead, own free-flow time) did best on fresh
+  days, so they were taken into the test.
 
 ## 3. Declared before the held-out runs
 
@@ -110,7 +122,7 @@ What this says:
    full streets.** One number, no training, a gain in all four settings (with
    30% on UXsim its interval only reaches zero), and on
    UNsim one day of 288 made worse. On the training districts a penalty on
-   the full street itself is worth much less, or does harm (section 2).
+   the full street itself did harm at most strengths (section 2).
 2. **It is not the whole rule.** The learned rule gains about one and a half to
    three and a half times as much. What the other 193 weights add has not been
    put into words.
@@ -144,6 +156,26 @@ looking again (`python -m experiments.e4 run --sets drivers --switch 0.3
 doubting planner has a lower total than the sure one in both cities; with all
 drivers it loses at most 2%. Whether either beats its own rule is open.
 
+**Results, 30% looking again, 96 days each** ([UNsim](../results/e4/validation_unsim-switch0.3_drivers.json),
+[UXsim](../results/e4/validation_uxsim-switch0.3_drivers.json)):
+
+| Controller | UNsim | better / worse | UXsim | better / worse |
+|---|---|---:|---|---:|
+| mixed rule | −22.7% [−50.8, +13.2] | 43 / 5 | +5.9% [−6.0, +18.1] | 40 / 11 |
+| open roads: plans, sure of their drivers | −35.1% [−53.1, −11.6] | 44 / 0 | −18.6% [−34.7, −2.7] | 45 / 8 |
+| open roads, drivers in doubt | −23.1% [−40.1, −6.8] | 39 / 3 | −19.2% [−36.6, −1.7] | 41 / 7 |
+
+**The expectation was wrong.** Doubt made plans 18.5% [+1.2, +50.4] *worse* on
+UNsim and changed nothing on UXsim (−0.7% [−4.2, +2.2]). The runs with all
+drivers were stopped to make room for section 6, so that half of the
+expectation is untested.
+
+**What showed instead**: plans over the rule were 16.0% below the rule alone on
+UNsim [−34.3, −0.8] and 23.1% below on UXsim [−43.4, +0.7]. Nearly all of it is
+one district, Prague Nové Město (−40% and −51% there; between −7% and +1% in
+the other five), which locks up easily. There the mixed rule can make a day much worse (up to
+four times the time of doing nothing) and the planner drops it.
+
 ## 6. Do plans beat their own rule once drivers are slower to switch?
 
 *Written 24 Dec 2026, 17:42, after the first of section 5's runs and before
@@ -162,3 +194,31 @@ rule, and the sure planner over it (*open roads*).
 | R9 | They do no harm elsewhere | on UXsim: *open roads* not more than 1% above *mixed rule*, and not more worse days |
 
 Expected: R8 met with a smaller gain than 16%; R9 open.
+
+**Results** ([UNsim](../results/e4/held-out_unsim-switch0.3-from32_plans.json),
+[UXsim](../results/e4/held-out_uxsim-switch0.3-from32_plans.json)), 144 days each:
+
+| Controller | UNsim | better / worse | UXsim | better / worse |
+|---|---|---:|---|---:|
+| mixed rule | **−15.8%** [−27.7, −6.0] | 68 / 5 | **−2.8%** [−4.4, −1.5] | 66 / 5 |
+| open roads: plans over the mixed rule | −14.0% [−26.3, −4.6] | 57 / 2 | −2.1% [−4.0, −0.8] | 51 / 12 |
+| plans against their rule | +2.1% [−0.5, +5.3] | | +0.7% [+0.1, +1.2] | |
+
+| # | Verdict |
+|---|---|
+| R8 | **Not met.** Plans add nothing here |
+| R9 | **Not met.** +0.7% is within the 1%, but 12 days are worse against 5 |
+
+The gain of section 5 did not carry over. No day locks up in these 144, and
+the one validation district that carried it does. Plans may still be worth
+having as a safety net where a rule goes badly wrong, as in Prague Nové Město;
+one district is not evidence enough. The mixed rule's gain did repeat on fresh days in both
+cities.
+
+## 7. What is open
+
+- Record section 2 (`explore`).
+- Section 5 with all drivers looking again.
+- Whether a rule that sees further than one street does better.
+- Why the gain on UXsim is so much smaller with 30%, and a rule trained on both engines.
+- What the learned rule does beyond looking ahead.

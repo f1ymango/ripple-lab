@@ -201,6 +201,13 @@ this is not the last word on E4. What else qualifies it:
    the slowest decision took 16.9 s.
 7. **Everything here is simulation on generated demand.** No claim about real
    roads follows.
+8. **Every driver here looks at the travel times again every five minutes, and
+   all take the fastest way at that moment**, on UNsim and on UXsim. Added after
+   the run: on new days in the same cities, with 30% of the drivers looking
+   again, the local rule gains 10.3% instead of 15.9% on UNsim and 2.8% instead
+   of 7.7% on UXsim ([rule study](rule-study.md)). The gains in this section
+   belong to the first kind of driver; the supervisor of this section has not
+   been run with the second.
 
 ### UNsim, 144 days
 

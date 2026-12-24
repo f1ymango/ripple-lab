@@ -538,9 +538,20 @@ saturation are reported as found
 | Ripple map from the world model | Done 24 Dec 2026: perturbation passes on held-out cities, the gradient fails | [write-up](ripple-map-gradient.md), [results](../results/ripple_world/) |
 | Signal levers in the benchmark environments | Done 24 Dec 2026: equal to the engine's own run | [format](benchmark-format.md) |
 | E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
+| What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5 and R7 met; R2, R4, R6, R8 and R9 not | [write-up](rule-study.md), [results](../results/rule/) |
 | Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
+
+- **2026-12-24** — What the learned local rule learned
+  ([write-up](rule-study.md)). New setting in both engines and the world
+  model: the share of drivers who look at the travel times again at each
+  update. A one-number formula (advice against streets that lead into full
+  streets) gains in all four held-out settings, but less than the learned rule; five of
+  nine declared tests are not met, among them that a two-number formula is most of
+  the rule and that plans beat their own rule. E4's gains are smaller when only
+  30% of the drivers look again; a rule trained with mixed drivers holds better
+  on UNsim, not on UXsim.
 
 - **2026-12-24** — One night under delegation
   ([log](overnight-2026-12-24.md)): city districts, world model, E3, ripple map
