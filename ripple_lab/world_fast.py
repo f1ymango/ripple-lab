@@ -60,7 +60,11 @@ def library():
         done = subprocess.run([*cc, *FLAGS, *extra, str(SOURCE), "-o", str(tmp)], capture_output=True, text=True)
         if done.returncode:
             raise RuntimeError(f"cannot compile {SOURCE.name} (install the 'fast' extra or set RIPPLE_CC): {done.stderr[-800:]}")
-        os.replace(tmp, lib)
+        try:
+            os.replace(tmp, lib)
+        except PermissionError:  # Windows: another process compiled the same kernel first and has it loaded
+            if not lib.exists():
+                raise
     dll = ctypes.CDLL(str(lib))
     dll.rollout.argtypes = ([ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 2 + [ctypes.c_void_p] * 2
                                  + [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, ctypes.c_void_p])

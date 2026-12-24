@@ -1,5 +1,9 @@
 """The compiled world model gives what the JAX version gives."""
 
+import subprocess
+import sys
+import time
+
 import jax
 import numpy as np
 import pytest
@@ -85,3 +89,14 @@ def test_a_shared_past_changes_nothing():
         whole, parts = (wf.rollout(pre, a, x, lines=True, shared=k, **more) for k in (0, 4))
         for u, v in zip(whole, parts):
             np.testing.assert_array_equal(u, v)
+
+
+def test_many_processes_can_compile_at_once(tmp_path):
+    """The first run of an experiment starts many workers before a kernel exists."""
+    code = ("import sys, time; from pathlib import Path; from ripple_lab import world_fast as wf; wf.BUILD = Path(sys.argv[1]); "
+            "time.sleep(max(0, float(sys.argv[2]) - time.time())); wf.library()")
+    start = str(time.time() + 5)
+    jobs = [subprocess.Popen([sys.executable, "-c", code, str(tmp_path), start], stderr=subprocess.PIPE, text=True) for _ in range(6)]
+    for j in jobs:
+        _, err = j.communicate(timeout=300)
+        assert j.returncode == 0, err
