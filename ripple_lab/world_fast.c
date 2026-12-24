@@ -65,6 +65,7 @@ typedef struct {
     const int32_t *up_at, *dn_at; /* each link's own ring of past counts: rows at[i] .. at[i + 1] - 1 */
     const float *right; /* each link's right of way: competing links go in proportion to it */
     const float *net; /* weights in the order of world_fast.weights, or NULL */
+    const float *said; /* minutes of advice the local policy last showed on each link, or NULL for none */
 } Net;
 
 typedef struct {
@@ -657,6 +658,8 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
             w.ci[i] = pick(sh > all(0.5f), all(0), w.ca[i]);
         }
         if (policy_) {
+            if (N->said && per == from)
+                for (int i = 0; i < n; i++) said[i] = all(N->said[i]);
             for (int i = 0; i < n; i++) full[i] = (w.U[i] - w.Q[i]) / N->store[i];
             for (int i = 0; i < n; i++) {
                 int a = N->first[i], z = N->first[i + 1];

@@ -53,3 +53,21 @@ def test_inside_equals_outside(made, seed):
     inside, _ = wf.rollout(pre, a, s, policy=w[None], start=1)
     assert abs(inside.sum() - wf.rollout(pre, a, s)[0].sum()) > 1.0  # it does something
     np.testing.assert_allclose(inside.sum(1), outside.sum(1), rtol=2e-3)
+
+
+def test_a_running_rule_keeps_its_memory(made):
+    """A rule that shows one minute more every period: one, two, three. Broken off
+    after three periods and taken up again with what it last showed, the run is the unbroken one."""
+    _, g, r, pre, a, (one, _, zero, _) = made
+    n = len(g.tf)
+    w = np.zeros((1, lp.size(0)), np.float32)
+    w[0, 5] = w[0, lp.POLICY_F] = 1.0  # advice = what was shown last + 1 minute
+    inner = (np.bincount(g.mi, minlength=n) > 0) & ~(g.origin >= 0)
+    past = np.zeros_like(one)
+    for p in (1, 2, 3):
+        past[:, inner, p] = 60.0 * p
+    whole, _ = wf.rollout(pre, a, (one, one, zero, zero), policy=w, start=1)
+    again, _ = wf.rollout(pre, a, (one, one, zero, past), policy=w, start=4, shared=4, said=3.0 * inner)
+    blank, _ = wf.rollout(pre, a, (one, one, zero, past), policy=w, start=4, shared=4)
+    np.testing.assert_allclose(again, whole, rtol=1e-5)
+    assert abs(blank.sum() / whole.sum() - 1) > 1e-4

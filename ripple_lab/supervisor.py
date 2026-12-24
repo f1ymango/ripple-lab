@@ -200,11 +200,17 @@ class Supervisor:
     margin: a feedback rule corrects itself where the world model errs. Plans may not let the queue at any entry
     grow longer, on average over the guesses, than ``line`` vehicles beyond its
     longest without action. With ``patience`` a running plan goes on while it still
-    gains on average and does not lose clearly in the worst quarter."""
+    gains on average and does not lose clearly in the worst quarter.
+
+    With ``risk="cost"`` doing nothing has no such privilege. Every plan, nothing
+    included, is judged by its own cost: half the mean over the guesses, half the mean
+    of its worst quarter. What runs now, a plan or nothing, goes on unless another is
+    better by the margin; waiting is a plan with a risk of its own."""
 
     def __init__(self, district: District, knowledge: Knowledge, kinds=KINDS, rule=None, seed: int = 0,
                  screen_days: int = 3, size: int = 128, generations: int = 6, most: int = 12, line: float = 30.0,
-                 margin: tuple = (2.0, 0.01), trust: str = "rule", patience: bool = True, threads: int | None = None):
+                 margin: tuple = (2.0, 0.01), trust: str = "rule", patience: bool = True, threads: int | None = None, risk: str = "gain"):
+        self.risk = risk
         self.d, self.know, self.kinds, self.rule = district, knowledge, kinds, rule
         self.rng = np.random.default_rng([seed, 11])
         self.margin, self.trust, self.patience = margin, trust, patience
@@ -234,7 +240,7 @@ class Supervisor:
                     if any(a.kind == "rule" for a in plan):
                         w[i] = self.rule
                 spent, _, longest = wf.rollout(guess.pre[k], guess.arrivals[k:k + 1], s, policy=w, start=p, lines=True, threads=self.threads,
-                                               seen=guess.seen, shared=p)
+                                               seen=guess.seen, shared=p, said=self.act.said if self.act else None)
                 J[c:c + 512, q], line[c:c + 512, q] = spent[:, 5 * p:].sum(1), longest
         return J, line
 
@@ -279,6 +285,12 @@ class Supervisor:
             best = alone[0]  # a plan must beat the local rule clearly
         elif ok[1] and value[best] < value[1] + 0.25 * margin:
             best = 1
+        if self.risk == "cost":
+            bad = 0.5 * J.mean(1) + 0.5 * np.sort(J, axis=1)[:, -tail:].mean(1)
+            best = int(np.argmin(bad))
+            if not bad[best] < bad[1] - margin:  # final[1] is what runs now
+                best = 1
+            ok = np.array([bool(final[best])])
         self.plan = final[best] if ok.any() else ()
         rule_on = any(a.kind == "rule" for a in self.plan)
         block = [x[:, None] for x in now]

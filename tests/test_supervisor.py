@@ -273,3 +273,22 @@ def test_right_of_way_at_a_merge():
 @pytest.mark.parametrize("drop", (0.1, 0.3))
 def test_a_queue_discharges_at_the_dropped_rate(drop):
     assert sum(merge(drop)((3.0, 3.0))) == pytest.approx((1 - drop) * 2.5 * 1080, rel=0.05)
+
+
+@pytest.mark.parametrize("risk, acts", [("gain", False), ("cost", True)])
+def test_waiting_has_a_risk_of_its_own(made, risk, acts):
+    """Doing nothing costs 5,000 in every guess; a plan costs 1,000, but 5,200 in the worst three
+    of twelve. Judged by its gain in the worst guesses it is refused, by its cost it is taken."""
+    d, day = made
+
+    class Made(sv.Supervisor):
+        def cost(self, guess, p, plans, days):
+            J = np.array([[5000.0 if not x or k in (2, 5, 9) and x else 1000.0 for k in days] for x in plans])
+            J += np.array([[200.0 if x and k in (2, 5, 9) else 0.0 for k in days] for x in plans])
+            return J, np.zeros((len(plans), len(days), len(d.net.origins)))
+
+    c = Made(d, sv.Knowledge(d, day, seed=0), size=8, generations=1, risk=risk)
+    seen = sv.Seen(np.ones(d.n), np.ones(d.n), np.zeros(len(d.net.origins)), np.ones(len(d.net.origins)))
+    for p in range(sv.START + 1):
+        c.decide(p, seen)
+    assert bool(c.plan) == acts

@@ -404,3 +404,42 @@ question is not put to it a third time. The two runs do not show that understand
 useless. They show that this planner turns it into flow too weakly and too
 unevenly to be the judge of what a learned belief is worth. How it should be reworked needs its own plan, and the
 project lead's word.
+
+## 11. Repairing the planner
+
+*Written 25 Dec 2026, before any repair below was run. The project lead asked for a look at the days that
+tell most, for engineering traps, for their repair, and for a next test on abnormal days first.*
+
+**Days at the edge.** Almost all differences between controllers fall on days near a jam. Such a day is
+found before any planner drives it: the predictor, told all, is run without control and with the reflex, with 0, 10 and 20%
+more demand, and the day counts if the largest of the six total times is more than twice the free-flow
+time. Of the 1,584 days of steps 1 and 1b this keeps 697 (44%). They hold 97% of all difference between
+*truth* and *usual belief*, and 22 of the 23 days that the planner with the usual belief made more
+than 10% worse than no control. Jammed days alone would miss some of those: several were calm until the planner
+acted. The threshold was chosen on these used days.
+
+**Traps found by reading the code:**
+
+1. **A bug: the rule's memory.** The reflex remembers the advice it showed last. At each decision the predictor
+   started it with none, so the planner compared plans with a reflex that was not the one running.
+   Repaired in `world_fast.c`, with a test that fails without the repair. It is in every run of E4, the
+   rule study and steps 1 and 1b that plans over the rule.
+2. **Waiting was free.** A plan had to gain, against doing nothing, also in its worst quarter
+   of guesses; doing nothing had to prove nothing. Near a jam it is the dangerous choice. Requiring
+   improvement over a baseline in the worst case is known to keep the baseline too often
+   ([Petrik et al., 2016](https://arxiv.org/abs/1607.03842), read as a search summary). Repair to try: every plan, nothing included, is
+   judged by its own cost, half mean, half worst quarter, and what runs now goes on unless another
+   is better by the margin.
+3. **The truth was told with much doubt around it.** Eleven of the twelve guesses put street capacities off by
+   20% and drivers' view of travel times off by 40%, at random per street. The city has
+   neither error. It was meant for other simulators. Repair to try: no such doubt, for both beliefs.
+4. **The search and the decision ask different things.** The search looks at three guesses, the decision at
+   twelve. Repair to try: six in the search.
+
+**How one is chosen.** 100 used edge days, 25 per city, drawn at random and not by result. The repair with
+the least total time **with the truth** is taken; a simpler one is preferred within 0.5%. The planner with the usual belief is
+not run until the choice is made, so that the choice cannot favour the gap that the next test
+measures. The chosen one is then checked on 100 used days that are not at the edge: it may
+not have more than 1% more total time than the planner before.
+
+These are days already seen, so nothing here is a result about understanding.
