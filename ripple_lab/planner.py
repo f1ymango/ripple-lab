@@ -13,7 +13,7 @@ import numpy as np
 
 from . import world_fast as wf
 
-FIELD = {"gate": 0, "speed": 1, "lane": 1, "close": 2, "advice": 3}  # position in a setting
+FIELD = {"gate": 0, "speed": 1, "lane": 1, "close": 2, "advice": 3, "rule": 4}  # position in a setting; rule: the local rule
 VALUES = {"gate": (0.25, 0.5, 0.75), "speed": (15.0, 30.0), "lane": (1.0,), "close": (1.0,), "advice": (30.0, 90.0, 240.0)}
 
 
@@ -34,6 +34,8 @@ def choices(net, kinds, spans) -> list[Action]:
 def apply(net, setting, p0: int, plan) -> None:
     """Write a plan into one setting (four (links, periods) arrays) in place."""
     for a in plan:
+        if a.kind == "rule":
+            continue
         x, t = setting[FIELD[a.kind]], slice(p0, p0 + a.periods)
         if a.kind == "gate":
             x[a.link, t] = a.value
@@ -80,22 +82,28 @@ def valid(plan) -> bool:
     return len(set(keys)) == len(keys) and sum(a.kind == "close" for a in plan) <= 1
 
 
-def search(score, singles: list[Action], rng, start=(), size: int = 256, generations: int = 8, most: int = 12, keep: int = 24):
+def search(score, singles: list[Action], rng, start=(), screen=None, size: int = 256, generations: int = 8, most: int = 12, keep: int = 24):
     """Best plan found and its score. ``score(plans)`` gives one number per
-    plan, lower is better. ``start``: plans to try as well (the last decision's)."""
+    plan, lower is better, the first being to do nothing. ``start``: plans to try
+    as well (the last decision's). ``screen``: a cheaper score for the single
+    levers; the best of them are then scored in full."""
     plans = [(), *start, *((a,) for a in singles)]
-    J = np.asarray(score(plans))
+    J = np.asarray((screen or score)(plans))
     zero = J[0] if np.isfinite(J[0]) else J[np.isfinite(J)].max(initial=0.0)
     gain = {p[0]: zero - j for p, j in zip(plans, J) if len(p) == 1}
     good = sorted((a for a, g in gain.items() if g > 1e-3 * abs(zero) * 0.1), key=lambda a: -gain[a])[:64]
+    tried = len(plans)
+    if screen is not None:
+        plans = list(dict.fromkeys([(), *start, *(plans[k] for k in np.argsort(J)[:keep])]))
+        J = np.asarray(score(plans))
+        tried += len(plans)
     if not good:
         k = int(np.argmin(J))
-        return plans[k], float(J[k]), {"zero": float(zero), "tried": len(plans)}
+        return plans[k], float(J[k]), {"zero": float(zero), "tried": tried}
     weight = np.array([gain[a] for a in good])
     weight = 0.5 * weight / weight.sum() + 0.5 / len(good)
     order = np.argsort(J)[:keep]
     elite = [(float(J[k]), plans[k]) for k in order]
-    tried = len(plans)
     for _ in range(generations):
         kids, seen = [], {frozenset(p) for _, p in elite}
         for _ in range(8 * size):

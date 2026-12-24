@@ -140,32 +140,33 @@ class Knowledge:
 # ---------------------------------------------------------------- the supervisor
 class Supervisor:
     """``kinds``: levers it may use. ``rule``: weights of the local rule it may
-    switch on underneath its own actions, or None.
+    switch on underneath its own actions, or None (:mod:`local_policy`).
 
     A plan is accepted when, against doing nothing, its mean gain over the
     guessed days is above ``margin`` (max of vehicle-hours and a share of the
     time still to be spent) and the mean of its worst quarter of days is a gain
     too. Otherwise HOLD: nothing is done. A running plan is only replaced by one
-    better by a quarter of the margin. Plans may not let any entry queue grow
+    better by a quarter of the margin. With ``trust="rule"`` the local rule alone
+    needs only not to lose clearly, and any other plan must beat it by a full
+    margin: a feedback rule corrects itself where the world model errs. Plans may not let any entry queue grow
     longer than ``line`` vehicles beyond its longest without action."""
 
     def __init__(self, district: District, knowledge: Knowledge, kinds=KINDS, rule=None, seed: int = 0,
                  screen_days: int = 3, size: int = 128, generations: int = 6, most: int = 12, line: float = 30.0,
-                 margin: tuple = (2.0, 0.01), threads: int | None = None):
+                 margin: tuple = (2.0, 0.01), trust: str = "rule", threads: int | None = None):
         self.d, self.know, self.kinds, self.rule = district, knowledge, kinds, rule
         self.rng = np.random.default_rng([seed, 11])
-        self.margin = margin
+        self.margin, self.trust = margin, trust
         self.screen_days, self.size, self.generations, self.most, self.line, self.threads = screen_days, size, generations, most, line, threads
         n, P = district.n, dy.PERIODS
         self.done = [np.ones((n, P), np.float32), np.ones((n, P), np.float32), np.zeros((n, P), np.float32), np.zeros((n, P), np.float32)]
-        self.plan, self.rule_on = (), False
+        self.plan = ()
         self.act = lp.Rule(district.g, district.r, rule, START) if rule is not None else None
-        self.singles = pl.choices(district.net, kinds, (P,))
+        self.singles = pl.choices(district.net, kinds, (P,)) + ([pl.Action("rule", -1, 1.0, P)] if rule is not None else [])
         self.log = []
 
     def cost(self, guess: Guess, p: int, plans, days):
-        """Vehicle-hours from period p on, (plans, days), and the longest entry
-        queue. A plan is (local rule on?, actions)."""
+        """Vehicle-hours from period p on, (plans, days), and the longest entry queue."""
         d = self.d
         J, line = np.empty((len(plans), len(days))), np.empty((len(plans), len(days)))
         for q, k in enumerate(days):
@@ -174,14 +175,13 @@ class Supervisor:
                 # settings applied so far; from p on, the plan. open_ carries the incident too
                 base = [self.done[0], np.minimum(self.done[1], guess.open_[k]).astype(np.float32), self.done[2], self.done[3]]
                 s = [np.repeat(x[None], len(part), axis=0) for x in base]
-                for i, (_, actions) in enumerate(part):
-                    pl.apply(d.net, [x[i] for x in s], p, actions)
-                w = None
-                if self.rule is not None and any(on for on, _ in part):
-                    w = np.zeros((len(part), len(self.rule)), np.float32)
-                    w[[on for on, _ in part]] = self.rule
+                w = None if self.rule is None else np.zeros((len(part), len(self.rule)), np.float32)
+                for i, plan in enumerate(part):
+                    pl.apply(d.net, [x[i] for x in s], p, plan)
+                    if any(a.kind == "rule" for a in plan):
+                        w[i] = self.rule
                 spent, _, longest = wf.rollout(guess.pre[k], guess.arrivals[k:k + 1], s, policy=w, start=p, lines=True, threads=self.threads,
-                                               seen=guess.seen)
+                                               seen=guess.seen, shared=p)
                 J[c:c + 512, q], line[c:c + 512, q] = spent[:, 5 * p:].sum(1), longest
         return J, line
 
@@ -193,24 +193,20 @@ class Supervisor:
         if p < START:
             return now
         K = len(guess.arrivals)
-        first = list(range(min(self.screen_days, K)))
-        limit = None
+        pool = {}
 
-        def score(plans):
-            nonlocal limit
-            J, line = self.cost(guess, p, plans, first)
-            if limit is None:
-                limit = line[0] + self.line  # the first plan is to do nothing
-            return np.where((line > limit[None]).any(1), np.inf, J.mean(1))
+        def score(plans, days=tuple(range(min(self.screen_days, K)))):
+            J, line = self.cost(guess, p, plans, days)  # the first plan is to do nothing
+            limit = pool.setdefault(("line", days), line[0] + self.line)
+            J = np.where((line > limit[None]).any(1), np.inf, J.mean(1))
+            if len(days) == min(self.screen_days, K):
+                pool.update(zip(plans, J))
+            return J
 
-        found = []
-        for on in ((False, True) if self.rule is not None else (False,)):
-            plans, J = self._search(lambda actions: score([(False, ())] + [(on, a) for a in actions])[1:],  # noqa: B023
-                                    (self.plan,) if self.plan else ())
-            found += [(j, (on, a)) for j, a in zip(J, plans)]
-        found = [x for _, x in sorted(found, key=lambda x: x[0])[:16]]
-        running = (self.rule_on, self.plan)
-        final = [(False, ()), running, *found]
+        pl.search(score, self.singles, self.rng, start=(self.plan,) if self.plan else (), screen=(lambda x: score(x, (0,))) if K > 1 else None,
+                  size=self.size, generations=self.generations, most=self.most)
+        found = sorted((x for x in pool.items() if x[0][:1] != ("line",)), key=lambda x: x[1])[:16]
+        final = [(), self.plan, *(a for a, _ in found)] + ([(self.singles[-1],)] if self.rule is not None else [])
         J, line = self.cost(guess, p, final, list(range(K)))
         J = np.where(line > line[0] + self.line, np.inf, J)
         gain = J[0] - J  # (plans, days)
@@ -219,34 +215,27 @@ class Supervisor:
         margin = max(self.margin[0], self.margin[1] * J[0].mean())
         value = np.minimum(gain.mean(1), gain.mean(1) * 0.5 + worst * 0.5)
         ok = (gain.mean(1) > margin) & (worst > 0)
+        alone = [k for k, x in enumerate(final) if [a.kind for a in x] == ["rule"]]
+        if self.trust == "rule" and self.rule is not None:
+            ok[alone] |= (gain.mean(1)[alone] > -margin / 2) & (worst[alone] > -2 * margin)
         best = int(np.argmax(np.where(ok, value, -np.inf))) if ok.any() else 0
-        if ok[1] and value[best] < value[1] + 0.25 * margin:
+        if self.trust == "rule" and alone and ok[alone[0]] and value[best] < value[alone[0]] + margin:
+            best = alone[0]  # a plan must beat the local rule clearly
+        elif ok[1] and value[best] < value[1] + 0.25 * margin:
             best = 1
-        self.rule_on, self.plan = final[best] if ok.any() else (False, ())
+        self.plan = final[best] if ok.any() else ()
+        rule_on = any(a.kind == "rule" for a in self.plan)
         block = [x[:, None] for x in now]
         pl.apply(self.d.net, block, 0, self.plan)
-        if self.rule_on:  # as in the world model: advice adds up, the tighter gate counts
+        if rule_on:  # as in the world model: advice adds up, the tighter gate counts
             now[3] += local[0]
             now[0][:] = np.minimum(now[0], local[1])
         for x, y in zip(self.done, now):
             x[:, p] = y
-        self.log.append({"period": p, "hold": not ok.any(), "rule": bool(self.rule_on), "actions": [tuple(a) for a in self.plan],
+        self.log.append({"period": p, "hold": not ok.any(), "actions": [tuple(a) for a in self.plan],
                          "expected_gain": float(gain[best].mean()) if ok.any() else 0.0, "to_spend": float(J[0].mean()),
                          "seconds": time.perf_counter() - t0})
         return now
-
-    def _search(self, score, start):
-        """The best few plans and their scores."""
-        pool = {}
-
-        def noted(plans):
-            J = score(plans)
-            pool.update(zip(plans, J))
-            return J
-
-        pl.search(noted, self.singles, self.rng, start=start, size=self.size, generations=self.generations, most=self.most)
-        top = sorted(pool.items(), key=lambda x: x[1])[:12]
-        return [a for a, _ in top], [j for _, j in top]
 
 
 # ---------------------------------------------------------------- feedback baselines

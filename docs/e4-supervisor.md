@@ -25,8 +25,11 @@ budget.* E6: *what is the value of information?*
 3. screens **every** single lever (the ripple map), breeds combinations of the
    useful ones, and keeps the best sixteen;
 4. compares those, the running plan and doing nothing on all twelve guesses. It
-   acts only if the mean gain is clear **and** the worst quarter of the guesses
-   still gains; otherwise it **HOLDs** and does nothing.
+   acts only if the mean gain is clear (2 veh-h and 1% of the time still to be
+   spent) **and** the worst quarter of the guesses still gains. The learned
+   local rule is trusted more: it may run unless it loses clearly, and any plan
+   must beat it by a full margin. Otherwise the supervisor **HOLDs** and does
+   nothing.
 
 Levers: entry gates, speed limits, lane closures, one link closure at a time,
 and route advice (seconds added to a link in drivers' route choice). It may
@@ -90,7 +93,35 @@ occupancy, the trip pattern, everything.
 
 ## 4. Chosen on training and validation cities
 
-PLACEHOLDER
+Nothing here used a held-out district.
+
+- **Baseline gains**, 27 training districts, 2 days each, on UNsim: perimeter
+  set point at the critical number of vehicles, kp 1, ki 0.25 (-3.6%); speed
+  limits (-0.2%, no setting did better); guidance gain 2 on the mean of the
+  present and the last delay (-8.3%). Most other settings made traffic worse:
+  strong gating by up to 26%, and guidance on the present delay alone sends
+  everyone to the same detour, the overreaction Ben-Akiva, de Palma and Kaysi
+  described in 1991. Settings: `models/baselines.json`.
+- **The local rule**: three runs of 20 minutes with 16 hidden units; the best on
+  the validation districts is kept (-13.8% inside the world model; a four-minute
+  pilot reached -13.6%, so this form is trained out).
+- **Doubt in the physics**, seven training districts, 42 days per engine. Without
+  it the supervisor harmed 12 of 42 days on UXsim (total -1.5%); with 20% per
+  link, 3 (total -7.4%). On UNsim the same doubt costs 2 of 42 points of gain.
+- **Trust in the local rule**, validation, 48 days per engine:
+
+| | UNsim | UXsim |
+|---|---|---|
+| best single lever | -9.7% (closure) | -23.8% (perimeter; 22 days worse, interval from -46% to +21%) |
+| local rule alone | -16.3% (20 days better, 3 worse) | -17.8% (40 better, 3 worse) |
+| supervisor, rule and plans on equal terms | -26.8% (18 better, 0 worse) | -16.4% (21 better, 7 worse) |
+| **supervisor, trusting the rule** (chosen) | -26.1% (23 better, 1 worse) | -19.7% (37 better, 3 worse) |
+
+**Ablations and sensors** run on the first 8 of the 16 days per district.
+
+**Expected on held-out cities:** X1 to X3 pass. X4 passes, but against the best
+single lever on UXsim the difference will probably not be clear.
+
 
 ## 5. Results
 

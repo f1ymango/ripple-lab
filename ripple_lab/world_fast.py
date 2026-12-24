@@ -62,7 +62,8 @@ def library():
             raise RuntimeError(f"cannot compile {SOURCE.name} (install the 'fast' extra or set RIPPLE_CC): {done.stderr[-800:]}")
         os.replace(tmp, lib)
     dll = ctypes.CDLL(str(lib))
-    dll.rollout.argtypes = [ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 2 + [ctypes.c_void_p] * 2 + [ctypes.c_int32]
+    dll.rollout.argtypes = ([ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 2 + [ctypes.c_void_p] * 2
+                                 + [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32])
     dll.rollout.restype = None
     dll.memory.argtypes, dll.memory.restype = [ctypes.POINTER(_Net)], ctypes.c_int64
     return dll
@@ -143,7 +144,7 @@ def weights(params: dict) -> np.ndarray:
 
 
 def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: int | None = None,
-            threads: int | None = None, policy=None, start: int = 0, lines: bool = False, seen=None):
+            threads: int | None = None, policy=None, start: int = 0, lines: bool = False, seen=None, shared: int = 0):
     """Time spent per candidate and minute (candidates, minutes) in vehicle-
     hours, and vehicles on links at the end. ``arrivals`` (candidates or 1,
     steps, origins); ``setting`` four (candidates, links, periods) arrays;
@@ -151,7 +152,9 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     per candidate (:mod:`ripple_lab.local_policy`), acting from period
     ``start``. ``seen``: measured vehicles (on links, waiting at origins), two
     arrays (periods so far + 1, links or origins) at the start of each period,
-    which correct every candidate's run. With ``lines``, also the longest wait at an origin (vehicles) per
+    which correct every candidate's run. ``shared``: the first so many periods
+    are the same for all candidates and are run once; a policy must not start
+    earlier. With ``lines``, also the longest wait at an origin (vehicles) per
     candidate. A last, partly filled group costs as much as a full one."""
     dll = library()
     minutes = arrivals.shape[1] // 12 if minutes is None else minutes
@@ -186,8 +189,16 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     else:
         data += [None, None, 0]
 
+    past = None
+    if shared:
+        if policy is not None and start < shared:
+            raise ValueError("the policy acts within the shared past")
+        past = np.empty(room + 128, np.uint8)
+        dll.rollout(ctypes.byref(net), _work(room), N, 0, len(arrivals), setting[0].shape[2], *data, ptr(past), 0, shared)
+
     def group(k):
-        dll.rollout(ctypes.byref(net), _work(room), N, k, len(arrivals), setting[0].shape[2], *data)
+        dll.rollout(ctypes.byref(net), _work(room), N, k, len(arrivals), setting[0].shape[2], *data,
+                    None if past is None else ptr(past), 1, shared)
 
     threads = threads or os.cpu_count()
     starts = range(0, N, LANES)

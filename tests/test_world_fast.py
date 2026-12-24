@@ -64,3 +64,24 @@ def test_correction_reaches_the_measured_state():
     off, _ = wf.rollout(pre, low, x)
     pulled, _ = wf.rollout(pre, low, x, seen=(counts(high), quiet))
     assert abs(pulled[0, 20] - plain[0, 20]) < 0.4 * abs(off[0, 20] - plain[0, 20])
+
+
+def test_a_shared_past_changes_nothing():
+    from ripple_lab import local_policy as lp
+
+    sc = grid(1, 4, "route_choice")
+    g, r = data.graph(sc)
+    net, pre = settings.Network(sc), wf.prepare(g, r)
+    rng = np.random.default_rng(0)
+    many = [settings.neutral(net, 12) for _ in range(20)]
+    for s in many:
+        s.advice[net.inner[:5], :4] = 60.0  # the common past
+        settings.pull(rng, net, s, "speed", 4)
+        settings.pull(rng, net, s, "advice", 4)
+    x = [np.stack([getattr(s, k) for s in many]).astype(np.float32) for k in ("gate", "open_", "shut", "advice")]
+    a = data.arrivals(sc, 1.2 * np.asarray(many[0].level)[None])
+    w = np.stack([lp.marginal(k % 3) for k in range(20)])
+    for more in ({}, dict(policy=w, start=4)):
+        whole, parts = (wf.rollout(pre, a, x, lines=True, shared=k, **more) for k in (0, 4))
+        for u, v in zip(whole, parts):
+            np.testing.assert_array_equal(u, v)

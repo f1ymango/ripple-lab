@@ -25,7 +25,7 @@ LEVEL, INCIDENT = (0.7, 1.3), 0.5
 TUNED = Path("models/baselines.json")
 POLICY = Path("models/local_policy.npz")
 MAIN = ("nothing", "perimeter", "speed limits", "guidance", "closure", "local rule", "supervisor", "supervisor, oracle")
-ALONE = ("gate only", "speed only", "lane only", "advice only", "no advice")
+ALONE = ("gate only", "speed only", "lane only", "advice only", "no advice", "plans first")
 SENSORS = ("history", "+counts", "+reports", "+occupancy", "+pattern")
 FOLLOW = ("half followed", "ignored")
 
@@ -76,6 +76,8 @@ def controller(label: str, d, day, seed: int, tuned: dict, rule, n_star: float, 
     make = lambda k=None, **kw: sv.Supervisor(d, sv.Knowledge(d, day, **{"mode": "realistic", **know, **(k or {})}), seed=seed, threads=1, **kw)  # noqa: E731
     if label in ("supervisor", *FOLLOW):
         return make(rule=rule)
+    if label == "plans first":
+        return make(rule=rule, trust="equal")
     if label == "supervisor, oracle":
         return make({"mode": "oracle"}, rule=rule)
     if label in ("closure", "gate only", "speed only", "lane only", "advice only"):
