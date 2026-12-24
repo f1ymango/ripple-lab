@@ -5,8 +5,10 @@ day; its runs and pass marks are in [section 7](#7-step-1-exact-runs-and-pass-ma
 fixed before it ran. **Step 1 ran the same day and is not passed**: no city met all
 four conditions ([section 8](#8-step-1-results-24-dec-2026)). The question
 was asked again on new days, over all cities together, and is **not passed** either
-([section 10](#10-step-1b-results-25-dec-2026)). Steps 2 and 3 are proposals, and wait
-for a better planner.
+([section 10](#10-step-1b-results-25-dec-2026)). The planner was then repaired on used days
+([section 11](#11-repairing-the-planner)) and asked a third time, on 680 unused days near
+a jam: **passed**, told the truth it has 15.3% less total time than with its usual belief
+([section 13](#13-the-test-near-a-jam-result-25-dec-2026)). That opens step 2, the learning.
 **Place:** L2 (world model) and L4 (supervisor); proposed as the step before
 Phase 3 opens. **Why:** the project's purpose as refined on 24 Dec 2026
 ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)).

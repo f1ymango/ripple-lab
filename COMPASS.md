@@ -27,11 +27,13 @@ understanding improves the flow? First prove the method, then generalise.
   phase ([below](#work-done-ahead-of-its-phase)); (4) how
   E7 goes on ([plan](docs/understanding-plan.md)): whether understanding learned
   by watching improves the flow. Steps 1 and 1b
-  (24 and 25 Dec 2026) are **not passed**: told the truth, the planner has 3.6%
-  less total time than with its usual belief, which cannot be told from chance
-  ([results](docs/understanding-plan.md#10-step-1b-results-25-dec-2026)). By the rule fixed
-  beforehand the planner is reworked before any learning; how is the project
-  lead's decision. Do not start new work before that review.
+  (24 and 25 Dec 2026) are **not passed**. The planner was then repaired on used days,
+  as the project lead asked, and the question put again on 680 unused days near a jam:
+  **passed**, 15.3% less total time with the truth than with the usual belief
+  ([results](docs/understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)). Step 2,
+  learning a city's behaviour by watching it, is under way by delegation
+  ([log](docs/overnight-2026-12-25.md)). Step 3's own exam (Rotterdam, Lisbon, Taipei) stays
+  sealed until the project lead opens it.
 - **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal
