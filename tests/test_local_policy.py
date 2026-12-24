@@ -27,7 +27,7 @@ def test_no_weights_no_effect(made):
     plain, on = wf.rollout(pre, a, s)
     zero, on2, line = wf.rollout(pre, a, s, policy=np.zeros((1, lp.size(4))), lines=True)
     np.testing.assert_array_equal(plain, zero)
-    assert line[0] >= 0
+    assert line.shape == (1, len(pre["od"])) and (line >= 0).all()
 
 
 @pytest.mark.parametrize("seed", [0, 1])

@@ -63,7 +63,7 @@ def library():
         os.replace(tmp, lib)
     dll = ctypes.CDLL(str(lib))
     dll.rollout.argtypes = ([ctypes.POINTER(_Net), ctypes.c_void_p] + [ctypes.c_int32] * 4 + [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 2 + [ctypes.c_void_p] * 2
-                                 + [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32])
+                                 + [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, ctypes.c_void_p])
     dll.rollout.restype = None
     dll.memory.argtypes, dll.memory.restype = [ctypes.POINTER(_Net)], ctypes.c_int64
     return dll
@@ -147,14 +147,16 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
             threads: int | None = None, policy=None, start: int = 0, lines: bool = False, seen=None, shared: int = 0):
     """Time spent per candidate and minute (candidates, minutes) in vehicle-
     hours, and vehicles on links at the end. ``arrivals`` (candidates or 1,
-    steps, origins); ``setting`` four (candidates, links, periods) arrays;
+    steps, origins); ``setting`` four (candidates, links, periods) arrays,
+    and perhaps a fifth: hours added per vehicle entering a link (the slower
+    crossing under a speed limit);
     ``minutes`` whole periods. ``policy`` (candidates, weights): a local policy
     per candidate (:mod:`ripple_lab.local_policy`), acting from period
     ``start``. ``seen``: measured vehicles (on links, waiting at origins), two
     arrays (periods so far + 1, links or origins) at the start of each period,
     which correct every candidate's run. ``shared``: the first so many periods
     are the same for all candidates and are run once; a policy must not start
-    earlier. With ``lines``, also the longest wait at an origin (vehicles) per
+    earlier. With ``lines``, also the longest wait (vehicles) at each origin per
     candidate. A last, partly filled group costs as much as a full one."""
     dll = library()
     minutes = arrivals.shape[1] // 12 if minutes is None else minutes
@@ -174,7 +176,7 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
                hidden=0 if w is None else params["enc"]["w"].shape[1], rounds=0 if w is None else len(params["rounds"]),
                node_rounds=wc.ROUNDS, drop=pre.get("drop", wc.DROP), eps=wc.EPS, avoid=wm.AVOID_S, step_s=STEP_S, none=wc.NONE,
                net=None if w is None else ptr(w), size=ptr(size), **{k: ptr(pre[k]) for k in _ARRAYS if k != "size"})
-    spent, on, line = np.empty((N, minutes), _F), np.empty((N, n), _F), np.empty(N, _F)
+    spent, on, line = np.empty((N, minutes), _F), np.empty((N, n), _F), np.empty((N, len(pre["od"])), _F)
     hidden = 0
     if policy is not None:
         policy = plain(policy)
@@ -182,6 +184,7 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
         if odd or hidden < 0 or policy.shape[1] > 512:
             raise ValueError("not the weights of a local policy")
     room = dll.memory(ctypes.byref(net))
+    slow = setting.pop() if len(setting) == 5 else None
     data = [ptr(arrivals)] + [ptr(x) for x in setting] + [ptr(spent), ptr(on), ptr(line), None if policy is None else ptr(policy), hidden, start]
     if seen is not None:
         seen = [plain(x) for x in seen]
@@ -193,12 +196,13 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     if shared:
         if policy is not None and start < shared:
             raise ValueError("the policy acts within the shared past")
-        past = np.empty(room + 128, np.uint8)
-        dll.rollout(ctypes.byref(net), _work(room), N, 0, len(arrivals), setting[0].shape[2], *data, ptr(past), 0, shared)
+        past = np.empty(room + 256, np.uint8)
+        dll.rollout(ctypes.byref(net), _work(room), N, 0, len(arrivals), setting[0].shape[2], *data, ptr(past), 0, shared,
+                    None if slow is None else ptr(slow))
 
     def group(k):
         dll.rollout(ctypes.byref(net), _work(room), N, k, len(arrivals), setting[0].shape[2], *data,
-                    None if past is None else ptr(past), 1, shared)
+                    None if past is None else ptr(past), 1, shared, None if slow is None else ptr(slow))
 
     threads = threads or os.cpu_count()
     starts = range(0, N, LANES)

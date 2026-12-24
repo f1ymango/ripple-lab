@@ -32,7 +32,7 @@ FOLLOW = ("half followed", "ignored")
 GRID = {
     "perimeter": [dict(share=s, kp=a, ki=b) for s in (0.7, 1.0, 1.4, 2.0) for a, b in ((1.0, 0.25), (2.0, 0.5), (0.5, 0.1))],
     "speed limits": [dict(occupancy=o, gain=g, least=v) for o in (0.3, 0.5, 0.7) for g in (0.5, 1.0) for v in (20.0, 30.0)],
-    "guidance": [dict(k=k, smooth=s) for k in (0.25, 0.5, 1.0, 2.0) for s in (0.0, 0.5)],
+    "guidance": [dict(k=k, smooth=s) for k in (0.5, 1.0, 2.0, 4.0, 8.0) for s in (0.0, 0.5, 0.8)],
 }
 
 
@@ -86,7 +86,8 @@ def controller(label: str, d, day, seed: int, tuned: dict, rule, n_star: float, 
         return make(kinds=("gate", "speed", "lane", "close"))
     if label in SENSORS:
         k = SENSORS.index(label)
-        return make(dict(counts=k >= 1, reports=k >= 2, occupancy=k >= 3, pattern=k >= 4), rule=rule)
+        return make(dict(counts=k >= 1, reports=k >= 2, occupancy=k >= 3, pattern=k >= 4),
+                    rule=rule if k >= 3 else None)  # the local rule needs the occupancy sensors
     raise ValueError(label)
 
 
@@ -100,7 +101,7 @@ def job(a):
     warnings.filterwarnings("ignore")
     jax.config.update("jax_compilation_cache_dir", "data/jax_cache")
     d = sv.District(name, major=major)
-    tuned = json.loads(TUNED.read_text()) if TUNED.exists() else {}
+    tuned = json.loads(TUNED.read_text())[city] if TUNED.exists() else {}
     rule = np.load(POLICY)["weights"] if POLICY.exists() else None
     n_star = critical(d)
     rows = []
@@ -110,11 +111,12 @@ def job(a):
             for q, option in enumerate(options.get(label, [None])):
                 c = controller(label, d, day, seed, tuned, rule, n_star, option)
                 follow = {"half followed": 0.5, "ignored": 0.0}.get(label, 1.0)
-                o = (sv.drive_uxsim if city == "uxsim" else sv.drive)(d, day, c, follow)
+                o = (sv.drive_uxsim if city == "uxsim" else sv.drive)(d, day, c, follow, seed)
                 shut = np.asarray(o.applied.shut)
                 rows.append({"district": name, "day": seed, "controller": label, "option": q, "level": day.note["mean_level"],
-                             "incident": bool(day.note["incident"]), "J": o.J, "left": o.left, "line": o.line, "seconds": o.seconds,
+                             "incident": bool(day.note["incident"]), "J": o.J, "slower_crossing": o.slower, "left": o.left, "line": np.round(o.line, 1).tolist(), "seconds": o.seconds,
                              "most_shut": int(shut.sum(0).max()), "holds": sum(x["hold"] for x in o.log), "decisions": len(o.log),
+                             "levers": [[x[0] for x in y["actions"]] for y in o.log],
                              "slowest_s": max((x["seconds"] for x in o.log), default=0.0),
                              "expected": float(sum(x["expected_gain"] for x in o.log[:1]))})
     return rows
@@ -155,9 +157,10 @@ def table(rows, base="nothing"):
         v = np.array([x[k]["J"] for k in days])
         ci = np.quantile([v[p].sum() / zero[p].sum() - 1 for p in draws], (0.025, 0.975))
         harm = v - zero > np.maximum(2.0, 0.02 * zero)
-        out[c] = {"total": float(v.sum() / zero.sum() - 1), "ci": [float(q) for q in ci], "mean": float((v / zero).mean() - 1),
+        ok = np.array([J[base][k]["left"] <= 50 for k in days])  # days that clear by themselves
+        out[c] = {"total_of_days_that_clear": float(v[ok].sum() / zero[ok].sum() - 1), "days_that_clear": int(ok.sum()), "total": float(v.sum() / zero.sum() - 1), "ci": [float(q) for q in ci], "mean": float((v / zero).mean() - 1),
                   "better": int((zero - v > np.maximum(2.0, 0.02 * zero)).sum()), "worse": int(harm.sum()), "worst": float((v / zero).max() - 1),
-                  "line_over": int(sum(x[k]["line"] > J[base][k]["line"] + 30 for k in days)), "more_left": int(sum(
+                  "line_over": int(sum(max(a - b for a, b in zip(x[k]["line"], J[base][k]["line"])) > 60 for k in days)), "more_left": int(sum(
                       x[k]["left"] > J[base][k]["left"] + 10 for k in days)),
                   "two_shut": int(sum(x[k]["most_shut"] > 1 for k in days)), "holds": sum(x[k]["holds"] for k in days),
                   "decisions": sum(x[k]["decisions"] for k in days), "days": len(days)}
@@ -172,7 +175,7 @@ def against(J, days, draws, a, b):
 
 def show(t):
     for c, r in t.items():
-        print(f"{c:22s} total {100 * r['total']:+6.1f}% [{100 * r['ci'][0]:+.1f}, {100 * r['ci'][1]:+.1f}] mean {100 * r['mean']:+6.1f}% "
+        print(f"{c:22s} clear {100 * r['total_of_days_that_clear']:+6.1f}% ({r['days_that_clear']}) total {100 * r['total']:+6.1f}% [{100 * r['ci'][0]:+.1f}, {100 * r['ci'][1]:+.1f}] mean {100 * r['mean']:+6.1f}% "
               f"better {r['better']:3d} worse {r['worse']:3d} worst {100 * r['worst']:+.0f}% queue {r['line_over']} left {r['more_left']} "
               f"shut {r['two_shut']} hold {r['holds']}/{r['decisions']} of {r['days']} days", flush=True)
 
@@ -190,11 +193,17 @@ def main():
     a = p.parse_args()
     t0 = time.time()
     if a.what == "tune":
-        rows = play("train", ("nothing", *GRID), 2, options=GRID, workers=a.workers)
-        t, *_ = table(rows)
-        show(t)
-        best = {c: g[min(range(len(g)), key=lambda q: t[c if q == 0 else f"{c} #{q}"]["total"])] for c, g in GRID.items()}
+        best, record = {}, {}
+        for city in ("unsim", "uxsim"):  # each city's rivals are tuned on that city
+            t, *_ = table(play("train", ("nothing", *GRID), 2, city, options=GRID, workers=a.workers))
+            show(t)
+            best[city] = {c: g[min(range(len(g)), key=lambda q: t[c if q == 0 else f"{c} #{q}"]["total"])] for c, g in GRID.items()}
+            record[city] = {c: [{**o, **t[c if q == 0 else f"{c} #{q}"]} for q, o in enumerate(g)] for c, g in GRID.items()}
         TUNED.write_text(json.dumps(best, indent=1) + "\n", encoding="utf-8")
+        from ripple_lab.provenance import code_version
+
+        Path("results/e4").mkdir(parents=True, exist_ok=True)
+        Path("results/e4/tuning.json").write_text(json.dumps({"code": code_version(), "chosen": best, "grid": record}, indent=1) + "\n", encoding="utf-8")
         print(best, f"{time.time() - t0:.0f} s")
         return
     sets = {"main": MAIN, "alone": ALONE, "sensors": SENSORS, "follow": FOLLOW}
@@ -211,6 +220,9 @@ def main():
             if c in t:
                 out[f"{c} against {best}"] = against(J, days, draws, c, best)
                 print(c, "against", best, out[f"{c} against {best}"])
+    if "local rule" in t and "supervisor" in t:
+        out["supervisor against local rule"] = against(J, days, draws, "supervisor", "local rule")
+        print("supervisor against local rule", out["supervisor against local rule"])
     print(f"{time.time() - t0:.0f} s")
     if a.record:
         from ripple_lab.provenance import code_version

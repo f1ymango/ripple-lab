@@ -107,11 +107,12 @@ def split(mix, goes, g: wc.Graph):
 
 
 def carry_mix(w: World, core, entered, moved, goes, g: wc.Graph, r: Routes, sweeps: int) -> World:
-    """Destinations after a minute. Each link is a mixed tank: the vehicles
+    """Destinations after a block of steps. Each link is a mixed tank: the vehicles
     that leave have the composition of all that were on it or entered.
-    Vehicles may cross several links within the minute, so inflows and the
-    tanks they come from are found together in a few sweeps. (Tracking first
-    in, first out was tried and predicted no better: the overnight log.)"""
+    Vehicles may cross several links within a long block, so inflows and the
+    tanks they come from are found together in ``sweeps`` rounds. (Tracking first
+    in, first out predicted slightly better at several times the cost: the
+    overnight log, decision 7.)"""
     n = w.mix.shape[0]
     fresh = jnp.where(g.origin[:, None] >= 0, r.od[g.origin] * entered[:, None], 0.0)
     mix = w.mix

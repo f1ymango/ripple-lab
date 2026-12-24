@@ -44,6 +44,24 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    the parts physics leaves open. Its value over the same core without
    learning is measured, not assumed.
 
+6. **No learned correction in the world model.** After five repairs of its
+   physics core, training a graph network on top gave nothing on the validation
+   cities, so the frozen model has none ([E3, section 5](e3-world-model.md)).
+   Learning moved to where physics gives no answer: how to control.
+7. **Junction shares are refreshed 13 times per five minutes**, most often right
+   after a route update, not once per minute. Following drivers first-in,
+   first-out instead of as a mixed tank per link predicted slightly better
+   (99.5% against 98.4% of runs within 15% on the hardest districts) at several
+   times the cost, and was dropped.
+8. **C instead of Numba** for the fast copy of the world model, compiled on
+   first use by the Zig toolchain from PyPI, because no C compiler can be
+   assumed on Windows.
+9. **Work beyond Phase 2.** The supervisor, E4 and E6 are Phase 3 items on the
+   roadmap; the project lead asked for work not to stop at Phase 2.
+10. **UXsim as a second city** in E4. The supervisor's world model shares
+    UNsim's physics, so gains on UNsim alone would say little about a city that
+    behaves differently.
+
 ## Findings
 
 1. **UNsim's route search stops early on irregular networks.** It relaxes
@@ -77,3 +95,53 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    (conservation to 1e-9 of the largest count) fails on five districts: the
    largest gap at any junction and step is 1.3e-6 vehicles, and it closes by
    the end of the run.
+6. **Demand near capacity is a cliff.** On a 4x4 grid at demand level 1, UNsim's
+   own total time over 90 minutes is 575, 614, 1,752, 2,619 or 5,372 veh-h for
+   demand within 5% of the same day. No model can foresee one such day; below
+   the cliff the world model agrees to the vehicle-hour. This is why the
+   supervisor plans on many guesses and why results are given over many days.
+7. **Marginal-cost guidance backfires.** Advice equal to the present delay on
+   each link made total time 3% to 33% worse on the validation districts inside
+   the world model at almost every gain, because everyone is sent to the same
+   detour until the next update.
+8. **A loophole closed before the held-out run.** UNsim turns a speed limit into
+   a lower capacity but does not simulate the slower drive
+   ([finding 2 there](speed-limits-unsim.md#findings)). The first supervisor
+   did not charge for it. The first held-out run of E4 was stopped a few minutes
+   after its start, before any of its numbers were read, the charge was added to
+   the world model, the outcomes and the baselines, and the baselines were
+   tuned again.
+
+## Literature read or consulted that night
+
+Read in full or in large part:
+
+- Seo (2026), *End-to-end differentiable network traffic simulation with
+  dynamic route choice*, [arXiv 2604.11380](https://arxiv.org/abs/2604.11380):
+  UNsim's own paper; gradients of route shares, tolls on 2,500 links.
+- Nguyen, Lima Azevedo, Toledo and Rodrigues (2026), *Learned network dynamics
+  for model predictive traffic signal control under incidents*,
+  [arXiv 2611.27435](https://arxiv.org/abs/2611.27435): the nearest neighbour.
+  A graph network predicts queues for a planner with an acceptance test; one
+  network at a time, signals only. The acceptance idea is used here.
+- Saroj, Myers and Niu (2026), *A graph neural network surrogate model for
+  incident-based travel time prediction under limited sensor data*,
+  [arXiv 2609.14678](https://arxiv.org/abs/2609.14678).
+- Horie and Mitsume (2024), *Graph neural PDE solvers with conservation and
+  similarity-equivariance*, [arXiv 2405.16183](https://arxiv.org/abs/2405.16183):
+  building conservation in is what carries over to unseen shapes. Our result
+  agrees, more bluntly: with the physics right, nothing was left to learn.
+
+Consulted through abstracts and search results only: message-passing PDE
+solvers and the pushforward trick ([2202.03376](https://arxiv.org/abs/2202.03376));
+graph metamodels of assignment ([2505.11230](https://arxiv.org/abs/2505.11230),
+[2603.06763](https://arxiv.org/abs/2603.06763),
+[2501.11057](https://arxiv.org/abs/2501.11057)); two-layer perimeter and
+max-pressure control ([2210.10453](https://arxiv.org/abs/2210.10453)); perimeter
+gating (Keyvan-Ekbatani et al., 2012; Geroliminis et al., 2013); overreaction to
+route guidance (Ben-Akiva, de Palma and Kaysi, 1991); scenario-based and min-max
+model predictive control of traffic (TU Delft,
+[report 14-035](https://www.dcsc.tudelft.nl/~bdeschutter/pub/rep/14_035.pdf)),
+the family the supervisor's guesses belong to. No paper was found that combines
+a conserving fast model, whole-network lever screening and tests on unseen
+cities; the search was one night's.

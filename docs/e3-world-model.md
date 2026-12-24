@@ -102,6 +102,8 @@ Decided on the validation cities only; nothing in sections 3 and 4 changed.
   its generality comes from physics and an explicit route response, not from
   training. This departs from the plan of 2 Dec, which expected a trained
   graph network.
+- **Junction shares** (section 1 says once per minute) are refreshed 13 times
+  per five-minute route period, most often right after a route update.
 - **What the trained networks are for.** Four of them (two widths, two seeds)
   give the error bars: the spread of their predictions around the model's,
   plus a floor, times a factor that covers 90% on validation

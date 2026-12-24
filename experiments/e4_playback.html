@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple Lab: one day, two outcomes</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e3e3e3;--none:#f47230;--boss:#00b894;--act:#dc3c3d}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#333;--none:#e76624;--boss:#00a888;--act:#eb6263}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 48px}h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 2px}p{margin:0 0 12px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border-radius:8px;padding:14px}.big{font-size:26px;font-weight:600}.sub{color:var(--ink2);font-size:13px}
+canvas{width:100%;display:block}.bar{display:flex;gap:12px;align-items:center;margin:16px 0}.bar input{flex:1}button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--grid);background:var(--surface);color:var(--ink);cursor:pointer}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:10px 0}.key i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.ramp{display:inline-block;width:120px;height:8px;border-radius:4px;vertical-align:middle;margin:0 6px}#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);padding:5px 9px;border-radius:5px;font-size:13px;display:none;z-index:2}
+</style>
+</head>
+<body><main>
+<h1 id="t"></h1><p id="s"></p>
+<div class="two">
+<div class="card"><h2>No control</h2><div class="big" id="j0"></div><div class="sub" id="n0"></div><canvas id="m0"></canvas></div>
+<div class="card"><h2>Supervisor</h2><div class="big" id="j1"></div><div class="sub" id="n1"></div><canvas id="m1"></canvas></div>
+</div>
+<div class="key"><span>Vehicles on a street, share of what fits: empty<span class="ramp" id="ramp"></span>full</span><span><i style="background:var(--act)"></i>street with an action or the incident</span><span>line width: lanes</span></div>
+<div class="bar"><button id="play">Play</button><input id="time" type="range" min="0" max="90" value="0" aria-label="minute"><b id="min"></b></div>
+<div class="card"><h2>Vehicles in the district or waiting to enter</h2><div class="key"><span><i style="background:var(--none)"></i>no control</span><span><i style="background:var(--boss)"></i>supervisor</span></div><canvas id="c"></canvas></div>
+<p class="sub" style="margin-top:14px">Simulated on UNsim. Streets are shaped by OpenStreetMap (map data © OpenStreetMap contributors, ODbL); demand is generated. This is not a picture of real traffic.</p>
+<div id="tip"></div></main>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const dark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+const LIGHT=['#cce3fd','#9dc8f7','#6aabf1','#338ced','#2370cd','#1757ac','#0e3d7e'];
+const ramp=()=>dark()?[...LIGHT].reverse():LIGHT;
+const col=f=>{const r=ramp(),x=Math.min(1,f/100)*(r.length-1);return r[Math.round(x)]};
+const total=k=>D.runs[k].inside.map((v,i)=>v+D.runs[k].waiting[i]);
+$('t').textContent=D.title;
+$('s').textContent=`Demand level ${D.level}`+(D.incident?`; an incident leaves ${Math.round(100*D.incident.open)}% of one street open from minute ${D.incident.from} to ${D.incident.to}`:'; no incident')+'.';
+$('j0').textContent=D.runs[0].J.toLocaleString()+' vehicle-hours';
+$('j1').textContent=D.runs[1].J.toLocaleString()+` vehicle-hours (${(100*(D.runs[1].J/D.runs[0].J-1)).toFixed(0).replace('-','−')}%)`;
+$('ramp').style.background=`linear-gradient(90deg,${ramp().join(',')})`;
+const X=D.links.flatMap(l=>[l[0],l[2]]),Y=D.links.flatMap(l=>[l[1],l[3]]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+function size(c,h){const w=c.clientWidth,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
+function map(k,t){const c=$('m'+k),[g,w,h]=size(c,Math.min(520,c.clientWidth*.9)),s=Math.min((w-20)/(x1-x0),(h-20)/(y1-y0)),px=x=>10+(x-x0)*s+((w-20)-(x1-x0)*s)/2,py=y=>h-10-(y-y0)*s-((h-20)-(y1-y0)*s)/2;
+const a=D.acts.filter(q=>q.from<=t).pop(),on=new Set(k&&a&&t<=90?a.links.map(q=>q[1]):[]);const inc=D.incident&&t>=D.incident.from&&t<D.incident.to?D.incident.link:-1;
+D.links.forEach((l,i)=>{let[ax,ay,bx,by]=[px(l[0]),py(l[1]),px(l[2]),py(l[3])];const dx=bx-ax,dy=by-ay,n=Math.hypot(dx,dy)||1,o=2.6;ax-=dy/n*o;bx-=dy/n*o;ay+=dx/n*o;by+=dx/n*o;
+if(on.has(i)||i===inc){g.strokeStyle=css('--act');g.lineWidth=3+2*l[4];g.lineCap='round';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke()}
+g.strokeStyle=col(D.runs[k].full[t][i]);g.lineWidth=1.2+1.1*l[4];g.lineCap='round';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke()});
+$('n'+k).textContent=`${Math.round(D.runs[k].inside[t])} driving, ${Math.round(D.runs[k].waiting[t])} waiting to enter`+(k?(!a?'; watching':a.hold?'; HOLD: does nothing':`; ${a.rule?'local rule on':''}${a.rule&&a.links.length?', ':''}${a.links.length?a.links.length+' action'+(a.links.length>1?'s':''):''}`):'')}
+function chart(t){const c=$('c'),[g,w,h]=size(c,220),A=total(0),B=total(1),top=Math.max(...A,...B)*1.08,px=m=>44+m/90*(w-60),py=v=>h-26-v/top*(h-40);g.font='12px system-ui';g.fillStyle=css('--ink2');g.strokeStyle=css('--grid');g.lineWidth=1;
+const step=[50,100,200,250,500,1000,2000,2500,5000].find(q=>top/q<=5)||10000;for(let v=0;v<top;v+=step){g.beginPath();g.moveTo(44,py(v));g.lineTo(w-16,py(v));g.stroke();g.textAlign='right';g.fillText(v,38,py(v)+4)}g.textAlign='center';for(let m=0;m<=90;m+=15)g.fillText(m+' min',px(m),h-8);
+[[A,'--none'],[B,'--boss']].forEach(([S,v])=>{g.strokeStyle=css(v);g.lineWidth=2;g.beginPath();S.forEach((y,m)=>m?g.lineTo(px(m),py(y)):g.moveTo(px(m),py(y)));g.stroke()});g.strokeStyle=css('--ink2');g.lineWidth=1;g.beginPath();g.moveTo(px(t),10);g.lineTo(px(t),h-26);g.stroke();
+c.onmousemove=e=>{const m=Math.max(0,Math.min(90,Math.round((e.offsetX-44)/(w-60)*90))),T=$('tip');T.style.display='block';T.style.left=Math.min(e.clientX+12,innerWidth-230)+'px';T.style.top=e.clientY+12+'px';T.textContent=`minute ${m}: no control ${Math.round(A[m])}, supervisor ${Math.round(B[m])}`};c.onmouseleave=()=>$('tip').style.display='none'}
+let t=0,on=null;function show(){t=+$('time').value;$('min').textContent='minute '+t;map(0,t);map(1,t);chart(t)}
+$('time').oninput=show;onresize=show;$('play').onclick=()=>{if(on){clearInterval(on);on=null;$('play').textContent='Play';return}if(t>=90)$('time').value=0;$('play').textContent='Pause';on=setInterval(()=>{if(t>=90){clearInterval(on);on=null;$('play').textContent='Play';return}$('time').value=t+1;show()},160)};
+$('time').value=35;show();
+</script></body></html>

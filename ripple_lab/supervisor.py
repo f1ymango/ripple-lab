@@ -13,7 +13,8 @@ world model, check the plan on a spread of possible days, then act or HOLD.
 * :func:`drive`: a controller on the engine (UNsim), which plays the city.
 
 Every controller has ``decide(p, seen)`` and returns the settings (gate, open_,
-shut, advice), each (links,), for the period that begins."""
+shut, advice) and the hours each vehicle entering a link loses to a speed limit,
+each (links,), for the period that begins."""
 
 from __future__ import annotations
 
@@ -41,6 +42,25 @@ class Seen(NamedTuple):
     left: np.ndarray  # (links,) cumulative vehicles that left it
     queue: np.ndarray  # (origins,) vehicles waiting to enter
     came: np.ndarray  # (origins,) vehicles that arrived in the period before
+
+
+class Sensors:
+    """What is measured of the city: vehicles on links and waiting with 10%
+    noise, vehicles leaving links and arriving at entries with 5%, all
+    log-normal. The noise is a function of the seed, so every controller of a
+    day reads the same errors. ``exact``: no noise."""
+
+    ON, FLOW = 0.10, 0.05
+
+    def __init__(self, seed: int, exact: bool = False):
+        self.rng, self.exact, self.left, self.last = np.random.default_rng([seed, 5]), exact, 0.0, 0.0
+
+    def __call__(self, on, left, queue, came) -> Seen:
+        off = [np.exp(self.rng.normal(0, z, len(x))) for x, z in ((on, self.ON), (left, self.FLOW), (queue, self.ON), (came, self.FLOW))]
+        if self.exact:
+            return Seen(on, left, queue, came)
+        self.left, self.last = self.left + (left - self.last) * off[1], left
+        return Seen(on * off[0], self.left, queue * off[2], came * off[3])
 
 
 class District:
@@ -83,7 +103,7 @@ class Knowledge:
     pattern is known). ``reports``: incidents are reported, five minutes late
     and without their end. ``pattern``: the day's trip pattern is known."""
 
-    COUNT_NOISE, LEVEL_NOISE, PERIOD_NOISE, ON_NOISE = 0.05, 0.10, 0.10, 0.10
+    LEVEL_NOISE, PERIOD_NOISE = 0.10, 0.10
 
     def __init__(self, district: District, day: dy.Day, mode: str = "realistic", days: int = 12, seed: int = 0,
                  counts: bool = True, reports: bool = True, occupancy: bool = True, pattern: bool = False,
@@ -99,13 +119,11 @@ class Knowledge:
         self.ratio = []  # measured / usual arrivals, per past period
 
     def see(self, p: int, seen: Seen) -> None:
-        noise = lambda x: x * np.exp(self.rng.normal(0, self.ON_NOISE, len(x)))  # noqa: E731
-        self.on.append(noise(seen.on))
-        self.wait.append(noise(seen.queue))
+        self.on.append(seen.on)
+        self.wait.append(seen.queue)
         if p > 0:
             usual = self.d.usual[60 * (p - 1):60 * p].sum(0)
-            noisy = seen.came * np.exp(self.rng.normal(0, self.COUNT_NOISE, len(usual)))
-            self.ratio.append(np.where(usual > 1e-6, noisy / np.maximum(usual, 1e-6), np.nan))
+            self.ratio.append(np.where(usual > 1e-6, seen.came / np.maximum(usual, 1e-6), np.nan))
 
     def guess(self, p: int) -> Guess:
         d, K = self.d, self.days
@@ -159,21 +177,23 @@ class Supervisor:
         self.margin, self.trust = margin, trust
         self.screen_days, self.size, self.generations, self.most, self.line, self.threads = screen_days, size, generations, most, line, threads
         n, P = district.n, dy.PERIODS
-        self.done = [np.ones((n, P), np.float32), np.ones((n, P), np.float32), np.zeros((n, P), np.float32), np.zeros((n, P), np.float32)]
+        self.done = [np.ones((n, P), np.float32), np.ones((n, P), np.float32), np.zeros((n, P), np.float32), np.zeros((n, P), np.float32),
+                     np.zeros((n, P), np.float32)]
         self.plan = ()
         self.act = lp.Rule(district.g, district.r, rule, START) if rule is not None else None
         self.singles = pl.choices(district.net, kinds, (P,)) + ([pl.Action("rule", -1, 1.0, P)] if rule is not None else [])
         self.log = []
 
     def cost(self, guess: Guess, p: int, plans, days):
-        """Vehicle-hours from period p on, (plans, days), and the longest entry queue."""
+        """Vehicle-hours from period p on, (plans, days), and the longest
+        queue at each entry (plans, days, origins)."""
         d = self.d
-        J, line = np.empty((len(plans), len(days))), np.empty((len(plans), len(days)))
+        J, line = np.empty((len(plans), len(days))), np.empty((len(plans), len(days), len(d.net.origins)))
         for q, k in enumerate(days):
             for c in range(0, len(plans), 512):
                 part = plans[c:c + 512]
                 # settings applied so far; from p on, the plan. open_ carries the incident too
-                base = [self.done[0], np.minimum(self.done[1], guess.open_[k]).astype(np.float32), self.done[2], self.done[3]]
+                base = [self.done[0], np.minimum(self.done[1], guess.open_[k]).astype(np.float32), self.done[2], self.done[3], self.done[4]]
                 s = [np.repeat(x[None], len(part), axis=0) for x in base]
                 w = None if self.rule is None else np.zeros((len(part), len(self.rule)), np.float32)
                 for i, plan in enumerate(part):
@@ -189,8 +209,9 @@ class Supervisor:
         t0 = time.perf_counter()
         self.know.see(p, seen)
         now, guess = _idle(self.d.n), self.know.guess(p)
-        local = self.act(seen.on, seen.left, guess.open_[0][:, p]) if self.act else None
         if p < START:
+            if self.act:
+                self.act(seen.on, seen.left, guess.open_[0][:, p])
             return now
         K = len(guess.arrivals)
         pool = {}
@@ -198,7 +219,7 @@ class Supervisor:
         def score(plans, days=tuple(range(min(self.screen_days, K)))):
             J, line = self.cost(guess, p, plans, days)  # the first plan is to do nothing
             limit = pool.setdefault(("line", days), line[0] + self.line)
-            J = np.where((line > limit[None]).any(1), np.inf, J.mean(1))
+            J = np.where((line > limit[None]).any((1, 2)), np.inf, J.mean(1))
             if len(days) == min(self.screen_days, K):
                 pool.update(zip(plans, J))
             return J
@@ -208,7 +229,7 @@ class Supervisor:
         found = sorted((x for x in pool.items() if x[0][:1] != ("line",)), key=lambda x: x[1])[:16]
         final = [(), self.plan, *(a for a, _ in found)] + ([(self.singles[-1],)] if self.rule is not None else [])
         J, line = self.cost(guess, p, final, list(range(K)))
-        J = np.where(line > line[0] + self.line, np.inf, J)
+        J = np.where((line > line[0] + self.line).any(2), np.inf, J)
         gain = J[0] - J  # (plans, days)
         tail = max(1, K // 4)
         worst = np.sort(gain, axis=1)[:, :tail].mean(1)
@@ -227,6 +248,9 @@ class Supervisor:
         rule_on = any(a.kind == "rule" for a in self.plan)
         block = [x[:, None] for x in now]
         pl.apply(self.d.net, block, 0, self.plan)
+        local = self.act(seen.on, seen.left, np.minimum(now[1], guess.open_[0][:, p])) if self.act else None
+        if self.act and not rule_on:
+            self.act.said[:] = 0  # nothing was shown
         if rule_on:  # as in the world model: advice adds up, the tighter gate counts
             now[3] += local[0]
             now[0][:] = np.minimum(now[0], local[1])
@@ -240,7 +264,7 @@ class Supervisor:
 
 # ---------------------------------------------------------------- feedback baselines
 def _idle(n):
-    return [np.ones(n), np.ones(n), np.zeros(n), np.zeros(n)]
+    return [np.ones(n), np.ones(n), np.zeros(n), np.zeros(n), np.zeros(n)]
 
 
 class Nothing:
@@ -306,21 +330,23 @@ class SpeedLimits:
             v = np.maximum(self.least, np.round(self.b[i] * d.net.u[i] / 10) * 10)
             slow = v < d.net.u[i]
             now[1][i[slow]] = d.net.speed_factor(i[slow], v[slow])
+            now[4][i[slow]] = d.net.slower_h(i[slow], v[slow])
         return now
 
 
 # ---------------------------------------------------------------- the city
 class Outcome(NamedTuple):
-    J: float  # vehicle-hours over the day, waiting to enter included
+    J: float  # vehicle-hours over the day, waiting to enter and slower crossings under limits included
+    slower: float  # of which the slower crossings, which neither engine simulates here
     left: float  # vehicles still on links or waiting at the end
-    line: float  # longest entry queue, vehicles
+    line: np.ndarray  # (origins,) longest queue at each entry, vehicles
     per_minute: np.ndarray
     applied: Setting
     log: list
     seconds: float
 
 
-def drive(district: District, day: dy.Day, controller, follow: float = 1.0) -> Outcome:
+def drive(district: District, day: dy.Day, controller, follow: float = 1.0, seed: int = 0) -> Outcome:
     """One day on UNsim under a controller. ``follow``: how much of the shown
     advice drivers take into their route choice."""
     b, n, P = district.batch, district.n, dy.PERIODS
@@ -329,26 +355,30 @@ def drive(district: District, day: dy.Day, controller, follow: float = 1.0) -> O
     state = b.begin()
     came = np.array([district.arrivals(day.level)[60 * p:60 * (p + 1)].sum(0) for p in range(P)])
     on, left, queue = np.zeros(n), np.zeros(n), np.zeros(len(b.origins))
-    minutes, line, t = [], 0.0, 0.0
+    minutes, line, t, slower, before = [], np.zeros(len(b.origins)), 0.0, 0.0, np.zeros(n)
+    sensors = Sensors(seed, getattr(getattr(controller, "know", None), "oracle", False))
     for p in range(P):
         t0 = time.perf_counter()
-        gate, open_, shut, advice = controller.decide(p, Seen(on, left, queue, came[p - 1] if p else np.zeros(len(queue))))
+        gate, open_, shut, advice, slow = controller.decide(p, sensors(on, left, queue, came[p - 1] if p else np.zeros(len(queue))))
         t += time.perf_counter() - t0
         done[0][:, p], done[2][:, p], done[3][:, p] = gate, shut, follow * advice
         done[1][:, p] = np.minimum(done[1][:, p], open_)
         s = Setting(level, *done)
         state, rec = b.advance(state, s, p)
         on, left, queue = np.array(rec.arr[-1] - rec.dep[-1]), np.array(rec.dep[-1]), np.array(rec.queue[-1])
-        line = max(line, float(np.array(rec.queue).max()))
+        line = np.maximum(line, np.array(rec.queue).max(0))
+        slower += float(((on + left - before) * slow).sum())  # on + left: cumulative vehicles that entered
+        before = on + left
         minutes.append(np.array(rec.tts)[1::2])
     total = np.concatenate(minutes)
-    return Outcome(float(total[-1]), float(on.sum() + queue.sum()), line, np.diff(total, prepend=0.0),
+    return Outcome(float(total[-1]) + slower, slower, float(on.sum() + queue.sum()), line, np.diff(total, prepend=0.0),
                    Setting(level, *done), getattr(controller, "log", []), t)
 
 
-def drive_uxsim(district: District, day: dy.Day, controller, follow: float = 1.0) -> Outcome:
+def drive_uxsim(district: District, day: dy.Day, controller, follow: float = 1.0, seed: int = 0) -> Outcome:
     """The same day on UXsim (platoons of five, no capacity drop): a city whose
-    physics the planner does not share."""
+    physics the planner does not share. Speed
+    limits act as in UNsim: less capacity, the slower crossing charged."""
     from .engine_uxsim import UxsimEngine, _advance, _upto
 
     d, n, P = district, district.n, dy.PERIODS
@@ -367,10 +397,11 @@ def drive_uxsim(district: District, day: dy.Day, controller, follow: float = 1.0
     born = {o: np.sort([int(v.departure_time) for v in W.VEHICLES.values() if v.orig.name == o]) for o in d.net.origins}
     entry = {o: int(next(i for i in d.net.gates if d.sc["link"][i]["from_node_id"] == o)) for o in d.net.origins}
     on, left, queue, came = np.zeros(n), np.zeros(n), np.zeros(len(born)), np.zeros(len(born))
-    line, t = 0.0, 0.0
+    line, t, slower, before = np.zeros(len(born)), 0.0, 0.0, np.zeros(n)
+    sensors = Sensors(seed, getattr(getattr(controller, "know", None), "oracle", False))
     for p in range(P):
         t0 = time.perf_counter()
-        gate, open_, shut, advice = controller.decide(p, Seen(on, left, queue, came))
+        gate, open_, shut, advice, slow = controller.decide(p, sensors(on, left, queue, came))
         t += time.perf_counter() - t0
         done[0][:, p], done[2][:, p], done[3][:, p] = gate, shut, follow * advice
         done[1][:, p] = np.minimum(done[1][:, p], open_)
@@ -388,14 +419,16 @@ def drive_uxsim(district: District, day: dy.Day, controller, follow: float = 1.0
         arr = np.array([_upto(lk.cum_arrival, k)[-1] for lk in link])
         left = np.array([_upto(lk.cum_departure, k)[-1] for lk in link])
         on = arr - left
+        slower += float(((arr - before) * slow).sum())
+        before = arr
         total = np.array([u.deltan * np.searchsorted(born[o], k) for o in born], float)
         came = total - np.array([u.deltan * np.searchsorted(born[o], marks[p]) for o in born], float)
         queue = np.maximum(total - arr[[entry[o] for o in born]], 0)
-        line = max(line, float(queue.max()))
+        line = np.maximum(line, queue)
     run = u._collect(W, 0.0, [])
     inside = (run.arr - run.dep).sum(0)
     waiting = sum(np.maximum(run.generated[o] - run.arr[entry[o]], 0) for o in born)
     spent = np.cumsum(inside + waiting) * u.dt / 3600
     at = np.minimum(np.round(np.arange(1, 5 * P + 1) * 60 / u.dt).astype(int), len(spent)) - 1
-    return Outcome(float(spent[-1]), float(inside[-1] + waiting[-1]), line, np.diff(spent[at], prepend=0.0),
+    return Outcome(float(spent[-1]) + slower, slower, float(inside[-1] + waiting[-1]), line, np.diff(spent[at], prepend=0.0),
                    Setting(day.level, *done), getattr(controller, "log", []), t)

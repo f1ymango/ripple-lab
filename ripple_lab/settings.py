@@ -21,6 +21,7 @@ class Network:
         self.links = [l["link_id"] for l in sc["link"]]
         self.lanes = np.array([l["lanes"] for l in sc["link"]], int)
         self.u = np.array([l["free_speed"] for l in sc["link"]], float)
+        self.km = np.array([l["length"] for l in sc["link"]], float)
         self.cap = np.array([l["capacity"] for l in sc["link"]], float)  # per lane
         self.jam = np.array([l["rpl_jam_density"] for l in sc["link"]], float)
         ends = [(l["from_node_id"], l["to_node_id"]) for l in sc["link"]]
@@ -50,6 +51,12 @@ class Network:
         """c(v) / c of a triangular diagram under limit v (docs/speed-limits-unsim.md)."""
         w = self.cap[i] / (self.jam[i] - self.cap[i] / self.u[i])
         return np.minimum(1.0, v * w * self.jam[i] / (v + w) / self.cap[i])
+
+
+    def slower_h(self, i, v):
+        """Hours a vehicle loses crossing link i under limit v, which UNsim's link
+        model does not simulate (docs/speed-limits-unsim.md)."""
+        return self.km[i] * np.maximum(1 / v - 1 / self.u[i], 0.0)
 
 
 def demand_level(rng, net: Network, periods: int) -> np.ndarray:

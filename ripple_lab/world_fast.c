@@ -466,7 +466,7 @@ enum { POLICY_F = 8, POLICY_MOST = 512, MOST_D = 128 }; /* measurements and most
 int64_t memory(const Net *N) {
     Work w;
     size_t steps = (size_t)N->periods * 60;
-    return layout(N, &w, (char *)64) + 128 + sizeof(V) * (steps * N->O + 4 * (size_t)N->n * (N->periods + 1) + 5 * N->periods + POLICY_MOST + 8);
+    return layout(N, &w, (char *)64) + 128 + sizeof(V) * (steps * N->O + 5 * (size_t)N->n * (N->periods + 1) + 5 * N->periods + POLICY_MOST + N->O + 8);
 }
 
 /* The local policy: from eight measurements at a link to the advice shown for
@@ -543,10 +543,10 @@ static void correction(const Net *N, Work *w, const float *seen, const float *wa
 }
 
 /* Store a run's memory in ``past``, or bring it back. */
-static void keep_or_take(void *past, int store, char *body, size_t size, V *before, V *late, V *said, V *spent, V *line, int n, int minutes) {
+static void keep_or_take(void *past, int store, char *body, size_t size, V *before, V *late, V *said, V *spent, V *line, int n, int minutes, int O) {
     char *q = (char *)(((uintptr_t)past + 63) & ~(uintptr_t)63);
     void *part[] = {body, before, late, said, spent, line};
-    size_t bytes[] = {size, n * sizeof(V), n * sizeof(V), n * sizeof(V), minutes * sizeof(V), sizeof(V)};
+    size_t bytes[] = {size, n * sizeof(V), n * sizeof(V), n * sizeof(V), minutes * sizeof(V), O * sizeof(V)};
     for (int i = 0; i < 6; i++) {
         memcpy(store ? (void *)q : part[i], store ? part[i] : (void *)q, bytes[i]);
         q += bytes[i];
@@ -555,17 +555,19 @@ static void keep_or_take(void *past, int store, char *body, size_t size, V *befo
 
 /* Candidates k .. k+15 of count. Plain arrays: arrivals [as many or 1][steps][O];
  * gate, open, shut, advice [count][n][wide]; spent [count][minutes] and
- * on [count][n] receive the results, line [count] the longest wait at an
- * origin (vehicles). policy [count][policy_size(H)], or 0 for none, acts from
+ * on [count][n] receive the results, line [count][O] the longest wait at
+ * each origin (vehicles). policy [count][policy_size(H)], or 0 for none, acts from
  * period ``from`` on top of the setting. seen [known + 1][n] and waiting
  * [known + 1][O]: vehicles measured on links and at origins at the start of
  * periods 1 to known, which correct the run. With shared > 0 the first
  * ``shared`` periods are the same for all candidates: a call with past_known = 0
  * runs them and stores them in ``past`` (memory(N) bytes, no results); calls
- * with past_known = 1 go on from there. work has memory(N) bytes. */
+ * with past_known = 1 go on from there. slow [count][n][wide], or 0: hours
+ * added to the time spent for every vehicle entering a link. work has memory(N) bytes. */
 void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demands, int32_t wide, const float *arrivals_,
              const float *gate_, const float *open_, const float *shut_, const float *advice_, float *spent_, float *on_, float *line_,
-             const float *policy_, int32_t H, int32_t from, const float *seen_, const float *waiting_, int32_t known, void *past, int32_t past_known, int32_t shared) {
+             const float *policy_, int32_t H, int32_t from, const float *seen_, const float *waiting_, int32_t known, void *past, int32_t past_known, int32_t shared,
+             const float *slow_) {
 #if defined(__x86_64__)
     /* fractions of a vehicle below 1e-38 count as none: they cost 100 times as much */
     unsigned int mode = _mm_getcsr();
@@ -581,9 +583,10 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
     p += body;
     V *arrivals = room(&p, demands == 1 ? 0 : (size_t)P * 60 * O * v), *gate = room(&p, (size_t)n * P * v),
       *open = room(&p, (size_t)n * P * v), *shut = room(&p, (size_t)n * P * v), *advice = room(&p, (size_t)n * P * v),
-      *spent = room(&p, minutes * v), line = {0}, /* the longest wait at an origin */
+      *spent = room(&p, minutes * v), *line = room(&p, O * v), /* the longest wait at each origin */
       *policy = room(&p, policy_ ? (size_t)policy_size(H) * v : 0), *before = room(&p, n * v), *late = room(&p, n * v),
-      *said = room(&p, n * v), *full = room(&p, n * v);
+      *said = room(&p, n * v), *full = room(&p, n * v),
+      *slow = room(&p, slow_ ? (size_t)n * P * v : 0), *entered = room(&p, n * v);
     if (policy_) gather(policy_, count, policy_size(H), 1, 1, k0, 0, policy);
     memset(before, 0, n * v);
     memset(late, 0, n * v);
@@ -593,10 +596,12 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
     gather(open_, count, n, wide, P, k0, N->place, open);
     gather(shut_, count, n, wide, P, k0, N->place, shut);
     gather(advice_, count, n, wide, P, k0, N->place, advice);
+    if (slow_) gather(slow_, count, n, wide, P, k0, N->place, slow);
+    memset(line, 0, O * v);
     int k = 0; /* step */
     const int resume = shared > 0 && past_known;
     if (resume) {
-        keep_or_take(past, 0, base, body, before, late, said, spent, &line, n, minutes);
+        keep_or_take(past, 0, base, body, before, late, said, spent, line, n, minutes, O);
         k = shared * 60;
     } else {
     V *zero[] = {w.U, w.Q, w.U0, w.Q0, w.held, w.full, w.mark, w.into, w.out};
@@ -616,7 +621,7 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
     }
     for (int per = resume ? shared : 0; per < P; per++) {
         if (shared > 0 && !resume && per == shared) { /* the past is over: keep it for the candidates */
-            keep_or_take(past, 1, base, body, before, late, said, spent, &line, n, minutes);
+            keep_or_take(past, 1, base, body, before, late, said, spent, line, n, minutes, O);
             break;
         }
         if (per > 0 && per <= known) correction(N, &w, seen_ + (size_t)per * n, waiting_ + (size_t)per * O, k);
@@ -667,6 +672,7 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
                 w.ci[i] *= w.takes[i];
             }
         }
+        if (slow_) memcpy(entered, w.U, n * v);
         for (int block = 0; block < N->blocks; block++) {
             split(N, &w);
             if (N->net)
@@ -707,7 +713,7 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
                 }
                 for (int o = 0; o < O; o++) {
                     there += w.queue[o];
-                    line = most(line, w.queue[o]);
+                    line[o] = most(line[o], w.queue[o]);
                 }
                 spent[k / 12] += there * (N->step_s / 3600.f);
                 for (int c = 0; c < N->J; c++) junction(N, &w, c);
@@ -760,10 +766,12 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
                 }
             }
         }
+        if (slow_) /* the slower crossing under a speed limit, which the link model leaves out */
+            for (int i = 0; i < n; i++) spent[5 * per + 4] += (w.U[i] - entered[i]) * slow[i * P + per];
     }
     for (int b = 0; b < L && k0 + b < count; b++) {
         for (int t = 0; t < minutes; t++) spent_[(size_t)(k0 + b) * minutes + t] = spent[t][b];
-        line_[k0 + b] = line[b];
+        for (int o = 0; o < O; o++) line_[(size_t)(k0 + b) * O + o] = line[o][b];
         for (int i = 0; i < n; i++) on_[(size_t)(k0 + b) * n + N->place[i]] = w.U[i][b] - w.Q[i][b];
     }
 #if defined(__x86_64__)

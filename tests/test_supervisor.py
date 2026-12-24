@@ -102,3 +102,40 @@ def test_uxsim_city_runs(made):
     # advice nobody follows changes nothing
     shout = sv.LocalRule(d, sv.lp.marginal(5.0))
     assert sv.drive_uxsim(d, day, shout, follow=0.0).J == pytest.approx(zero.J, rel=1e-9)
+
+
+def test_slower_crossings_are_charged_and_foreseen(made):
+    """UNsim does not simulate the longer drive under a limit: both the
+    outcome and the world model add it (docs/speed-limits-unsim.md)."""
+    d, _ = made
+    day = dy.draw(np.random.default_rng(3), d.net, d.r.od, (0.5, 0.5), 0.0)
+    limited = [pl.Action("speed", int(i), 30.0, 18) for i in d.net.inner[:10]]
+
+    class Limits:
+        def decide(self, p, seen):
+            x = sv._idle(d.n)
+            pl.apply(d.net, [y[:, None] for y in x], 0, limited)
+            return x
+
+    out, zero = sv.drive(d, day, Limits()), sv.drive(d, day, sv.Nothing(d))
+    entered = 0
+    c = d.batch.one(Setting(dy.plant_level(day, d.dests, d.batch.dests), *(np.asarray(x) for x in out.applied[1:])))
+    for a in limited:
+        entered += float(c.arr[-1][a.link]) * d.net.slower_h(a.link, 30.0)
+    assert entered > 0 and out.slower == pytest.approx(entered, rel=1e-6)
+    guess = sv.Knowledge(d, day, "oracle").guess(0)
+    s = [np.ones((2, d.n, 18), np.float32), np.repeat(guess.open_.astype(np.float32), 2, 0)] + [np.zeros((2, d.n, 18), np.float32) for _ in range(3)]
+    pl.apply(d.net, [x[1] for x in s], 0, limited)
+    spent = wf.rollout(guess.pre[0], guess.arrivals, s)[0].sum(1)
+    assert spent[1] - spent[0] == pytest.approx(out.J - zero.J, rel=0.05)
+
+
+def test_sensors_err_alike_for_every_controller():
+    on, left, queue, came = np.full(50, 10.0), np.full(50, 5.0), np.full(9, 3.0), np.full(9, 20.0)
+    a, b, exact = sv.Sensors(4), sv.Sensors(4), sv.Sensors(4, exact=True)
+    for step in range(3):
+        x, y, z = (s(on, left * (step + 1), queue, came) for s in (a, b, exact))
+        for u, v in zip(x, y):
+            np.testing.assert_array_equal(u, v)
+        np.testing.assert_array_equal(z.on, on)
+    assert 0.03 < np.std(np.log(x.on / on)) < 0.2 and (x.left > 0).all()
