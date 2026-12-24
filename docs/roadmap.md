@@ -466,7 +466,7 @@ Each experiment has a result that would change the plan.
 | **E5** | Do ripple predictions match reality? | Natural experiments: Hong Kong roadworks, closures and incidents with detector data before and after | Calibrate behaviour models; report the gap honestly |
 | **E6** | What is the value of information? | Same controllers, oracle vs realistic observations, with sensor sets added one at a time | Reveals what data a city must collect for Ripple to help |
 
-| **E7** (*step 1 run 24 Dec 2026, not passed; steps 2 and 3 proposed*) | Does understanding a city's behaviour, learned by watching it, improve its flow? | The same planner with the truth, a learned belief and a wrong one, and the reflex, in worlds that differ in what is hidden ([plan](understanding-plan.md)) | If the truth does not help, rework the planner first. If only the learned belief fails, rework the model |
+| **E7** (*steps 1 and 1b run 24 and 25 Dec 2026, not passed; the planner comes first*) | Does understanding a city's behaviour, learned by watching it, improve its flow? | The same planner with the truth, a learned belief and a wrong one, and the reflex, in worlds that differ in what is hidden ([plan](understanding-plan.md)) | If the truth does not help, rework the planner first. If only the learned belief fails, rework the model |
 
 E0 and E1 are cheap and should come first. If E1 shows little headroom, the
 project learns that early and focuses accordingly.

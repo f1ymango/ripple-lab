@@ -4,8 +4,9 @@
 day; its runs and pass marks are in [section 7](#7-step-1-exact-runs-and-pass-marks),
 fixed before it ran. **Step 1 ran the same day and is not passed**: no city met all
 four conditions ([section 8](#8-step-1-results-24-dec-2026)). The question
-is asked again on new days ([section 9](#9-step-1b-the-question-asked-again-on-new-days)).
-Steps 2 and 3 are proposals, and wait.
+was asked again on new days, over all cities together, and is **not passed** either
+([section 10](#10-step-1b-results-25-dec-2026)). Steps 2 and 3 are proposals, and wait
+for a better planner.
 **Place:** L2 (world model) and L4 (supervisor); proposed as the step before
 Phase 3 opens. **Why:** the project's purpose as refined on 24 Dec 2026
 ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)).
@@ -336,3 +337,57 @@ worse than no control.
 
 Expected: a pass with a smaller gain than step 1's −8.5%, perhaps −4 to −6%, since the
 question was picked for looking good there. Q4 is the likeliest to fail, because A carried most of it.
+
+## 10. Step 1b: results (25 Dec 2026)
+
+Run once, as declared: 264 days per city, 1,056 in all, 4,224 runs from one code version
+([results](../results/understanding/step1b.json)). The truth was true in all four
+cities (median errors 0.1 to 0.4%), so all four count.
+
+**Step 1b is not passed.** Three of the four conditions are met, Q2 is not.
+
+| # | Condition | Result | |
+|---|---|---|---|
+| Q1 | at least 3% less total time than *usual belief* | −3.6% | met |
+| Q2 | 95% interval excludes zero | −7.8 to +0.7% | **not met** |
+| Q3 | no more than *the reflex* | −5.8% [−10.7, −0.8] | met |
+| Q4 | holds without any one district, any one city | −2.8% without Chicago Loop; −1.2% without A | met |
+
+Per city, reported without a mark (98.75% intervals), beside step 1:
+
+| City | Step 1 | Step 1b |
+|---|---|---|
+| A, few look again | −19.6% [−40.4, +1.9] | −9.4% [−26.2, +8.3] |
+| B, advice hardly followed | +0.1% [−3.2, +4.0] | −3.9% [−13.3, −0.4] |
+| C, strong capacity drop | −1.2% [−7.6, +5.7] | −0.1% [−2.4, +2.2] |
+| D, largest road goes first | −10.0% [−24.7, +0.9] | +0.2% [−2.2, +2.8] |
+
+- Against no control, all cities together: reflex −10.8%, usual belief −12.9%, truth −16.0%.
+- Without C: −4.8% [−10.5, +0.9]. The median day differs by nothing in every city.
+- Days more than 10% worse than no control, usual belief and truth: A 8 and 0, B 0 and 0,
+  C 1 and 8, D 1 and 0. The reflex alone has 69 over all cities.
+
+**What came back and what did not.** In A the planner with the wrong belief again ruins some days
+(one takes 5.5 times as long as without control) and the truth prevents it: its worst day is 2% over.
+D's gain did not come back; in step 1 it was chance or a few odd days. In C the truth
+even has more bad days than the wrong belief.
+
+**Against what was expected:** a pass at −4 to −6% was expected. The gain is a little smaller
+and the days vary more than step 1 suggested.
+
+### Seen afterwards, not declared
+
+- **There is something left to win.** Taking, with hindsight, the best of the four controllers each
+  day gives −19.0% against no control; the truth reaches −16.0%. On 58 of the 1,056 days
+  the truth is more than 10% above that best, and these hold most of the gap in A, C and D.
+- **The truth sometimes loses days that the wrong belief wins.** One day in Toronto-Downtown,
+  city A: 6,548 veh-h without control, 1,319 with the usual belief, 3,334 with the truth, though the
+  predictor is then nearly exact. What fails there is the use of the knowledge.
+
+### What follows
+
+As fixed before the run: the planner is reworked before any learning, and this
+question is not put to it a third time. The two runs do not show that understanding is
+useless. They show that this planner turns it into flow too weakly and too
+unevenly to be the judge of what a learned belief is worth. How it should be reworked needs its own plan, and the
+project lead's word.

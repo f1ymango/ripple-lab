@@ -539,10 +539,18 @@ saturation are reported as found
 | Signal levers in the benchmark environments | Done 24 Dec 2026: equal to the engine's own run | [format](benchmark-format.md) |
 | E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
 | What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5, R7 and R10 met; R2, R4, R6, R8, R9 and R11 not | [write-up](rule-study.md), [results](../results/rule/) |
-| E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Steps 2 and 3 wait | [plan and results](understanding-plan.md#8-step-1-results-24-dec-2026), [results](../results/understanding/) |
+| E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Step 1b, the four cities together on 1,056 new days, run 25 Dec 2026: **not passed**, −3.6% [−7.8, +0.7]. The planner is to be reworked before any learning | [plan and results](understanding-plan.md#10-step-1b-results-25-dec-2026), [results](../results/understanding/) |
 | Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
+
+- **2026-12-25** — E7 step 1b ([results](understanding-plan.md#10-step-1b-results-25-dec-2026)):
+  the question of step 1 over all four cities together, on new days. **Not passed**:
+  a planner told the truth has 3.6% less total time than with its usual belief, but the
+  interval, −7.8 to +0.7%, includes zero. It does keep the planner from ruining
+  days where few drivers look again (8 of 264 days to none); the gain seen in step 1 where the largest road
+  goes first did not come back. As fixed beforehand, the planner is reworked before
+  any learning.
 
 - **2026-12-24** — E7 step 1, run on the project lead's word
   ([results](understanding-plan.md#8-step-1-results-24-dec-2026)): does a planner that
