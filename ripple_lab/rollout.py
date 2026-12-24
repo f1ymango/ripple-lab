@@ -53,6 +53,18 @@ class Curves(NamedTuple):
     tts: Any  # (records,) vehicle-hours spent so far: on links and waiting
 
 
+def right_of_way(sc: dict, major: float) -> np.ndarray:
+    """(links,) the right of the largest road into each junction, major / (1 - major),
+    against 1 for the others."""
+    into: dict = {}
+    for i, l in enumerate(sc["link"]):
+        into.setdefault(l["to_node_id"], []).append(i)
+    size = [l["lanes"] * l["capacity"] for l in sc["link"]]
+    out = np.ones(len(size))
+    out[[max(group, key=lambda i: size[i]) for group in into.values()]] = major / (1 - major)
+    return out
+
+
 class Batch:
     """A route-choice scenario compiled for many settings. ``major``: merge
     priority of the largest road into each junction, against 1 - major for the
@@ -71,13 +83,7 @@ class Batch:
         if self.e.closures or self.e.meters:
             raise ValueError("give events and levers as a Setting, not in the scenario")
         if major is not None:  # at every junction the road with most capacity goes first (rule 8's sensitivity)
-            size = {l["link_id"]: l["lanes"] * l["capacity"] for l in sc["link"]}
-            into: dict = {}
-            for l in sc["link"]:
-                into.setdefault(l["to_node_id"], []).append(l["link_id"])
-            for group in into.values():
-                first = max(group, key=lambda k: size[k])
-                self.e.priority[first] = major / (1 - major)
+            self.e.priority.update(zip((l["link_id"] for l in sc["link"]), right_of_way(sc, major)))
         self.jm = self.e.jax("rate", 60.0, drop=True, moving=moving)
         jm, e = self.jm, self.e
         self.jax, self.jnp = jm.jax, jm.jnp

@@ -37,13 +37,13 @@ FLAGS = ["-O3", "-march=native", "-ffast-math", "-shared", "-std=gnu11"]
 
 
 _ARRAYS = ("tf", "tw", "ts", "cap", "store", "coast", "qs", "free_s", "kc", "wave", "od", "origin", "exits", "mi", "mj", "first",
-           "dest", "in_ptr", "out_ptr", "outs", "way_out", "place", "size", "up_at", "dn_at")
+           "dest", "in_ptr", "out_ptr", "outs", "way_out", "place", "size", "up_at", "dn_at", "right")
 
 
 class _Net(ctypes.Structure):
     _fields_ = ([(k, ctypes.c_int32) for k in ("rows", "n", "M", "D", "O", "J", "periods", "blocks", "hidden",
                                                "rounds", "node_rounds")]
-                + [(k, ctypes.c_float) for k in ("drop", "eps", "avoid", "step_s", "none", "share")]
+                + [(k, ctypes.c_float) for k in ("drop", "eps", "avoid", "step_s", "none", "share", "follow")]
                 + [(k, ctypes.c_void_p) for k in _ARRAYS + ("net",)])
 
 
@@ -113,13 +113,25 @@ def prepare(g: wc.Graph, r: wm.Routes) -> dict:
     whole = lambda x: np.ascontiguousarray(x, np.int32)  # noqa: E731
     dest = np.where(r.ends_at.max(1) > 0.5, r.ends_at.argmax(1), -1)
     tf, tw = np.asarray(g.tf)[place], np.asarray(g.tw)[place]
-    return dict(**{k: f(np.asarray(getattr(g, k))[place]) for k in ("tf", "tw", "ts", "cap", "store", "coast", "qs")},
+    return dict(right=np.ones(n, _F), **{k: f(np.asarray(getattr(g, k))[place]) for k in ("tf", "tw", "ts", "cap", "store", "coast", "qs")},
                 **{k: f(np.asarray(getattr(r, k))[place]) for k in ("free_s", "kc", "wave")}, od=f(r.od),
                 origin=whole(np.asarray(g.origin)[place]), exits=whole(np.asarray(g.exit)[place]), dest=whole(dest[place]),
                 mi=whole(mi), mj=whole(new[mj]), first=whole(np.searchsorted(mi, np.arange(n + 1))),
                 in_ptr=ptr(np.bincount(junction, minlength=n + 1)[:J]), out_ptr=ptr([len(x) for x in outs]),
                 outs=whole(new[np.concatenate(outs)]), way_out=whole(way), place=whole(place),
                 up_at=ptr(np.ceil(tf).astype(int) + 3), dn_at=ptr(np.ceil(tw).astype(int) + 3))
+
+
+def told(pre: dict, share: float = 1.0, follow: float = 1.0, right=None) -> dict:
+    """The network with its drivers and junctions as they are: ``share`` of the
+    drivers look at the times again every period, all of them count ``follow`` of the
+    shown advice, and where roads compete for one they go in proportion
+    to ``right`` (links; default equal). Its capacity drop is a matter of
+    :func:`ripple_lab.world_data.graph` and ``pre["drop"]``."""
+    out = {**pre, "share": share, "follow": follow}
+    if right is not None:
+        out["right"] = np.ascontiguousarray(np.asarray(right)[pre["place"]], _F)
+    return out
 
 
 def doubted(pre: dict, rng, size: float) -> dict:
@@ -159,7 +171,8 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     ``start``. ``seen``: measured vehicles (on links, waiting at origins), two
     arrays (periods so far + 1, links or origins) at the start of each period,
     which correct every candidate's run. ``pre["share"]``: share of the drivers who
-    look at the times again every period (default all). ``shared``: the first so many periods
+    look at the times again every period (default all); more of the kind in
+    :func:`told`. ``shared``: the first so many periods
     are the same for all candidates and are run once; a policy must not start
     earlier. With ``lines``, also the longest wait (vehicles) at each origin per
     candidate. A last, partly filled group costs as much as a full one."""
@@ -180,6 +193,7 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
                O=pre["od"].shape[0], J=len(pre["in_ptr"]) - 1, periods=minutes // wm.PERIOD, blocks=len(size),
                hidden=0 if w is None else params["enc"]["w"].shape[1], rounds=0 if w is None else len(params["rounds"]),
                node_rounds=wc.ROUNDS, drop=pre.get("drop", wc.DROP), eps=wc.EPS, avoid=wm.AVOID_S, step_s=STEP_S, none=wc.NONE, share=pre.get("share", 1.0),
+               follow=pre.get("follow", 1.0),
                net=None if w is None else ptr(w), size=ptr(size), **{k: ptr(pre[k]) for k in _ARRAYS if k != "size"})
     spent, on, line = np.empty((N, minutes), _F), np.empty((N, n), _F), np.empty((N, len(pre["od"])), _F)
     hidden = 0

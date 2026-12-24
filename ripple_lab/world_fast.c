@@ -54,7 +54,7 @@ static inline V gelu(V x) { return 0.5f * x * (1.f + vtanh(0.7978845608f * (x + 
 
 typedef struct {
     int32_t rows, n, M, D, O, J, periods, blocks, hidden, rounds, node_rounds; /* sizes */
-    float drop, eps, avoid, step_s, none, share;
+    float drop, eps, avoid, step_s, none, share, follow; /* follow: share of the shown advice that drivers count */
     const float *tf, *tw, *ts, *cap, *store, *coast, *qs, *free_s, *kc, *wave, *od;
     const int32_t *origin, *exits, *mi, *mj, *first, *dest;
     /* junction c: fed by links in_ptr[c] .. in_ptr[c + 1] - 1, leaving by outs[out_ptr[c] ..];
@@ -63,6 +63,7 @@ typedef struct {
     const int32_t *place; /* the caller's number of each link */
     const int32_t *size; /* steps of each block of a period */
     const int32_t *up_at, *dn_at; /* each link's own ring of past counts: rows at[i] .. at[i + 1] - 1 */
+    const float *right; /* each link's right of way: competing links go in proportion to it */
     const float *net; /* weights in the order of world_fast.weights, or NULL */
 } Net;
 
@@ -294,9 +295,10 @@ static inline V limit(const Net *N, const Work *w, int i, int k, float ahead) {
 
 /* Junction solution: outflow out[a] of a feeders from what they send[a] and what the z
  * ways out can take, recv[z]; total[z] receives what is directed at each. beta and way
- * run over the feeders' movements, at[q] .. at[q + 1] - 1 for feeder q.
+ * run over the feeders' movements, at[q] .. at[q + 1] - 1 for feeder q; right[q] is
+ * its right of way, and lam[j] the flow per unit of it that way out j allows.
  * world_core.node_flows and merge_flows. Returns whether any way out is overloaded. */
-static inline int solve(const Net *N, int a, int z, Ints at, Ints way, const V *restrict beta, const V *restrict send,
+static inline int solve(const Net *N, int a, int z, Ints at, Ints way, Floats right, const V *restrict beta, const V *restrict send,
                         const V *restrict recv, V *restrict out, V *restrict total) {
     const V eps = all(N->eps), nil = all(0), one = all(1.f);
     int base = at[0], end = at[a];
@@ -308,11 +310,13 @@ static inline int solve(const Net *N, int a, int z, Ints at, Ints way, const V *
     }
     for (int j = 0; j < z; j++) over |= total[j] > recv[j];
     if (!any(over)) return 0;
-    if (z == 1) { /* one way out: equal shares, what is left in link order */
-        V share = recv[0] / (float)a, left = recv[0];
-        for (int q = 0; q < a; q++) left -= least(send[q], share);
+    if (z == 1) { /* one way out: shares by right, what is left in link order */
+        float rights = 0;
+        for (int q = 0; q < a; q++) rights += right[q];
+        V share = recv[0] / rights, left = recv[0];
+        for (int q = 0; q < a; q++) left -= least(send[q], share * right[q]);
         for (int q = 0; q < a; q++) {
-            V base = least(send[q], share), more = send[q] - base;
+            V base = least(send[q], share * right[q]), more = send[q] - base;
             out[q] = base + most(least(left, more), nil);
             left -= more;
         }
@@ -327,14 +331,14 @@ static inline int solve(const Net *N, int a, int z, Ints at, Ints way, const V *
         I change = {0};
         for (int j = 0; j < z; j++) top[j] = rest[j] = weight[j] = nil;
         for (int q = 0; q < a; q++)
-            for (int m = at[q]; m < at[q + 1]; m++) top[way[m]] = most(top[way[m]], pick(used[m - base], out[q], nil));
+            for (int m = at[q]; m < at[q + 1]; m++) top[way[m]] = most(top[way[m]], pick(used[m - base], out[q] / right[q], nil));
         for (int j = 0; j < z; j++) top[j] = least(lam[j], top[j]) - eps;
         for (int q = 0; q < a; q++)
             for (int m = at[q]; m < at[q + 1]; m++) {
                 int j = way[m];
-                I full = used[m - base] & (out[q] >= top[j]);
+                I full = used[m - base] & (out[q] / right[q] >= top[j]);
                 rest[j] += pick(full, nil, out[q] * beta[m]);
-                weight[j] += pick(full, beta[m], nil);
+                weight[j] += pick(full, beta[m] * right[q], nil);
             }
         for (int j = 0; j < z; j++) {
             V was = lam[j];
@@ -344,7 +348,7 @@ static inline int solve(const Net *N, int a, int z, Ints at, Ints way, const V *
         settled = !any(change);
         for (int q = 0; q < a; q++) {
             V x = send[q];
-            for (int m = at[q]; m < at[q + 1]; m++) x = least(x, pick(used[m - base], lam[way[m]], all(BIG)));
+            for (int m = at[q]; m < at[q + 1]; m++) x = least(x, pick(used[m - base], lam[way[m]] * right[q], all(BIG)));
             out[q] = x;
         }
     }
@@ -371,7 +375,7 @@ static inline void junction(const Net *N, Work *w, int c) {
     const V *restrict beta = w->beta;
     V recv[64], total[64], *send = w->send + i0, *out = w->out + i0;
     for (int j = 0; j < z; j++) recv[j] = w->recv[outs[j]];
-    int over = solve(N, a, z, at, way, beta, send, recv, out, total);
+    int over = solve(N, a, z, at, way, N->right + i0, beta, send, recv, out, total);
     if (over) {
         V when[64], since[64], sent[64], share[64];
         I held[64], changed = {0};
@@ -400,7 +404,7 @@ static inline void junction(const Net *N, Work *w, int c) {
             changed |= send[q] != sent[q];
             share[q] = s;
         }
-        if (any(changed)) solve(N, a, z, at, way, beta, send, recv, out, total);
+        if (any(changed)) solve(N, a, z, at, way, N->right + i0, beta, send, recv, out, total);
         for (int q = 0; q < a; q++) {
             int i = i0 + q;
             held[q] |= shorted(out[q], send[q]);
@@ -647,7 +651,7 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
             V slow = N->wave[i] * x / most(N->store[i] - x, all(1e-3f * N->store[i]));
             V sh = shut[i * P + per], op = open[i * P + per];
             w.see[i] = pick(x <= all(N->kc[i]), all(N->free_s[i]), most(slow, all(N->free_s[i])));
-            w.cost[i] = w.see[i] + advice[i * P + per] + N->avoid * sh;
+            w.cost[i] = w.see[i] + N->follow * advice[i * P + per] + N->avoid * sh;
             w.ca[i] = N->cap[i] * op;
             w.co[i] = least(w.ca[i], N->cap[i] * gate[i * P + per]);
             w.ci[i] = pick(sh > all(0.5f), all(0), w.ca[i]);
@@ -674,7 +678,7 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
                     w.co[i] = least(w.co[i], N->cap[i] * least(most(1.f + say[1], all(0.2f)), all(1.f)));
                 else {
                     said[i] = least(most(say[0], all(0)), all(5.f)); /* minutes */
-                    w.cost[i] += 60.f * said[i];
+                    w.cost[i] += 60.f * N->follow * said[i];
                 }
             }
         }

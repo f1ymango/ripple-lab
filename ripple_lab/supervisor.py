@@ -29,7 +29,8 @@ from . import planner as pl
 from . import settings as st
 from . import world_data as data
 from . import world_fast as wf
-from .rollout import Batch, Setting
+from .generators import fastest_kmh
+from .rollout import Batch, Setting, right_of_way
 
 START = 1  # controllers act from minute 5
 KINDS = ("gate", "speed", "lane", "close", "advice")
@@ -63,12 +64,24 @@ class Sensors:
         return Seen(on * off[0], self.left, queue * off[2], came * off[3])
 
 
+def longer(sc: dict, drop: float) -> dict:
+    """The scenario with its shortest links made as long as the engine's step
+    needs under this capacity drop: a stronger one makes jams' edges faster."""
+    least = lambda l: fastest_kmh(float(l["free_speed"]), float(l["capacity"]), float(l["rpl_jam_density"]), drop) * 5 / 3600 * (1 + 1e-6)  # noqa: E731
+    return {**sc, "link": [{**l, "length": max(float(l["length"]), least(l))} for l in sc["link"]]}
+
+
 class District:
     """What is known of a network before any day begins."""
 
-    def __init__(self, name: str, sc: dict | None = None, major: float | None = None, switch: float = 1.0):
-        self.major, self.switch = major, switch  # the city's junction priority and share of drivers who look again; the planner knows neither
+    def __init__(self, name: str, sc: dict | None = None, major: float | None = None, switch: float = 1.0,
+                 follow: float = 1.0, drop: float | None = None):
+        # what the city hides: its junction priority, the share of drivers who look again, how much
+        # advice they take into account, its capacity drop. Only :meth:`truth` tells a planner
+        self.major, self.switch, self.follow, self.drop = major, switch, follow, drop
         self.name, self.sc = name, sc if sc is not None else data.scenario(name)
+        if drop is not None:
+            self.sc = longer(self.sc, drop)
         self.net = st.Network(self.sc)
         self.g, self.r = data.graph(self.sc)
         self.usual = data.arrivals(self.sc, np.ones((1, len(self.net.origins), dy.PERIODS)), horizon_s=dy.HORIZON_S)[0]
@@ -80,8 +93,15 @@ class District:
     @property
     def batch(self) -> Batch:
         if self._batch is None:
-            self._batch = Batch(self.sc, horizon_s=dy.HORIZON_S, major=self.major, switch=self.switch)
+            sc = self.sc if self.drop is None else {**self.sc, "physics": {**self.sc["physics"], "capacity_drop": self.drop}}
+            self._batch = Batch(sc, horizon_s=dy.HORIZON_S, major=self.major, switch=self.switch)
         return self._batch
+
+    def truth(self) -> dict:
+        """The network as the predictor takes it, with nothing hidden."""
+        g = self.g if self.drop is None else data.graph(self.sc, drop=self.drop)[0]
+        pre = wf.told(wf.prepare(g, self.r), self.switch, self.follow, None if self.major is None else right_of_way(self.sc, self.major))
+        return pre if self.drop is None else {**pre, "drop": self.drop}
 
     def arrivals(self, level) -> np.ndarray:
         """(steps, origins) for (origins, periods) demand levels."""
@@ -104,21 +124,26 @@ class Knowledge:
     and without their end. ``pattern``: the day's trip pattern is known.
     ``drivers``: every guess but the first has its own share of drivers who look
     at the times again every period, from this least share to all of them
-    (log-uniform); at 1 the planner believes that all of them do."""
+    (log-uniform); at 1 the planner believes that all of them do. ``told``: every
+    guess holds what the city hides (:meth:`District.truth`)."""
 
     LEVEL_NOISE, PERIOD_NOISE = 0.10, 0.10
 
     def __init__(self, district: District, day: dy.Day, mode: str = "realistic", days: int = 12, seed: int = 0,
                  counts: bool = True, reports: bool = True, occupancy: bool = True, pattern: bool = False,
-                 doubt: float = 0.2, drivers: float = 1.0):
+                 doubt: float = 0.2, drivers: float = 1.0, told: bool = False):
         self.d, self.day, self.oracle, self.days = district, day, mode == "oracle", 1 if mode == "oracle" else days
         self.counts, self.reports, self.occupancy = counts, reports, occupancy and not self.oracle
         self.on, self.wait, self.doubt = [], [], doubt
         self.rng = np.random.default_rng([seed, 7])
         pattern = pattern or self.oracle
-        self.pre = wf.prepare(district.g, district.r._replace(od=district.r.od * day.split)) if pattern else district.pre
+        self.pre = district.truth() if told else district.pre
+        if pattern:
+            self.pre = {**self.pre, "od": np.ascontiguousarray(district.r.od * day.split, np.float32)}
         # the first guess trusts the world model's physics, the others do not
         self.nets = [self.pre] + [wf.doubted(self.pre, self.rng, doubt) if doubt else self.pre for _ in range(self.days - 1)]
+        if told and district.drop is not None:
+            self.nets = [{**x, "drop": district.drop} for x in self.nets]
         if drivers < 1:
             own = np.random.default_rng([seed, 13])  # leaves the other draws as they were
             self.nets = [self.nets[0]] + [{**x, "share": float(np.exp(own.uniform(np.log(drivers), 0)))} for x in self.nets[1:]]
@@ -356,9 +381,10 @@ class Outcome(NamedTuple):
     seconds: float
 
 
-def drive(district: District, day: dy.Day, controller, follow: float = 1.0, seed: int = 0) -> Outcome:
+def drive(district: District, day: dy.Day, controller, follow: float | None = None, seed: int = 0) -> Outcome:
     """One day on UNsim under a controller. ``follow``: how much of the shown
-    advice drivers take into their route choice."""
+    advice drivers take into their route choice (default: the district's)."""
+    follow = district.follow if follow is None else follow
     b, n, P = district.batch, district.n, dy.PERIODS
     level = dy.plant_level(day, district.dests, b.dests)
     done = [np.ones((n, P)), np.array(day.open_), np.zeros((n, P)), np.zeros((n, P))]
@@ -385,13 +411,16 @@ def drive(district: District, day: dy.Day, controller, follow: float = 1.0, seed
                    Setting(level, *done), getattr(controller, "log", []), t)
 
 
-def drive_uxsim(district: District, day: dy.Day, controller, follow: float = 1.0, seed: int = 0) -> Outcome:
+def drive_uxsim(district: District, day: dy.Day, controller, follow: float | None = None, seed: int = 0) -> Outcome:
     """The same day on UXsim (platoons of five, no capacity drop): a city whose
     physics the planner does not share. Speed
     limits act as in UNsim: less capacity, the slower crossing charged."""
     from .engine_uxsim import UxsimEngine, _advance, _upto
 
     d, n, P = district, district.n, dy.PERIODS
+    if d.major is not None or d.drop is not None:
+        raise ValueError("junction priority and capacity drop are hidden on UNsim only")
+    follow = d.follow if follow is None else follow
     u = UxsimEngine(d.sc, deltan=5, demand_dt_s=5.0, ignore_capacity_drop=True, horizon_s=dy.HORIZON_S)
     u.duo_weight = d.switch
     level = {(o, k): day.level[i] * day.split[i, j] for i, o in enumerate(d.net.origins) for j, k in enumerate(d.dests)}

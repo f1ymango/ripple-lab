@@ -179,7 +179,9 @@ is most wrong, it is unlikely to help closer in.
   a truth to tell. Step 2's candidates would not have it.
 - In C a jam's edge moves faster, and 357 of the 5,421 streets are too short
   for the engine's step of 5 s. They are made longer, by 11 m (median) and at
-  most 24 m, in the city and in the planner's map alike.
+  most 24 m, in the city and in the planner's map alike. Measured drops reach
+  about 20% ([E2b](e2b-sumo-capacity-drop.md)), so 30% exaggerates on purpose: a pass by C
+  alone would have to be repeated at 20% before it counts.
 
 **Controllers**, all on the same days with the same measurement noise:
 
@@ -197,7 +199,8 @@ mixed rule was trained on 27 of these districts, which favours the reflex.
 
 **First, is the truth true?** Told the whole day and the city's value, the predictor must foresee
 UNsim's total time for *doing nothing* and for *the reflex* with a median error of
-at most 2%, and in total miss by less than the usual belief does. A city that fails
+at most 2% each, and miss by less than the usual belief over both together (in B the two
+beliefs agree on *doing nothing*, where no advice is shown). A city that fails
 this is not judged: its planner was not told the truth.
 
 **Pass**, per city; all four conditions:

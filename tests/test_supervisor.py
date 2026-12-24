@@ -1,6 +1,8 @@
 """The planner, the supervisor's knowledge and the closed loop
 (docs/e4-supervisor.md)."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
@@ -190,3 +192,84 @@ def test_doubt_about_drivers_changes_nothing_else(made):
         for x in c:
             x.decide(p, sv.Seen(np.zeros(d.n), np.zeros(d.n), zero, zero))
     assert np.isfinite(c[1].log[0]["to_spend"])
+
+
+HIDDEN = {"drivers who look again": dict(switch=0.1), "advice followed": dict(follow=0.2), "junction priority": dict(major=0.95)}
+
+
+@pytest.mark.parametrize("hides", HIDDEN.values(), ids=HIDDEN)
+def test_told_the_truth_it_foresees_the_city(made, hides):
+    """E7, step 1: with what the city hides, the world model foresees the engine's
+    J under advice, and with the usual belief it does not. Streets of uneven length:
+    on a regular grid routes tie, and rounding decides where everybody goes."""
+    rng = np.random.default_rng(0)
+    sc = {**made[0].sc, "link": [{**l, "length": l["length"] * rng.uniform(1, 1.4)} for l in made[0].sc["link"]]}
+    d = sv.District("uneven", sc, **hides)
+    rule, one = lp.line(ahead=0.5), np.ones((1, d.n, dy.PERIODS), np.float32)
+    off = []
+    for seed in (3, 5, 6, 7, 8):
+        day = dy.draw(np.random.default_rng(seed), d.net, d.r.od, (1.0, 1.0), 0.0)
+        guide = sv.LocalRule(d, rule)
+        guide.know = SimpleNamespace(oracle=True)  # reads the exact counts, as the world model does
+        city = sv.drive(d, day, guide).J
+        a, own = d.arrivals(day.level)[None], np.ascontiguousarray(d.r.od * day.split, np.float32)
+        off.append([wf.rollout({**x, "od": own}, a, (one, one, 0 * one, 0 * one), policy=rule[None], start=sv.START)[0].sum() / city - 1
+                    for x in (d.truth(), d.pre)])
+    told, usual = np.abs(off).T
+    # the median: now and then one near-tie between routes falls the other way for a day
+    assert np.median(told) < 0.01 and usual.mean() > 1.5 * told.mean(), off
+
+
+def test_nothing_hidden_is_the_usual_belief(made):
+    d, day = made
+    one = np.ones((1, d.n, dy.PERIODS), np.float32)
+    J = [wf.rollout(x, d.arrivals(day.level)[None], (one, one, 0 * one, 0 * one))[0] for x in (d.truth(), d.pre)]
+    np.testing.assert_array_equal(*J)
+
+
+def test_a_told_planner_differs_in_nothing_else(made):
+    d = sv.District("grid-1", made[0].sc, drop=0.3)
+    usual, told = (sv.Knowledge(d, made[1], days=4, told=x) for x in (False, True))
+    assert [x["drop"] for x in told.nets] == [0.3] * 4
+    assert all(x.get("drop", 0.1) <= 0.2 for x in usual.nets)
+    for x, y in zip(usual.nets, told.nets):
+        np.testing.assert_array_equal(x["cap"], y["cap"])
+        np.testing.assert_array_equal(x["wave"], y["wave"])
+
+
+def merge(drop):
+    """Two roads into one, each able to fill it: network, and vehicles through
+    the junction from each road under steady arrivals per step."""
+    from ripple_lab import world_core as wc
+    from ripple_lab import world_model as wm
+
+    road = lambda a, b: {"link_id": a + b, "from_node_id": a, "to_node_id": b, "length": 1.0, "lanes": 1, "capacity": 1800,  # noqa: E731
+                         "free_speed": 50, "rpl_jam_density": 150}
+    sc = {"link": [road("a", "m"), road("b", "m"), road("m", "z")], "demand": [{"origin_node_id": o, "destination_node_id": "z"} for o in "ab"]}
+    g = wc.graph(sc, [0, 1], [2, 2], drop=drop)
+    kc = np.full(3, 36.0, np.float32)
+    r = wm.Routes(2 * kc, kc, kc, np.array([[0], [0], [1]], np.float32), np.ones((2, 1), np.float32))
+    pre, one = {**wf.prepare(g, r), "drop": drop}, np.ones((1, 3, dy.PERIODS), np.float32)
+
+    def through(per_step, right=None):
+        a = np.tile(np.array(per_step, np.float32), (1, 60 * dy.PERIODS, 1))
+        _, on, line = wf.rollout(wf.told(pre, right=right), a, (one, one, 0 * one, 0 * one), lines=True)
+        return a.sum(1)[0] - on[0][:2] - line[0]  # the queues only grow here: the longest is the last
+
+    return through
+
+
+def test_right_of_way_at_a_merge():
+    """Full roads share the way out by their rights; what one leaves goes to the other."""
+    through = merge(0.0)
+    x, y = through((3.0, 3.0))
+    assert x == pytest.approx(y, rel=0.03)
+    x, y = through((3.0, 3.0), [19.0, 1.0, 1.0])
+    assert x / y == pytest.approx(19, rel=0.1)
+    x, y = through((0.5, 3.0), [19.0, 1.0, 1.0])
+    assert x == pytest.approx(0.5 * 1080, rel=0.05) and x + y == pytest.approx(2.5 * 1080, rel=0.05)
+
+
+@pytest.mark.parametrize("drop", (0.1, 0.3))
+def test_a_queue_discharges_at_the_dropped_rate(drop):
+    assert sum(merge(drop)((3.0, 3.0))) == pytest.approx((1 - drop) * 2.5 * 1080, rel=0.05)

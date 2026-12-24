@@ -39,11 +39,11 @@ class Truth(NamedTuple):
     notes: list
 
 
-def graph(sc: dict, dt: float = 5.0) -> tuple[wc.Graph, wm.Routes]:
+def graph(sc: dict, dt: float = 5.0, drop: float = wc.DROP) -> tuple[wc.Graph, wm.Routes]:
     """The world model's view of a scenario; movements in the truth runs' order."""
     ends = [(l["from_node_id"], l["to_node_id"]) for l in sc["link"]]
     moves = [(i, j) for i, a in enumerate(ends) for j, b in enumerate(ends) if a[1] == b[0]]
-    return wc.graph(sc, np.array([i for i, _ in moves]), np.array([j for _, j in moves]), dt), wm.routes(sc)
+    return wc.graph(sc, np.array([i for i, _ in moves]), np.array([j for _, j in moves]), dt, drop), wm.routes(sc)
 
 
 def arrivals(sc: dict, level: np.ndarray, dt: float = 5.0, horizon_s: float = 3600.0) -> np.ndarray:

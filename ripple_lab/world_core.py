@@ -59,14 +59,14 @@ class Graph(NamedTuple):
     lone: Any  # (movements,) bool: into the only link leaving its junction
 
 
-def graph(sc: dict, moves_in, moves_out, dt_s: float = 5.0) -> Graph:
+def graph(sc: dict, moves_in, moves_out, dt_s: float = 5.0, drop: float = DROP) -> Graph:
     L = sc["link"]
     f = lambda k: np.array([float(l[k]) for l in L])  # noqa: E731
     u, q, kj, km, lanes = f("free_speed"), f("capacity"), f("rpl_jam_density"), f("length"), f("lanes")
     w = q / (kj - q / u)
     # moving jams (docs/moving-jams-plan.md): the congested branch runs from
     # the discharge rate on the free branch to jam; the coasting state is on it
-    wd = (1 - DROP) * q / (kj - (1 - DROP) * q / u)
+    wd = (1 - drop) * q / (kj - (1 - drop) * q / u)
     ks = q / u + COASTING_SHARE * (kj - q / u)
     qs = wd * (kj - ks)
     ws = np.maximum.reduce([(q - qs) / (ks - q / u), w, wd])  # fastest backward shock
