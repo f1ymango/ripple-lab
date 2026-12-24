@@ -550,3 +550,14 @@ belief:
 
 The versions themselves make no clear difference: dropping the doubt changes the usual belief by −0.5% [−12.5, +10.3], keeping it
 changes the truth by +3.8% [−1.7, +10.7].
+
+**Result of check 2: no harm on calm days, and a small gain** ([record](../results/understanding/real_calm.json)). 200 calm days:
+
+| Total time | Against no control | 95% interval | Days over 10% worse than no control |
+|---|---|---|---|
+| Reflex | −1.5% | −3.8 to +0.8% | 8 |
+| Usual belief | −2.5% | −4.6 to −0.4% | 5 |
+| **Truth** | **−4.5%** | −6.4 to −2.5% | **0** |
+
+At most +0.5% against no control was asked, and at most +1% against the usual belief (−2.0% [−3.2, −1.0]). The gain was not a condition
+set beforehand, so it is an observation, not a passed test.

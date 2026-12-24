@@ -73,3 +73,9 @@ step found, in order.
     31% better than the usual one [−42, −19] and 15% better than replaying the dials alone [−25, −7]. **But the network at the
     junctions is no better than the best rule without a network** (+0.1% [−5.6, +7.1]). So far the gain comes from watching and
     replaying, not from the network. A diagnosis of the rest of the gap to the truth is running.
+12. **Check 2: no harm on calm days** (05:35). 200 days: the truth has 4.5% less total time than no control [−6.4, −2.5] and 2.0% less than the
+    usual belief [−3.2, −1.0]; no day more than 10% worse than no control. Both checks on the result of section 13 are met.
+13. **Why the learned belief still misses** (05:35, 24 validation cities, four watched days). It explains the watched days 1 to 3% *better*
+    than the truth does: it fits their noise. Dials and junctions share the rest of the gap about equally (44% to 33% with the true
+    ones of either, 21% with both). Being compared now on stored cities: more watched days, and judging a belief by its foresight over 30
+    minutes instead of 5.
