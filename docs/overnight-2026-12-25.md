@@ -79,3 +79,16 @@ step found, in order.
     than the truth does: it fits their noise. Dials and junctions share the rest of the gap about equally (44% to 33% with the true
     ones of either, 21% with both). Being compared now on stored cities: more watched days, and judging a belief by its foresight over 30
     minutes instead of 5.
+14. **A bias found and removed** (05:52). With *more* watched days the learned belief got worse: 24 days settled on a capacity drop 0.02 too
+    high. Cause, by switching off one thing at a time: every day has its own trip pattern, which the watcher does not know, and queues
+    in unexpected places are best "explained" by a stronger drop. Told the trips, the bias is gone, but telling would make the task easier
+    than life, so they stay hidden. Changed instead, all on validation cities:
+    - a belief is judged by its foresight 5 minutes ahead (link by link) *and* 30 minutes ahead (share of vehicles misplaced), and the noise by
+      what is foreseen instead of by the noisy measurement;
+    - dials, junctions, then both once again; a third round brings nothing;
+    - more days: 24 instead of 4. Behaviour belongs to a city, so watching longer costs only patience;
+    - inferring every day's trips from the record as well: tried, brings nothing (32% against 31% misplaced), dropped;
+    - the imagined cities had one trip pattern for all days of a record; now each day has its own, as in the engine.
+
+    On 24 stored validation cities, vehicles misplaced 30 minutes ahead: usual belief 57%, learned by rules 30%, truth 17%. New practice in
+    1,260 imagined cities is running, for the networks to compete with those rules again.
