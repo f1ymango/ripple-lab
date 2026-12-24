@@ -20,3 +20,11 @@ step found, in order.
   merge, no release. Pause at 90% of the five-hour limit; at 95% of the weekly limit save and stop.
 
 ## Decisions and findings
+
+1. **The repair chosen: waiting counts, and no doubt about physics** (02:20). On 100 used days near a jam the
+   planner told the truth has 6.1% [2.7, 9.6] less total time with it than before. Most comes from
+   dropping the random doubt about capacities and drivers' view (−5.5% alone); judging waiting as a risk gives
+   −2.3% alone. The repaired memory of the rule, a real bug, changes the total by 0.0%.
+2. **The rival gets its best version too** (02:20). The planner with the usual belief is tried with the same
+   repairs on the same days, and meets the truth in the version that has the least total time *for it*. Otherwise the
+   test could be won by a repair that suits only the truth: doubt may be of use to somebody who is wrong.
