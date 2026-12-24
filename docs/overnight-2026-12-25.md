@@ -56,3 +56,9 @@ step found, in order.
    - *Exam:* in the engine (UNsim), cities Hong Kong, Utrecht and Rome, all four behaviours drawn at random together; vehicles on every link
      30 minutes ahead, on other days.
    - The code is being written in a separate working copy, so that the running checks keep theirs.
+8. **What the first trials of step 2 taught** (04:46, validation cities, small numbers). Replaying four watched days reads
+   share, follow and drop almost exactly, so candidate b is a strong rival; the learner now starts from what
+   replaying says and learns when not to trust it. Who goes first at junctions, for which b has no dial, makes most of what is
+   left: 20 to 75% of vehicles misplaced 30 minutes ahead against 12 to 50% with the truth. Junction by junction it can be read
+   in part from the misfit there. The measure for the exam is the share of vehicles misplaced, at most all, averaged over days and
+   starts, with demand and trip pattern told to every candidate.
