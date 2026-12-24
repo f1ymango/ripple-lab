@@ -927,6 +927,7 @@ class JaxModel:
         n, T = self.config.n_links, self.config.tsize
         # route choice (R2): UNsim's DUO step with our drop rules around its node models
         self.duo = engine.route_choice != "fix"
+        self.mix = None  # (share of drivers who choose anew, turning shares of the others)
         if self.duo:
             if self.config.node_fifo != "strict":
                 raise ScenarioError("route choice with the drop needs UNsim's strict node FIFO")
@@ -1384,6 +1385,9 @@ class JaxModel:
             None)
         dists = bf_dists if cfg.use_logit else jax.lax.stop_gradient(bf_dists)
         route_match = ud._duo_route_match(bf_preds, dists, route_cost, p, cfg)
+        if self.mix is not None:  # only a share of the drivers looks again (rollout.Batch)
+            w, old = self.mix
+            route_match = w * route_match + (1 - w) * old
 
         if need is not None and fraction_k is not None:
             d = D[self.meter_rows]

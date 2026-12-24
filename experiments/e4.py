@@ -72,8 +72,15 @@ def controller(label: str, d, day, seed: int, tuned: dict, rule, n_star: float, 
         return sv.LocalRule(d, lp.marginal(**(option or tuned[label])))
     if label == "local rule":
         return sv.LocalRule(d, rule)
+    if label == "mixed rule":
+        return sv.LocalRule(d, np.load("models/local_policy_mixed.npz")["weights"])
+    if label == "formula":  # docs/rule-study.md
+        return sv.LocalRule(d, lp.line(**option))
     know = dict(seed=seed)
     make = lambda k=None, **kw: sv.Supervisor(d, sv.Knowledge(d, day, **{"mode": "realistic", **know, **(k or {})}), seed=seed, threads=1, **kw)  # noqa: E731
+    if label.startswith("open roads"):  # docs/rule-study.md: no link closures, the rule trained with mixed drivers
+        return make(dict(drivers=0.1 if "doubts" in label else 1.0), rule=np.load("models/local_policy_mixed.npz")["weights"],
+                    kinds=("gate", "speed", "lane", "advice"))
     if label in ("supervisor", *FOLLOW):
         return make(rule=rule)
     if label == "impatient":
@@ -94,7 +101,7 @@ def controller(label: str, d, day, seed: int, tuned: dict, rule, n_star: float, 
 
 
 def job(a):
-    name, seeds, labels, city, options, major = a
+    name, seeds, labels, city, options, major, switch = a
     import jax
 
     from ripple_lab import days as dy
@@ -102,7 +109,7 @@ def job(a):
 
     warnings.filterwarnings("ignore")
     jax.config.update("jax_compilation_cache_dir", "data/jax_cache")
-    d = sv.District(name, major=major)
+    d = sv.District(name, major=major, switch=switch)
     tuned = json.loads(TUNED.read_text()).get(city, {}) if TUNED.exists() else {}
     rule = np.load(POLICY)["weights"] if POLICY.exists() else None
     n_star = critical(d)
@@ -124,12 +131,12 @@ def job(a):
     return rows
 
 
-def play(split, labels, days, city="unsim", options=None, workers=14, first=0, major=None):
+def play(split, labels, days, city="unsim", options=None, workers=14, first=0, major=None, switch=1.0):
     from ripple_lab import osm
 
     names = [k for k, x in osm.districts().items() if x["split"] == split]
     size = {k: len(osm.district(k)["link"]) for k in names}
-    jobs = [(n, list(range(SEEDS[split] + 100 * i + q, SEEDS[split] + 100 * i + first + days, 4))[: (days + 3) // 4], tuple(labels), city, options or {}, major)
+    jobs = [(n, list(range(SEEDS[split] + 100 * i + q, SEEDS[split] + 100 * i + first + days, 4))[: (days + 3) // 4], tuple(labels), city, options or {}, major, switch)
             for i, n in enumerate(names) for q in range(first, first + min(4, days))]
     jobs.sort(key=lambda j: -size[j[0]])
     with ProcessPoolExecutor(workers) as ex:

@@ -54,7 +54,7 @@ static inline V gelu(V x) { return 0.5f * x * (1.f + vtanh(0.7978845608f * (x + 
 
 typedef struct {
     int32_t rows, n, M, D, O, J, periods, blocks, hidden, rounds, node_rounds; /* sizes */
-    float drop, eps, avoid, step_s, none;
+    float drop, eps, avoid, step_s, none, share;
     const float *tf, *tw, *ts, *cap, *store, *coast, *qs, *free_s, *kc, *wave, *od;
     const int32_t *origin, *exits, *mi, *mj, *first, *dest;
     /* junction c: fed by links in_ptr[c] .. in_ptr[c + 1] - 1, leaving by outs[out_ptr[c] ..];
@@ -70,6 +70,7 @@ typedef struct {
     V *up, *dn, *U, *Q, *U0, *Q0, *queue, *held, *full, *mix, *load, *C, *beta, *sum, *gone, *cost, *see, *send, *recv, *out, *into,
         *gap, *grow, *wait, *co, *ci, *ca, *free, *age, *mark, *was, *lean, *sends, *takes, *h, *downs, *ups, *ad, *au;
     I *goes;
+    V *turn; /* (movements, destinations): share of the drivers for d who take m; only if some keep their way */
     int32_t *to; /* (links, destinations): the movement all lanes take, -1 for none, MIXED if they differ */
     int32_t *seen, *met; /* link i has carried drivers for the destinations seen[i * D ..], met[i] of them */
     int8_t *has; /* (links, destinations): is it in that list */
@@ -118,12 +119,27 @@ static void targets(const Net *N, const I *goes, int32_t *restrict to) {
     for (int k = 0; k < N->n * N->D; k++) to[k] = any(goes[k] != goes[k][0]) ? MIXED : goes[k][0];
 }
 
+/* a share of the drivers takes the new ways, the others keep theirs */
+static void mingle(const Net *N, Work *w, float share) {
+    for (int i = 0; i < N->n; i++)
+        for (int m = N->first[i]; m < N->first[i + 1]; m++)
+            for (int d = 0; d < N->D; d++) {
+                V *t = w->turn + (size_t)m * N->D + d, now = pick(w->goes[i * N->D + d] == m, all(1), all(0));
+                *t = share < 1 ? share * now + (1.f - share) * *t : now; /* the memory is not cleared */
+            }
+}
+
 /* per movement, the sum of mix over the destinations that take it */
 static inline void taking(const Net *N, const Work *w, int i, V *restrict sum) {
     int D = N->D, a = N->first[i], z = N->first[i + 1];
     const V *restrict mix = w->mix + i * D;
     Ints to = w->to + i * D, seen = w->seen + i * D;
     for (int m = a; m < z; m++) sum[m] = all(0);
+    if (N->share < 1) {
+        for (int m = a; m < z; m++)
+            for (int q = 0; q < w->met[i]; q++) sum[m] += w->turn[(size_t)m * D + seen[q]] * mix[seen[q]];
+        return;
+    }
     for (int q = 0; q < w->met[i]; q++) {
         int d = seen[q], m = to[d];
         if (m >= 0) sum[m] += mix[d];
@@ -455,6 +471,7 @@ static size_t layout(const Net *N, Work *w, char *start) {
     w->load = room(&p, n * D * v);
     w->C = room(&p, n * D * v);
     w->goes = room(&p, n * D * v);
+    w->turn = room(&p, N->share < 1 ? (size_t)N->M * D * v : 0);
     V **wide[] = {&w->h, &w->downs, &w->ups, &w->ad, &w->au};
     for (int q = 0; q < 5; q++) *wide[q] = room(&p, n * W * v);
     return p - start;
@@ -663,6 +680,7 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
         }
         onward(N, w.cost, w.C, w.goes);
         targets(N, w.goes, w.to);
+        if (N->share < 1) mingle(N, &w, per ? N->share : 1.f); /* everyone chooses at the start */
         if (N->net) {
             split(N, &w);
             correct(N, &w);
@@ -747,7 +765,9 @@ void rollout(const Net *N, void *work, int32_t count, int32_t k0, int32_t demand
                 for (int q = 0; q < w.met[i]; q++) {
                     int d = w.seen[i * D + q], m = w.to[i * D + d];
                     V x = w.mix[i * D + d];
-                    if (m >= 0) meet(N, &w, N->mj[m], d, x * w.sum[m]);
+                    if (N->share < 1)
+                        for (m = a; m < z; m++) meet(N, &w, N->mj[m], d, x * w.turn[(size_t)m * D + d] * w.sum[m]);
+                    else if (m >= 0) meet(N, &w, N->mj[m], d, x * w.sum[m]);
                     else if (m == MIXED)
                         for (m = a; m < z; m++) meet(N, &w, N->mj[m], d, (V)((w.goes[i * D + d] == m) & (I)x) * w.sum[m]);
                 }

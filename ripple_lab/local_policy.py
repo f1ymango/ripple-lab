@@ -14,6 +14,7 @@ from .world_fast import POLICY_F
 
 FEATURES = ("delay, min", "occupancy", "highest occupancy ahead", "outflow / capacity, last period", "delay a period ago, min",
             "advice a period ago, min", "free-flow time, min", "share of capacity open")
+NAMES = ("delay", "occupancy", "ahead", "outflow", "late", "before", "free", "open")  # the same, short
 MOST_ADVICE, LEAST_GATE = 5.0, 0.2  # minutes; share of capacity
 
 
@@ -25,6 +26,16 @@ def marginal(k: float, smooth: float = 0.0, hidden: int = 0) -> np.ndarray:
     """advice = k x ((1 - smooth) x delay now + smooth x delay a period ago)."""
     w = np.zeros(size(hidden), np.float32)
     w[0], w[4] = k * (1 - smooth), k * smooth
+    return w
+
+
+def line(always: float = 0.0, hidden: int = 0, **per) -> np.ndarray:
+    """advice = always + sum of weight x measurement, in minutes, kept between 0
+    and MOST_ADVICE; no gates. Measurements by the names in NAMES."""
+    w = np.zeros(size(hidden), np.float32)
+    w[POLICY_F] = always
+    for name, k in per.items():
+        w[NAMES.index(name)] = k
     return w
 
 

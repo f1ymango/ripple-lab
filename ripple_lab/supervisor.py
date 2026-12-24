@@ -66,8 +66,8 @@ class Sensors:
 class District:
     """What is known of a network before any day begins."""
 
-    def __init__(self, name: str, sc: dict | None = None, major: float | None = None):
-        self.major = major  # the city's junction priority; the planner does not know it
+    def __init__(self, name: str, sc: dict | None = None, major: float | None = None, switch: float = 1.0):
+        self.major, self.switch = major, switch  # the city's junction priority and share of drivers who look again; the planner knows neither
         self.name, self.sc = name, sc if sc is not None else data.scenario(name)
         self.net = st.Network(self.sc)
         self.g, self.r = data.graph(self.sc)
@@ -80,7 +80,7 @@ class District:
     @property
     def batch(self) -> Batch:
         if self._batch is None:
-            self._batch = Batch(self.sc, horizon_s=dy.HORIZON_S, major=self.major)
+            self._batch = Batch(self.sc, horizon_s=dy.HORIZON_S, major=self.major, switch=self.switch)
         return self._batch
 
     def arrivals(self, level) -> np.ndarray:
@@ -101,13 +101,16 @@ class Guess(NamedTuple):
 class Knowledge:
     """``counts``: demand is counted at the entries (else only the historical
     pattern is known). ``reports``: incidents are reported, five minutes late
-    and without their end. ``pattern``: the day's trip pattern is known."""
+    and without their end. ``pattern``: the day's trip pattern is known.
+    ``drivers``: every guess but the first has its own share of drivers who look
+    at the times again every period, from this least share to all of them
+    (log-uniform); at 1 the planner believes that all of them do."""
 
     LEVEL_NOISE, PERIOD_NOISE = 0.10, 0.10
 
     def __init__(self, district: District, day: dy.Day, mode: str = "realistic", days: int = 12, seed: int = 0,
                  counts: bool = True, reports: bool = True, occupancy: bool = True, pattern: bool = False,
-                 doubt: float = 0.2):
+                 doubt: float = 0.2, drivers: float = 1.0):
         self.d, self.day, self.oracle, self.days = district, day, mode == "oracle", 1 if mode == "oracle" else days
         self.counts, self.reports, self.occupancy = counts, reports, occupancy and not self.oracle
         self.on, self.wait, self.doubt = [], [], doubt
@@ -116,6 +119,9 @@ class Knowledge:
         self.pre = wf.prepare(district.g, district.r._replace(od=district.r.od * day.split)) if pattern else district.pre
         # the first guess trusts the world model's physics, the others do not
         self.nets = [self.pre] + [wf.doubted(self.pre, self.rng, doubt) if doubt else self.pre for _ in range(self.days - 1)]
+        if drivers < 1:
+            own = np.random.default_rng([seed, 13])  # leaves the other draws as they were
+            self.nets = [self.nets[0]] + [{**x, "share": float(np.exp(own.uniform(np.log(drivers), 0)))} for x in self.nets[1:]]
         self.ratio = []  # measured / usual arrivals, per past period
 
     def see(self, p: int, seen: Seen) -> None:
@@ -387,6 +393,7 @@ def drive_uxsim(district: District, day: dy.Day, controller, follow: float = 1.0
 
     d, n, P = district, district.n, dy.PERIODS
     u = UxsimEngine(d.sc, deltan=5, demand_dt_s=5.0, ignore_capacity_drop=True, horizon_s=dy.HORIZON_S)
+    u.duo_weight = d.switch
     level = {(o, k): day.level[i] * day.split[i, j] for i, o in enumerate(d.net.origins) for j, k in enumerate(d.dests)}
     u.od = [(o, k, rate * np.repeat(level[o, k], 60)[:len(rate)]) for o, k, rate in u.od]
     u._platoons = u._make_platoons()

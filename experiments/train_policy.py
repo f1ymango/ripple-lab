@@ -5,7 +5,9 @@ inside the compiled world model, on the training cities.
 
 Every generation, ``--pairs`` mirrored pairs of weight vectors control the
 same handful of days; a weight vector's score is the mean of J relative to
-doing nothing. Days with demand levels 0.7-1.3, half with an incident."""
+doing nothing. Days with demand levels 0.7-1.3, half with an incident. With
+``--share 0.1`` each day has its own share of drivers who look at the times
+again every five minutes, from 0.1 to all of them (docs/rule-study.md)."""
 
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ from ripple_lab import world_fast as wf
 class Pool:
     """Days of many districts, ready to run."""
 
-    def __init__(self, names, per: int, seed: int, level=(0.7, 1.3)):
+    def __init__(self, names, per: int, seed: int, level=(0.7, 1.3), share: float = 1.0):
         self.items = []
         for i, name in enumerate(names):
             sc = osm.district(name)
@@ -37,6 +39,8 @@ class Pool:
             for _ in range(per):
                 d = dy.draw(rng, net, r.od, level, 0.5)
                 pre = wf.prepare(g, r._replace(od=r.od * d.split))
+                if share < 1:
+                    pre["share"] = float(np.exp(rng.uniform(np.log(share), 0)))
                 a = data.arrivals(sc, d.level[None], horizon_s=dy.HORIZON_S)
                 s = (one, d.open_[None].astype(np.float32), 0 * one, 0 * one)
                 self.items.append((name, pre, a, s))
@@ -59,10 +63,12 @@ def main():
     p.add_argument("--per", type=int, default=16, help="days per district in the pool")
     p.add_argument("--sigma", type=float, default=0.08)
     p.add_argument("--lr", type=float, default=0.03)
+    p.add_argument("--share", type=float, default=1.0, help="least share of drivers who look again")
+    p.add_argument("--begin", default=None, help="weights to begin from")
     p.add_argument("--out", default="data/policies/policy.npz")
     a = p.parse_args()
     split = lambda s: [k for k, d in osm.districts().items() if d["split"] == s]  # noqa: E731
-    train, valid = Pool(split("train"), a.per, 1000 + a.seed), Pool(split("validation"), 16, 77)
+    train, valid = Pool(split("train"), a.per, 1000 + a.seed, share=a.share), Pool(split("validation"), 16, 77, share=a.share)
     rng = np.random.default_rng(a.seed)
 
     def check(w):
@@ -74,6 +80,9 @@ def main():
     print("marginal-cost guidance k", ks, "mean ratio", m.round(4), "total", t.round(4), "worst", w.round(2), flush=True)
     w0 = lp.marginal(2.0, 0.0, a.hidden)
     w0[2 * (lp.POLICY_F + 1):] = rng.normal(0, 0.1, len(w0) - 2 * (lp.POLICY_F + 1))
+    if a.begin:
+        w0 = np.load(a.begin)["weights"]
+        print("begins at", [z.round(4) for z in check([w0])], flush=True)
     x, mom, var, best = w0.astype(float), 0.0, 0.0, (9.0, w0)
     slow = x.copy()  # running mean of the weights: what is kept
     t0, gen = time.time(), 0

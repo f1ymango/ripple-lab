@@ -43,7 +43,7 @@ _ARRAYS = ("tf", "tw", "ts", "cap", "store", "coast", "qs", "free_s", "kc", "wav
 class _Net(ctypes.Structure):
     _fields_ = ([(k, ctypes.c_int32) for k in ("rows", "n", "M", "D", "O", "J", "periods", "blocks", "hidden",
                                                "rounds", "node_rounds")]
-                + [(k, ctypes.c_float) for k in ("drop", "eps", "avoid", "step_s", "none")]
+                + [(k, ctypes.c_float) for k in ("drop", "eps", "avoid", "step_s", "none", "share")]
                 + [(k, ctypes.c_void_p) for k in _ARRAYS + ("net",)])
 
 
@@ -158,7 +158,8 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     per candidate (:mod:`ripple_lab.local_policy`), acting from period
     ``start``. ``seen``: measured vehicles (on links, waiting at origins), two
     arrays (periods so far + 1, links or origins) at the start of each period,
-    which correct every candidate's run. ``shared``: the first so many periods
+    which correct every candidate's run. ``pre["share"]``: share of the drivers who
+    look at the times again every period (default all). ``shared``: the first so many periods
     are the same for all candidates and are run once; a policy must not start
     earlier. With ``lines``, also the longest wait (vehicles) at each origin per
     candidate. A last, partly filled group costs as much as a full one."""
@@ -178,7 +179,7 @@ def rollout(pre: dict, arrivals, setting, params: dict | None = None, minutes: i
     net = _Net(rows=int(pre["up_at"][-1] + pre["dn_at"][-1]), n=n, M=len(pre["mi"]), D=pre["od"].shape[1],
                O=pre["od"].shape[0], J=len(pre["in_ptr"]) - 1, periods=minutes // wm.PERIOD, blocks=len(size),
                hidden=0 if w is None else params["enc"]["w"].shape[1], rounds=0 if w is None else len(params["rounds"]),
-               node_rounds=wc.ROUNDS, drop=pre.get("drop", wc.DROP), eps=wc.EPS, avoid=wm.AVOID_S, step_s=STEP_S, none=wc.NONE,
+               node_rounds=wc.ROUNDS, drop=pre.get("drop", wc.DROP), eps=wc.EPS, avoid=wm.AVOID_S, step_s=STEP_S, none=wc.NONE, share=pre.get("share", 1.0),
                net=None if w is None else ptr(w), size=ptr(size), **{k: ptr(pre[k]) for k in _ARRAYS if k != "size"})
     spent, on, line = np.empty((N, minutes), _F), np.empty((N, n), _F), np.empty((N, len(pre["od"])), _F)
     hidden = 0

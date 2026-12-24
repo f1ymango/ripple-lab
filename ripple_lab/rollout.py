@@ -56,10 +56,15 @@ class Curves(NamedTuple):
 class Batch:
     """A route-choice scenario compiled for many settings. ``major``: merge
     priority of the largest road into each junction, against 1 - major for the
-    others (default: UNsim's equal shares)."""
+    others (default: UNsim's equal shares). ``switch``: share of the drivers who
+    look at the times again at every route update; the others keep the ways
+    they had, junction by junction, as UXsim's ``duo_update_weight``. For runs
+    in periods (:attr:`advance`) without shut links, at which the others would
+    wait."""
 
     def __init__(self, sc: dict, dt_s: float = 5.0, horizon_s: float = 3600.0, moving: bool = True,
-                 major: float | None = None):
+                 major: float | None = None, switch: float = 1.0):
+        self.switch = switch
         self.e = Engine(sc, dt_s, horizon_s)
         if self.e.route_choice == "fix":
             raise ValueError("Batch runs route-choice scenarios")
@@ -105,12 +110,13 @@ class Batch:
         one, zero = np.ones((self.n, self.periods)), np.zeros((self.n, self.periods))
         return Setting(np.ones((len(self.origins), self.periods)), one, one.copy(), zero, zero.copy())
 
-    def _recorder(self, s: Setting):
+    def _recorder(self, s: Setting, mix=None):
         """The scan body of one run: 30 s of engine steps, then a record."""
         jnp, jm, T = self.jnp, self.jm, self.T
         ud, cfg = jm.ud, jm.config
         steps = lambda x: jnp.repeat(x, self.per, axis=-1)[..., :T]  # noqa: E731
         m = copy.copy(jm)  # the engine's step, reading this run's arrays
+        m.mix = mix
         rows = jnp.array([self.e.node_index[o] for o in self.origins])
         od = jm.params.od_demand_rate
         level = steps(s.level)
@@ -148,13 +154,27 @@ class Batch:
     def begin(self):
         """The state of an empty network, for :attr:`advance`."""
         jnp = self.jnp
-        return self.jm.init_carry(), self.jm.init_drop(), jnp.zeros(()), jnp.zeros(len(self.moves))
+        start = self.jm.init_carry(), self.jm.init_drop(), jnp.zeros(()), jnp.zeros(len(self.moves))
+        return start if self.switch >= 1 else (start, jnp.zeros_like(self._ways(start[0])))
+
+    def _ways(self, carry):
+        """Turning shares (destinations, nodes, ways out) of the present routes."""
+        jm = self.jm
+        return jm.ud._duo_route_match(carry.prev_next_link_ids, carry.prev_dists, carry.prev_link_cost, jm.params, jm.config)
 
     def _run(self, s: Setting) -> Curves:
         jnp = self.jnp
+        if self.switch < 1:
+            raise ValueError("switch < 1 runs in periods, by advance")
         _, rec = self.jax.lax.scan(self._recorder(s), self.begin(), jnp.arange(self.T // self.every))
         return Curves(*(jnp.concatenate([jnp.zeros((1,) + x.shape[1:]), x]) for x in rec))
 
     def _advance(self, state, s: Setting, p):
         n = self.per // self.every
-        return self.jax.lax.scan(self._recorder(s), state, p * n + self.jnp.arange(n))
+        steps = p * n + self.jnp.arange(n)
+        if self.switch >= 1:
+            return self.jax.lax.scan(self._recorder(s), state, steps)
+        state, old = state
+        w = self.jnp.where(p == 0, 1.0, self.switch)  # everyone chooses at the start
+        state, rec = self.jax.lax.scan(self._recorder(s, (w, old)), state, steps)
+        return (state, w * self._ways(state[0]) + (1 - w) * old), rec

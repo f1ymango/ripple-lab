@@ -7,6 +7,7 @@ import pytest
 pytest.importorskip("ziglang")
 
 from ripple_lab import days as dy  # noqa: E402
+from ripple_lab import local_policy as lp  # noqa: E402
 from ripple_lab import planner as pl  # noqa: E402
 from ripple_lab import supervisor as sv  # noqa: E402
 from ripple_lab import world_fast as wf  # noqa: E402
@@ -139,3 +140,53 @@ def test_sensors_err_alike_for_every_controller():
             np.testing.assert_array_equal(u, v)
         np.testing.assert_array_equal(z.on, on)
     assert 0.03 < np.std(np.log(x.on / on)) < 0.2 and (x.left > 0).all()
+
+
+def test_a_share_of_drivers_keeps_its_way(made):
+    """Nearly all drivers looking again is the plain engine; if nearly none do,
+    advice given after the start changes almost nothing."""
+    d, _ = made
+    day = dy.draw(np.random.default_rng(3), d.net, d.r.od, (0.9, 0.9), 0.0)
+    plain = sv.drive(d, day, sv.Nothing(d)).J
+    all_ = sv.District("grid-1", d.sc, switch=1 - 1e-9)
+    assert sv.drive(all_, day, sv.Nothing(all_)).J == pytest.approx(plain, rel=1e-5)
+    none = sv.District("grid-1", d.sc, switch=1e-9)
+    push = lp.line(ahead=5.0, always=1.0)
+    a, b = (sv.drive(none, day, c).J for c in (sv.Nothing(none), sv.LocalRule(none, push)))
+    assert a == pytest.approx(b, rel=1e-5)
+    assert sv.drive(d, day, sv.LocalRule(d, push)).J != pytest.approx(plain, rel=1e-5)
+
+
+def test_world_model_with_drivers_who_keep_their_way(made):
+    """Nearly everyone looking again is everyone; with 30% the world model
+    still foresees the engine's J, under advice that moves drivers."""
+    d, _ = made
+    day = dy.draw(np.random.default_rng(3), d.net, d.r.od, (0.9, 0.9), 0.0)
+    guess = sv.Knowledge(d, day, "oracle").guess(0)
+    one = np.ones((1, d.n, dy.PERIODS), np.float32)
+    w = lp.line(ahead=5.0, always=1.0)[None]
+    J = lambda share: float(wf.rollout({**guess.pre[0], "share": share}, guess.arrivals, (one, guess.open_, 0 * one, 0 * one),  # noqa: E731
+                                       policy=w, start=sv.START)[0].sum())
+    assert J(1 - 1e-7) == pytest.approx(J(1.0), rel=1e-4)
+    wf._own.room.fill(255)  # leftovers of another run: not a number
+    assert np.isfinite(J(0.3))
+    some = sv.District("grid-1", d.sc, switch=0.3)
+    seen = sv.drive(some, day, sv.LocalRule(some, w[0]))
+    assert J(0.3) == pytest.approx(seen.J, rel=0.02)
+    assert abs(J(0.3) / J(1.0) - 1) > 0.02
+
+
+def test_doubt_about_drivers_changes_nothing_else(made):
+    d, day = made
+    a, b = (sv.Knowledge(d, day, days=4, drivers=x) for x in (1.0, 0.1))
+    assert [x.get("share", 1.0) for x in a.nets] == [1.0] * 4
+    shares = [x.get("share", 1.0) for x in b.nets]
+    assert shares[0] == 1.0 and all(0.1 <= x < 1 for x in shares[1:])
+    for x, y in zip(a.nets, b.nets):
+        np.testing.assert_array_equal(x["cap"], y["cap"])
+    c = [sv.Supervisor(d, k, size=16, generations=1, most=2, kinds=("advice",)) for k in (a, b)]
+    zero = np.zeros(len(d.net.origins))
+    for p in range(2):
+        for x in c:
+            x.decide(p, sv.Seen(np.zeros(d.n), np.zeros(d.n), zero, zero))
+    assert np.isfinite(c[1].log[0]["to_spend"])
