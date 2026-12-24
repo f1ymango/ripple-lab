@@ -124,6 +124,16 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    assumes the size of the noise and the range of incident lengths are known, and
    the nine held-out districts serve E3, the ripple map and E4, once each.
 
+10. **Building a district twice could give slightly different streets.** Found
+   after the results, by repeating E4 from a clean copy. OSMnx passes the tags
+   of a merged street through a Python set, whose order changes from run to run,
+   and the converter took the first street class it was given. All recorded runs
+   used one cached build, so they agree with each other
+   ([checksums](../scenarios/osm_districts.sha256)). The converter now takes the
+   smallest class whatever the order. Against the cached networks this changes
+   the class of 13 streets in 10 of 48 districts and no layout. The results were
+   not rerun on the new networks.
+
 ## Literature read or consulted that night
 
 Read in full or in large part:
@@ -166,7 +176,7 @@ cities; the search was one night's.
   upstream notes on UNsim (route search depth, merge leftovers).
 - **Also for the project lead: publish the converted districts?** Only this
   machine holds the exact map extracts, and their providers replace them, so
-  nobody else can repeat E3 or E4 to the digit. Committing the converted
+  nobody else can repeat E3 or E4 to the digit (and see finding 10). Committing the converted
   networks (under 5 MB) would fix that, but it publishes a derived database
   under ODbL, which the generators plan reserves for the lead. Until then, keep
   a copy of `data/osm/raw`. The two playback pages already show the streets of

@@ -100,9 +100,12 @@ def _numbers(v) -> list[float]:
 
 def attributes(d: dict) -> tuple[int, float, float, bool, bool]:
     """(lanes in this direction, free speed, capacity per lane, lanes tagged,
-    speed tagged). Where a simplified street mixes values: the fewest lanes
-    (its bottleneck) and the mean speed."""
-    cls = d["highway"][0] if isinstance(d["highway"], list) else d["highway"]
+    speed tagged). Where a simplified street mixes values: the smallest class
+    and the fewest lanes (its bottleneck) and the mean speed. OSMnx lists mixed
+    values in an order that changes from run to run, so none is taken by place."""
+    rank = list(DEFAULTS)
+    cls = max(d["highway"] if isinstance(d["highway"], list) else [d["highway"]],
+              key=lambda c: (rank.index(c.removesuffix("_link")), c))
     ramp = cls.endswith("_link")
     lanes0, speed0, cap = DEFAULTS[cls.removesuffix("_link")]
     if ramp:

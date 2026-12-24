@@ -80,3 +80,10 @@ def test_short_links_are_merged_and_keep_their_lane_km():
 ])
 def test_attributes(tags, want):
     assert osm.attributes(tags) == want
+
+
+def test_the_order_of_mixed_tags_does_not_matter():
+    """OSMnx passes the values of a merged street through a set."""
+    a = {"highway": ["primary", "tertiary"], "oneway": True, "lanes": ["3", "2"], "maxspeed": ["50", "30"]}
+    b = {k: v[::-1] if isinstance(v, list) else v for k, v in a.items()}
+    assert osm.attributes(a) == osm.attributes(b) == (2, 40.0, 1600.0, True, True)
