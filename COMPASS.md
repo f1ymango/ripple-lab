@@ -24,10 +24,13 @@ understanding improves the flow? First prove the method, then generalise.
   **Waiting for the project lead:** (1) whether exit 2 (speed) is met, which
   depends on the span timed; (2) the review of the overnight pull request;
   (3) whether to open Phase 3, whose main experiment, E4, was run ahead of its
-  phase ([below](#work-done-ahead-of-its-phase)); (4) the
-  [next-step plan](docs/understanding-plan.md), **proposed, not approved**: E7,
-  whether understanding learned by watching improves the flow, before Phase 3
-  opens. Do not start new work before that review.
+  phase ([below](#work-done-ahead-of-its-phase)); (4) how
+  E7 goes on ([plan](docs/understanding-plan.md)): whether understanding learned
+  by watching improves the flow. Its step 1, approved and run 24 Dec 2026, is **not
+  passed**: told the truth, the planner does better in two of four cities (−19.6%,
+  −10.0%), but neither gain can be told from chance
+  ([results](docs/understanding-plan.md#8-step-1-results-24-dec-2026)). Steps 2 and 3
+  wait. Do not start new work before that review.
 - **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal

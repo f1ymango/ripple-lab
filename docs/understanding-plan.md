@@ -2,7 +2,9 @@
 
 **Date:** 24 Dec 2026. **Status:** step 1 approved by the project lead the same
 day; its runs and pass marks are in [section 7](#7-step-1-exact-runs-and-pass-marks),
-fixed before it ran. Steps 2 and 3 are proposals.
+fixed before it ran. **Step 1 ran the same day and is not passed**: no city met all
+four conditions ([section 8](#8-step-1-results-24-dec-2026)). Steps 2 and 3 are
+proposals, and wait.
 **Place:** L2 (world model) and L4 (supervisor); proposed as the step before
 Phase 3 opens. **Why:** the project's purpose as refined on 24 Dec 2026
 ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)).
@@ -218,3 +220,67 @@ cannot help this planner as it is, and steps 2 and 3 wait for a better one.
 Expected: A passes, because advice pushes far fewer drivers than the planner thinks. B
 is similar but weaker, since advice is then a poor lever for anybody. C and D
 open: they change where queues grow, not what the levers do.
+
+## 8. Step 1: results (24 Dec 2026)
+
+Run once, as declared: 132 days per city, 792 runs each
+([results](../results/understanding/), [script](../experiments/understanding.py)). All four
+files come from the same source; three are marked "dirty" only because
+the earlier cities' result files were not committed yet.
+
+**Step 1 is not passed.** The truth was told in all four cities (median errors 0.1 to 0.8%),
+so all four are judged, and none meets all four conditions.
+
+| City | *Truth* against *usual belief* | 98.75% interval | *Truth* against *the reflex* | Least gain without one district | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|---|---|---|---|
+| A, few look again | −19.6% | −40.4 to +1.9% | −15.7% | −11.7% | met | **not** | met | met |
+| B, advice hardly followed | +0.1% | −3.2 to +4.0% | −8.9% | +0.8% | **not** | **not** | met | **not** |
+| C, strong capacity drop | −1.2% | −7.6 to +5.7% | −11.1% | +0.3% | **not** | **not** | met | **not** |
+| D, largest road goes first | −10.0% | −24.7 to +0.9% | −4.2% | −4.8% | met | **not** | met | met |
+
+Total time against doing nothing, 95% intervals:
+
+| City | Reflex | Usual belief | Truth | Usual belief, no rule | Truth, no rule |
+|---|---|---|---|---|---|
+| A | −0.0% [−14.9, +21.6] | +4.8% [−12.1, +34.5] | −15.8% [−26.6, −6.0] | −2.0% [−10.8, +8.5] | −7.1% [−13.7, −1.9] |
+| B | −15.1% [−28.2, −3.8] | −22.7% [−34.8, −10.0] | −22.6% [−34.5, −10.1] | −16.4% [−25.3, −6.1] | −19.0% [−30.8, −7.2] |
+| C | −16.1% [−29.6, −2.0] | −24.5% [−36.3, −13.2] | −25.4% [−36.7, −14.3] | −18.4% [−30.1, −8.5] | −22.1% [−33.0, −12.2] |
+| D | −9.5% [−18.9, −1.0] | −3.6% [−11.8, +4.8] | −13.3% [−21.4, −6.0] | −7.0% [−13.1, −0.6] | −10.8% [−19.1, −4.1] |
+
+Without the rule underneath (reported only), the truth has 3 to 5% less total time than the
+usual belief in every city; none of the four intervals excludes zero. The rule does not
+hide a larger gain.
+
+**Against what was expected.** A was expected to pass and misses P2. B was
+expected to be a weaker A and shows nothing. C and D were open.
+
+### Seen afterwards, not declared
+
+These describe the same days that suggested them, so they are clues, not results.
+
+- **Knowing helps by avoiding the planner's own disasters.** The median day differs
+  by nothing in any city. In A and D the usual belief sometimes makes a day far worse
+  than no control at all (one day in Berlin-Charlottenburg: 984 veh-h without control,
+  4,816 with the usual belief, 964 with the truth). Days more than 10% worse than no control: A 7
+  with the usual belief and 3 with the truth, D 5 and 2, B 0 and 1, C 1 and 2.
+- **It rests on few days.** Without the five days that differ most, the gain is 5.4% in A
+  and gone in D (+0.4%).
+- **A wrong belief is not always a costly one.** In C the usual belief misses
+  the total time by about 20% (median), and its plans are as good as those made with the truth.
+- **All four cities together:** −8.5%, 95% interval −17.0 to −1.7%. This was not the
+  declared test and does not change the verdict.
+- **The test was weak for gains of this kind.** If A's gain is as large as measured, a repeat of the
+  same size (at 97.5%) would find it about one time in three, and D's less than one time in ten.
+
+### What follows
+
+By the declared rule, steps 2 and 3 wait. What the numbers cannot say is whether
+understanding does not help this planner, or helps on rare bad days that 132 days are
+too few to show. Two ways on, both for the project lead to decide:
+
+1. **Ask again on new days**, one question over all four cities together, with the pass
+   marks fixed first. A pass would be new evidence; this run would stay on record as
+   not passed. If the joint gain is as large as measured here, eight new days per district
+   and city would show it in about 97% of repeats; it is probably smaller, since the
+   question was picked after seeing these numbers.
+2. **Rework the planner first**, starting from the days it makes far worse than no control.

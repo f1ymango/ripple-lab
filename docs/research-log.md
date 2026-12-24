@@ -539,10 +539,20 @@ saturation are reported as found
 | Signal levers in the benchmark environments | Done 24 Dec 2026: equal to the engine's own run | [format](benchmark-format.md) |
 | E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
 | What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5, R7 and R10 met; R2, R4, R6, R8, R9 and R11 not | [write-up](rule-study.md), [results](../results/rule/) |
-| E7: does understanding learned by watching improve the flow? | Proposed 24 Dec 2026, awaiting the project lead | [plan](understanding-plan.md) |
+| E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Steps 2 and 3 wait | [plan and results](understanding-plan.md#8-step-1-results-24-dec-2026), [results](../results/understanding/) |
 | Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
+
+- **2026-12-24** — E7 step 1, run on the project lead's word
+  ([results](understanding-plan.md#8-step-1-results-24-dec-2026)): does a planner that
+  is told what a city hides make its traffic better? **Not passed**: none of the four
+  cities meets all four conditions fixed beforehand. Where few drivers look again
+  (−19.6%) and where the largest road goes first (−10.0%) the truth has less total time, but
+  both intervals just include zero; for ignored advice and a strong capacity drop
+  it makes no difference. Seen afterwards: the gain comes from a few days that the
+  planner with the wrong belief makes far worse. The predictor has new dials for followed advice,
+  right of way at junctions and the size of the capacity drop.
 
 - **2026-12-24** — What the learning is for, refined with the project lead
   ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)):
