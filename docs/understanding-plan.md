@@ -381,8 +381,21 @@ and the days vary more than step 1 suggested.
   day gives −19.0% against no control; the truth reaches −16.0%. On 58 of the 1,056 days
   the truth is more than 10% above that best, and these hold most of the gap in A, C and D.
 - **The truth sometimes loses days that the wrong belief wins.** One day in Toronto-Downtown,
-  city A: 6,548 veh-h without control, 1,319 with the usual belief, 3,334 with the truth, though the
-  predictor is then nearly exact. What fails there is the use of the knowledge.
+  city A: 6,548 veh-h without control, 1,319 with the usual belief, 3,334 with the truth, and 897 with
+  the reflex. *Corrected 25 Dec 2026: this said that the predictor is nearly exact on that day. It is for no
+  control (6,497 foreseen), not for the reflex (3,430 foreseen, 897 real).*
+- **It hesitates at the edge.** Six bad days were replayed with the planner's own estimates written out
+  (`Supervisor.decide`), four of them with the truth. In Toronto it foresaw a median 5,638 veh-h without control ten
+  minutes in, and had a plan that saves 3,116 on average over its twelve guessed
+  days. It held, because a plan must also gain in its worst quarter of guesses, and there this one lost
+  785. Four such holds in a row later, the best plan was worth 205. Days in London City (A)
+  and Tokyo-Shibuya (D) went the same way; one in London City (C) did not: there it acted.
+- **Holding goes with losing.** The planner with the truth held in at least three of its first six
+  decisions on 37 of the 58 lost days, and on 26 of the 192 days where control mattered and it did not
+  lose. This is a link, not yet a cause: hard days may bring both.
+- **The wrong belief fails the other way, by confidence.** On its two worst days in A, all or nearly all guesses
+  agreed that the plans help, and it went on for over an hour while the promised gains did not come. It never
+  compares what it promised with what happened.
 
 ### What follows
 
