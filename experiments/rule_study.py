@@ -24,6 +24,8 @@ FORMULAS = {
     "look ahead, stay short": dict(ahead=0.5, free=1.5),
     "same everywhere": dict(always=0.5),
 }
+SETS = {"first": (("local rule", "mixed rule"), FORMULAS),
+        "which street": (("mixed rule",), {"look ahead": dict(ahead=0.5), "avoid the full street": dict(occupancy=1.0)})}  # section 8
 SWITCH = (1.0, 0.3)
 LOOKED_AT = {
     **{f"always {c:g}": dict(always=c) for c in (0.1, 0.2, 0.5, 1.0)},
@@ -89,9 +91,9 @@ def explore(per: int = 12, shares=(1.0, 0.5, 0.3, 0.2, 0.1)):
     path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
 
-def run(split, days, first, city, switch, formulas, workers=14):
+def run(split, days, first, city, switch, formulas, workers=14, learned=("local rule", "mixed rule")):
     """Rows of e4.play, the formulas under their own names."""
-    rows = e4.play(split, ("nothing", "local rule", "mixed rule", "formula"), days, city, {"formula": list(formulas.values())}, workers, first, switch=switch)
+    rows = e4.play(split, ("nothing", *learned, "formula"), days, city, {"formula": list(formulas.values())}, workers, first, switch=switch)
     names = list(formulas)
     for r in rows:
         if r["controller"] == "formula":
@@ -105,6 +107,7 @@ def main():
     p.add_argument("--split", default="held-out")
     p.add_argument("--days", type=int, default=16)
     p.add_argument("--first", type=int, default=16, help="E4 used days 0 to 15")
+    p.add_argument("--set", default="first", choices=list(SETS))
     p.add_argument("--cities", default="unsim,uxsim")
     p.add_argument("--switch", default=",".join(map(str, SWITCH)))
     p.add_argument("--workers", type=int, default=14)
@@ -112,10 +115,12 @@ def main():
     a = p.parse_args()
     if a.what == "explore":
         return explore()
+    learned, formulas = SETS[a.set]
+    pairs = [(x, y) for i, x in enumerate((*formulas, "mixed rule")) for y in (*learned, *list(formulas)[:i]) if x != y]
     for city in a.cities.split(","):
         for switch in map(float, a.switch.split(",")):
             t0 = time.time()
-            rows = run(a.split, a.days, a.first, city, switch, FORMULAS, a.workers)
+            rows = run(a.split, a.days, a.first, city, switch, formulas, a.workers, learned)
             t, J, days, draws = e4.table(rows)
             print(f"== {a.split} {city}, {switch:g} of the drivers look again; doing nothing: "
                   f"{sum(J['nothing'][k]['J'] for k in days):.0f} veh-h, {len(days) - t['nothing']['days_that_clear']} days lock", flush=True)
@@ -124,12 +129,12 @@ def main():
             if a.record:
                 from ripple_lab.provenance import code_version
 
-                against = {f"{x} against {y}": e4.against(J, days, draws, x, y) for x, y in (("mixed rule", "local rule"), *((f, "local rule") for f in FORMULAS), *((f, "mixed rule") for f in FORMULAS))}
+                against = {f"{x} against {y}": e4.against(J, days, draws, x, y) for x, y in pairs}
                 for k, v in against.items():
                     print(k, v)
-                path = Path("results/rule") / f"{a.split}_{city}_switch{switch:g}.json"
+                path = Path("results/rule") / f"{a.split}_{city}_switch{switch:g}{'' if a.first == 16 else f'-from{a.first}'}.json"
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps({"code": code_version(), "split": a.split, "first": a.first, "city": city, "switch": switch, "formulas": FORMULAS,
+                path.write_text(json.dumps({"code": code_version(), "split": a.split, "first": a.first, "city": city, "switch": switch, "formulas": formulas,
                                             "table": t, "against": against, "rows": rows}, indent=1) + "\n", encoding="utf-8")
 
 

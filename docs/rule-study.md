@@ -228,7 +228,28 @@ validation districts. No held-out city.
 Expected: the rule that sees further is better on both sets for both seeds. If
 not, the extra measurements are not taken up.
 
-## 8. What is open
+## 8. Which street to avoid: the full one, or the one before it?
+
+*Written before the run, 24 Dec 2026, 18:25.* The recorded searches of section 2
+([explore](../results/rule/explore.json)) contradict what the scratch runs,
+all with every driver looking again, had suggested. On the training districts:
+
+| Total time, world model | all look again | 50% | 30% | 20% | 10% |
+|---|---:|---:|---:|---:|---:|
+| look ahead (0.5) | −14.5% | −10.0% | −10.5% | −6.3% | −3.8% |
+| avoid the full street itself (1.0) | +1.7% | −16.8% | −8.5% | −7.6% | −8.5% |
+
+So the readable core may hang on the drivers after all. Test: nine held-out
+districts, 16 days each that no run has used (days 48 to 63), both cities, all drivers and 30%.
+
+| # | Test | Pass |
+|---|---|---|
+| R10 | With 30%, avoid the full street | on UNsim and on UXsim: *avoid the full street* below *look ahead* |
+| R11 | With all drivers, look ahead | on UNsim and on UXsim: *look ahead* below *avoid the full street* |
+
+Expected: both met on UNsim; UXsim open.
+
+## 9. What is open
 
 - Record section 2 (`explore`).
 - Section 5 with all drivers looking again.
