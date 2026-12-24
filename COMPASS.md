@@ -11,7 +11,14 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   Roadmap [section 9](docs/roadmap.md#phase-2--world-model-about-36-months),
   about 3–6 months. **Opened 2 Dec 2026** (scope, exit and checklist
   approved by the project lead).
-- **Current focus (set 2 Dec 2026):** the Phase 2 plan is approved
+- **Current focus (24 Dec 2026):** every row of the Phase 2 checklist has been
+  run, overnight and under delegation ([log](docs/overnight-2026-12-24.md)).
+  **Waiting for the project lead:** (1) whether exit 2 (speed) is met, which
+  depends on the span timed; (2) the review of the overnight pull request;
+  (3) whether to open Phase 3, whose main experiment, E4, was run ahead of its
+  phase ([below](#work-done-ahead-of-its-phase)). Do not start new work before
+  that review.
+- **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal
   networks its yardstick carries about 20% converter uncertainty, recorded
@@ -181,6 +188,15 @@ needs, showed the capacity drop changes the best strategy, and (S5) showed
 that with real ramp storage, metering alone gets about 10% over ALINEA: the
 rest of the headroom needs other levers. Closed 30 Nov 2026. Do not extend
 this thread further in Phase 1 without the project lead's say-so.
+
+**E4 and E6, 24 Dec 2026** (Phase 3, L4 and L5; the project lead asked for work
+not to stop at Phase 2). A supervisor over the world model, a learned local rule
+and four tuned single-lever baselines on nine held-out districts, 144 days, on
+UNsim and on UXsim ([write-up](docs/e4-supervisor.md)). On UNsim -28% total time
+(best single lever -17%), no day harmed; on UXsim -6%, 20 of 144 days harmed.
+Its plans add no clear gain over its own local rule. Still open for Phase 3:
+max-pressure tuning, signals on route-choice districts, route-choice alignment
+with SUMO, SUMO verification of plans, and any contact with measured traffic.
 
 ## Rules before every new step
 

@@ -36,8 +36,8 @@ const col=f=>{const r=ramp(),x=Math.min(1,f/100)*(r.length-1);return r[Math.roun
 const total=k=>D.runs[k].inside.map((v,i)=>v+D.runs[k].waiting[i]);
 $('t').textContent=D.title;
 $('s').textContent=`Demand level ${D.level}`+(D.incident?`; an incident leaves ${Math.round(100*D.incident.open)}% of one street open from minute ${D.incident.from} to ${D.incident.to}`:'; no incident')+'.';
-$('j0').textContent=D.runs[0].J.toLocaleString()+' vehicle-hours';
-$('j1').textContent=D.runs[1].J.toLocaleString()+` vehicle-hours (${(100*(D.runs[1].J/D.runs[0].J-1)).toFixed(0).replace('-','−')}%)`;
+$('j0').textContent=Math.round(D.runs[0].J).toLocaleString()+' vehicle-hours';
+$('j1').textContent=Math.round(D.runs[1].J).toLocaleString()+` vehicle-hours (${(100*(D.runs[1].J/D.runs[0].J-1)).toFixed(0).replace('-','−')}%)`;
 $('ramp').style.background=`linear-gradient(90deg,${ramp().join(',')})`;
 const X=D.links.flatMap(l=>[l[0],l[2]]),Y=D.links.flatMap(l=>[l[1],l[3]]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
 function size(c,h){const w=c.clientWidth,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]}

@@ -157,3 +157,15 @@ model predictive control of traffic (TU Delft,
 the family the supervisor's guesses belong to. No paper was found that combines
 a conserving fast model, whole-network lever screening and tests on unseen
 cities; the search was one night's.
+
+## What the night leaves open
+
+- **For the project lead:** which span closes the speed exit of Phase 2
+  ([E3, section 6](e3-world-model.md#6-results-24-dec-2026-held-out-cities-run-once));
+  the review of this branch; whether to open Phase 3; whether to post the two
+  upstream notes on UNsim (route search depth, merge leftovers).
+- **Held-out cities are spent** for E3, the ripple map and E4. A next model or
+  controller needs the reserve (Rotterdam, Lisbon, Taipei), which was never run,
+  or new cities.
+- **Not done:** signals on city districts, SUMO as a third city, tuned
+  max-pressure, supervisor versions trained on several simulators.

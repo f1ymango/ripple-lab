@@ -27,6 +27,7 @@ dependencies = ["numpy>=2.0", "scipy>=1.11", "matplotlib>=3.8", "unsim==0.16.0",
 dev = ["pytest>=8"]
 env = ["gymnasium>=1.0", "pettingzoo>=1.24"]  # ripple_lab.env (benchmark environments)
 fast = ["ziglang>=0.16"]  # C compiler for ripple_lab.world_fast (the world model for many settings at once)
+train = ["optax>=0.2"]  # experiments.train_world (the closure network behind the error bars)
 osm = ["osmnx>=2.0", "osmium>=4.0"]  # ripple_lab.osm (districts from OpenStreetMap extracts)
 uxsim = ["uxsim==1.15.1"]  # ripple_lab.engine_uxsim (mesoscopic engine; pinned: the adapter reads its internals)
 
