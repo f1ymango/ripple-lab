@@ -616,3 +616,34 @@ resampling districts, then their cities.
 
 **All four are needed.** Reported without a condition: *c*, the truth, and e after only 4, 8 and 16 days. Whatever the result, it says nothing yet
 about the flow of traffic: that is step 3.
+
+### Result (25 Dec 2026, 07:37)
+
+108 cities, run once from commit 9c50856 ([record](../results/understanding/watching_held-out.json)). **Not passed: three of the four conditions are
+met, the fourth is not.** The candidate without networks (e) and the one with them (d) fail at the same place.
+
+| # | Condition | e, *watched* | | d, *network* | |
+|---|---|---|---|---|---|
+| L1 | at least 20% fewer misplaced than the usual belief | **−50.4%** [−58.6, −42.5] | met | −43.9% [−51.2, −36.5] | met |
+| L2 | equal rights (29 cities): at most +5% against *b* | −0.8% | met | −1.5% | met |
+| L3 | largest road well first (45 cities): fewer than *b* | −35.6% [−49.6, −21.8] | met | −21.1% [−34.9, −10.9] | met |
+| L4 | read back, rank correlation at least 0.8: share, advice, drop, **right of way** | 0.98, 0.86, 0.89, **0.64** | **not met** | 0.97, 0.80, 0.85, **0.60** | **not met** |
+
+| Vehicles misplaced 30 minutes ahead | |
+|---|---|
+| *a*, usual belief | 47.3% |
+| *c*, named by networks that were told the answers | 36.1% |
+| *b*, the three dials replayed | 30.9% |
+| *d*, networks that learned from their own errors | 26.5% |
+| ***e*, watched**: 4, 8, 16, **24 days** | 31.9%, 28.7%, 24.5%, **23.4%** |
+| *truth* | 16.2% |
+
+**What it says.** A city's behaviour can be learned by watching it, well enough to halve the error of foresight in cities never seen: better than
+the usual belief in 100 of 108. The neural networks are not needed for it (they are 13% worse than e [0, +29]).
+
+**What failed.** From the learned belief one can tell *whether* the largest roads clearly go first (mean lead 0.28 where they do with 0.7 or more, 0.03
+where rights are equal), but not *how firmly*; a mild priority, below 0.6, looks like none (0.02). The reading was still
+improving with every day watched: 0.19, 0.45, 0.54, 0.64 after 4, 8, 16 and 24 days. (Looked at after the exam.)
+
+By section 4 and the conditions above, step 2 is not passed, and step 3 does not get its exam on this. Whether to repeat step 2 with more days watched, or to accept a belief
+that foresees well but reads one of four behaviours only coarsely, is the project lead's decision.

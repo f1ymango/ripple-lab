@@ -43,7 +43,7 @@ def study(a):
     d = ue.district(name, city)
     rng = np.random.default_rng([33, sorted(un.CITIES).index(city), *name.encode()])
     rec, *_ = wa.watch(d, rng, watched)
-    held = lb.learned(lb.read(nets), d, rec, watched, rng)
+    held = lb.learned(lb.read(nets) if nets else None, d, rec, watched, rng)
     return (city, name), {k: ([float(x) for x in b], None if r is None else [float(x) for x in r]) for k, (b, r) in held.items()}
 
 
@@ -70,7 +70,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--split", default="validation")
     p.add_argument("--watched", type=int, default=24)
-    p.add_argument("--nets", default="models/learned_belief.npz")
+    p.add_argument("--nets", default="", help="the networks, for the kinds that need them")
     p.add_argument("--kind", default="watched", help="which of the beliefs drives")
     p.add_argument("--workers", type=int, default=12)
     p.add_argument("--days", type=int, default=0, help="at most so many days, for a trial")

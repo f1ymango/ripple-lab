@@ -104,3 +104,11 @@ step found, in order.
     The networks were not given this new evidence; whether they would then catch up is open.
 17. **Which candidate goes on.** Fixed before the exam: the one without networks (e), as the better one on validation. The networks (d) are judged
     by the same conditions and reported. Pass marks in section 14 of the plan.
+18. **Step 2's exam: not passed** (07:37, 108 cities of Hong Kong, Utrecht and Rome, run once). Three of four conditions are met, clearly: half the
+    vehicles misplaced compared with the usual belief (−50.4% [−58.6, −42.5]), nothing lost where rights are equal, better where they are not. The
+    fourth is not: how firmly the largest road goes first can be read back only with a rank correlation of 0.64 (0.8 was asked). Nothing is loosened.
+19. **What to do with the rest of the night.** Step 3's exam stays closed. Its *rehearsal* on used days was approved and decides nothing, so it is run
+    as an exploration: does the belief learned by watching make the planner better on the 680 hard days of section 13? It is the question that
+    matters, and it shows whether the failed condition matters for the flow. Fixed before it runs: candidate e, 24 days watched, the
+    planner in the version of the truth; as the wrong understanding, the belief learned in the same streets when they hid something else (A gets B's, B
+    C's, C D's, D A's); read by conditions U1 to U4 of section 4. No outcome of it counts as a pass.
