@@ -41,8 +41,8 @@ in full. Closing the phase on it would leave the learned part untested.
 
 ## 2. What others have found
 
-Read as search summaries only; to be read in full before steps 2 and 3 are
-fixed. Step 1 contains no learning and does not lean on them.
+Read as search summaries when this was written; the main ones have since been read in full
+([notes, 25 Dec 2026](understanding-literature.md)). Step 1 contains no learning and does not lean on them.
 
 - **Better prediction need not mean better control.** Lambert et al. (2020,
   [arXiv 2002.04523](https://arxiv.org/abs/2002.04523)) named this objective
