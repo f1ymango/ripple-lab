@@ -62,3 +62,9 @@ step found, in order.
    left: 20 to 75% of vehicles misplaced 30 minutes ahead against 12 to 50% with the truth. Junction by junction it can be read
    in part from the misfit there. The measure for the exam is the share of vehicles misplaced, at most all, averaged over days and
    starts, with demand and trip pattern told to every candidate.
+9. **Check 1 on the result: it is the knowledge, not the settings** (05:18). With equal settings the truth beats the usual belief both ways
+   round: −9.1% [−17.9, −1.5] and −12.0% [−21.1, −3.3]. At least 3% each was asked. Check 2, calm days, is running.
+10. **Step 2, simplified** (05:22). 2,400 imagined cities of practice taught the network for the three dials nothing that replaying the watched
+    days does not already say (excess error 0.050 by replaying, 0.050 to 0.074 with a network), so it is dropped: the dials are set by
+    replaying. The network at the junctions does earn its place in practice: 27% of the possible gain against 23% for the best rule without a
+    network. That rule is added to the exam as a rival, because it is the honest comparison for the network.

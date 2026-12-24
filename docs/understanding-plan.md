@@ -538,3 +538,15 @@ stand. The change came from repairs settled on used days, and the pass from days
    each. If only one way round holds, the result is one of knowledge and settings together and is reported so.
 2. **Calm days.** 200 of the screened days of the same dates that are *not* near a jam, 50 per city. No harm: the
    truth has at most 0.5% more total time than no control and at most 1% more than the usual belief.
+
+**Result of check 1: it is the knowledge** ([record](../results/understanding/real_crossed.json)). On the 200 days, truth against usual
+belief:
+
+| Both planners with | Total time | 95% interval |
+|---|---|---|
+| the version of the usual belief (with doubt) | **−9.1%** | −17.9 to −1.5% |
+| the version of the truth (without doubt) | **−12.0%** | −21.1 to −3.3% |
+| each its own, as in the test | −12.4% | −22.8 to −2.1% |
+
+The versions themselves make no clear difference: dropping the doubt changes the usual belief by −0.5% [−12.5, +10.3], keeping it
+changes the truth by +3.8% [−1.7, +10.7].
