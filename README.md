@@ -9,6 +9,13 @@ Ripple Lab provides the engine, scenarios, reference controllers, benchmark
 environments and a first "ripple map" for that question. Scope, method and
 roadmap: [`docs/roadmap.md`](docs/roadmap.md).
 
+**The idea behind it:** a system that understands how traffic flows has a
+better chance of improving the flow. Physics supplies the rules we are sure of;
+machine learning should find out how a particular city behaves, by watching it;
+and what counts is whether the traffic gets better for it. That last step is
+**not shown yet**. So far a learned control rule helps in simulation, but it
+works by reflex ([where this stands](docs/understanding-plan.md#1-where-we-are)).
+
 **Status:** v0.1.0, a research preview. Everything here is simulation; no
 claim is made about real roads. The API may change between versions.
 

@@ -4,6 +4,14 @@ Read this before choosing the next step. Update it whenever a step closes or
 the focus changes. Roadmap: [docs/roadmap.md](docs/roadmap.md).
 Tracker: [docs/research-log.md](docs/research-log.md#tracker).
 
+## What Ripple is for
+
+Improving traffic *because* it understands how traffic flows (project lead,
+24 Dec 2026; [roadmap](docs/roadmap.md#what-the-learning-is-for-24-dec-2026)).
+Prediction is a means; a reflex that works is a rival and a fallback. Before
+choosing a step, ask: does it bring us closer to showing that learned
+understanding improves the flow? First prove the method, then generalise.
+
 ## Where we are
 
 - **Phase:** 2 — World model (L2 learned surrogate, with the gradient ripple
@@ -16,8 +24,10 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   **Waiting for the project lead:** (1) whether exit 2 (speed) is met, which
   depends on the span timed; (2) the review of the overnight pull request;
   (3) whether to open Phase 3, whose main experiment, E4, was run ahead of its
-  phase ([below](#work-done-ahead-of-its-phase)). Do not start new work before
-  that review.
+  phase ([below](#work-done-ahead-of-its-phase)); (4) the
+  [next-step plan](docs/understanding-plan.md), **proposed, not approved**: E7,
+  whether understanding learned by watching improves the flow, before Phase 3
+  opens. Do not start new work before that review.
 - **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal

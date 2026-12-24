@@ -2,6 +2,8 @@
 
 **Status:** working direction for Phase 0, agreed 28 Nov 2026 after discussion
 (decisions in section 10). Revise as the Phase 0 experiments report.
+**Refined 24 Dec 2026** after E3, E4 and the rule study: what the learning is
+for ([section 3](#what-the-learning-is-for-24-dec-2026)). Passages changed for it are dated.
 **Phase:** this describes a possible *next* Ripple phase. It does not change any
 claim made by the [2026 alpha](https://github.com/f1ymango/ripple/blob/main/PROJECT_STATUS.md) or its
 [judge-facing snapshot](https://github.com/f1ymango/ripple/tree/judge-facing-2026-10-18).
@@ -13,6 +15,12 @@ on it and widens the aim back to the original initiative.
 ---
 
 ## Summary
+
+> **What Ripple is for** (project lead, 24 Dec 2026). Ripple should improve
+> traffic *because it understands* traffic: if you know how it flows, you have a
+> better chance of improving the flow. Predicting traffic is a means. A
+> model that predicts well and improves nothing is not Ripple, and neither is a
+> controller that works by reflex without knowing why.
 
 Ripple started from one question: *if you change a road — close it, slow it,
 retime its lights — what happens to the whole network?* Sometimes the obvious
@@ -34,7 +42,7 @@ The proposal in one paragraph:
 > and control, and then bridged to real data (starting with Hong Kong) by
 > relaxing those assumptions one at a time.
 
-Five ideas carry most of the weight:
+Six ideas carry most of the weight (the sixth added 24 Dec 2026):
 
 1. **Traffic is not unmodellable; it is unpredictable at fine scale and lawful
    at coarse scale.** Control should lean on the lawful layer (conservation,
@@ -54,6 +62,11 @@ Five ideas carry most of the weight:
    test on unseen ones, and publish the benchmark.
 5. **Generative AI is a tool at the edges** (reading incident notices,
    explaining decisions, answering what-if questions), not the engine.
+6. **Understanding is judged by the flow it improves.** Physics states the rules
+   we are sure of. Learning finds what they leave open, by watching. Whether it
+   has understood is measured by giving the same controller the learned
+   understanding, a wrong one, and the truth, and comparing the traffic that
+   results. Prediction error alone never settles it.
 
 ---
 
@@ -241,6 +254,49 @@ Two design rules follow:
   networks, and testing on unseen ones, is how "general" becomes a measured
   property.
 
+### What the learning is for (24 Dec 2026)
+
+Agreed with the project lead after the first world model and supervisor had
+run. It sharpens the plan above and does not replace it.
+
+**What happened.** E3's world model met its accuracy tests with no learned
+part ([results](e3-world-model.md#6-results-24-dec-2026-held-out-cities-run-once)).
+Its truth was UNsim, whose rules the physics core shares; the median error in J was
+0.07%, so there was next to nothing left to learn. That says nothing against
+learning. It says the test hid nothing. The learning that did pay, E4's local
+rule, is a reflex: it turns eight measurements into route advice and holds no
+picture of what follows. And plans, which do use such a picture, added no clear gain
+to it ([E4](e4-supervisor.md), [rule study](rule-study.md)).
+
+**The principle.** Understanding here means a working belief about how *this*
+city reacts (who re-routes, who follows advice, what a jam does to a road)
+that is good enough to foresee what an action will do. Three demands follow:
+
+1. **It is learned by watching.** What we are sure of (vehicles are conserved,
+   queues take space) stays built in. What differs from city to city and day
+   to day is inferred from its traffic, and nobody hands it over.
+2. **It must change what the controller does, for the better.** The proof is
+   better flow than the same controller gets with a wrong belief, and better
+   flow than the reflex gets.
+3. **It must have been able to fail.** The worlds it learns from differ in
+   things it is not told. Where everything is already written into the physics,
+   a good score is not evidence of learning.
+
+**An analogy, and its limits.** A language model is trained to predict the next
+word, and over enough varied text that exercise builds far more than guessing.
+Three things carry over: *variety* is what builds understanding (many worlds
+that behave differently, not only many street maps); a trained model then
+infers from recent context which kind of world it is in, without retraining;
+and training towards a goal comes on top of prediction. Two do not. Passive
+records seldom show what an intervention does, so interventions have to come from
+the simulator (section 2.2, point 5). And that this works for language does not
+show that it works for traffic, so it is a hypothesis to be tested.
+
+**Order of work.** First show that the method works. Breadth (other simulators,
+measured traffic, adapting on duty) follows once the right form of model is
+known. One piece of breadth stays in the proof from the start: cities the model
+has never seen, because without them learning cannot be told from memorising.
+
 **Where generative AI fits.** The 2026 brief required GenAI, and the alpha used
 it as the plan generator. That made the plan space small (three hand-shaped
 plans) and the planning step hard to validate. In the next phase:
@@ -317,6 +373,11 @@ incidents and lever settings. Outputs include uncertainty (ensemble or
 distributional heads). Its job is speed: evaluate thousands of candidate
 settings per decision and provide gradients for the ripple map.
 
+*Refined 24 Dec 2026:* speed and accuracy are what it needs, not what it is for. Its
+physics core exists and is not learned. Its learned part should carry the
+**belief about this city's behaviour**, inferred from what has been seen so
+far, and is judged by the control it makes possible (E7).
+
 ### L3 — Ripple map
 
 For each lever *i*, perturb it and measure:
@@ -353,6 +414,10 @@ speed-limit ranges, metering rates, lane designations, closures, advice shares.
 - **Contender:** reinforcement-learning policies trained in simulation, and
   policies distilled from MPC for speed. They compete on the benchmark; neither
   is assumed to win.
+
+*Refined 24 Dec 2026:* a policy that wins by reflex is a rival to beat and a safe
+fallback, not the aim. Reports say which part of a gain comes from the reflex
+and which from planning on an understanding of the city.
 
 ### L5 — Verify and decide
 
@@ -400,6 +465,8 @@ Each experiment has a result that would change the plan.
 | **E4** | Does the network supervisor beat the best single-lever controller? | Benchmark, held-out networks, oracle and realistic observability | Ship the ripple map and local controllers; drop network-level claims until fixed |
 | **E5** | Do ripple predictions match reality? | Natural experiments: Hong Kong roadworks, closures and incidents with detector data before and after | Calibrate behaviour models; report the gap honestly |
 | **E6** | What is the value of information? | Same controllers, oracle vs realistic observations, with sensor sets added one at a time | Reveals what data a city must collect for Ripple to help |
+
+| **E7** (*proposed 24 Dec 2026*) | Does understanding a city's behaviour, learned by watching it, improve its flow? | The same planner with the truth, a learned belief and a wrong one, and the reflex, in worlds that differ in what is hidden ([plan](understanding-plan.md)) | If the truth does not help, rework the planner first. If only the learned belief fails, rework the model |
 
 E0 and E1 are cheap and should come first. If E1 shows little headroom, the
 project learns that early and focuses accordingly.
@@ -744,6 +811,10 @@ of E0/E1 early would be a useful first signal to collaborators.
    adapter module, with our NumPy cell transmission model kept as the
    reference engine for tests. Ripple Lab moves from PyTorch to JAX. Evidence:
    the S1 spike ([`lab/docs/engine-spike-s1.md`](engine-spike-s1.md)).
+7. **What the learning is for (24 Dec 2026):** understanding that improves the
+   flow, not prediction for its own sake and not reflex alone; prove the method
+   first, generalise after
+   ([section 3](#what-the-learning-is-for-24-dec-2026)).
 
 ---
 

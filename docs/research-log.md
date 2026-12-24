@@ -539,9 +539,16 @@ saturation are reported as found
 | Signal levers in the benchmark environments | Done 24 Dec 2026: equal to the engine's own run | [format](benchmark-format.md) |
 | E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
 | What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5, R7 and R10 met; R2, R4, R6, R8, R9 and R11 not | [write-up](rule-study.md), [results](../results/rule/) |
+| E7: does understanding learned by watching improve the flow? | Proposed 24 Dec 2026, awaiting the project lead | [plan](understanding-plan.md) |
 | Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
+
+- **2026-12-24** — What the learning is for, refined with the project lead
+  ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)):
+  understanding that improves the flow, not prediction for its own sake and not
+  reflex alone; prove the method first, generalise after. A next step is
+  proposed, E7 ([plan](understanding-plan.md)); nothing of it has run.
 
 - **2026-12-24** — What the learned local rule learned
   ([write-up](rule-study.md)). New setting in both engines and the world
