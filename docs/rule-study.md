@@ -80,3 +80,19 @@ table.
 ## 4. Results
 
 *Not run yet.*
+
+## 5. Does the supervisor gain from doubting its drivers?
+
+*Written before the run, 24 Dec 2026.* On UXsim E4's plans harmed more days
+than the rule they build on. One belief the planner never doubted is that every
+driver looks again every five minutes. Here all but the first of its twelve
+guesses get their own share, 10 to 100% (log-uniform), and nothing else
+changes. Both planners use the mixed rule and every lever but link closures:
+drivers who keep their way would wait at a closed street, which neither engine
+should be asked to show.
+
+Six **validation** districts, 16 days each, both cities, with all drivers and with 30%
+looking again (`python -m experiments.e4 run --sets drivers --switch 0.3
+--record`). A rehearsal, with no claim beyond it. Expected: with 30%, the
+doubting planner has a lower total than the sure one in both cities; with all
+drivers it loses at most 2%. Whether either beats its own rule is open.

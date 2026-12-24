@@ -27,6 +27,7 @@ POLICY = Path("models/local_policy.npz")
 MAIN = ("nothing", "perimeter", "speed limits", "guidance", "closure", "local rule", "supervisor", "supervisor, oracle")
 ALONE = ("gate only", "speed only", "lane only", "advice only", "no advice", "plans first")
 SENSORS = ("history", "+counts", "+reports", "+occupancy", "+pattern")
+DRIVERS = ("mixed rule", "open roads", "open roads, drivers in doubt")  # docs/rule-study.md, section 5
 FOLLOW = ("half followed", "ignored")
 
 GRID = {
@@ -79,7 +80,7 @@ def controller(label: str, d, day, seed: int, tuned: dict, rule, n_star: float, 
     know = dict(seed=seed)
     make = lambda k=None, **kw: sv.Supervisor(d, sv.Knowledge(d, day, **{"mode": "realistic", **know, **(k or {})}), seed=seed, threads=1, **kw)  # noqa: E731
     if label.startswith("open roads"):  # docs/rule-study.md: no link closures, the rule trained with mixed drivers
-        return make(dict(drivers=0.1 if "doubts" in label else 1.0), rule=np.load("models/local_policy_mixed.npz")["weights"],
+        return make(dict(drivers=0.1 if "doubt" in label else 1.0), rule=np.load("models/local_policy_mixed.npz")["weights"],
                     kinds=("gate", "speed", "lane", "advice"))
     if label in ("supervisor", *FOLLOW):
         return make(rule=rule)
@@ -197,6 +198,7 @@ def main():
     p.add_argument("--city", default="unsim")
     p.add_argument("--sets", default="main")
     p.add_argument("--major", type=float, default=None, help="the city's priority for the larger road at a junction")
+    p.add_argument("--switch", type=float, default=1.0, help="the city's share of drivers who look again at every update")
     p.add_argument("--workers", type=int, default=14)
     p.add_argument("--record", action="store_true")
     a = p.parse_args()
@@ -215,12 +217,12 @@ def main():
         Path("results/e4/tuning.json").write_text(json.dumps({"code": code_version(), "chosen": best, "grid": record}, indent=1) + "\n", encoding="utf-8")
         print(best, f"{time.time() - t0:.0f} s")
         return
-    sets = {"main": MAIN, "alone": ALONE, "sensors": SENSORS, "follow": FOLLOW}
+    sets = {"main": MAIN, "alone": ALONE, "sensors": SENSORS, "follow": FOLLOW, "drivers": DRIVERS}
     labels = list(dict.fromkeys(["nothing"] + [c for s in a.sets.split(",") for c in sets.get(s, (s,))]))
-    rows = play(a.split, labels, a.days, a.city, workers=a.workers, major=a.major)
+    rows = play(a.split, labels, a.days, a.city, workers=a.workers, major=a.major, switch=a.switch)
     t, J, days, draws = table(rows)
     show(t)
-    out = {"split": a.split, "city": a.city, "major": a.major, "table": t, "rows": rows}
+    out = {"split": a.split, "city": a.city, "major": a.major, "switch": a.switch, "table": t, "rows": rows}
     singles = [c for c in ("perimeter", "speed limits", "guidance", "closure") if c in t]
     if singles:
         best = min(singles, key=lambda c: t[c]["total"])
@@ -229,6 +231,10 @@ def main():
             if c in t:
                 out[f"{c} against {best}"] = against(J, days, draws, c, best)
                 print(c, "against", best, out[f"{c} against {best}"])
+    for x, y in (("open roads, drivers in doubt", "open roads"), ("open roads, drivers in doubt", "mixed rule"), ("open roads", "mixed rule")):
+        if x in t and y in t:
+            out[f"{x} against {y}"] = against(J, days, draws, x, y)
+            print(x, "against", y, out[f"{x} against {y}"])
     if "local rule" in t and "supervisor" in t:
         out["supervisor against local rule"] = against(J, days, draws, "supervisor", "local rule")
         print("supervisor against local rule", out["supervisor against local rule"])
@@ -237,7 +243,7 @@ def main():
         from ripple_lab.provenance import code_version
 
         out["code"] = code_version()
-        path = Path("results/e4") / f"{a.split}_{a.city}{'' if a.major is None else f'-major{a.major}'}_{a.sets.replace(',', '-')}.json"
+        path = Path("results/e4") / f"{a.split}_{a.city}{'' if a.major is None else f'-major{a.major}'}{'' if a.switch == 1 else f'-switch{a.switch:g}'}_{a.sets.replace(',', '-')}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
