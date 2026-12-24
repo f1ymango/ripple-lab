@@ -164,6 +164,15 @@ cities; the search was one night's.
   ([E3, section 6](e3-world-model.md#6-results-24-dec-2026-held-out-cities-run-once));
   the review of this branch; whether to open Phase 3; whether to post the two
   upstream notes on UNsim (route search depth, merge leftovers).
+- **Also for the project lead: publish the converted districts?** Only this
+  machine holds the exact map extracts, and their providers replace them, so
+  nobody else can repeat E3 or E4 to the digit. Committing the converted
+  networks (under 5 MB) would fix that, but it publishes a derived database
+  under ODbL, which the generators plan reserves for the lead. Until then, keep
+  a copy of `data/osm/raw`. The two playback pages already show the streets of
+  two districts, with the credit.
+- **The queue rule and the patience rule came after the independent review**
+  (validation days only, tests rerun). The reviewer did not see them.
 - **Held-out cities are spent** for E3, the ripple map and E4. A next model or
   controller needs the reserve (Rotterdam, Lisbon, Taipei), which was never run,
   or new cities.

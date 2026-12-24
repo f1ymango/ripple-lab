@@ -174,5 +174,13 @@ independent of that project's code and makes no claim about it.
 ## Citing and licence
 
 Citation metadata: [`CITATION.cff`](CITATION.cff). MIT licence
-([`LICENSE`](LICENSE)); dependencies keep their own licences. The repository
-contains no third-party data.
+([`LICENSE`](LICENSE)); dependencies keep their own licences.
+
+City districts are built from map data © OpenStreetMap contributors, available
+under the [Open Database License](https://www.openstreetmap.org/copyright). The
+map extracts and the converted districts are not in the repository;
+`scenarios/osm_districts.json` lists their sources, dates and checksums. Download
+an extract to `data/osm/raw/<extract>.osm.pbf` and the district is built on first
+use. The providers replace their extracts regularly, so a later download gives
+slightly different streets. The two playback pages in `results/e4/` draw the
+streets of two districts.
