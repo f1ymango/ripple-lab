@@ -112,6 +112,18 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    the world model, the outcomes and the baselines, and the baselines were
    tuned again.
 
+9. **An independent review before the held-out run** (a second agent, told to
+   refute the claims) found no leak of the future and no lost vehicles, and these
+   faults, all fixed before any held-out day: the "no sensors" variants of E6
+   still fed exact occupancy to the local rule; feedback controllers read
+   noise-free measurements; the guidance baseline's best gain lay at the edge of
+   its grid; baselines were tuned on UNsim only; entry queues were compared by
+   the largest in the network, not entry by entry; results of the chosen
+   configuration were not recorded. It also asked for plainer words on E3 and the
+   ripple map, now in those pages. Not changed: "realistic" knowledge still
+   assumes the size of the noise and the range of incident lengths are known, and
+   the nine held-out districts serve E3, the ripple map and E4, once each.
+
 ## Literature read or consulted that night
 
 Read in full or in large part:

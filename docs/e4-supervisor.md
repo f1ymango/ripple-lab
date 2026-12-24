@@ -34,12 +34,13 @@ budget.* E6: *what is the value of information?*
 Levers: entry gates, speed limits, lane closures, one link closure at a time,
 and route advice (seconds added to a link in drivers' route choice). It may
 also switch on a **learned local rule** (`ripple_lab/local_policy.py`): eight
-measurements at a link in, advice or a gate change out, 243 weights shared by
+measurements at a link in, advice or a gate change out, 194 weights shared by
 all links of all cities, trained by evolution strategies inside the world model
 on the 27 training districts.
 
-**Single-lever controllers** (the baselines; gains tuned on the training
-districts, on UNsim, `experiments/e4.py tune`):
+**Single-lever controllers** (the baselines; gains tuned on the 27
+training districts, separately for each of the two cities below,
+`experiments/e4.py tune`):
 
 | Name | Lever | Rule |
 |---|---|---|
@@ -61,8 +62,12 @@ days (one inner link loses a lane for 10-30 minutes); the day's trip pattern
 differs from the historical one by a log-normal factor (30%) per
 origin-destination pair. J is all time spent, waiting to enter included.
 
+J also includes the slower drive under a speed limit, which neither engine
+simulates here ([why](speed-limits-unsim.md#findings)).
+
 **Knowledge.** *Realistic*, the default: entry counts so far (5% noise),
-vehicles on links and waiting (10% noise), incidents reported five minutes late
+vehicles on links and waiting (10% noise), the same readings for every
+controller of a day; incidents reported five minutes late
 with no end given, the historical trip pattern. *Oracle*: the day itself.
 
 **Two cities.** UNsim, the engine whose physics the world model shares; and
@@ -78,18 +83,24 @@ controller. Intervals: 95%, resampling districts and then days.
 | | Pass |
 |---|---|
 | X1 gain | the supervisor's total J is below that of the best single-lever controller (the best on these very days), and the interval of the difference excludes zero |
-| X2 guardrails | on no day more than one link closed at a time; no entry queue more than 60 vehicles beyond its longest without control (it plans for at most 30); no more than 10 extra vehicles left at the end. Days clearly worse than doing nothing (by more than 2 veh-h and 2%): at most 5% |
+| X2 guardrails | on no day more than one link closed at a time; at no entry a queue more than 60 vehicles beyond that entry's longest without control (it plans for at most 30); no more than 10 extra vehicles left at the end. Days clearly worse than doing nothing (by more than 2 veh-h and 2%): at most 5% |
 | X3 latency | at most 10 s for the slowest decision on the largest held-out district, on this PC |
 | X4 foreign city | on UXsim: total J below doing nothing with the interval excluding zero |
 
 X1-X3 on UNsim decide E4 as the roadmap states it. **If X4 fails, the claim is
-limited to a city that behaves like the planner's model.**
+limited to a city that behaves like the planner's model.** X4 asks only for a
+gain over doing nothing. The supervisor against the best single lever and
+against its own local rule, on both cities, is reported next to it.
+
+A few days that lock up without control hold much of the total time. Every total
+is therefore also given for the days that clear by themselves (at most 50
+vehicles left at minute 90 without control).
 
 Reported without a pass mark: each lever alone; no advice at all; drivers who
 follow advice half or not at all, unknown to the planner; junction priority of
 the larger road 0.75, 0.85 and 0.95, unknown to the planner (rule 8); and E6,
 sensors added one at a time: history only, entry counts, incident reports,
-occupancy, the trip pattern, everything.
+occupancy (the local rule needs it and is off without it), the trip pattern, everything.
 
 ## 4. Chosen on training and validation cities
 

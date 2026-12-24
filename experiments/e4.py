@@ -101,7 +101,7 @@ def job(a):
     warnings.filterwarnings("ignore")
     jax.config.update("jax_compilation_cache_dir", "data/jax_cache")
     d = sv.District(name, major=major)
-    tuned = json.loads(TUNED.read_text())[city] if TUNED.exists() else {}
+    tuned = json.loads(TUNED.read_text()).get(city, {}) if TUNED.exists() else {}
     rule = np.load(POLICY)["weights"] if POLICY.exists() else None
     n_star = critical(d)
     rows = []

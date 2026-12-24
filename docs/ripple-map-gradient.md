@@ -59,8 +59,12 @@ as a screen for binding links only.
 
 As expected, the gradient is exactly zero for 330 of 360 levers: a link with
 spare capacity has no first-order effect, and a 25% cut is not a small change.
-It is right about the links that bind and blind to the others. It is also no
-cheaper. Compiled, the world model evaluates a lever on **every** inner link
-in 0.02 s (median district), against 28 s for 40 forward-mode gradients in
-JAX. The ripple map is therefore computed by perturbation; gradients are kept
-only as a tool for binding links.
+For most of these the cut truly does nothing (perturbation gives exactly zero for
+310), but the gradient also misses 20 that matter, and those decide its scores.
+The sign scores of narrow levers rest on only 27 levers with a clear effect.
+
+It is also no cheaper. In JAX, compile time included, 40 forward-mode gradients
+take 28 s and perturbing all 60 levers takes the same. Compiled in C, the world
+model perturbs **every** inner link in 0.02 s (median district); there is no C
+version of the gradient to compare with. The ripple map is therefore computed by
+perturbation; gradients are kept only as a tool for binding links.

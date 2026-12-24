@@ -154,6 +154,16 @@ to J returned) it is met (880-1,527x). Section 4's wording was the stricter
 reading added by the delegate that night. Which one closes Phase 2 is left to
 the project lead.
 
+**Where it is weaker, and how hard the tests are** (raised by an independent
+review of this page). T1 is the easy one: on the validation cases 86% of lever
+settings change J by less than 15% anyway. T2, T3 and the regret carry the
+evidence. The worst tenth of cases ranks settings at 0.46 in Mong Kok and San
+Giovanni; Tuen Mun is 15% off on link counts and loses 1.4% of J by picking the
+model's favourite setting. T4 covers the 54 do-nothing runs without an
+incident; over all 1,728 runs link counts are 5.5% off. UXsim's 105% is a pooled
+sum driven by districts where it locks up; its median error in time on links is
+7.7%.
+
 **What this does and does not show.** The world model reproduces UNsim, not
 real traffic. It shares UNsim's assumptions (link model, merge rule, everyone
 on the currently cheapest route), and that is why it transfers so well: it is
