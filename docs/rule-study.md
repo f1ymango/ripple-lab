@@ -229,6 +229,22 @@ validation districts. No held-out city.
 Expected: the rule that sees further is better on both sets for both seeds. If
 not, the extra measurements are not taken up.
 
+**Result: not met, so not taken up.** Total time against doing nothing (each
+training run's best weights on the validation districts, which therefore flatter
+that column):
+
+| Extra training from the mixed rule | fresh training days (162) | validation (96) |
+|---|---:|---:|
+| none (the mixed rule) | −14.5% | −31.2% |
+| without the two measurements, seed 1 / 2 | −12.9% / −12.8% | −35.6% / −35.2% |
+| with them, seed 1 / 2 | −11.3% / −15.7% | −35.9% / −35.2% |
+
+One seed is better on fresh days, the other worse, and the validation districts see no
+difference. More training of the same form did not help on fresh days either. The run was
+700 generations instead of 3.5 minutes, so that load on the machine could not
+favour one side. It was a one-off in a separate copy: the code that reads the two
+measurements is not in the repository and the output is not in `results/`.
+
 ## 8. Which street to avoid: the full one, or the one before it?
 
 *Written before the run, 24 Dec 2026, 18:25.* The recorded searches of section 2
