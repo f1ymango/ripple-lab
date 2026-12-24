@@ -1,8 +1,12 @@
 # E4 and E6: a network supervisor on unseen cities
 
 **Phase 3, layers L4 and L5.** Delegated overnight, 24 Dec 2026
-([log](overnight-2026-12-24.md)). Sections 1-4 were written before any
-held-out day was run.
+([log](overnight-2026-12-24.md)). Sections 1-4 were committed before any
+held-out day was run (119b3f2), except the two validation tables in section 4:
+the UNsim one was run on the frozen code after the two main held-out runs. An
+earlier held-out run was started and stopped unread, to close a loophole
+([finding 8](overnight-2026-12-24.md#findings)). Section 5 was corrected after a
+second independent review ([finding 11](overnight-2026-12-24.md#findings)).
 
 ## Question
 
@@ -102,7 +106,7 @@ the larger road 0.75, 0.85 and 0.95, unknown to the planner (rule 8); and E6,
 sensors added one at a time: history only, entry counts, incident reports,
 occupancy (the local rule needs it and is off without it), the trip pattern, everything.
 
-## 4. Chosen on training and validation cities (frozen 24 Dec 2026, 09:40)
+## 4. Chosen on training and validation cities (frozen 24 Dec 2026, 09:35)
 
 Nothing here used a held-out district.
 
@@ -119,9 +123,10 @@ Nothing here used a held-out district.
   training days on UXsim; with 20% per link, 3. On UNsim the same doubt cost 2 of
   42 points of gain. (Exploratory runs, not recorded in `results/`.)
 - **Trust, patience and the queue rule** were settled on validation days: the
-  local rule is trusted more than plans; a running plan goes on unless it clearly
-  loses; the queue rule holds for the average guess (demanding it of every guess
-  vetoed good plans and halved the gain).
+  local rule is trusted more than plans; a running plan goes on while its
+  mean gain is above zero and its worst quarter does not lose more than the
+  margin; the queue rule holds for the average guess (demanding it of every guess
+  vetoed good plans and halved the gain; that run is not recorded in `results/`).
 
 Validation, 48 days per city, frozen configuration
 ([UNsim](../results/e4/validation_unsim_main.json),
@@ -169,17 +174,32 @@ rule the supervisor is probably better on UNsim and no better on UXsim.
 | X3 latency | at most 10 s for the slowest decision | 1.2 s (hongkong-mongkok, 335 links, 1,852 single levers screened) | met |
 | X4 foreign city | on UXsim, below doing nothing, interval excludes zero | −6.1% [−8.7%, −3.6%]; 76 days better, 20 worse | met |
 
-**E4 as the roadmap states it is met on UNsim, and the direction holds on a
-simulator the planner does not know.** Three things qualify that:
+**E4 is met on UNsim against the four single levers available on these
+districts, and the direction holds on a simulator the planner does not know.**
+Signals are not among those levers. The compass asks for a max-pressure tuning
+study and a route-choice alignment with SUMO before E4; neither exists yet, so
+this is not the last word on E4. What else qualifies it:
 
-1. **The plans add no clear gain over the supervisor's own local rule**: −1.1%
-   [−4.8%, +2.3%] on UNsim, +2.3% [−1.1%, +6.0%] on UXsim. What they add on
-   UNsim is safety: no harmed day, against 3 of 144. The expectation written
-   down beforehand, better on UNsim, was not confirmed.
-2. **On UXsim the gain is a fifth of that on UNsim, and 20 of 144 days (14%)
-   got clearly worse.** The all-knowing supervisor does worse there than the
-   realistic one (−2.2%): it trusts its model without doubt.
-3. **Everything here is simulation on generated demand.** No claim about real
+1. **Most of the gain is the learned local rule.** The supervisor's plans add no
+   clear gain over it: −1.1% [−4.8%, +2.3%] on UNsim, +2.3% [−1.1%, +6.0%] on
+   UXsim. It runs the rule alone in 79% (UNsim) and 84% (UXsim) of its
+   decisions. The expectation written down beforehand, better on UNsim, was not
+   confirmed.
+2. **The plans are safer only where the planner knows the physics.** Clearly
+   worse days, supervisor against local rule: 0 against 3 of 144 on UNsim (too
+   few to tell apart), **20 against 10 on UXsim**, 14 of them harmed by the
+   supervisor alone.
+3. **On UXsim the gain is a fifth of that on UNsim.** Against the best single
+   lever there, perimeter gating, it is −5.2% [−8.0%, −2.9%].
+4. **Most days gain little.** The median day gains 1.1% on UNsim and 2.3% on
+   UXsim; the total is carried by the bad days.
+5. **The all-knowing supervisor does worse on UXsim than the realistic one**
+   (−2.2%). It plans on one future without doubt, and its replay is not corrected
+   to the measured vehicles; which of the two hurts was not tested.
+6. **X3 was timed on its own**: three days, 51 decisions, all 16 threads, nothing
+   else running. In the main run, with one thread per day and 14 days at once,
+   the slowest decision took 16.9 s.
+7. **Everything here is simulation on generated demand.** No claim about real
    roads follows.
 
 ### UNsim, 144 days
@@ -217,8 +237,8 @@ Mong Kok, Tuen Mun, Prati) to 8% (Utrecht Oost), 2% (Termini) and none (Utrecht
 Centrum). On days with little demand and no incident there is nothing to gain,
 and the supervisor gains nothing.
 
-Watch two days side by side: [an ordinary one](../results/e4/playback_typical.html)
-(gain close to the average) and [one that locks up](../results/e4/playback_gridlock.html)
+Watch two days side by side: [one in Mong Kok](../results/e4/playback_typical.html)
+(it gains 12%, near the mean of the daily gains, far more than the median day) and [one that locks up](../results/e4/playback_gridlock.html)
 (open the files in a browser).
 
 ### What each lever is worth (UNsim, first 8 days per district)
@@ -251,8 +271,11 @@ left, from closures, gates and lanes.
 | + the day's trip pattern | −25.5% | −42.8% to −8.4% | 35 / 1 |
 | everything, the future included | −25.9% | −44.0% to −8.9% | 47 / 1 |
 
-**Counting vehicles at the entries is worth more than all other information
-together.** Without it the supervisor cannot tell a busy day from a quiet one
+**Counting vehicles at the entries brings most of the gain**: −19.3 points
+[−33.8, −6.9] over historical demand alone, day by day. No later step is clear by
+itself (reports −1.1 [−3.2, −0.0], vehicles on every link −3.4 [−7.8, +0.2]).
+Sensors were added in this one order, so what the others are worth without counts
+is not known. Without it the supervisor cannot tell a busy day from a quiet one
 and holds 98% of the time. (Without sensors on the links the local rule is off,
 so the step to "vehicles on every link" includes switching it on.)
 
@@ -268,13 +291,20 @@ goes on believing in equal shares.
 | 0.85 | +8.6% | −7.7% | −14.5% | −17.3% [−28.4%, −6.7%] |
 | 0.95 | +9.2% | −4.6% | −12.9% | −16.0% [−27.2%, −5.9%] |
 
-The planner's wrong belief costs about a third of the gain, and the order of
-the controllers stays the same at every priority.
+The order of the controllers is the same at every priority, and the gain is
+smaller, because **doing nothing** costs 9-10% less in these cities. The
+supervised total changes by about 1%. What the planner's wrong belief costs was
+not measured: no run told it the true priority. At these priorities the
+supervisor broke the 60-vehicle queue limit on 1, 2 and 1 of 72 days (X2 is
+declared for the main run, where it holds).
 
 ### What to try next
 
 - A plan that beats its own local rule: the rule trained against several
   simulators, and plans judged by how well the world model has been predicting.
+- Smoother guidance as a rival: its best setting still lies at the edge of the
+  tuning grid (most smoothing, and on UXsim the highest gain), as do those of
+  the speed limits and of the gates on UXsim.
 - Signals on these districts, which the scenario format does not yet allow, and
   a tuned max-pressure baseline.
 - SUMO as a third city, then measured traffic. Until then the size of any gain is

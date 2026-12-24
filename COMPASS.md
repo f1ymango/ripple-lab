@@ -191,10 +191,12 @@ this thread further in Phase 1 without the project lead's say-so.
 
 **E4 and E6, 24 Dec 2026** (Phase 3, L4 and L5; the project lead asked for work
 not to stop at Phase 2). A supervisor over the world model, a learned local rule
-and four tuned single-lever baselines on nine held-out districts, 144 days, on
+and four single-lever baselines (three tuned) on nine held-out districts, 144 days, on
 UNsim and on UXsim ([write-up](docs/e4-supervisor.md)). On UNsim -28% total time
 (best single lever -17%), no day harmed; on UXsim -6%, 20 of 144 days harmed.
-Its plans add no clear gain over its own local rule. Still open for Phase 3:
+The median day gains 1 to 2%. Its plans add no clear gain over its own local
+rule, which harmed 3 and 10 days. The max-pressure study and the SUMO alignment
+that were to come before E4 have not been done. Still open for Phase 3:
 max-pressure tuning, signals on route-choice districts, route-choice alignment
 with SUMO, SUMO verification of plans, and any contact with measured traffic.
 

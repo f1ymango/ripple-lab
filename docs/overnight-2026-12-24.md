@@ -134,6 +134,15 @@ afterwards, held-out cities used once, no claim about real roads, no merge to
    the class of 13 streets in 10 of 48 districts and no layout. The results were
    not rerun on the new networks.
 
+11. **A second independent review, after the results**, recomputed every number of
+   E4's section 5 from the stored rows and confirmed them, and found no leak of
+   the future. It corrected the text: the smaller gain under other junction
+   priorities had been blamed on the planner's wrong belief, which the rows
+   contradict; one validation table was run after the held-out runs, not before;
+   the supervisor's 20 harmed days on UXsim against 10 for its own rule had not
+   been said in words; tuned gains still lie at the edge of the grid, which
+   finding 9 had called fixed.
+
 ## Literature read or consulted that night
 
 Read in full or in large part:
@@ -181,8 +190,6 @@ cities; the search was one night's.
   under ODbL, which the generators plan reserves for the lead. Until then, keep
   a copy of `data/osm/raw`. The two playback pages already show the streets of
   two districts, with the credit.
-- **The queue rule and the patience rule came after the independent review**
-  (validation days only, tests rerun). The reviewer did not see them.
 - **Held-out cities are spent** for E3, the ripple map and E4. A next model or
   controller needs the reserve (Rotterdam, Lisbon, Taipei), which was never run,
   or new cities.

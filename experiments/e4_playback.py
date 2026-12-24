@@ -36,10 +36,10 @@ def main():
     a = p.parse_args()
     d = sv.District(a.district)
     day = dy.draw(np.random.default_rng(a.day), d.net, d.r.od, e4.LEVEL, e4.INCIDENT)
-    zero = sv.drive(d, day, sv.Nothing(d))
+    zero = sv.drive(d, day, sv.Nothing(d), seed=a.day)
     rule = np.load(e4.POLICY)["weights"]
     boss = sv.Supervisor(d, sv.Knowledge(d, day, seed=a.day), rule=rule, seed=a.day)
-    out = sv.drive(d, day, boss)
+    out = sv.drive(d, day, boss, seed=a.day)
     at = {n["node_id"]: (n["x_coord"], n["y_coord"]) for n in d.sc["node"]}
     links = [[*at[l["from_node_id"]], *at[l["to_node_id"]], l["lanes"]] for l in d.sc["link"]]
     inc = day.note["incident"]

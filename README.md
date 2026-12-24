@@ -30,9 +30,9 @@ claim is made about real roads. The API may change between versions.
 | Part | What it does |
 |---|---|
 | City districts | 48 street networks from OpenStreetMap, 17 cities, split by city into training, validation, held-out and reserve; generated demand ([checks](docs/scenario-generators-plan.md#7-stage-2-results-osm-districts-24-dec-2026)) |
-| World model | Predicts UNsim's traffic an hour ahead on districts it was never fitted to: a conserving link-transmission core with route response, in JAX and in C (10,000 to 90,000 rollouts per second on a desktop). It has no learned part: training added nothing once the physics was right ([E3](docs/e3-world-model.md)) |
+| World model | Predicts UNsim's total travel time on districts it was never fitted to: a conserving link-transmission core with route response, in JAX and in C (10,000 to 90,000 rollouts per second on a desktop). It has no learned part: training added nothing once the physics was right ([E3](docs/e3-world-model.md)) |
 | Whole-network ripple map | Every lever on every street in milliseconds, by perturbing the world model ([test](docs/ripple-map-gradient.md)) |
-| Network supervisor | Every five minutes: replay, guess how the day may go on, screen every lever, combine, and act or HOLD; on top of a local control rule trained in the world model ([E4](docs/e4-supervisor.md)) |
+| Network supervisor | Every five minutes: replay, guess how the day may go on, screen every lever, combine, and act or HOLD; on top of a local control rule trained in the world model, which brings most of the gain so far ([E4](docs/e4-supervisor.md)) |
 | More controllers | Perimeter gating, feedback speed limits, marginal-cost guidance, closure search |
 | Signals in the environments | Signal levers in the Gymnasium and PettingZoo environments |
 
