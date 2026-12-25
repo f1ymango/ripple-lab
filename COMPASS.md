@@ -12,6 +12,13 @@ Prediction is a means; a reflex that works is a rival and a fallback. Before
 choosing a step, ask: does it bring us closer to showing that learned
 understanding improves the flow? First prove the method, then generalise.
 
+Its final shape is a base that system builders adapt to their own city (project
+lead, 25 Dec 2026;
+[roadmap](docs/roadmap.md#the-final-shape-a-base-others-adapt-25-dec-2026)).
+Whether that saves effort against a model tuned for one city is
+[E8](docs/roadmap.md#e8-against-a-model-tuned-for-one-city). It waits for E7,
+another simulator and E5: do not start it before.
+
 ## Where we are
 
 - **Phase:** 2 — World model (L2 learned surrogate, with the gradient ripple
@@ -22,7 +29,8 @@ understanding improves the flow? First prove the method, then generalise.
 - **Current focus (24 Dec 2026):** every row of the Phase 2 checklist has been
   run, overnight and under delegation ([log](docs/overnight-2026-12-24.md)).
   **Waiting for the project lead:** (1) whether exit 2 (speed) is met, which
-  depends on the span timed; (2) the review of the overnight pull request;
+  depends on the span timed; (2) done: the overnight pull request is
+  merged on the project lead's word, 25 Dec 2026;
   (3) whether to open Phase 3, whose main experiment, E4, was run ahead of its
   phase ([below](#work-done-ahead-of-its-phase)); (4) how
   E7 goes on ([plan](docs/understanding-plan.md)): whether understanding learned

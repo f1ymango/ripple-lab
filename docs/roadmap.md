@@ -308,6 +308,39 @@ plans) and the planning step hard to validate. In the next phase:
 - **Keep the rule:** the language model never produces a number the engine can
   compute.
 
+### The final shape: a base others adapt (25 Dec 2026)
+
+Set by the project lead: Ripple should end as something any system builder can
+take and adapt to their own city and system, so that nobody starts from zero.
+"Universal" then does not mean one fixed answer for every city. It means one
+way of learning any city.
+
+| The same everywhere | Different in each city |
+|---|---|
+| The physics we are sure of, the way of learning by watching, the planner, the checks | The road map, the measurements, the levers that exist, and the belief learned from them |
+
+**Why it has to adapt.** In the rehearsal of E7's step 3, a planner acting on
+what it had learned in the *wrong* city saved 3.9% against no control. With what
+it had learned in the right city it saved 31.9%, and with the usual belief 20.8%
+([section 15](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration);
+used days, one simulator, no pass claimed).
+
+**What this asks for, and is not shown yet:**
+
+1. **Little and ordinary data.** Today the learner watches 24 whole days, sees the
+   vehicles on every link, and those days contain random trials of advice, gates
+   and speed limits. A real city measures fewer roads and may not allow trials.
+   E6 asks which data matter. Learning from ordinary days alone, without trials, is
+   what the project lead would most like to see; whether that is enough is open.
+2. **Rules we did not write.** So far the watched cities follow the same basic
+   rules as Ripple's own physics. Another simulator comes first, then measured
+   traffic (E5).
+3. **Parts that can be swapped.** Map, measurements and levers need documented
+   formats, and a builder must be able to replace one part without touching the
+   others.
+4. **A real saving in effort.** That adapting Ripple is quicker than building a
+   system for one city is the claim, not a finding. E8 (section 5) tests it.
+
 ---
 
 ## 4. Methodology: the Ripple stack
@@ -465,11 +498,36 @@ Each experiment has a result that would change the plan.
 | **E4** | Does the network supervisor beat the best single-lever controller? | Benchmark, held-out networks, oracle and realistic observability | Ship the ripple map and local controllers; drop network-level claims until fixed |
 | **E5** | Do ripple predictions match reality? | Natural experiments: Hong Kong roadworks, closures and incidents with detector data before and after | Calibrate behaviour models; report the gap honestly |
 | **E6** | What is the value of information? | Same controllers, oracle vs realistic observations, with sensor sets added one at a time | Reveals what data a city must collect for Ripple to help |
-
 | **E7** (*steps 1 and 1b, 24 and 25 Dec 2026: not passed; with the planner repaired, near a jam: passed; step 2, learning by watching: not passed, 3 of 4 conditions; step 3: explored on used days only*) | Does understanding a city's behaviour, learned by watching it, improve its flow? | The same planner with the truth, a learned belief and a wrong one, and the reflex, in worlds that differ in what is hidden ([plan](understanding-plan.md)) | If the truth does not help, rework the planner first. If only the learned belief fails, rework the model |
+| **E8** (*added 25 Dec 2026, not designed in detail, not run*) | How close does an adapted Ripple come to a model specialists tuned for one city, and at what share of the effort? | [Outline below](#e8-against-a-model-tuned-for-one-city) | Drop the claim that Ripple saves effort. Offer it as a starting point for specialists' own calibration, or for cities that have no model |
 
 E0 and E1 are cheap and should come first. If E1 shows little headroom, the
 project learns that early and focuses accordingly.
+
+### E8: against a model tuned for one city
+
+Requested by the project lead on 25 Dec 2026. It asks whether a general model
+that adapts itself is worth having next to the bespoke systems of large
+engineering firms.
+
+- **Compared, for the same city:** (a) a model with textbook settings, not
+  calibrated; (b) Ripple, adapted by its own learning; (c) a model calibrated for
+  that city by specialists with established methods. The same days, the same
+  levers and the same planner act on each, so that only the understanding differs.
+- **Measured:** how well each foresees traffic on days nobody used; the total time
+  the planner saves with it; the days it makes worse; and the effort: working
+  hours, days of data, sensors and computing time.
+- **A fair opponent.** We must not build a weak one ourselves. Preferred: a
+  published, calibrated model, or one calibrated by someone outside the project
+  who is given enough time. If neither can be had, that limits the result and
+  has to be stated with it.
+- **What counts as close, and as little effort,** is fixed in a write-up before
+  anything runs, after a review of how such models are calibrated and what it costs.
+- **When:** after E7 has passed, after learning has worked in a simulator whose rules
+  we did not write, and after E5. A rehearsal in simulation may come earlier, but
+  does not answer the question.
+- **What it cannot show:** that Ripple replaces a firm. Installing sensors, running
+  a control room, support and liability are outside it.
 
 ---
 
@@ -760,6 +818,8 @@ guardrail violations, within a stated latency budget.
   replay, live shadow mode).
 - Approach potential partners (Transport Department, universities, fleet
   operators) only with E5 evidence in hand.
+- After E5, run **E8**: an adapted Ripple against a model specialists tuned for
+  one city. It is not part of this phase's exit.
 
 **Exit:** a published, reproducible comparison of predicted and observed
 ripples on held-out real events.
@@ -815,6 +875,10 @@ of E0/E1 early would be a useful first signal to collaborators.
    flow, not prediction for its own sake and not reflex alone; prove the method
    first, generalise after
    ([section 3](#what-the-learning-is-for-24-dec-2026)).
+8. **The final shape (25 Dec 2026):** an adaptable base that system builders fit
+   to their own city, not one fixed model for all
+   ([section 3](#the-final-shape-a-base-others-adapt-25-dec-2026)); E8 compares it
+   with a model tuned for one city.
 
 ---
 

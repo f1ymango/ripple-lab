@@ -540,10 +540,14 @@ saturation are reported as found
 | E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
 | What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5, R7 and R10 met; R2, R4, R6, R8, R9 and R11 not | [write-up](rule-study.md), [results](../results/rule/) |
 | E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Step 1b, the four cities together on 1,056 new days, run 25 Dec 2026: **not passed**, −3.6% [−7.8, +0.7]. The planner was then repaired on used days and asked again on 680 unused days near a jam, 25 Dec 2026: **passed**, −15.3% [−23.5, −7.4]; also with equal settings, and no harm on calm days. Step 2, learning by watching, 108 unseen cities, 25 Dec 2026: **not passed**, 3 of 4 conditions (50% fewer vehicles misplaced 30 minutes ahead than with the usual belief; the right of way is read back with 0.64 instead of 0.8). Step 3 only explored, on used days: −14.0% [−22.2, −5.5] total time against the usual belief, 92% of the way to the truth | [plan](understanding-plan.md), [step 2](understanding-plan.md#14-step-2-learning-it-by-watching), [exploration](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration), [results](../results/understanding/) |
+| E8: an adapted Ripple against a model specialists tuned for one city | Added to the roadmap 25 Dec 2026 at the project lead's request. Not designed in detail, not run; waits for E7, a simulator whose rules we did not write, and E5 | [outline](roadmap.md#e8-against-a-model-tuned-for-one-city) |
 | Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
 
+- **2026-12-25** — Roadmap: the project lead set Ripple's final shape, a base that system builders adapt to their own city
+  ([section 3](roadmap.md#the-final-shape-a-base-others-adapt-25-dec-2026)), and asked for E8, a comparison with a model tuned
+  for one city ([outline](roadmap.md#e8-against-a-model-tuned-for-one-city)). Nothing of E8 has run.
 - **2026-12-25** — E7 step 2, learning a city's behaviour by watching it for 24 days with random trials
   ([design and results](understanding-plan.md#14-step-2-learning-it-by-watching)). Exam on 108 unseen cities of Hong Kong, Utrecht and
   Rome: **not passed**, three of four conditions. It misplaces half as many vehicles 30 minutes ahead as the usual belief (−50.4%
