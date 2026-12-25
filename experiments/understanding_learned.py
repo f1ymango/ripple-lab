@@ -2,6 +2,7 @@
 
     python -m experiments.understanding_learned --split validation --record
     python -m experiments.understanding_learned --calm --record   # days not near a jam, with the beliefs already learned
+    python -m experiments.understanding_learned --mixed --record  # new cities that hide several behaviours at once
 
 Every city is watched for some days with random trials, and a belief is formed
 (experiments/watching.py). The planner then drives the days near a jam that the
@@ -79,6 +80,63 @@ def calm(workers) -> dict:
     return {"verdict": ur.simple(old + rows, [("learned", "nothing"), ("learned", "usual belief"), ("learned", "truth"), ("learned", "reflex")]), "rows": rows}
 
 
+def study_mixed(a):
+    """A new city with all four behaviours drawn at random: what is learned by watching it, and its first days near a jam."""
+    name, q, i, watched, wanted = a
+    import jax
+
+    from ripple_lab import learned_belief as lb
+    from ripple_lab import watching as wa
+
+    jax.config.update("jax_compilation_cache_dir", "data/jax_cache")
+    rng = np.random.default_rng([44, q, i])
+    h = wa.draw_hidden(rng)
+    d, w = wa.city_of(name, h), np.load(un.MIXED)["weights"]
+    rec, *_ = wa.watch(d, rng, watched)
+    belief, right = lb.learned(None, d, rec, watched, rng)["watched"]
+    first = 10_000_000 + 1000 * (100 * q + i)  # no other run uses such days
+    near = [s for s in range(first, first + 24) if ue.edge(d, ue.draw(d, s), w) > ue.EDGE][:wanted]
+    return name, tuple(h), ([float(x) for x in belief], [float(x) for x in right]), near
+
+
+def drive_mixed(a):
+    name, h, held, seed, label = a
+    import jax
+
+    from ripple_lab import supervisor as sv
+    from ripple_lab import watching as wa
+    from ripple_lab.rollout import right_of_way
+
+    jax.config.update("jax_compilation_cache_dir", "data/jax_cache")
+    h = wa.Hidden(*h)
+    d, w = wa.city_of(name, h), np.load(un.MIXED)["weights"]
+    day = ue.draw(d, seed)
+    if label in ("nothing", "reflex"):
+        J = sv.drive(d, day, sv.Nothing(d) if label == "nothing" else sv.LocalRule(d, w), seed=seed).J
+    else:
+        change = dict(ue.REPAIRS[ur.VERSION["usual belief" if label == "usual belief" else "truth"]])
+        know = sv.Knowledge(d, day, seed=seed, doubt=change.pop("doubt", 0.2))
+        if label != "usual belief":
+            dials, right = held if label == "learned" else (h[:3], right_of_way(d.sc, h.major))
+            know.pre = wa.believed(d, *dials, right)
+            know.nets = [know.pre] * know.days
+        J = sv.drive(d, day, sv.Supervisor(d, know, un.OPEN, w, seed, threads=1, **change), seed=seed).J
+    return {"city": "mixed", "district": name, "day": seed, "controller": label, "J": J}
+
+
+def mixed(workers, each=4, wanted=4) -> dict:
+    from ripple_lab import osm
+
+    names = [k for k, x in osm.districts().items() if x["split"] == "validation"]
+    with ProcessPoolExecutor(workers) as ex:
+        cities = list(ex.map(study_mixed, [(n, q, i, 24, wanted) for q in range(each) for i, n in enumerate(names)]))
+        print(f"{len(cities)} cities, {sum(len(c[3]) for c in cities)} days near a jam", flush=True)
+        jobs = [(n, h, held, s, k) for n, h, held, near in cities for s in near for k in ("learned", "truth", "usual belief", "reflex", "nothing")]
+        rows = list(ex.map(drive_mixed, jobs))
+    pairs = [("learned", "usual belief"), ("learned", "truth"), ("truth", "usual belief"), ("learned", "reflex"), ("learned", "nothing"), ("usual belief", "nothing"), ("truth", "nothing"), ("reflex", "nothing")]
+    return {"verdict": ur.simple(rows, pairs), "cities": [{"district": n, "hidden": h, "learned": held, "days": near} for n, h, held, near in cities], "rows": rows}
+
+
 def main():
     from ripple_lab import osm
 
@@ -90,15 +148,17 @@ def main():
     p.add_argument("--workers", type=int, default=12)
     p.add_argument("--days", type=int, default=0, help="at most so many days, for a trial")
     p.add_argument("--calm", action="store_true")
+    p.add_argument("--mixed", action="store_true")
     p.add_argument("--record", action="store_true")
     a = p.parse_args()
-    if a.calm:
-        t0, out = time.time(), calm(a.workers)
+    if a.calm or a.mixed:
+        t0 = time.time()
+        out = calm(a.workers) if a.calm else mixed(a.workers)
         for k, v in out["verdict"].items():
             print(k, json.dumps(v), flush=True)
         print(f"{time.time() - t0:.0f} s")
         if a.record:
-            un.save("learned_calm", out)
+            un.save("learned_calm" if a.calm else "learned_mixed", out)
         return
     t0, split = time.time(), {k: x["split"] for k, x in osm.districts().items()}
     old = [r for r in json.loads((un.OUT / "real_half1.json").read_text(encoding="utf-8"))["rows"] if split[r["district"]] == a.split]
