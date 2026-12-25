@@ -145,3 +145,77 @@ def test_a_small_network_learns_a_known_rule():
     miss = lambda n: float(np.mean((lb.play(n, x)[:, 0] - (np.abs(x[:, 0]) - x[:, 1])) ** 2))  # noqa: E731
     _, best = lb.learn(make, miss, lb.network([2, 32, 1], np.random.default_rng(0)), 1500)
     assert best < 0.01
+
+
+# ---------------------------------------------------------------- without trials
+def test_ordinary_days_are_the_same_days_without_the_trials(d):
+    a, on_a, arr_a, trips_a = wa.watch(d, np.random.default_rng(8), 2)
+    b, on_b, arr_b, trips_b = wa.watch(d, np.random.default_rng(8), 2, trials=False)
+    np.testing.assert_array_equal(arr_a, arr_b)
+    np.testing.assert_array_equal(trips_a, trips_b)
+    assert wa.shown(a) and not wa.shown(b)
+    assert (b.setting[0] == 1).all() and (b.setting[2] == 0).all()
+    assert not np.allclose(on_a, on_b)  # the trials did something
+
+
+def test_without_advice_nobody_can_tell_whether_drivers_follow_it(d):
+    rec, *_ = wa.watch(d, np.random.default_rng(8), 2, trials=False)
+    a, b = (wa.judge(wa.believed(d, 0.4, f, 0.1), rec) for f in (0.0, 1.0))
+    np.testing.assert_array_equal(a, b)
+    B = wa.askable(np.array([(1.0, 1.0, 0.1), (0.4, 0.0, 0.1), (0.4, 1.0, 0.1)]), rec)
+    assert B.tolist() == [[1.0, 0.5, 0.1], [0.4, 0.5, 0.1]]
+    belief, right = lb.learned(None, d, rec, 2, np.random.default_rng(0), first=4, more=2)["watched"]
+    assert np.isnan(belief[1]) and np.isfinite(belief[[0, 2]]).all() and len(right) == d.n
+
+
+def test_what_is_unknown_is_spread_over_the_guessed_days(d):
+    right = np.ones(d.n)
+    f = [x["follow"] for x in wa.possible(d, (0.3, wa.UNKNOWN, 0.1), right, 12)]
+    assert f[0] == 0.5 and np.diff([0, *np.sort(f), 1]).max() < 2 / 12  # no large gap
+    assert min(f[:3]) < 0.25 and max(f[:3]) > 0.7  # the few that the search looks at span it too
+    assert {x["follow"] for x in wa.possible(d, (0.3, 0.8, 0.1), right, 12)} == {0.8}
+
+
+def test_days_on_duty_hold_what_was_shown_and_what_was_measured(monkeypatch):
+    """Without measuring errors the record is the engine's own day, advice as shown, not as followed."""
+    from ripple_lab import supervisor as sv
+
+    city = District("grid-1", GRID, follow=0.3)
+    i = int(city.net.inner[0])
+
+    class Shows:
+        def __init__(self, day, seed):
+            pass
+
+        def decide(self, p, seen):
+            now = sv._idle(city.n)
+            now[3][i] = 240.0 * (4 <= p < 12)
+            return now
+
+    with monkeypatch.context() as m:
+        m.setattr(sv.Sensors, "ON", 0.0)
+        m.setattr(sv.Sensors, "FLOW", 0.0)
+        rec = wa.on_duty(city, np.random.default_rng(2), 2, Shows)
+    assert (rec.setting[3][:, i, 4:12] == 240).all() and rec.setting[3].sum() == 2 * 8 * 240
+    entered = rec.on[:, 1:] - rec.on[:, :-1] + rec.gone  # links that vehicles enter from outside alone
+    came = rec.arrivals.reshape(2, wa.P, 60, -1).sum(2)
+    for a in np.flatnonzero(city.g.origin >= 0):
+        o = city.g.origin[a]
+        if (city.g.mj != a).all():
+            np.testing.assert_allclose(entered[:, :, a], came[:, :, o] - np.diff(rec.wait[:, :, o], axis=1), atol=0.02)
+    both = wa.join(rec, wa.take(rec, slice(0, 1)))
+    assert both.on.shape[0] == both.setting[0].shape[0] == len(both.arrivals) == 3
+
+
+def test_the_verdict_on_ordinary_days_for_a_simple_case():
+    """Ten districts, three days each. On duty loses 1% against trials: passes. Ordinary loses 8%: fails W2 alone."""
+    from experiments import ordinary_days as od
+
+    times = {"nothing": 100.0, "reflex": 90.0, "usual belief": 85.0, "truth": 74.0, "trials": 75.0, "ordinary": 81.0, "on duty": 75.75}
+    rows = [{"city": "mixed", "district": f"d{n}", "day": 10 * n + k, "controller": c, "J": J * (1 + n)} for n in range(10) for k in range(3) for c, J in times.items()]
+    read = {k: [0.1, 0.5, 0.1, 0.2] for k in od.BELIEFS}
+    out = od.verdict([{"hidden": [0.1 * n, 0.1 * n, 0.03 * n, 0.5], "read": {k: [0.1 * n, *v[1:]] for k, v in read.items()}, "misplaced": {"usual": 0.5}, "advice shown on duty": 3.0} for n in range(1, 5)], rows)
+    assert out["on duty"] == {"W1": True, "W2": True, "W3": True, "pass": True}
+    assert out["ordinary"] == {"W1": True, "W2": False, "W3": True, "pass": False}
+    assert out["on duty against trials"][0] == pytest.approx(0.01)
+    assert out["read back"]["trials"]["share"] == pytest.approx(1.0)
