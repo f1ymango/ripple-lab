@@ -130,6 +130,8 @@ step found, in order.
     the networks of the exam lost by worse evidence, not because they are networks. The trial's script is not kept.
 25. **Leak audit** (10:53). What the learner is given is identical for a city that hides its share, advice or right of way and for one that does not; a test
     now guards it. A strong capacity drop lengthens one very short link of 78, which the engine needs; written into the plan.
-26. **Several behaviours hidden at once** (fixed 10:56, before it runs). The exploration of decision 20 had cities that hide one thing each. Now 24 new cities on
+26. **Several behaviours hidden at once** (fixed 10:55, before it ran). The exploration of decision 20 had cities that hide one thing each. Now 24 new cities on
     the six validation districts with all four behaviours drawn at random, 24 days watched, up to four new days near a jam in each. Read as before: learned against
     the usual belief, the truth and the reflex. Small and on validation districts, so an exploration; no pass is claimed.
+27. **GitHub's checks had been failing since 07:05** (found 10:55). The new tests assumed city maps, osmium and optax, which that machine does not have; everything
+    passed here. They now run on a small grid; the three that need a real district and the one that trains a network are skipped where those are missing.

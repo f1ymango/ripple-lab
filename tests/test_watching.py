@@ -3,17 +3,30 @@
 import numpy as np
 import pytest
 
-from ripple_lab import learned_belief as lb
-from ripple_lab import watching as wa
-from ripple_lab import world_core as wc
-from ripple_lab.rollout import right_of_way
+pytest.importorskip("ziglang")
 
-NAME = "toronto-annex"
+from ripple_lab import learned_belief as lb  # noqa: E402
+from ripple_lab import watching as wa  # noqa: E402
+from ripple_lab import world_core as wc  # noqa: E402
+from ripple_lab.generators import grid  # noqa: E402
+from ripple_lab.rollout import right_of_way  # noqa: E402
+from ripple_lab.supervisor import District  # noqa: E402
+
+GRID = grid(1, 4, "route_choice")
 
 
 @pytest.fixture(scope="module")
 def d():
-    return wa.imagined(NAME, 6)
+    return District("grid-1", GRID, drop=0.3)
+
+
+@pytest.fixture(scope="module")
+def streets():
+    """A real district: skipped where the map tools are not installed or no map is stored."""
+    try:
+        return wa.imagined("toronto-annex", 6)
+    except (ImportError, OSError) as e:
+        pytest.skip(f"no city maps here: {e}")
 
 
 def test_without_noise_and_with_the_trips_told_the_truth_foresees_every_day_exactly(d, monkeypatch):
@@ -32,8 +45,9 @@ def test_without_noise_and_with_the_trips_told_the_truth_foresees_every_day_exac
 
 
 @pytest.mark.parametrize("seed", [5, 6])
-def test_replaying_finds_what_an_imagined_city_hides(d, seed):
+def test_replaying_finds_what_an_imagined_city_hides(streets, seed):
     """From 24 noisy days with unknown trips. Eight do not tell how much of the advice drivers count."""
+    d = streets
     h = wa.Hidden(0.2, 0.4, 0.3, 0.5)
     rec, _ = wa.days_in(wa.believed(d, h.share, h.follow, h.drop), d, np.random.default_rng(seed), 24)
     B, J = wa.replay(d, rec, np.random.default_rng(0), 40, 20)
@@ -54,7 +68,7 @@ def test_the_share_misplaced_is_known_for_a_simple_case(d, monkeypatch):
 
 def test_nothing_hidden_reaches_the_learner():
     """What a belief is built on is the same for a city that hides something and for one that does not."""
-    plain, hides = wa.city_of(NAME, wa.Hidden(1.0, 1.0, wc.DROP, 0.5)), wa.city_of(NAME, wa.Hidden(0.2, 0.3, wc.DROP, 0.9))
+    plain, hides = District("grid-1", GRID), District("grid-1", GRID, major=0.9, switch=0.2, follow=0.3)
     right = np.where(np.arange(plain.n) % 3 == 0, 2.0, 1.0)
     a, b = (wa.believed(x, 0.5, 0.6, 0.17, right) for x in (plain, hides))
     assert a.keys() == b.keys()
@@ -99,9 +113,10 @@ def test_evidence_of_a_single_odd_day_is_not_believed():
     np.testing.assert_array_equal(wa.options(np.ones(4), np.array([0, 1, 0, 1]), np.array([0, 0, 1, 1]), say), [1, 1, wa.STRENGTH[1], 1])
 
 
-def test_watching_finds_which_road_goes_first(d):
+def test_watching_finds_which_road_goes_first(streets):
     """Where the largest road goes first by nine to one, most roads found are the right ones, but by no means all: over 48
     cities of the engine it was 341 to 196. With equal rights fewer are found."""
+    d = streets
     number, group = wa.rivals(d.g)
     found = {}
     for major in (0.9, 0.5):
@@ -124,6 +139,7 @@ def test_what_was_learned_is_saved_and_read_back(tmp_path):
 
 
 def test_a_small_network_learns_a_known_rule():
+    pytest.importorskip("optax")
     make = lambda rng: (x := rng.normal(size=(128, 2)), np.abs(x[:, 0]) - x[:, 1], np.ones(128))  # noqa: E731
     x = np.random.default_rng(9).normal(size=(500, 2)).astype(np.float32)
     miss = lambda n: float(np.mean((lb.play(n, x)[:, 0] - (np.abs(x[:, 0]) - x[:, 1])) ** 2))  # noqa: E731
