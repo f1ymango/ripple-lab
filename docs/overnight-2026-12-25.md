@@ -119,3 +119,9 @@ step found, in order.
 21. **Learned belief on calm days: no harm** (09:40, plan section 15). Full test suite: 376 passed, 5 expected failures.
 22. **For the decision on step 2** (started 09:46): would more days watched read back how firmly the largest road goes first? 48 new cities on the six
     validation districts, watched for 12, 24, 48 and 72 days. The exam cities are not used again.
+    Result (10:16): 0.71, 0.84, 0.90 and 0.88 after 12, 24, 48 and 72 days. Twice the days help, more do not; the exam's cities are harder to
+    read, so 48 days need not be enough there.
+23. **Two lost days in Toronto-Downtown** (10:28). Not the belief: the same belief with other random guesses of the planner locks the city up in one run of
+    seven; on the other day even the truth ends anywhere between 999 and 3,098 veh-h. A weakness of the planner on knife-edge days, left open.
+24. **The open question of decision 16, tried** (10:30): a network that gets the better junction evidence, day by day and one group at a time.
+    An exploration on imagined and stored validation cities; nothing in the repository depends on it.

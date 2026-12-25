@@ -653,6 +653,10 @@ improving with every day watched: 0.19, 0.45, 0.54, 0.64 after 4, 8, 16 and 24 d
 By section 4 and the conditions above, step 2 is not passed, and step 3 does not get its exam on this. Whether to repeat step 2 with more days watched, or to accept a belief
 that foresees well but reads one of four behaviours only coarsely, is the project lead's decision.
 
+**For that decision** (looked at afterwards, 48 new cities on the validation districts, not the exam's): rank correlation of the right of way after 12, 24, 48 and
+72 days watched 0.71, 0.84, 0.90, 0.88; vehicles misplaced 31.2%, 28.1%, 26.5%, 27.0%. Twice the days help, more do not. The exam's cities
+are harder to read (0.64 at 24 days), so 48 days need not be enough for 0.8 there.
+
 ## 15. Step 3, rehearsed on used days (an exploration)
 
 *25 Dec 2026, 07:38 to 09:29. Step 2 is not passed, so this is **not** step 3's exam and counts as no pass, whatever it shows. What is compared was
@@ -693,7 +697,9 @@ Read by the conditions of section 4:
   serves as well as the truth (−1.4%).
 - Without the five largest differences the gain over the usual belief is 12.0%, without the hundred largest 3.5%; the median day gains 2.4%. 31 of 33 districts
   gain. Two lose: London-Brixton (+8%) and Toronto-Downtown (+58%, by two days that lock up;
-  on one of them the planner told the truth does badly as well). Why is open.
+  on one of them the planner told the truth does badly as well). Both hang on the
+  planner's own random guesses: with the same belief and other guesses, six runs of seven go well on the second day (873 to 1,032 veh-h, one
+  3,595); on the first, even the truth gives anything from 999 to 3,098. On such days a right understanding does not yet protect from an unlucky plan.
 - Recomputed from the stored rows with separate code: the same totals.
 
 **What it does not show.** The days had been driven before, though nothing was tuned on them afterwards. Each city hides one behaviour, not
