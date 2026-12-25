@@ -647,3 +647,54 @@ improving with every day watched: 0.19, 0.45, 0.54, 0.64 after 4, 8, 16 and 24 d
 
 By section 4 and the conditions above, step 2 is not passed, and step 3 does not get its exam on this. Whether to repeat step 2 with more days watched, or to accept a belief
 that foresees well but reads one of four behaviours only coarsely, is the project lead's decision.
+
+## 15. Step 3, rehearsed on used days (an exploration)
+
+*25 Dec 2026, 07:38 to 09:29. Step 2 is not passed, so this is **not** step 3's exam and counts as no pass, whatever it shows. What is compared was
+fixed before the run ([log](overnight-2026-12-25.md), decision 19). Records: [validation](../results/understanding/learned_validation.json),
+[training](../results/understanding/learned_train.json) districts; [script](../experiments/understanding_learned.py).*
+
+The 680 days near a jam of section 13, whose planner was settled before those days were first driven. Every city (A to D in 33 districts) is
+watched for 24 other days, the belief is formed by candidate e, and the planner acts on it. As the wrong understanding, it acts on
+the belief learned in the same streets when they hid something else.
+
+| Planner acts on | Total time against no control | 95% interval | Days over 10% worse than no control |
+|---|---|---|---|
+| the reflex, no planner | −16.5% | | 70 |
+| the usual belief | −20.8% | −33.5 to −7.8% | 44 |
+| **what it learned by watching** | **−31.9%** | −43.5 to −20.9% | **8** |
+| the truth | −32.9% | −44.2 to −21.6% | 8 |
+| what it learned where something else was hidden | −3.9% | −16.3 to +11.0% | 111 |
+
+Read by the conditions of section 4:
+
+| # | | Here |
+|---|---|---|
+| U1 | Learned understanding against the usual belief | **−14.0%** [−22.2, −5.5] |
+| U2 | Share of the way from the usual belief to the truth | **92%** [62, 106]; at least half was asked |
+| U3 | Against the reflex alone | **−18.4%** [−24.6, −11.1], and 8 ruined days instead of 70 |
+| U4 | With the wrong understanding the gain is gone | it is worse than the usual belief: +21.3% [+12.6, +31.4] |
+
+| City | Learned against usual belief | Truth against usual belief | Learned: median belief (hidden value) |
+|---|---|---|---|
+| A, few look again | −29.2% | −32.8% | share 0.10 (0.10) |
+| B, advice hardly followed | −3.5% | −4.0% | advice 0.20 (0.20) |
+| C, strong capacity drop | −9.8% | −10.7% | drop 0.29 (0.30) |
+| D, largest road goes first | −7.0% | −5.7% | junction by junction |
+
+- **All four would be met.** The planner drives better *because* its understanding is right: the same method with the same confidence, but learned in
+  the wrong city, ruins 111 days.
+- The condition that step 2 failed, reading *how firmly* the largest road goes first, does not matter for the flow in D: the coarse belief
+  serves as well as the truth (−1.4%).
+- Without the five largest differences the gain over the usual belief is 12.0%, without the hundred largest 3.5%; the median day gains 2.4%. 31 of 33 districts
+  gain. Two lose: London-Brixton (+8%) and Toronto-Downtown (+58%, two days on which the truth does badly too).
+- Recomputed from the stored rows with separate code: the same totals.
+
+**What it does not show.** The days had been driven before, though nothing was tuned on them afterwards. Each city hides one behaviour, not
+several. Predictor and engine are of one family, so what is hidden is always something the predictor can express. And there is no claim about other
+simulators or real roads. The proof the plan asks for is still the sealed one: Rotterdam, Lisbon, Taipei.
+
+### A check on calm days, fixed before it ran
+
+The 200 calm days of section 13, with the beliefs learned above. No harm: at most 0.5% more total time than no control and at most 1% more than
+the usual belief.

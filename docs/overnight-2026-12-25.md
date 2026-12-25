@@ -112,3 +112,7 @@ step found, in order.
     matters, and it shows whether the failed condition matters for the flow. Fixed before it runs: candidate e, 24 days watched, the
     planner in the version of the truth; as the wrong understanding, the belief learned in the same streets when they hid something else (A gets B's, B
     C's, C D's, D A's); read by conditions U1 to U4 of section 4. No outcome of it counts as a pass.
+20. **The exploration of step 3** (09:29, plan section 15). Acting on what it learned by watching, the planner has 14.0% less total time than with the
+    usual belief [−22.2, −5.5] and closes 92% of the way to the truth; it ruins 8 days instead of 44. Acting on what was learned in the wrong city, it is worse than with the
+    usual belief (+21%) and ruins 111. All four conditions U1 to U4 would be met. It is an exploration on used days, so it
+    counts as no pass. One more check, fixed before it runs: calm days.

@@ -1,6 +1,7 @@
 """E7, step 3 rehearsed: the planner acts on what was learned by watching (docs/understanding-plan.md).
 
     python -m experiments.understanding_learned --split validation --record
+    python -m experiments.understanding_learned --calm --record   # days not near a jam, with the beliefs already learned
 
 Every city is watched for some days with random trials, and a belief is formed
 (experiments/watching.py). The planner then drives the days near a jam that the
@@ -64,6 +65,20 @@ def job(a):
     return {"city": city, "district": name, "day": seed, "controller": label, "J": o.J, "holds": sum(not x["actions"] for x in o.log)}
 
 
+def calm(workers) -> dict:
+    """The calm days of section 13: does acting on the learned belief do harm there?"""
+    old = json.loads((un.OUT / "real_calm.json").read_text(encoding="utf-8"))["rows"]
+    held = {(b["city"], b["district"]): b["watched"] for s in ("validation", "train")
+            for b in json.loads((un.OUT / f"learned_{s}.json").read_text(encoding="utf-8"))["beliefs"]}
+    days = sorted({(r["city"], r["district"], r["day"]) for r in old})
+    if missing := {k[:2] for k in days} - set(held):
+        with ProcessPoolExecutor(workers) as ex:  # cities without a day near a jam were not watched before
+            held.update({k: v["watched"] for k, v in ex.map(study, [(*k, 24, "") for k in sorted(missing)])})
+    with ProcessPoolExecutor(workers) as ex:
+        rows = list(ex.map(job, [(*k, "learned", *held[k[:2]]) for k in days]))
+    return {"verdict": ur.simple(old + rows, [("learned", "nothing"), ("learned", "usual belief"), ("learned", "truth"), ("learned", "reflex")]), "rows": rows}
+
+
 def main():
     from ripple_lab import osm
 
@@ -74,8 +89,17 @@ def main():
     p.add_argument("--kind", default="watched", help="which of the beliefs drives")
     p.add_argument("--workers", type=int, default=12)
     p.add_argument("--days", type=int, default=0, help="at most so many days, for a trial")
+    p.add_argument("--calm", action="store_true")
     p.add_argument("--record", action="store_true")
     a = p.parse_args()
+    if a.calm:
+        t0, out = time.time(), calm(a.workers)
+        for k, v in out["verdict"].items():
+            print(k, json.dumps(v), flush=True)
+        print(f"{time.time() - t0:.0f} s")
+        if a.record:
+            un.save("learned_calm", out)
+        return
     t0, split = time.time(), {k: x["split"] for k, x in osm.districts().items()}
     old = [r for r in json.loads((un.OUT / "real_half1.json").read_text(encoding="utf-8"))["rows"] if split[r["district"]] == a.split]
     days = sorted({(r["city"], r["district"], r["day"]) for r in old})
