@@ -135,3 +135,5 @@ step found, in order.
     the usual belief, the truth and the reflex. Small and on validation districts, so an exploration; no pass is claimed.
 27. **GitHub's checks had been failing since 07:05** (found 10:55). The new tests assumed city maps, osmium and optax, which that machine does not have; everything
     passed here. They now run on a small grid; the three that need a real district and the one that trains a network are skipped where those are missing.
+    Result (11:15): 96 days. Learned against the usual belief −10.0% [−18.7, −2.9], 90% of the way to the truth; one day ruined instead of three. Plan, end of
+    section 15.

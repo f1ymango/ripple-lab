@@ -553,7 +553,8 @@ saturation are reported as found
 - **2026-12-25** — E7 step 3, *explored* on the 680 used days near a jam
   ([section 15](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration)): acting on what it learned, the planner has 14.0% less total time
   than with the usual belief [−22.2, −5.5] and 31.9% less than no control, close to the truth (32.9%); acting on what was learned
-  in the wrong city it is worse than with the usual belief (+21%). No pass is claimed; the sealed exam has not run.
+  in the wrong city it is worse than with the usual belief (+21%). In 24 new cities that hide several behaviours at once: −10.0%
+  [−18.7, −2.9] against the usual belief on 96 new days. No pass is claimed; the sealed exam has not run.
 
 - **2026-12-25** — E7, the planner repaired and the question of step 1 asked again near a jam
   ([results](understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)): **passed**. On 680 unused

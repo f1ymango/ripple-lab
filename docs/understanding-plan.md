@@ -708,7 +708,7 @@ Read by the conditions of section 4:
 - Recomputed from the stored rows with separate code: the same totals.
 
 **What it does not show.** The days had been driven before, though nothing was tuned on them afterwards. Each city hides one behaviour, not
-several. Predictor and engine are of one family, so what is hidden is always something the predictor can express. And there is no claim about other
+several (tried at the end of this section). Predictor and engine are of one family, so what is hidden is always something the predictor can express. And there is no claim about other
 simulators or real roads. The proof the plan asks for is still the sealed one: Rotterdam, Lisbon, Taipei.
 
 ### A check on calm days, fixed before it ran
@@ -718,3 +718,19 @@ the usual belief.
 
 **Result: no harm** ([record](../results/understanding/learned_calm.json)). 4.4% less total time than no control [−6.3, −2.5], 2.0% less than the usual belief
 [−3.1, −1.0], the same as the truth (+0.04%); no day more than 10% worse than no control.
+
+### Several behaviours hidden at once
+
+24 new cities on the six validation districts, all four behaviours drawn at random, 24 days watched, four new days near a jam in each
+([record](../results/understanding/learned_mixed.json); fixed before it ran, log decision 26). 96 days:
+
+| Planner acts on | Against no control | Days over 10% worse than no control |
+|---|---|---|
+| the reflex, no planner | −18.6% [−31.9, −1.3] | 9 |
+| the usual belief | −23.4% [−34.7, −8.5] | 3 |
+| **what it learned by watching** | **−31.0%** [−37.8, −20.5] | 1 |
+| the truth | −31.9% [−39.8, −20.5] | 3 |
+
+Learned against usual belief: **−10.0%** [−18.7, −2.9], 90% of the way to the truth; the median day gains 2.4%, and 4.8% remains without the five
+largest differences. So the exploration above does not hang on cities that hide a single thing. The limits: six districts of two cities, on which the learner was
+designed, and still one simulator.
