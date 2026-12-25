@@ -539,10 +539,21 @@ saturation are reported as found
 | Signal levers in the benchmark environments | Done 24 Dec 2026: equal to the engine's own run | [format](benchmark-format.md) |
 | E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
 | What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5, R7 and R10 met; R2, R4, R6, R8, R9 and R11 not | [write-up](rule-study.md), [results](../results/rule/) |
-| E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Step 1b, the four cities together on 1,056 new days, run 25 Dec 2026: **not passed**, −3.6% [−7.8, +0.7]. The planner was then repaired on used days and asked again on 680 unused days near a jam, 25 Dec 2026: **passed**, −15.3% [−23.5, −7.4]; also with equal settings, and no harm on calm days. Step 2, learning by watching, is under way | [plan](understanding-plan.md), [the test near a jam](understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026), [results](../results/understanding/) |
+| E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Step 1b, the four cities together on 1,056 new days, run 25 Dec 2026: **not passed**, −3.6% [−7.8, +0.7]. The planner was then repaired on used days and asked again on 680 unused days near a jam, 25 Dec 2026: **passed**, −15.3% [−23.5, −7.4]; also with equal settings, and no harm on calm days. Step 2, learning by watching, 108 unseen cities, 25 Dec 2026: **not passed**, 3 of 4 conditions (50% fewer vehicles misplaced 30 minutes ahead than with the usual belief; the right of way is read back with 0.64 instead of 0.8). Step 3 only explored, on used days: −14.0% [−22.2, −5.5] total time against the usual belief, 92% of the way to the truth | [plan](understanding-plan.md), [step 2](understanding-plan.md#14-step-2-learning-it-by-watching), [exploration](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration), [results](../results/understanding/) |
 | Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
+
+- **2026-12-25** — E7 step 2, learning a city's behaviour by watching it for 24 days with random trials
+  ([design and results](understanding-plan.md#14-step-2-learning-it-by-watching)). Exam on 108 unseen cities of Hong Kong, Utrecht and
+  Rome: **not passed**, three of four conditions. It misplaces half as many vehicles 30 minutes ahead as the usual belief (−50.4%
+  [−58.6, −42.5]) and finds the share of drivers who look again, the advice they count and the capacity drop, but how firmly the largest road
+  goes first is read back only with 0.64 (0.8 asked). Neural networks that practised in 1,050 imagined cities, learning from their own
+  prediction errors, meet the same three conditions but do no better than replaying the watched days with day-by-day evidence.
+- **2026-12-25** — E7 step 3, *explored* on the 680 used days near a jam
+  ([section 15](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration)): acting on what it learned, the planner has 14.0% less total time
+  than with the usual belief [−22.2, −5.5] and 31.9% less than no control, close to the truth (32.9%); acting on what was learned
+  in the wrong city it is worse than with the usual belief (+21%). No pass is claimed; the sealed exam has not run.
 
 - **2026-12-25** — E7, the planner repaired and the question of step 1 asked again near a jam
   ([results](understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)): **passed**. On 680 unused

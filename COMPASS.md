@@ -31,9 +31,14 @@ understanding improves the flow? First prove the method, then generalise.
   as the project lead asked, and the question put again on 680 unused days near a jam:
   **passed**, 15.3% less total time with the truth than with the usual belief
   ([results](docs/understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)). Step 2,
-  learning a city's behaviour by watching it, is under way by delegation
-  ([log](docs/overnight-2026-12-25.md)). Step 3's own exam (Rotterdam, Lisbon, Taipei) stays
-  sealed until the project lead opens it.
+  learning a city's behaviour by watching it, was examined on 108 unseen cities and is
+  **not passed**, by one of four conditions: it halves the error of foresight (−50%), but how
+  firmly the largest road goes first is read back only coarsely (0.64, 0.8 asked)
+  ([results](docs/understanding-plan.md#14-step-2-learning-it-by-watching)). Explored on used days,
+  acting on the learned belief brings 14.0% less total time than the usual one, 92% of the way to the truth
+  ([section 15](docs/understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration)).
+  **For the project lead:** repeat step 2 with more days watched, or accept the coarse reading; then whether
+  to open step 3's sealed exam (Rotterdam, Lisbon, Taipei). Do not run it before that word.
 - **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal

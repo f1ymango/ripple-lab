@@ -8,7 +8,12 @@ was asked again on new days, over all cities together, and is **not passed** eit
 ([section 10](#10-step-1b-results-25-dec-2026)). The planner was then repaired on used days
 ([section 11](#11-repairing-the-planner)) and asked a third time, on 680 unused days near
 a jam: **passed**, told the truth it has 15.3% less total time than with its usual belief
-([section 13](#13-the-test-near-a-jam-result-25-dec-2026)). That opens step 2, the learning.
+([section 13](#13-the-test-near-a-jam-result-25-dec-2026)). **Step 2**, learning a city's behaviour by
+watching it, was examined on 108 unseen cities and is **not passed**: it halves the error of foresight and meets
+three of four conditions, but how firmly the largest road goes first can only be read back coarsely
+([section 14](#14-step-2-learning-it-by-watching)). An exploration of **step 3** on used days: acting on what it
+learned, the planner has 14.0% less total time than with the usual belief, 92% of the way to the truth
+([section 15](#15-step-3-rehearsed-on-used-days-an-exploration)). Step 3's own exam, on sealed cities, has not run.
 **Place:** L2 (world model) and L4 (supervisor); proposed as the step before
 Phase 3 opens. **Why:** the project's purpose as refined on 24 Dec 2026
 ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)).
@@ -687,7 +692,8 @@ Read by the conditions of section 4:
 - The condition that step 2 failed, reading *how firmly* the largest road goes first, does not matter for the flow in D: the coarse belief
   serves as well as the truth (−1.4%).
 - Without the five largest differences the gain over the usual belief is 12.0%, without the hundred largest 3.5%; the median day gains 2.4%. 31 of 33 districts
-  gain. Two lose: London-Brixton (+8%) and Toronto-Downtown (+58%, two days on which the truth does badly too).
+  gain. Two lose: London-Brixton (+8%) and Toronto-Downtown (+58%, by two days that lock up;
+  on one of them the planner told the truth does badly as well). Why is open.
 - Recomputed from the stored rows with separate code: the same totals.
 
 **What it does not show.** The days had been driven before, though nothing was tuned on them afterwards. Each city hides one behaviour, not
