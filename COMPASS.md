@@ -45,6 +45,8 @@ another simulator and E5: do not start it before.
   ([results](docs/understanding-plan.md#14-step-2-learning-it-by-watching)). Explored on used days,
   acting on the learned belief brings 14.0% less total time than the usual one, 92% of the way to the truth
   ([section 15](docs/understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration)).
+  Without trials (25 Dec 2026, practice cities): learning from ordinary days and then **on duty passed**, ordinary days
+  alone **did not** ([ordinary days](docs/ordinary-days.md#6-result-25-dec-2026-1718)).
   **For the project lead:** repeat step 2 with more days watched, or accept the coarse reading; then whether
   to open step 3's sealed exam (Rotterdam, Lisbon, Taipei). Do not run it before that word.
 - **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved

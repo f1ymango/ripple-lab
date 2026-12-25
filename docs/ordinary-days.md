@@ -106,3 +106,51 @@ step 2 (rank correlation 0.8 for the share, the advice and the drop; the right o
 
 Reported without a condition: the truth, the reflex, foresight and the median day.
 **Whatever the result, it is about one simulator** whose rules the predictor shares, not about real roads.
+
+## 6. Result (25 Dec 2026, 17:18)
+
+54 cities, 193 days near a jam in 27 districts, run once from commit a7fad7a, 8,174 s
+([record](../results/understanding/ordinary_days_train.json)). **On duty: passed. Ordinary days alone: not passed.** Totals and intervals were
+recomputed from the stored rows with separate code and agree.
+
+| # | On duty | | Ordinary | |
+|---|---|---|---|---|
+| W1, against the usual belief | **−17.6%** [−28.4, −6.6] | met | −9.0% [−21.8, +5.3] | **not met** |
+| W2, against *trials* | **−6.4%** [−12.3, −1.0]; −0.5% without the five largest differences | met | +3.4% [−4.6, +13.2]; +4.4% without them | **not met** |
+| W3, days over 10% worse than no control (*trials*: 5) | 2 | met | 8 | met |
+
+| Planner acts on | Total time against no control | 95% interval | Days over 10% worse |
+|---|---|---|---|
+| the reflex, no planner | −13.8% | −21.3 to −4.2% | 9 |
+| the usual belief | −17.7% | −23.8 to −10.5% | 7 |
+| *ordinary* | −25.1% | −36.0 to −13.2% | 8 |
+| *trials* | −27.6% | −37.7 to −16.2% | 5 |
+| ***on duty*** | **−32.2%** | −42.5 to −21.6% | **2** |
+| the truth | −32.4% | −45.2 to −19.9% | 4 |
+
+By the table of section 5: **a city can start from ordinary days, but Ripple has to go on learning at work.** Deliberate trials are not needed.
+
+**What must not be read into it**
+
+- *Not that duty teaches better than trials.* That lead comes from five days; without them the two are equal (−0.5%), and so is the median day (0.0%).
+- *Trials themselves would not have met W1 here:* −12.0% [−23.3, +0.7] against the usual belief. A few days that lock up decide the totals; one of them
+  ruins even the planner told the truth (Singapore-Orchard).
+- *Not that ordinary days teach nothing:* the point estimate is a gain. It is not certain enough, and the loss against trials may be too large.
+
+**Read back** (rank correlation; mark 0.8, the right of way at most 0.1 below *trials*)
+
+| | Trials | Ordinary | On duty |
+|---|---|---|---|
+| Share who look again | 0.96 | **0.68**, not met | 0.96 |
+| Advice counted | 0.88 | unknown | **0.70**, not met |
+| Capacity drop | 0.88 | 0.85 | 0.88 |
+| Right of way | 0.76 | 0.65, not met | 0.72 |
+| Vehicles misplaced 30 minutes ahead (usual 51.3%, truth 19.5%) | 27.1% | 30.1% | 26.5% |
+
+**Looked at afterwards, no test.** Section 1 expected the share of drivers who look again to show itself on ordinary days. Often it does not: in 14 of 54
+cities it is misread by more than a factor of 1.65, against 5 with trials and 4 on duty. A likely reason is that few ordinary events change the fastest way, while
+advice does so every day. Whether this misreading causes the loss of flow is not shown: the loss is no larger in those 14 cities.
+On duty the advice is read too high by 0.08 on average (trials 0.04; the design cities had shown +0.01), and in some cities it is far off.
+
+**Limits.** One simulator whose rules the predictor shares; every road is measured; 24 days; the planner on duty was already allowed to act. Records of real
+traffic hold ordinary days, or days under a city's own control, and never this planner at work. What can be learned from them alone is the weaker case here.

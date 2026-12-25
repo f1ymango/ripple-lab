@@ -331,7 +331,9 @@ used days, one simulator, no pass claimed).
    vehicles on every link, and those days contain random trials of advice, gates
    and speed limits. A real city measures fewer roads and may not allow trials.
    E6 asks which data matter. Learning from ordinary days alone, without trials, is
-   what the project lead would most like to see; whether that is enough is open.
+   what the project lead would most like to see. In practice cities it was not enough
+   by itself; ordinary days followed by learning on duty were
+   ([ordinary days](ordinary-days.md#6-result-25-dec-2026-1718)).
 2. **Rules we did not write.** So far the watched cities follow the same basic
    rules as Ripple's own physics. Another simulator comes first, then measured
    traffic (E5).
@@ -340,6 +342,10 @@ used days, one simulator, no pass claimed).
    others.
 4. **A real saving in effort.** That adapting Ripple is quicker than building a
    system for one city is the claim, not a finding. E8 (section 5) tests it.
+
+**Order (project lead, 25 Dec 2026).** First prove the learning, then test on real
+traffic, and only then bring machine learning back in, so that experience from many
+cities carries over to the next one: shared core weights that others build on.
 
 ---
 
