@@ -704,3 +704,6 @@ simulators or real roads. The proof the plan asks for is still the sealed one: R
 
 The 200 calm days of section 13, with the beliefs learned above. No harm: at most 0.5% more total time than no control and at most 1% more than
 the usual belief.
+
+**Result: no harm** ([record](../results/understanding/learned_calm.json)). 4.4% less total time than no control [−6.3, −2.5], 2.0% less than the usual belief
+[−3.1, −1.0], the same as the truth (+0.04%); no day more than 10% worse than no control.

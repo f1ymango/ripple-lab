@@ -116,3 +116,6 @@ step found, in order.
     usual belief [−22.2, −5.5] and closes 92% of the way to the truth; it ruins 8 days instead of 44. Acting on what was learned in the wrong city, it is worse than with the
     usual belief (+21%) and ruins 111. All four conditions U1 to U4 would be met. It is an exploration on used days, so it
     counts as no pass. One more check, fixed before it runs: calm days.
+21. **Learned belief on calm days: no harm** (09:40, plan section 15). Full test suite: 376 passed, 5 expected failures.
+22. **For the decision on step 2** (started 09:47): would more days watched read back how firmly the largest road goes first? 48 new cities on the six
+    validation districts, watched for 12, 24, 48 and 72 days. The exam cities are not used again.
