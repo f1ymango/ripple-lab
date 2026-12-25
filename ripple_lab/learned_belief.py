@@ -131,7 +131,10 @@ def learned(nets: Learned | None, d, rec, watched: int, rng, first: int = 64, mo
     - ``network`` (d): dials, junctions, dials again, junctions again, the networks choosing each time;
     - ``watched`` (e): the same without a network, each junction by evidence that holds from day to day.
 
-    Without ``nets`` only the first and the last."""
+    Without ``nets`` only the first and the last. If no advice was shown on the watched days, how much of it
+    drivers count comes back as ``watching.UNKNOWN``; the networks cannot be asked then: they practised with trials."""
+    if nets is not None and not wa.shown(rec):
+        raise ValueError("the networks practised on days with advice")
     B, J = wa.replay(d, rec, rng, first, more)
     start = B[np.argmin(wa.score(J))]
     number, group = wa.rivals(d.g)
@@ -154,6 +157,8 @@ def learned(nets: Learned | None, d, rec, watched: int, rng, first: int = 64, mo
         return belief, rights(belief, right)
 
     out = {"replayed": (start, None), "watched": form(by_evidence, lambda b, j: wa.score(j))}
+    if not wa.shown(rec):
+        out = {k: (np.where([False, True, False], wa.UNKNOWN, b), r) for k, (b, r) in out.items()}
     if nets is None:
         return out
     n = [float(play(q, seen_whole(J[:32], watched).astype(np.float32))[0]) for q in nets.names]

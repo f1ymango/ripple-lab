@@ -69,6 +69,11 @@ def actions(rng, net: st.Network, days: int):
     return gate, open_, shut, advice
 
 
+def ordinary(days: int, n: int):
+    """Days on which nothing is tried: no advice, no gate, no speed limit."""
+    return np.ones((days, n, P)), np.ones((days, n, P)), np.zeros((days, n, P)), np.zeros((days, n, P))
+
+
 def measured(rng, on, gone, wait):
     noise = lambda x, z: x * np.exp(rng.normal(0, z, x.shape))  # noqa: E731
     return noise(on, ON), noise(gone, FLOW), noise(wait, ON)
@@ -86,6 +91,32 @@ def believed(d, share, follow, drop, right=None) -> dict:
     if right is not None:
         out["right"] = np.ascontiguousarray(np.asarray(right)[at], np.float32)
     return out
+
+
+UNKNOWN = float("nan")  # how much of the advice drivers count, if none was ever shown
+
+
+def shown(rec: Record) -> bool:
+    return bool(np.any(rec.setting[3]))
+
+
+def askable(B, rec: Record) -> np.ndarray:
+    """The beliefs that the record can tell apart: where no advice was shown, those that differ only
+    in how much of it drivers count foresee the same, so one of them is asked."""
+    if shown(rec):
+        return B
+    B = np.array(B, float)
+    B[:, 1] = 0.5
+    return B[np.sort(np.unique(B, axis=0, return_index=True)[1])]
+
+
+def possible(d, belief, right, days: int) -> list:
+    """The predictors a planner holds for its guessed days: all alike, or, if it is unknown how much of the
+    advice drivers count, with values spread over the whole range (evenly for any number of days)."""
+    share, follow, drop = belief
+    if np.isfinite(follow):
+        return [believed(d, share, follow, drop, right)] * days
+    return [believed(d, share, (0.5 + 0.618034 * k) % 1, drop, right) for k in range(days)]
 
 
 @lru_cache(64)
@@ -199,6 +230,12 @@ def take(rec: Record, k) -> Record:
     return Record(rec.arrivals[k], tuple(x[k] for x in rec.setting), rec.on[k], rec.gone[k], rec.wait[k])
 
 
+def join(a: Record, b: Record) -> Record:
+    both = lambda x, y: np.concatenate([x, y])  # noqa: E731
+    return Record(both(a.arrivals, b.arrivals), tuple(np.ascontiguousarray(both(x, y), np.float32) for x, y in zip(a.setting, b.setting)),
+                  both(a.on, b.on), both(a.gone, b.gone), both(a.wait, b.wait))
+
+
 def local(d, rec, belief, number, group, trips=None) -> np.ndarray:
     """(1 + strengths x roads, junctions): misfit at every junction's roads, with equal rights
     and with its k-th road first."""
@@ -220,10 +257,10 @@ def replay(d, rec: Record, rng, first: int, more: int) -> tuple[np.ndarray, np.n
     """Beliefs (share, follow, drop) and how each did on the watched days (:func:`judge`): the
     anchors, ``first`` others, then twice some around the best so far."""
     look = lambda B: np.array([judge(believed(d, *b), rec) for b in B])  # noqa: E731
-    B = np.concatenate([anchors(), questions(rng, first)])
+    B = askable(np.concatenate([anchors(), questions(rng, first)]), rec)
     J = look(B)
     for width in (0.12, 0.05):
-        x = near(rng, B[np.argmin(score(J))], width, more)
+        x = askable(near(rng, B[np.argmin(score(J))], width, more), rec)
         B, J = np.concatenate([B, x]), np.concatenate([J, look(x)])
     return B, J
 
@@ -231,9 +268,9 @@ def replay(d, rec: Record, rng, first: int, more: int) -> tuple[np.ndarray, np.n
 def replay_again(d, rec: Record, rng, belief, right, more: int) -> tuple[np.ndarray, np.ndarray]:
     """The same around a belief, now with the rights of way found at the junctions."""
     look = lambda B: np.array([judge(believed(d, *b, right), rec) for b in B])  # noqa: E731
-    B = np.concatenate([[belief], near(rng, belief, 0.15, more)])
+    B = askable(np.concatenate([[belief], near(rng, belief, 0.15, more)]), rec)
     J = look(B)
-    x = near(rng, B[np.argmin(score(J))], 0.05, more)
+    x = askable(near(rng, B[np.argmin(score(J))], 0.05, more), rec)
     return np.concatenate([B, x]), np.concatenate([J, look(x)])
 
 
@@ -334,11 +371,13 @@ def city_of(name: str, h: Hidden):
     return District(name, major=None if h.major <= 0.5 else h.major, switch=h.share, follow=h.follow, drop=h.drop)
 
 
-def watch(d, rng, days: int, level=(0.7, 1.3)):
+def watch(d, rng, days: int, level=(0.7, 1.3), trials: bool = True):
     """Days with random trials in the engine's city: the noisy record, and what really was on
-    the links (days, periods + 1, links) with the real arrivals and trip patterns, for the referee."""
-    b, n, entry = d.batch, d.n, d.g.origin
+    the links (days, periods + 1, links) with the real arrivals and trip patterns, for the referee.
+    Without ``trials`` the same days, incidents and noise, but nothing is tried on them."""
+    b, n = d.batch, d.n
     s = actions(rng, d.net, days)
+    s = s if trials else ordinary(days, n)
     on, gone, wait = np.zeros((days, P + 1, n)), np.zeros((days, P, n)), np.zeros((days, P + 1, len(d.net.origins)))
     arr, open_, trips = [], [], []
     for k in range(days):
@@ -357,3 +396,39 @@ def watch(d, rng, days: int, level=(0.7, 1.3)):
     arr, s = np.stack(arr), tuple(np.ascontiguousarray(q, np.float32) for q in (s[0], np.stack(open_), s[2], s[3]))
     counted = arr * np.repeat(np.exp(rng.normal(0, FLOW, (days, P, arr.shape[2]))), 60, 1).astype(np.float32)
     return Record(counted, s, *measured(rng, on, gone, wait)), on, arr, trips
+
+
+class Diary:
+    """A controller at work, with what it measured and showed written down."""
+
+    def __init__(self, controller):
+        self.controller, self.seen, self.said = controller, [], []
+        self.know = getattr(controller, "know", None)
+
+    def decide(self, p, seen):
+        now = self.controller.decide(p, seen)
+        self.seen.append(seen)
+        self.said.append(np.array(now[3]))
+        return now
+
+
+def on_duty(d, rng, days: int, controller, level=(0.7, 1.3)) -> Record:
+    """Ordinary days with a controller at work: ``controller(day, seed)``. Nothing is tried for the sake of learning;
+    the record holds what the controller itself measured, with the errors it acted on."""
+    from . import supervisor as sv
+
+    arr, set_, on, gone, wait = [], [], [], [], []
+    for _ in range(days):
+        day, seed = dy.draw(rng, d.net, d.r.od, level, 0.5), int(rng.integers(2**31))
+        diary = Diary(controller(day, seed))
+        o = sv.drive(d, day, diary, seed=seed)
+        seen, real = [*diary.seen, o.last], d.arrivals(day.level)
+        came = real.reshape(P, 60, -1).sum(1)
+        counted = np.stack([x.came for x in seen[1:]]) / np.where(came > 0, came, 1.0)
+        arr.append(real * np.repeat(np.where(came > 0, counted, 1.0), 60, 0).astype(np.float32))
+        set_.append((o.applied.gate, o.applied.open_, o.applied.shut, np.stack(diary.said, 1)))
+        on.append([x.on for x in seen])
+        gone.append(np.diff([x.left for x in seen], axis=0))
+        wait.append([x.queue for x in seen])
+    setting = tuple(np.ascontiguousarray(np.stack([np.asarray(x[k]) for x in set_]), np.float32) for k in range(4))
+    return Record(np.stack(arr), setting, np.array(on), np.array(gone), np.array(wait))

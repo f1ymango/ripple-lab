@@ -391,6 +391,7 @@ class Outcome(NamedTuple):
     applied: Setting
     log: list
     seconds: float
+    last: Seen | None = None  # measured when the day is over
 
 
 def drive(district: District, day: dy.Day, controller, follow: float | None = None, seed: int = 0) -> Outcome:
@@ -420,7 +421,7 @@ def drive(district: District, day: dy.Day, controller, follow: float | None = No
         minutes.append(np.array(rec.tts)[1::2])
     total = np.concatenate(minutes)
     return Outcome(float(total[-1]) + slower, slower, float(on.sum() + queue.sum()), line, np.diff(total, prepend=0.0),
-                   Setting(level, *done), getattr(controller, "log", []), t)
+                   Setting(level, *done), getattr(controller, "log", []), t, sensors(on, left, queue, came[-1]))
 
 
 def drive_uxsim(district: District, day: dy.Day, controller, follow: float | None = None, seed: int = 0) -> Outcome:
