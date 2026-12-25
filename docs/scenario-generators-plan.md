@@ -349,3 +349,41 @@ blocked turn stops every turn behind it. This was not tested.
 - The mechanism was not examined. The dataset draws its own demand level
   (0.5–1.3, D4), so such cases will occur there too and need flagging rather
   than avoiding.
+
+## 7. Stage 2 results: OSM districts (24 Dec 2026)
+
+48 districts of 17 cities in `scenarios/osm_districts.json`
+(`ripple_lab/osm.py`, `experiments/osm_districts.py`), of which the 33
+training and validation districts were checked here
+([script](../experiments/osm_checks.py),
+[results](../results/scenario_generators/districts.json)). Changes to G2,
+decided under the overnight delegation: extracts from BBBike and Geofabrik
+instead of Overpass, motorway to unclassified streets only, and the largest
+radius from 1,100 m down that gives at most 400 links
+([log](overnight-2026-12-24.md#delegated-decisions)).
+
+| | min | median | max |
+|---|---:|---:|---:|
+| Links | 39 | 120 | 382 |
+| Junctions | 13 | 44 | 153 |
+| Origin-destination pairs | 68 | 274 | 1,616 |
+| Lane-km | 18 | 43 | 99 |
+| Share of lane counts tagged in the map | 35% | 88% | 100% |
+| Share of speed limits tagged | 0% | 96% | 100% |
+| One hour on UNsim, warm (s) | 0.2 | 0.7 | 4.4 |
+
+- **S2, S4, S6, S7 and S8 pass** on all 33: conversion runs, every trip has a
+  way, 1% demand gives the free-flow time to 1e-7, lane-km within 0.2% of the
+  simplified map, and UXsim loads and runs every district.
+- **S5 fails as declared on five districts** (Italie, Shibuya, City of London,
+  Brixton, Melbourne CBD): the bound is 1e-9 of the largest count, the largest
+  gap at a junction is 1.3e-6 vehicles, and it closes by the end of the run.
+- **UNsim and UXsim part ways on some districts.** Total time spent on the
+  same demand differs by less than 20% on 22 of 33; on the others UXsim gives
+  0.7 to 5.9 times UNsim's, the largest where one of the two locks up and the
+  other does not (Nove Mesto, Vinohrady, Kreuzberg). Demand near capacity is a
+  cliff, and the two engines do not fall off it at the same place.
+- Untagged lanes and speeds, and all capacities, come from one table by road
+  class (`DEFAULTS` in `osm.py`), the same for every city; Hyde Park has no
+  tagged speeds at all. These networks are
+  shaped like the cities; they are not models of their traffic.

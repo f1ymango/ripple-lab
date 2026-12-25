@@ -112,6 +112,7 @@ class UxsimEngine:
         if e.route_choice not in ("fix", "duo"):
             raise ScenarioError(f"UXsim's route choice has no {e.route_choice!r} variant")
         b = sc["behaviour"]
+        self.duo_weight = 1.0  # share of the drivers who choose anew at an update
         self.duo_update_s = float(b.get("update_interval_s", 300)) if e.route_choice == "duo" else 1e9
 
         # one global reaction time; cap the links whose natural capacity exceeds theirs
@@ -242,7 +243,7 @@ class UxsimEngine:
 
         e = self.e
         kw = dict(name=self.sc.get("name", ""), deltan=self.deltan, reaction_time=self.tau,
-                  duo_update_time=self.duo_update_s, duo_update_weight=1.0, duo_noise=0.0,
+                  duo_update_time=self.duo_update_s, duo_update_weight=self.duo_weight, duo_noise=0.0,
                   tmax=self.tsize * self.dt, print_mode=0, save_mode=0, show_mode=0, show_progress=0,
                   random_seed=0, vehicle_logging_timestep_interval=-1, cpp=self.cpp)
         if self.cpp:

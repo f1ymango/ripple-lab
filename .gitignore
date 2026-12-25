@@ -8,3 +8,11 @@ dist/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
+/data/osm/
+/data/world/
+/data/jax_cache/
+/data/world_models/
+/data/*.log
+/data/policies/
+/data/rule/
+/data/watching/

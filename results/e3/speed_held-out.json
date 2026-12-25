@@ -1,0 +1,197 @@
+{
+ "split": "held-out",
+ "model": "none",
+ "machine": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+ "threads": 16,
+ "minutes": 45,
+ "networks": {
+  "hongkong-aberdeen": {
+   "world_model": {
+    "links": 96,
+    "movements": 188,
+    "destinations": 9,
+    "prepare_s": 0.013693299995793495,
+    "N=1": {
+     "latency_s": 0.0017184000025736168,
+     "per_s": 581.9366844170845
+    },
+    "N=100": {
+     "latency_s": 0.0023318000021390617,
+     "per_s": 42885.324602566965
+    },
+    "N=1000": {
+     "latency_s": 0.014526899998600129,
+     "per_s": 68837.81123958752
+    }
+   },
+   "unlearned": {
+    "links": 96,
+    "movements": 188,
+    "destinations": 9,
+    "prepare_s": 0.01267070000176318,
+    "N=1": {
+     "latency_s": 0.0016887000019778498,
+     "per_s": 592.1714921707667
+    },
+    "N=100": {
+     "latency_s": 0.0027970000010100193,
+     "per_s": 35752.59205001401
+    },
+    "N=1000": {
+     "latency_s": 0.014952700003050268,
+     "per_s": 66877.55387294639
+    }
+   },
+   "unsim": {
+    "one_run_s": 0.15829590000066673
+   },
+   "uxsim": [
+    {
+     "processes": 8,
+     "runs": 160,
+     "simulation_s": 0.007973400002811104,
+     "scenario_to_J_s": 0.11345554999934393,
+     "per_s_simulation_only": 938.7536578470084,
+     "per_s_scenario_to_J": 62.436760829374506
+    },
+    {
+     "processes": 16,
+     "runs": 160,
+     "simulation_s": 0.012131400002544979,
+     "scenario_to_J_s": 0.17081440000038128,
+     "per_s_simulation_only": 1276.4573203296245,
+     "per_s_scenario_to_J": 78.2084210427989
+    }
+   ],
+   "times_uxsim_simulation_only": 53.92879976732106,
+   "times_uxsim_scenario_to_J": 880.184132625777
+  },
+  "utrecht-centrum": {
+   "world_model": {
+    "links": 80,
+    "movements": 152,
+    "destinations": 15,
+    "prepare_s": 0.008002999995369464,
+    "N=1": {
+     "latency_s": 0.0013001999977859668,
+     "per_s": 769.1124455490236
+    },
+    "N=100": {
+     "latency_s": 0.0026643999954103492,
+     "per_s": 37531.90218145111
+    },
+    "N=1000": {
+     "latency_s": 0.011434199994255323,
+     "per_s": 87456.92750716375
+    }
+   },
+   "unlearned": {
+    "links": 80,
+    "movements": 152,
+    "destinations": 15,
+    "prepare_s": 0.00811260000045877,
+    "N=1": {
+     "latency_s": 0.0012990999966859818,
+     "per_s": 769.7636845131328
+    },
+    "N=100": {
+     "latency_s": 0.0020904999983031303,
+     "per_s": 47835.44610436284
+    },
+    "N=1000": {
+     "latency_s": 0.011136499997519422,
+     "per_s": 89794.81885895417
+    }
+   },
+   "unsim": {
+    "one_run_s": 0.17823773333172235
+   },
+   "uxsim": [
+    {
+     "processes": 8,
+     "runs": 160,
+     "simulation_s": 0.009829700000409503,
+     "scenario_to_J_s": 0.10830749999877298,
+     "per_s_simulation_only": 761.2621297960412,
+     "per_s_scenario_to_J": 65.2015258950548
+    },
+    {
+     "processes": 16,
+     "runs": 160,
+     "simulation_s": 0.015315350003220374,
+     "scenario_to_J_s": 0.16780789999756962,
+     "per_s_simulation_only": 1007.7027459490544,
+     "per_s_scenario_to_J": 80.61257089561542
+    }
+   ],
+   "times_uxsim_simulation_only": 86.78841836914597,
+   "times_uxsim_scenario_to_J": 1084.9043335984288
+  },
+  "rome-termini": {
+   "world_model": {
+    "links": 185,
+    "movements": 415,
+    "destinations": 22,
+    "prepare_s": 0.03836179999780143,
+    "N=1": {
+     "latency_s": 0.00420700000540819,
+     "per_s": 237.69907266804807
+    },
+    "N=100": {
+     "latency_s": 0.005673999999999069,
+     "per_s": 17624.250969336696
+    },
+    "N=1000": {
+     "latency_s": 0.03789599999436177,
+     "per_s": 26388.009292505318
+    }
+   },
+   "unlearned": {
+    "links": 185,
+    "movements": 415,
+    "destinations": 22,
+    "prepare_s": 0.03815989999566227,
+    "N=1": {
+     "latency_s": 0.004149799999140669,
+     "per_s": 240.97546874718728
+    },
+    "N=100": {
+     "latency_s": 0.005725399998482317,
+     "per_s": 17466.028579052625
+    },
+    "N=1000": {
+     "latency_s": 0.03720910000265576,
+     "per_s": 26875.146131688918
+    }
+   },
+   "unsim": {
+    "one_run_s": 0.33968576666666195
+   },
+   "uxsim": [
+    {
+     "processes": 8,
+     "runs": 160,
+     "simulation_s": 0.021466500002134126,
+     "scenario_to_J_s": 0.5913281999964966,
+     "per_s_simulation_only": 351.0420229919626,
+     "per_s_scenario_to_J": 13.392930983353345
+    },
+    {
+     "processes": 16,
+     "runs": 160,
+     "simulation_s": 0.03209304999836604,
+     "scenario_to_J_s": 0.8996788500007824,
+     "per_s_simulation_only": 491.8012221718333,
+     "per_s_scenario_to_J": 17.275949080173472
+    }
+   ],
+   "times_uxsim_simulation_only": 53.655843261173224,
+   "times_uxsim_scenario_to_J": 1527.4419466071006
+  }
+ },
+ "code": {
+  "commit": "ba82e11323b901ab472514b89068fde74bd7f389",
+  "dirty": true,
+  "source_sha256": "41cb204243f6ac6317108e9007be34969c585de3889e0b6cabcfae729e7df22d"
+ }
+}

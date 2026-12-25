@@ -9,6 +9,13 @@ Ripple Lab provides the engine, scenarios, reference controllers, benchmark
 environments and a first "ripple map" for that question. Scope, method and
 roadmap: [`docs/roadmap.md`](docs/roadmap.md).
 
+**The idea behind it:** a system that understands how traffic flows has a
+better chance of improving the flow. Physics supplies the rules we are sure of;
+machine learning should find out how a particular city behaves, by watching it;
+and what counts is whether the traffic gets better for it. That last step is
+**not shown yet**. So far a learned control rule helps in simulation, but it
+works by reflex ([where this stands](docs/understanding-plan.md#1-where-we-are)).
+
 **Status:** v0.1.0, a research preview. Everything here is simulation; no
 claim is made about real roads. The API may change between versions.
 
@@ -25,9 +32,21 @@ claim is made about real roads. The API may change between versions.
 | Benchmark | Gymnasium and PettingZoo environments, scoring with a ramp-storage guardrail, leaderboard format and baseline rows ([format](docs/benchmark-format.md)) |
 | Ripple map | Each lever's effect on every link, instantly and after drivers re-route, by perturbation |
 
-**Not yet** (planned for Phase 2): feedback speed-limit, perimeter and closure-search controllers, a
-wider scenario library (grids, real districts, incidents), and signal levers
-in the benchmark environments.
+## Since v0.1 (unreleased)
+
+| Part | What it does |
+|---|---|
+| City districts | 48 street networks from OpenStreetMap, 17 cities, split by city into training, validation, held-out and reserve; generated demand ([checks](docs/scenario-generators-plan.md#7-stage-2-results-osm-districts-24-dec-2026)) |
+| World model | Predicts UNsim's total travel time on districts it was never fitted to: a conserving link-transmission core with route response, in JAX and in C (10,000 to 90,000 rollouts per second on a desktop). It has no learned part: training added nothing once the physics was right ([E3](docs/e3-world-model.md)) |
+| Whole-network ripple map | Every lever on every street in milliseconds, by perturbing the world model ([test](docs/ripple-map-gradient.md)) |
+| Network supervisor | Every five minutes: replay, guess how the day may go on, screen every lever, combine, and act or HOLD; on top of a local control rule trained in the world model, which brings most of the gain so far ([E4](docs/e4-supervisor.md)) |
+| More controllers | Perimeter gating, feedback speed limits, marginal-cost guidance, closure search |
+| Signals in the environments | Signal levers in the Gymnasium and PettingZoo environments |
+
+All of it is simulation on generated demand.
+
+**Not yet:** signals on route-choice districts, any comparison with measured
+traffic, and learned control of signals.
 
 ## Install
 
@@ -38,7 +57,7 @@ git clone https://github.com/f1ymango/ripple-lab.git
 cd ripple-lab
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e ".[dev,env,uxsim]"
+pip install -e ".[dev,env,fast,uxsim]"
 python -m pytest                   # about 5 minutes on a laptop CPU
 ```
 
@@ -162,5 +181,13 @@ independent of that project's code and makes no claim about it.
 ## Citing and licence
 
 Citation metadata: [`CITATION.cff`](CITATION.cff). MIT licence
-([`LICENSE`](LICENSE)); dependencies keep their own licences. The repository
-contains no third-party data.
+([`LICENSE`](LICENSE)); dependencies keep their own licences.
+
+City districts are built from map data © OpenStreetMap contributors, available
+under the [Open Database License](https://www.openstreetmap.org/copyright). The
+map extracts and the converted districts are not in the repository;
+`scenarios/osm_districts.json` lists their sources, dates and checksums. Download
+an extract to `data/osm/raw/<extract>.osm.pbf` and the district is built on first
+use. The providers replace their extracts regularly, so a later download gives
+slightly different streets. The two playback pages in `results/e4/` draw the
+streets of two districts.

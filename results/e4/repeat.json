@@ -1,0 +1,439 @@
+{
+ "about": "E4's two main held-out runs repeated from a clean copy of 119b3f2, districts rebuilt from the map extracts (docs/overnight-2026-12-24.md, finding 12)",
+ "unsim": {
+  "districts": {
+   "hongkong-mongkok": {
+    "runs": 128,
+    "identical": 0,
+    "largest_change": 0.0921214623185056
+   },
+   "hongkong-tuenmun": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "rome-sangiovanni": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "rome-termini": {
+    "runs": 128,
+    "identical": 0,
+    "largest_change": 0.036902577248767665
+   },
+   "rome-prati": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "utrecht-west": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "utrecht-oost": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "hongkong-aberdeen": {
+    "runs": 128,
+    "identical": 0,
+    "largest_change": 0.29413187998135926
+   },
+   "utrecht-centrum": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   }
+  },
+  "recorded": {
+   "nothing": 0.0,
+   "perimeter": -0.013014313373462816,
+   "speed limits": 0.00468662021067634,
+   "guidance": -0.020935148808954862,
+   "closure": -0.16922826333470586,
+   "local rule": -0.275500771484228,
+   "supervisor": -0.2835748903734676,
+   "supervisor, oracle": -0.3012170501369069
+  },
+  "repeated": {
+   "nothing": {
+    "total_of_days_that_clear": 0.0,
+    "days_that_clear": 139,
+    "total": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "line_over": 0,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "perimeter": {
+    "total_of_days_that_clear": 0.08737465427278446,
+    "days_that_clear": 139,
+    "total": -0.015486853181875593,
+    "ci": [
+     -0.1974269933098579,
+     0.14799573828978377
+    ],
+    "mean": 0.04892689040484033,
+    "better": 20,
+    "worse": 51,
+    "worst": 1.0991645739064801,
+    "line_over": 44,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "speed limits": {
+    "total_of_days_that_clear": 0.0030056823114670284,
+    "days_that_clear": 139,
+    "total": 0.004701155965793458,
+    "ci": [
+     -0.004140325295059174,
+     0.017381294627418192
+    ],
+    "mean": 0.0012916533748050796,
+    "better": 3,
+    "worse": 4,
+    "worst": 0.08233214714383807,
+    "line_over": 0,
+    "more_left": 2,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "guidance": {
+    "total_of_days_that_clear": -0.024817202322983012,
+    "days_that_clear": 139,
+    "total": -0.02099179683739605,
+    "ci": [
+     -0.1624684198279349,
+     0.1326486693310974
+    ],
+    "mean": -0.02348226258262942,
+    "better": 39,
+    "worse": 10,
+    "worst": 1.742548830606708,
+    "line_over": 3,
+    "more_left": 3,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "closure": {
+    "total_of_days_that_clear": -0.09242966848503098,
+    "days_that_clear": 139,
+    "total": -0.16861506253894654,
+    "ci": [
+     -0.32462103885232446,
+     -0.031878681590647495
+    ],
+    "mean": -0.07352201978025341,
+    "better": 33,
+    "worse": 1,
+    "worst": 0.09149952305632181,
+    "line_over": 1,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 2198,
+    "decisions": 2448,
+    "days": 144
+   },
+   "local rule": {
+    "total_of_days_that_clear": -0.1851505409089641,
+    "days_that_clear": 139,
+    "total": -0.27609427487109417,
+    "ci": [
+     -0.43284275975109504,
+     -0.11616863904316896
+    ],
+    "mean": -0.139412627604526,
+    "better": 77,
+    "worse": 3,
+    "worst": 0.047275504860170736,
+    "line_over": 1,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "supervisor": {
+    "total_of_days_that_clear": -0.19616650539401692,
+    "days_that_clear": 139,
+    "total": -0.2847669957218786,
+    "ci": [
+     -0.43482121522206413,
+     -0.13313864662192915
+    ],
+    "mean": -0.14775219005336238,
+    "better": 70,
+    "worse": 0,
+    "worst": 0.012940242919555756,
+    "line_over": 0,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 209,
+    "decisions": 2448,
+    "days": 144
+   },
+   "supervisor, oracle": {
+    "total_of_days_that_clear": -0.2118536731302263,
+    "days_that_clear": 139,
+    "total": -0.3009189036018167,
+    "ci": [
+     -0.4578862533379533,
+     -0.13994794481109712
+    ],
+    "mean": -0.16598777333610426,
+    "better": 89,
+    "worse": 1,
+    "worst": 0.03873310165886279,
+    "line_over": 1,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 48,
+    "decisions": 2448,
+    "days": 144
+   }
+  },
+  "code": {
+   "commit": "119b3f2677c8b76911f0e05c4fbe3bac9da3488f",
+   "dirty": true,
+   "source_sha256": "29d7844a13bf189d0a0ee99cd9628f4188fd8e34fe066b23d380e0b2ed81c78b"
+  }
+ },
+ "uxsim": {
+  "districts": {
+   "hongkong-mongkok": {
+    "runs": 128,
+    "identical": 0,
+    "largest_change": 0.16040982529883085
+   },
+   "hongkong-tuenmun": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "rome-sangiovanni": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "rome-termini": {
+    "runs": 128,
+    "identical": 0,
+    "largest_change": 0.3062960964202195
+   },
+   "rome-prati": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "utrecht-west": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "utrecht-oost": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   },
+   "hongkong-aberdeen": {
+    "runs": 128,
+    "identical": 0,
+    "largest_change": 0.4253483742534837
+   },
+   "utrecht-centrum": {
+    "runs": 128,
+    "identical": 128,
+    "largest_change": 0.0
+   }
+  },
+  "recorded": {
+   "nothing": 0.0,
+   "perimeter": -0.009549903524356584,
+   "speed limits": -0.006100630652384753,
+   "guidance": -0.007542096997758985,
+   "closure": 0.01542060358079178,
+   "local rule": -0.08222044436197151,
+   "supervisor": -0.0614781557063635,
+   "supervisor, oracle": -0.022382218686385347
+  },
+  "repeated": {
+   "nothing": {
+    "total_of_days_that_clear": 0.0,
+    "days_that_clear": 144,
+    "total": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "line_over": 0,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "perimeter": {
+    "total_of_days_that_clear": -0.010817591193055143,
+    "days_that_clear": 144,
+    "total": -0.010817591193055143,
+    "ci": [
+     -0.032771651482669084,
+     0.014579540737579097
+    ],
+    "mean": 0.00022377620178470892,
+    "better": 29,
+    "worse": 30,
+    "worst": 0.2716737674984784,
+    "line_over": 8,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "speed limits": {
+    "total_of_days_that_clear": -0.008594086304278936,
+    "days_that_clear": 144,
+    "total": -0.008594086304278936,
+    "ci": [
+     -0.029593598471036917,
+     0.00646181610726038
+    ],
+    "mean": -0.0043051426803049075,
+    "better": 10,
+    "worse": 8,
+    "worst": 0.1277663970524303,
+    "line_over": 4,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "guidance": {
+    "total_of_days_that_clear": -0.015436146626928049,
+    "days_that_clear": 144,
+    "total": -0.015436146626928049,
+    "ci": [
+     -0.047345543257229214,
+     0.01885164160650384
+    ],
+    "mean": -0.005464744952003997,
+    "better": 39,
+    "worse": 37,
+    "worst": 0.251637929717925,
+    "line_over": 3,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "closure": {
+    "total_of_days_that_clear": 0.012280477484981622,
+    "days_that_clear": 144,
+    "total": 0.012280477484981622,
+    "ci": [
+     -0.02200881744816084,
+     0.05470626718148896
+    ],
+    "mean": 0.017241569714925964,
+    "better": 9,
+    "worse": 25,
+    "worst": 0.36443893750484,
+    "line_over": 0,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 2236,
+    "decisions": 2448,
+    "days": 144
+   },
+   "local rule": {
+    "total_of_days_that_clear": -0.0869424024683394,
+    "days_that_clear": 144,
+    "total": -0.0869424024683394,
+    "ci": [
+     -0.12712555764737926,
+     -0.049574659899288304
+    ],
+    "mean": -0.06504271440049669,
+    "better": 94,
+    "worse": 7,
+    "worst": 0.206644708577975,
+    "line_over": 3,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 0,
+    "decisions": 0,
+    "days": 144
+   },
+   "supervisor": {
+    "total_of_days_that_clear": -0.06420437732934425,
+    "days_that_clear": 144,
+    "total": -0.06420437732934425,
+    "ci": [
+     -0.09321232578781258,
+     -0.03741086224362
+    ],
+    "mean": -0.04440159929301302,
+    "better": 77,
+    "worse": 21,
+    "worst": 0.18442221980650064,
+    "line_over": 1,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 174,
+    "decisions": 2448,
+    "days": 144
+   },
+   "supervisor, oracle": {
+    "total_of_days_that_clear": -0.025255935339211888,
+    "days_that_clear": 144,
+    "total": -0.025255935339211888,
+    "ci": [
+     -0.06295914128605141,
+     0.014999350825902948
+    ],
+    "mean": -0.0121266114882016,
+    "better": 53,
+    "worse": 46,
+    "worst": 0.34367230365119483,
+    "line_over": 5,
+    "more_left": 0,
+    "two_shut": 0,
+    "holds": 55,
+    "decisions": 2448,
+    "days": 144
+   }
+  },
+  "code": {
+   "commit": "119b3f2677c8b76911f0e05c4fbe3bac9da3488f",
+   "dirty": true,
+   "source_sha256": "29d7844a13bf189d0a0ee99cd9628f4188fd8e34fe066b23d380e0b2ed81c78b"
+  }
+ }
+}

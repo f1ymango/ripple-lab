@@ -533,8 +533,81 @@ saturation are reported as found
 | UXsim adapter (mesoscopic engine, same scenario spec) | Stage 1 done 2 Dec 2026: U1–U6, U8, U9 pass in both modes; U7 not met (platoon granularity; U7b added and passes); UNsim agreement within about 1% without route choice, about 20% apart on `two_routes` and `braess_dynamic` (route split); C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions; S1–S4, T1–T2, V1–V3 pass in both modes (S2, S4 near their limits); agreement within about 1% with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, swinging to +13% to +65% with the stop line capped (post-hoc sensitivity), recorded for E3's yardstick | [write-up](uxsim-adapter.md), [results](../results/uxsim_adapter/), [adapter](../ripple_lab/engine_uxsim.py), [tests](../tests/test_engine_uxsim.py) |
 | Moving jams (van der Gun link model, `drop="moving"`) | Done 2 Dec 2026: link Algorithms 4–6 of van der Gun, Pel and van Arem (2017) on S2's node model, fixed splits and route choice; M1–M11 pass (M3 −13.6364 km/h, M4 5,400 veh/h, M7 −25.7 km/h against −25.0, M9 within 0.08%). `drop="ltm"` keeps the queue head at a cleared closure; `moving` lets the jam travel intact. E1 TTS +1.9% / +2.4% against `ltm`; route-choice networks unchanged. E1 is insensitive to the coasting density. Tail error fixed 2 Dec 2026 (fractional onset time for the coasting constraint, project lead's decision): tails at shock speed to 0.04% at and below capacity (were +3% to +24%), M7 −25.000 km/h | [plan and results](moving-jams-plan.md), [results](../results/moving_jams/), [tests](../tests/test_moving_jams.py) |
 | Scenario generators: synthetic grids, OSM districts (Phase 2, benchmark) | Plan approved 3 Dec 2026 (all five decisions). Stage 1 done 3 Dec 2026: coasting density measured from k_C (E1 keeps 40; M1–M11, F1 pass); seeded n×n grids in two families (route choice; signals with fixed splits) with gravity demand; S1–S6 and S9 pass, S5 on 36 grids; warm run time 0.15–2.2 s for 3×3 to 10×10 at a 5 s step. Route-choice grids lock from demand level 1.05 under both drops (`drop="moving"` once at 1.00, as its paper implies: explained, not an engine fault); small signal grids gridlock under every link model | [plan and results](scenario-generators-plan.md#6-stage-1-results-3-dec-2026), [results](../results/scenario_generators/), [generators](../ripple_lab/generators.py), [tests](../tests/test_generators.py) |
+| Scenario generators, stage 2: OSM districts | Done 24 Dec 2026: 48 districts of 17 cities; S2, S4, S6–S8 pass on 33, S5 missed on five by at most 1.3e-6 vehicles | [results](scenario-generators-plan.md#7-stage-2-results-osm-districts-24-dec-2026) |
+| World model and E3 | Run once on held-out cities 24 Dec 2026: accuracy met (T1 99.6%, T2 1.00, T3 98.3%); error bars slightly wide; speed 880–1,527x UXsim from scenario to J, 54–87x its simulation loop (exit wording for the project lead). No learned part | [write-up](e3-world-model.md), [results](../results/e3/) |
+| Ripple map from the world model | Done 24 Dec 2026: perturbation passes on held-out cities, the gradient fails | [write-up](ripple-map-gradient.md), [results](../results/ripple_world/) |
+| Signal levers in the benchmark environments | Done 24 Dec 2026: equal to the engine's own run | [format](benchmark-format.md) |
+| E4 and E6: network supervisor (ahead of its phase) | Run 24 Dec 2026 on held-out cities: X1–X4 as declared | [write-up](e4-supervisor.md), [results](../results/e4/) |
+| What the learned local rule learned; drivers who do not all look again | Run 24 Dec 2026 on held-out cities, new days: R1, R3, R5, R7 and R10 met; R2, R4, R6, R8, R9 and R11 not | [write-up](rule-study.md), [results](../results/rule/) |
+| E7: does understanding learned by watching improve the flow? | Step 1 (the planner told the truth, no learning) run 24 Dec 2026: **not passed**, no city meets all four conditions. Truth against usual belief: A −19.6% and D −10.0%, both intervals just include zero; B +0.1%, C −1.2%. Step 1b, the four cities together on 1,056 new days, run 25 Dec 2026: **not passed**, −3.6% [−7.8, +0.7]. The planner was then repaired on used days and asked again on 680 unused days near a jam, 25 Dec 2026: **passed**, −15.3% [−23.5, −7.4]; also with equal settings, and no harm on calm days. Step 2, learning by watching, 108 unseen cities, 25 Dec 2026: **not passed**, 3 of 4 conditions (50% fewer vehicles misplaced 30 minutes ahead than with the usual belief; the right of way is read back with 0.64 instead of 0.8). Step 3 only explored, on used days: −14.0% [−22.2, −5.5] total time against the usual belief, 92% of the way to the truth | [plan](understanding-plan.md), [step 2](understanding-plan.md#14-step-2-learning-it-by-watching), [exploration](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration), [results](../results/understanding/) |
+| E8: an adapted Ripple against a model specialists tuned for one city | Added to the roadmap 25 Dec 2026 at the project lead's request. Not designed in detail, not run; waits for E7, a simulator whose rules we did not write, and E5 | [outline](roadmap.md#e8-against-a-model-tuned-for-one-city) |
+| Upstream note: UNsim's route search stops after sqrt(nodes) + 10 rounds and misses longer fastest ways | To do (needs the project lead's OK to post) | [finding 1](overnight-2026-12-24.md#findings) |
 
 ## Update log
+
+- **2026-12-25** — Roadmap: the project lead set Ripple's final shape, a base that system builders adapt to their own city
+  ([section 3](roadmap.md#the-final-shape-a-base-others-adapt-25-dec-2026)), and asked for E8, a comparison with a model tuned
+  for one city ([outline](roadmap.md#e8-against-a-model-tuned-for-one-city)). Nothing of E8 has run.
+- **2026-12-25** — E7 step 2, learning a city's behaviour by watching it for 24 days with random trials
+  ([design and results](understanding-plan.md#14-step-2-learning-it-by-watching)). Exam on 108 unseen cities of Hong Kong, Utrecht and
+  Rome: **not passed**, three of four conditions. It misplaces half as many vehicles 30 minutes ahead as the usual belief (−50.4%
+  [−58.6, −42.5]) and finds the share of drivers who look again, the advice they count and the capacity drop, but how firmly the largest road
+  goes first is read back only with 0.64 (0.8 asked). Neural networks that practised in 1,050 imagined cities, learning from their own
+  prediction errors, meet the same three conditions but do no better than replaying the watched days with day-by-day evidence.
+- **2026-12-25** — E7 step 3, *explored* on the 680 used days near a jam
+  ([section 15](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration)): acting on what it learned, the planner has 14.0% less total time
+  than with the usual belief [−22.2, −5.5] and 31.9% less than no control, close to the truth (32.9%); acting on what was learned
+  in the wrong city it is worse than with the usual belief (+21%). In 24 new cities that hide several behaviours at once: −10.0%
+  [−18.7, −2.9] against the usual belief on 96 new days. No pass is claimed; the sealed exam has not run.
+
+- **2026-12-25** — E7, the planner repaired and the question of step 1 asked again near a jam
+  ([results](understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)): **passed**. On 680 unused
+  days, chosen by the predictor alone because they are near a jam, a planner told what the city hides has 15.3%
+  less total time than with its usual belief (95%: −23.5 to −7.4%) and 32.9% less than no control. With equal
+  settings of the two planners the truth wins both ways round (−9.1% and −12.0%), and on 200 calm days it
+  does no harm (−4.5% against no control). The traps repaired before: waiting counted as free, and
+  random doubt about physics it had just been told. No learning yet; UNsim only.
+
+- **2026-12-25** — E7 step 1b ([results](understanding-plan.md#10-step-1b-results-25-dec-2026)):
+  the question of step 1 over all four cities together, on new days. **Not passed**:
+  a planner told the truth has 3.6% less total time than with its usual belief, but the
+  interval, −7.8 to +0.7%, includes zero. It does keep the planner from ruining
+  days where few drivers look again (8 of 264 days to none); the gain seen in step 1 where the largest road
+  goes first did not come back. As fixed beforehand, the planner is reworked before
+  any learning.
+
+- **2026-12-24** — E7 step 1, run on the project lead's word
+  ([results](understanding-plan.md#8-step-1-results-24-dec-2026)): does a planner that
+  is told what a city hides make its traffic better? **Not passed**: none of the four
+  cities meets all four conditions fixed beforehand. Where few drivers look again
+  (−19.6%) and where the largest road goes first (−10.0%) the truth has less total time, but
+  both intervals just include zero; for ignored advice and a strong capacity drop
+  it makes no difference. Seen afterwards: the gain comes from a few days that the
+  planner with the wrong belief makes far worse. The predictor has new dials for followed advice,
+  right of way at junctions and the size of the capacity drop.
+
+- **2026-12-24** — What the learning is for, refined with the project lead
+  ([roadmap, section 3](roadmap.md#what-the-learning-is-for-24-dec-2026)):
+  understanding that improves the flow, not prediction for its own sake and not
+  reflex alone; prove the method first, generalise after. A next step is
+  proposed, E7 ([plan](understanding-plan.md)); nothing of it has run.
+
+- **2026-12-24** — What the learned local rule learned
+  ([write-up](rule-study.md)). New setting in both engines and the world
+  model: the share of drivers who look at the travel times again at each
+  update. On UNsim one readable number gives half to 70% of the learned rule's
+  gain, but which street to avoid, the full one or the one before it, depends on the
+  drivers; on UXsim no one-number rule holds up. Six of
+  eleven declared tests are not met, among them that a two-number formula is most of
+  the rule and that plans beat their own rule. E4's gains are smaller when only
+  30% of the drivers look again; a rule trained with mixed drivers holds better
+  on UNsim, not on UXsim.
+
+- **2026-12-24** — One night under delegation
+  ([log](overnight-2026-12-24.md)): city districts, world model, E3, ripple map
+  from the world model, signal levers in the environments, and, ahead of its
+  phase, a network supervisor with E4 and E6. UNsim's route search was found to
+  stop early on irregular networks and is searched to the end in the adapter.
 
 - **2026-12-03** — Scenario generators, stage 1 done
   ([results](scenario-generators-plan.md#6-stage-1-results-3-dec-2026)).

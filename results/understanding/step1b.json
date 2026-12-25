@@ -1,0 +1,107 @@
+{
+ "code": {
+  "commit": "3d97d3044d3fe41fe85be60ed89c9ec6e13fac74",
+  "dirty": true,
+  "source_sha256": "60c4556f07717eb0a4ba1fc90e6ad111075c551a8a83998bba32113b7de74e2c"
+ },
+ "first": 68,
+ "days": 8,
+ "verdict": {
+  "cities": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "truth against usual belief": [
+   -0.03560829188246639,
+   [
+    -0.077809995433376,
+    0.007107105176549099
+   ]
+  ],
+  "truth against reflex": [
+   -0.0580907729137623,
+   [
+    -0.10664939597393513,
+    -0.007849376305842627
+   ]
+  ],
+  "usual belief against reflex": [
+   -0.02331260300358773,
+   [
+    -0.06528222828699254,
+    0.019958116328311046
+   ]
+  ],
+  "reflex against nothing": [
+   -0.10803878175249981,
+   [
+    -0.2039391158313994,
+    -0.017619555659222248
+   ]
+  ],
+  "usual belief against nothing": [
+   -0.12883271952810027,
+   [
+    -0.23761699460749375,
+    -0.032204051417500795
+   ]
+  ],
+  "truth against nothing": [
+   -0.15985349832959816,
+   [
+    -0.2601424838181313,
+    -0.07814686884563493
+   ]
+  ],
+  "least gain with one district left out": [
+   "chicago-loop",
+   -0.028218664912953773
+  ],
+  "least gain with one city left out": [
+   "A",
+   -0.011939590531654165
+  ],
+  "without C": [
+   -0.04826935921617259,
+   [
+    -0.1047858886371142,
+    0.00931155611820896
+   ]
+  ],
+  "median day": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "D": 0.0
+  },
+  "days over 10% worse than nothing": {
+   "A": {
+    "reflex": 5,
+    "usual belief": 8,
+    "truth": 0
+   },
+   "B": {
+    "reflex": 8,
+    "usual belief": 0,
+    "truth": 0
+   },
+   "C": {
+    "reflex": 33,
+    "usual belief": 1,
+    "truth": 8
+   },
+   "D": {
+    "reflex": 23,
+    "usual belief": 1,
+    "truth": 0
+   }
+  },
+  "Q1": true,
+  "Q2": false,
+  "Q3": true,
+  "Q4": true,
+  "pass": false
+ }
+}

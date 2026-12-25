@@ -1,0 +1,14 @@
+{
+ "district": "hongkong-mongkok",
+ "links": 335,
+ "levers": 1852,
+ "decisions": 51,
+ "median": 0.5143322999938391,
+ "slowest": 1.1920100999996066,
+ "machine": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+ "code": {
+  "commit": "4e5297a8ee8f782de03549d7a313a38ec4602081",
+  "dirty": true,
+  "source_sha256": "4c4ba3fe08d67ba96302135ae73bca51680bc0c2a4f1c417f09683f4326af99c"
+ }
+}

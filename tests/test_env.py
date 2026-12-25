@@ -154,3 +154,46 @@ def test_alinea_with_queue_override_equals_engine_run(variant):
         need = np.maximum((at_ramp - e.meter_storage[lv]) / e.dt + rate_of[e.ramp_origin_of[lv]], 0.0) * 3600
         allowed = np.minimum(cap, np.maximum(ref.meter_rate[:, m], need))  # what meter + override let out
         assert (out[over] < allowed[over] - 1.0).all()  # merge-limited, not meter-limited
+
+
+# ---------------------------------------------------------------- signals (24 Dec 2026)
+def signals_env(name="signal_isolated", minutes=20, period=5.0):
+    return RippleEnv(spec.load(SCEN / f"{name}.json"), control_period_s=period, horizon_s=60.0 * minutes)
+
+
+@pytest.mark.parametrize("name", ["signal_isolated", "signal_grid_2x2"])
+def test_signal_controller_through_env_equals_engine_run(name):
+    """Known answer: a controller driving the signals through the environment
+    gives its own ``Engine.run``."""
+    from ripple_lab.signals import MaxPressure
+
+    env = signals_env(name)
+    env.reset()
+    c = MaxPressure(env.engine)
+    total, info, _ = episode(env, lambda v: v.levers_to_act(c(v.observation)))
+    run = env.base.run(MaxPressure(env.base), control_period_s=5.0, drop="ltm")
+    assert -total == pytest.approx(run.metrics["total_time_spent_veh_h"], rel=1e-9)
+
+
+def test_signal_actions_pick_stages_and_wait_for_the_minimum_green():
+    env = signals_env()
+    obs, _ = env.reset()
+    lv = env.levers[-1]
+    stages = len(env.engine.signals[lv].stages)
+    assert [env.act_to_levers([(k + 0.5) / stages])[lv] for k in range(stages)] == list(range(stages))
+    assert env.act_to_levers([1.0])[lv] == stages - 1
+    other = np.array([(1 + 0.5) / stages])
+    env.step(other)
+    first = env.observation.signals[lv]
+    for _ in range(12):
+        env.step(other)
+    assert first[1] or first[0] == 1  # on its way there
+    assert env.observation.signals[lv][0] == 1 and not env.observation.signals[lv][1]
+
+
+def test_signal_env_apis():
+    from gymnasium.utils.env_checker import check_env
+    from pettingzoo.test import parallel_api_test
+
+    check_env(signals_env("signal_grid_2x2", 5), skip_render_check=True)
+    parallel_api_test(RippleParallelEnv(spec.load(SCEN / "signal_grid_2x2.json"), control_period_s=5.0, horizon_s=300.0), num_cycles=5)

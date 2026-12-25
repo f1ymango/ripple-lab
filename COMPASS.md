@@ -4,6 +4,21 @@ Read this before choosing the next step. Update it whenever a step closes or
 the focus changes. Roadmap: [docs/roadmap.md](docs/roadmap.md).
 Tracker: [docs/research-log.md](docs/research-log.md#tracker).
 
+## What Ripple is for
+
+Improving traffic *because* it understands how traffic flows (project lead,
+24 Dec 2026; [roadmap](docs/roadmap.md#what-the-learning-is-for-24-dec-2026)).
+Prediction is a means; a reflex that works is a rival and a fallback. Before
+choosing a step, ask: does it bring us closer to showing that learned
+understanding improves the flow? First prove the method, then generalise.
+
+Its final shape is a base that system builders adapt to their own city (project
+lead, 25 Dec 2026;
+[roadmap](docs/roadmap.md#the-final-shape-a-base-others-adapt-25-dec-2026)).
+Whether that saves effort against a model tuned for one city is
+[E8](docs/roadmap.md#e8-against-a-model-tuned-for-one-city). It waits for E7,
+another simulator and E5: do not start it before.
+
 ## Where we are
 
 - **Phase:** 2 — World model (L2 learned surrogate, with the gradient ripple
@@ -11,7 +26,28 @@ Tracker: [docs/research-log.md](docs/research-log.md#tracker).
   Roadmap [section 9](docs/roadmap.md#phase-2--world-model-about-36-months),
   about 3–6 months. **Opened 2 Dec 2026** (scope, exit and checklist
   approved by the project lead).
-- **Current focus (set 2 Dec 2026):** the Phase 2 plan is approved
+- **Current focus (24 Dec 2026):** every row of the Phase 2 checklist has been
+  run, overnight and under delegation ([log](docs/overnight-2026-12-24.md)).
+  **Waiting for the project lead:** (1) whether exit 2 (speed) is met, which
+  depends on the span timed; (2) done: the overnight pull request is
+  merged on the project lead's word, 25 Dec 2026;
+  (3) whether to open Phase 3, whose main experiment, E4, was run ahead of its
+  phase ([below](#work-done-ahead-of-its-phase)); (4) how
+  E7 goes on ([plan](docs/understanding-plan.md)): whether understanding learned
+  by watching improves the flow. Steps 1 and 1b
+  (24 and 25 Dec 2026) are **not passed**. The planner was then repaired on used days,
+  as the project lead asked, and the question put again on 680 unused days near a jam:
+  **passed**, 15.3% less total time with the truth than with the usual belief
+  ([results](docs/understanding-plan.md#13-the-test-near-a-jam-result-25-dec-2026)). Step 2,
+  learning a city's behaviour by watching it, was examined on 108 unseen cities and is
+  **not passed**, by one of four conditions: it halves the error of foresight (−50%), but how
+  firmly the largest road goes first is read back only coarsely (0.64, 0.8 asked)
+  ([results](docs/understanding-plan.md#14-step-2-learning-it-by-watching)). Explored on used days,
+  acting on the learned belief brings 14.0% less total time than the usual one, 92% of the way to the truth
+  ([section 15](docs/understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration)).
+  **For the project lead:** repeat step 2 with more days watched, or accept the coarse reading; then whether
+  to open step 3's sealed exam (Rotterdam, Lisbon, Taipei). Do not run it before that word.
+- **Earlier focus (set 2 Dec 2026):** the Phase 2 plan is approved
   ([note](docs/phase2-plan-world-model.md)). UXsim adapter done, stages 1
   and 2 ([write-up](docs/uxsim-adapter.md)); on oversaturated signal
   networks its yardstick carries about 20% converter uncertainty, recorded
@@ -63,16 +99,16 @@ mesoscopic engine"), stated so each can be tested:
 | Item | Layer | Status |
 |---|---|---|
 | Phase 2 plan and literature note: world-model literature (conservation-structured graph models, uncertainty), E3 design with tolerances and timing protocol declared, train / held-out city split, JAX graph-network library chosen (licence checked) | L2 | Done 2 Dec 2026: approved by the project lead (UNsim truth, UXsim yardstick and speed reference; held-out Hong Kong, a Dutch city and a pattern-different city; T1–T3 and T6 decide the exit; CPU timing at N = 1,000; own message passing on Flax NNX) ([note](docs/phase2-plan-world-model.md), [decision](docs/phase2-plan-world-model.md#decision-2-dec-2026)) |
-| Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Five scenarios plus three signal scenarios. Generators: plan approved 3 Dec 2026 (coasting density from k_C; route-choice and signal grid families; OSM districts with route choice; pilot Barcelona, Paris, Tokyo). Stage 1 done 3 Dec 2026: seeded n×n grids, S1–S6 and S9 pass, S5 on 36 grids; warm run time 0.15–2.2 s for 3×3 to 10×10 (60 min simulated, 5 s step). Route-choice grids lock from demand level 1.05 under both drops (`drop="moving"` once at 1.00, as its paper implies); the dataset row must choose its demand draw for grids with this in view. Stage 2 (OSM districts) next ([plan and results](docs/scenario-generators-plan.md#6-stage-1-results-3-dec-2026)) |
+| Scenario library: textbook networks, synthetic grids, OSM-built districts from several cities (Aberdeen and Tuen Mun among them, as the real-data cases), incident and event sets (carried from Phase 1) | benchmark | Done 24 Dec 2026 (delegated): stage 1, seeded grids (3 Dec); stage 2, 48 OSM districts of 17 cities, checked on 33 (S2, S4, S6-S8 pass; S5's 1e-9 bound is missed on five by at most 1.3e-6 vehicles). Random demand and incidents in `settings.py` and `days.py`. No signals on route-choice districts, no event sets ([results](docs/scenario-generators-plan.md#7-stage-2-results-osm-districts-24-dec-2026)) |
 | UXsim mesoscopic adapter, same scenario spec (licence checked); needed as the speed reference for the exit (carried from Phase 1) | L0 | Stage 1 done 2 Dec 2026 (UXsim 1.15.1, MIT): known answers pass except U7 (platoon granularity, recorded); matches UNsim within about 1% without route choice, about 20% apart on the two route-choice networks; C++ mode 30–97x faster than Python. Stage 2 done 2 Dec 2026: signals, speed limits and turning fractions pass their known answers in both modes; within about 1% of UNsim with a speed limit and on turning counts; oversaturated signal grids −2% to −19% TTS, sensitive to the stop-line setting (+13% to +65% capped, post hoc), recorded for E3 ([write-up](docs/uxsim-adapter.md)) |
 | Moving jams (inverted-lambda link model) (carried from Phase 1) | L0 | Done 2 Dec 2026: van der Gun et al. (2017) link model on S2's node model as `drop="moving"` (fixed splits and route choice); M1–M11 pass (head speed −13.64 km/h and outflow q_D exact, zero-drop equal to UNsim, gradients match finite differences). E1 TTS +1.9% (normal) and +2.4% (incident) against `drop="ltm"`. Tail error fixed 2 Dec 2026 with a fractional onset time for the coasting constraint: growing-jam tails at shock speed to 0.04% (were up to +24%), zero-drop still equal to UNsim, E1 unchanged ([plan and results](docs/moving-jams-plan.md#9-fractional-t-decided-2-dec-2026)) |
-| Feedback speed-limit (VSL) controller (carried from Phase 1) | L0 | Not started |
-| Perimeter (MFD gating) and static closure-search controllers (carried from Phase 1) | L0 | Not started |
-| Signal levers in the Gymnasium/PettingZoo environments (carried from Phase 1) | benchmark | Not started; signals exist in the engine (spec v0.2) |
-| Rollout dataset: randomised UNsim rollouts (the training truth; UXsim rollouts on the held-out scenarios as the cross-engine yardstick, project lead 2 Dec 2026) over many real and synthetic networks, demands, incidents and lever settings; merge priority randomised over at least 0.75–0.95 while uncalibrated (rule 8) | L2 | Not started |
-| Conservation-structured graph model with uncertainty: predicts inter-cell flows, updates counts by conservation (known-answer test: vehicles neither created nor lost) | L2 | Not started |
-| E3: surrogate on held-out cities against the declared tolerances; speed against UXsim by the declared protocol | L2 | Not started |
-| Gradient-based ripple map against perturbation (sign, rank, footprint, as in v1.1; reference engine and tolerances declared first) | L3 | Not started |
+| Feedback speed-limit (VSL) controller (carried from Phase 1) | L0 | Done 24 Dec 2026: `SpeedLimits` in `supervisor.py`, tuned as an E4 baseline ([E4](docs/e4-supervisor.md)) |
+| Perimeter (MFD gating) and static closure-search controllers (carried from Phase 1) | L0 | Done 24 Dec 2026: `Perimeter` (PI gating) and the closure search of E4 (one closure, searched with the world model every five minutes) ([E4](docs/e4-supervisor.md)) |
+| Signal levers in the Gymnasium/PettingZoo environments (carried from Phase 1) | benchmark | Done 24 Dec 2026: max-pressure through the environment equals its engine run ([format](docs/benchmark-format.md#known-answers-declared-before-the-tests-ran)) |
+| Rollout dataset: randomised UNsim rollouts (the training truth; UXsim rollouts on the held-out scenarios as the cross-engine yardstick, project lead 2 Dec 2026) over many real and synthetic networks, demands, incidents and lever settings; merge priority randomised over at least 0.75–0.95 while uncalibrated (rule 8) | L2 | Done 24 Dec 2026, reproducible from seeds (`experiments/world_data.py`; files not in git). Merge priority was **not** randomised: the engine's parameter only sets on-ramps against mainlines, and districts have none. E4 varies the larger road's priority instead |
+| Conservation-structured graph model with uncertainty: predicts inter-cell flows, updates counts by conservation (known-answer test: vehicles neither created nor lost) | L2 | Done 24 Dec 2026, **without a learned part**: a conserving link-transmission core with an explicit route response, plus a trained graph network that improved nothing on validation and only supplies the error bars ([E3](docs/e3-world-model.md)) |
+| E3: surrogate on held-out cities against the declared tolerances; speed against UXsim by the declared protocol | L2 | Run once 24 Dec 2026. Accuracy met (T1 99.6%, T2 1.00, T3 98.3%, T6); error bars slightly too wide (T5 not met, reported only). Speed: 880–1,527x UXsim from scenario to J, 54–87x its bare simulation loop; the write-up had bound the exit to the second, so **the project lead decides whether exit 2 is met** ([results](docs/e3-world-model.md#6-results-24-dec-2026-held-out-cities-run-once)) |
+| Gradient-based ripple map against perturbation (sign, rank, footprint, as in v1.1; reference engine and tolerances declared first) | L3 | Done 24 Dec 2026: perturbing the world model passes on held-out cities (sign 1.00 / 0.96, rank 0.94 / 0.97, footprint 0.92 / 0.87); the gradient fails all three ([write-up](docs/ripple-map-gradient.md)) |
 
 ## Deferred from Phase 1 to a later phase
 
@@ -181,6 +217,29 @@ needs, showed the capacity drop changes the best strategy, and (S5) showed
 that with real ramp storage, metering alone gets about 10% over ALINEA: the
 rest of the headroom needs other levers. Closed 30 Nov 2026. Do not extend
 this thread further in Phase 1 without the project lead's say-so.
+
+**E4 and E6, 24 Dec 2026** (Phase 3, L4 and L5; the project lead asked for work
+not to stop at Phase 2). A supervisor over the world model, a learned local rule
+and four single-lever baselines (three tuned) on nine held-out districts, 144 days, on
+UNsim and on UXsim ([write-up](docs/e4-supervisor.md)). On UNsim -28% total time
+(best single lever -17%), no day harmed; on UXsim -6%, 20 of 144 days harmed.
+The median day gains 1 to 2%. Its plans add no clear gain over its own local
+rule, which harmed 3 and 10 days. The max-pressure study and the SUMO alignment
+that were to come before E4 have not been done. Still open for Phase 3:
+max-pressure tuning, signals on route-choice districts, route-choice alignment
+with SUMO, SUMO verification of plans, and any contact with measured traffic.
+
+**What the local rule learned, 24 Dec 2026** (Phase 3, L4; started on the
+project lead's word after the overnight report). On UNsim one readable number gives half to 70%
+of the learned rule's gain, but which one hangs on the drivers: avoid the
+full street if few of them look again, the street that leads into it if all do.
+On UXsim no one-number rule holds up. The simulators' drivers all switch routes at once every five
+minutes; with 30% of them looking again the E4 rule's gain falls from 16% to
+10% on UNsim and from 8% to 3% on UXsim. A rule trained with mixed drivers
+holds 12 to 16% on UNsim, and gains nothing more on UXsim. Plans still add no clear gain over
+their rule on held-out cities ([write-up](docs/rule-study.md)). Gains that work through
+drivers' routes should from now on be reported with at least two shares of
+drivers who look again (proposed as a rule; the project lead decides).
 
 ## Rules before every new step
 

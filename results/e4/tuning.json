@@ -1,0 +1,1745 @@
+{
+ "code": {
+  "commit": "1957e3ee419f711f5454a8bd033efa632a826735",
+  "dirty": true,
+  "source_sha256": "793051b2ba11110ed344d34464277171e2c5329a77281d69e42e7b318acc0751"
+ },
+ "chosen": {
+  "unsim": {
+   "perimeter": {
+    "share": 1.0,
+    "kp": 1.0,
+    "ki": 0.25
+   },
+   "speed limits": {
+    "occupancy": 0.7,
+    "gain": 0.5,
+    "least": 30.0
+   },
+   "guidance": {
+    "k": 1.0,
+    "smooth": 0.8
+   }
+  },
+  "uxsim": {
+   "perimeter": {
+    "share": 2.0,
+    "kp": 0.5,
+    "ki": 0.1
+   },
+   "speed limits": {
+    "occupancy": 0.7,
+    "gain": 0.5,
+    "least": 30.0
+   },
+   "guidance": {
+    "k": 8.0,
+    "smooth": 0.8
+   }
+  }
+ },
+ "grid": {
+  "unsim": {
+   "perimeter": [
+    {
+     "share": 0.7,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": 0.21135810202468486,
+     "days_that_clear": 53,
+     "total": 0.12374474653543621,
+     "ci": [
+      -0.06943024703658734,
+      0.3295335251318432
+     ],
+     "mean": 0.24566677292493044,
+     "better": 4,
+     "worse": 31,
+     "worst": 2.664445030826399,
+     "line_over": 28,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 0.7,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.33622307791689576,
+     "days_that_clear": 53,
+     "total": 0.22803662922193935,
+     "ci": [
+      0.0014797165193383866,
+      0.4868283094865816
+     ],
+     "mean": 0.3576903693875719,
+     "better": 4,
+     "worse": 40,
+     "worst": 3.5247070832281056,
+     "line_over": 30,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 0.7,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": 0.04576564341836953,
+     "days_that_clear": 53,
+     "total": 0.03995080982674293,
+     "ci": [
+      -0.0349470762771525,
+      0.14116746515543133
+     ],
+     "mean": 0.08511014108273773,
+     "better": 4,
+     "worse": 18,
+     "worst": 1.943211373469981,
+     "line_over": 12,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.0,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": 0.01827647506036012,
+     "days_that_clear": 53,
+     "total": -0.07507081885471723,
+     "ci": [
+      -0.2626716563850525,
+      0.08780204699166855
+     ],
+     "mean": 0.03836868259520032,
+     "better": 5,
+     "worse": 12,
+     "worst": 1.4158322734850097,
+     "line_over": 9,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.0,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.1333548770754509,
+     "days_that_clear": 53,
+     "total": 0.05259333064279215,
+     "ci": [
+      -0.12397164753850592,
+      0.23692012786630118
+     ],
+     "mean": 0.1703276727698475,
+     "better": 5,
+     "worse": 27,
+     "worst": 2.695479725522519,
+     "line_over": 22,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.0,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": -0.021280841098099135,
+     "days_that_clear": 53,
+     "total": -0.026957138650281376,
+     "ci": [
+      -0.06736903746466726,
+      0.01486741739794118
+     ],
+     "mean": 0.004432154272751676,
+     "better": 4,
+     "worse": 2,
+     "worst": 0.6887311762078303,
+     "line_over": 4,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.4,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": -0.023175141903709062,
+     "days_that_clear": 53,
+     "total": -0.02593105289711284,
+     "ci": [
+      -0.06668783857779707,
+      0.004385832518428201
+     ],
+     "mean": -0.002619886418208428,
+     "better": 4,
+     "worse": 1,
+     "worst": 0.3057386464099374,
+     "line_over": 3,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.4,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.006134485886468033,
+     "days_that_clear": 53,
+     "total": -0.05011797106370497,
+     "ci": [
+      -0.16721369970063918,
+      0.05843726056795077
+     ],
+     "mean": 0.017060796959388558,
+     "better": 3,
+     "worse": 7,
+     "worst": 0.6784249687461559,
+     "line_over": 4,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.4,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": -0.0064215166191674555,
+     "days_that_clear": 53,
+     "total": -0.007619653567866647,
+     "ci": [
+      -0.023888031795280686,
+      0.0055102583200539335
+     ],
+     "mean": 0.0018505612351615852,
+     "better": 1,
+     "worse": 1,
+     "worst": 0.20553447009557213,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 2.0,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": -0.0015399240306649409,
+     "days_that_clear": 53,
+     "total": -0.002485191563041944,
+     "ci": [
+      -0.007480245176115036,
+      0.0031439541909532125
+     ],
+     "mean": 0.0014414986829569543,
+     "better": 1,
+     "worse": 1,
+     "worst": 0.1139941248983587,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 2.0,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": -0.011587821084370176,
+     "days_that_clear": 53,
+     "total": -0.01299940741654404,
+     "ci": [
+      -0.03856329644913563,
+      0.003930449115072285
+     ],
+     "mean": -0.00020701364132236222,
+     "better": 2,
+     "worse": 1,
+     "worst": 0.14701163752569646,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 2.0,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": 0.0005399560575689577,
+     "days_that_clear": 53,
+     "total": 0.0002686139325216441,
+     "ci": [
+      -0.001300199776978217,
+      0.0035788298283029566
+     ],
+     "mean": 0.002031817257346802,
+     "better": 0,
+     "worse": 1,
+     "worst": 0.11602081438546419,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    }
+   ],
+   "speed limits": [
+    {
+     "occupancy": 0.3,
+     "gain": 0.5,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.02801183220561687,
+     "days_that_clear": 53,
+     "total": 0.020882663111905453,
+     "ci": [
+      0.001258571257305402,
+      0.04543609657613283
+     ],
+     "mean": 0.015675059696542926,
+     "better": 1,
+     "worse": 13,
+     "worst": 0.12044968382406274,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.3,
+     "gain": 0.5,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.010238263004879622,
+     "days_that_clear": 53,
+     "total": 0.008918213410252118,
+     "ci": [
+      0.0027802970564065168,
+      0.01795568939840258
+     ],
+     "mean": 0.006332766399234968,
+     "better": 0,
+     "worse": 6,
+     "worst": 0.04792687766261072,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.3,
+     "gain": 1.0,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.03576177302873873,
+     "days_that_clear": 53,
+     "total": 0.028730733865180325,
+     "ci": [
+      0.008187254344417794,
+      0.05425611148839884
+     ],
+     "mean": 0.02243832914801236,
+     "better": 0,
+     "worse": 20,
+     "worst": 0.13241000662932523,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.3,
+     "gain": 1.0,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.012118606917662644,
+     "days_that_clear": 53,
+     "total": 0.010522041263433923,
+     "ci": [
+      0.0037134621926779134,
+      0.02057753054071466
+     ],
+     "mean": 0.007857775181516757,
+     "better": 0,
+     "worse": 6,
+     "worst": 0.05277356205093642,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 0.5,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.010420782639377624,
+     "days_that_clear": 53,
+     "total": 0.01144650682982662,
+     "ci": [
+      0.005343466964515769,
+      0.018059512580122217
+     ],
+     "mean": 0.0066403339467824285,
+     "better": 0,
+     "worse": 5,
+     "worst": 0.04254399230476236,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 0.5,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.005279706986593524,
+     "days_that_clear": 53,
+     "total": 0.004146544123035278,
+     "ci": [
+      0.0005462318398725241,
+      0.00893667370887435
+     ],
+     "mean": 0.0032613125667315668,
+     "better": 0,
+     "worse": 1,
+     "worst": 0.022479908977610208,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 1.0,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.016263367332791878,
+     "days_that_clear": 53,
+     "total": 0.009664070010777293,
+     "ci": [
+      -0.005729039747305678,
+      0.024923451251829615
+     ],
+     "mean": 0.00954042758669793,
+     "better": 1,
+     "worse": 10,
+     "worst": 0.06009439595339061,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 1.0,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.007131400334264626,
+     "days_that_clear": 53,
+     "total": 0.007523877441765414,
+     "ci": [
+      0.0033697577186250715,
+      0.012098359025791615
+     ],
+     "mean": 0.004853837997495392,
+     "better": 0,
+     "worse": 5,
+     "worst": 0.027225595279765535,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 0.5,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.0026221604988163616,
+     "days_that_clear": 53,
+     "total": 0.0041784221913254704,
+     "ci": [
+      0.0012618069283030276,
+      0.0075267781358275545
+     ],
+     "mean": 0.0023488379415927962,
+     "better": 0,
+     "worse": 0,
+     "worst": 0.01526740743901267,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 0.5,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.0015268013986047269,
+     "days_that_clear": 53,
+     "total": 0.0006869892156675661,
+     "ci": [
+      -0.001274285585754123,
+      0.002799138687576967
+     ],
+     "mean": 0.0009981568261161478,
+     "better": 0,
+     "worse": 0,
+     "worst": 0.009304248036893004,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 1.0,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.0044481762534098745,
+     "days_that_clear": 53,
+     "total": 0.006240934291662281,
+     "ci": [
+      0.0019991639219974324,
+      0.010438718627735091
+     ],
+     "mean": 0.00336352633349013,
+     "better": 0,
+     "worse": 2,
+     "worst": 0.025815741443673268,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 1.0,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.002066307913695775,
+     "days_that_clear": 53,
+     "total": 0.0011973837478715943,
+     "ci": [
+      -0.0009225960428927815,
+      0.003631550132453553
+     ],
+     "mean": 0.0013555360439549968,
+     "better": 0,
+     "worse": 0,
+     "worst": 0.009511459515236353,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    }
+   ],
+   "guidance": [
+    {
+     "k": 0.5,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 0.0013267447018818768,
+     "days_that_clear": 53,
+     "total": -0.0035054215215610807,
+     "ci": [
+      -0.026691577104131094,
+      0.021311704193426356
+     ],
+     "mean": 0.0013400776869469944,
+     "better": 6,
+     "worse": 5,
+     "worst": 0.21278225887384972,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 0.5,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.012657337051503181,
+     "days_that_clear": 53,
+     "total": -0.01623975384643561,
+     "ci": [
+      -0.031339138946122544,
+      -0.003094513681286737
+     ],
+     "mean": -0.010473707483217187,
+     "better": 7,
+     "worse": 1,
+     "worst": 0.03134940086341542,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 0.5,
+     "smooth": 0.8,
+     "total_of_days_that_clear": -0.009978116209105159,
+     "days_that_clear": 53,
+     "total": -0.08846454817598393,
+     "ci": [
+      -0.24961694543934052,
+      -0.00022843932487635226
+     ],
+     "mean": -0.019749788934656398,
+     "better": 7,
+     "worse": 4,
+     "worst": 0.026647678912005146,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 1.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 9.801834156419886e-05,
+     "days_that_clear": 53,
+     "total": 0.006928931774423219,
+     "ci": [
+      -0.022310889250099563,
+      0.02970558416431364
+     ],
+     "mean": 0.0023085297748355327,
+     "better": 7,
+     "worse": 8,
+     "worst": 0.20117628954544964,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 1.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.00034499446300795267,
+     "days_that_clear": 53,
+     "total": -0.07368854050702478,
+     "ci": [
+      -0.22366471473192842,
+      0.02002643327315284
+     ],
+     "mean": -0.008943985934795284,
+     "better": 6,
+     "worse": 6,
+     "worst": 0.2712351480490296,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 1.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": -0.012631174502363951,
+     "days_that_clear": 53,
+     "total": -0.0960153163220131,
+     "ci": [
+      -0.2692967200738115,
+      -0.0017132409943423907
+     ],
+     "mean": -0.02066278551702161,
+     "better": 8,
+     "worse": 4,
+     "worst": 0.035413473131724604,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 2.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 0.033841422523493314,
+     "days_that_clear": 53,
+     "total": 0.08339056294505687,
+     "ci": [
+      0.0028368933413085275,
+      0.18812584626285161
+     ],
+     "mean": 0.033908280101714317,
+     "better": 6,
+     "worse": 12,
+     "worst": 0.8311124381685795,
+     "line_over": 3,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 2.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": 0.0034502932355415794,
+     "days_that_clear": 53,
+     "total": -0.01601165967762197,
+     "ci": [
+      -0.060336430948181294,
+      0.025250437967890418
+     ],
+     "mean": 0.000318934673405602,
+     "better": 8,
+     "worse": 8,
+     "worst": 0.2925952288814897,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 2.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": 0.0019053333417178298,
+     "days_that_clear": 53,
+     "total": -0.07845987023523726,
+     "ci": [
+      -0.2455992819647226,
+      0.02229144632883109
+     ],
+     "mean": -0.007564292961326768,
+     "better": 7,
+     "worse": 9,
+     "worst": 0.2572824293745153,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 4.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 0.0483852799065736,
+     "days_that_clear": 53,
+     "total": 0.09529251268876604,
+     "ci": [
+      0.006643530218935156,
+      0.19649215198818373
+     ],
+     "mean": 0.044455693670150565,
+     "better": 5,
+     "worse": 12,
+     "worst": 0.918271611492854,
+     "line_over": 3,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 4.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": 0.01413772573394545,
+     "days_that_clear": 53,
+     "total": 0.048710417401445216,
+     "ci": [
+      -0.011964960802189565,
+      0.12036427152653603
+     ],
+     "mean": 0.016376018087921995,
+     "better": 8,
+     "worse": 10,
+     "worst": 0.49939016793499524,
+     "line_over": 3,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 4.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": 0.00886099746576896,
+     "days_that_clear": 53,
+     "total": -0.07707100776630482,
+     "ci": [
+      -0.2527712813173139,
+      0.02828386864292952
+     ],
+     "mean": -0.003854961155556391,
+     "better": 6,
+     "worse": 9,
+     "worst": 0.2019875969928635,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 8.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 0.08284549931049079,
+     "days_that_clear": 53,
+     "total": 0.1184947504243874,
+     "ci": [
+      0.024965578420026974,
+      0.2108509759403289
+     ],
+     "mean": 0.0716696635960985,
+     "better": 4,
+     "worse": 13,
+     "worst": 1.0371760581045506,
+     "line_over": 4,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 8.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": 0.04107539477209032,
+     "days_that_clear": 53,
+     "total": 0.06785915269089204,
+     "ci": [
+      -0.003876069831730652,
+      0.1414909595730122
+     ],
+     "mean": 0.03600002673625613,
+     "better": 8,
+     "worse": 11,
+     "worst": 1.0213552670515655,
+     "line_over": 3,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 8.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": 0.037039265126243226,
+     "days_that_clear": 53,
+     "total": -0.050792372712240685,
+     "ci": [
+      -0.23422098958071794,
+      0.07434178840203079
+     ],
+     "mean": 0.017990410273395208,
+     "better": 5,
+     "worse": 12,
+     "worst": 0.5482838343502214,
+     "line_over": 3,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    }
+   ]
+  },
+  "uxsim": {
+   "perimeter": [
+    {
+     "share": 0.7,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": 0.2540238627829545,
+     "days_that_clear": 54,
+     "total": 0.2540238627829545,
+     "ci": [
+      0.15693206896599793,
+      0.3683407683133887
+     ],
+     "mean": 0.22933114890299944,
+     "better": 1,
+     "worse": 38,
+     "worst": 1.5447862393833414,
+     "line_over": 25,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 0.7,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.40051230513329994,
+     "days_that_clear": 54,
+     "total": 0.40051230513329994,
+     "ci": [
+      0.285803528152313,
+      0.5296835614510988
+     ],
+     "mean": 0.3705179015395219,
+     "better": 2,
+     "worse": 41,
+     "worst": 1.6773975044563283,
+     "line_over": 29,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 0.7,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": 0.14093724857955636,
+     "days_that_clear": 54,
+     "total": 0.14093724857955636,
+     "ci": [
+      0.06238353680431148,
+      0.243981470525632
+     ],
+     "mean": 0.12970632641989166,
+     "better": 3,
+     "worse": 27,
+     "worst": 1.8610734422953392,
+     "line_over": 11,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.0,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": 0.12839845980180709,
+     "days_that_clear": 54,
+     "total": 0.12839845980180709,
+     "ci": [
+      0.05180856638684321,
+      0.2242496208248275
+     ],
+     "mean": 0.11828821616628638,
+     "better": 4,
+     "worse": 28,
+     "worst": 1.7115123831275425,
+     "line_over": 10,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.0,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.21868823449490504,
+     "days_that_clear": 54,
+     "total": 0.21868823449490504,
+     "ci": [
+      0.1340364116658379,
+      0.31730540305664123
+     ],
+     "mean": 0.19191364435721692,
+     "better": 2,
+     "worse": 35,
+     "worst": 1.5321889943615727,
+     "line_over": 15,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.0,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": 0.026896782381801376,
+     "days_that_clear": 54,
+     "total": 0.026896782381801376,
+     "ci": [
+      -0.018613738827667488,
+      0.08853919579602379
+     ],
+     "mean": 0.04255523461021826,
+     "better": 10,
+     "worse": 14,
+     "worst": 0.6915994575690527,
+     "line_over": 7,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.4,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": 0.02462128070948144,
+     "days_that_clear": 54,
+     "total": 0.02462128070948144,
+     "ci": [
+      -0.001253946479985185,
+      0.06256432058541762
+     ],
+     "mean": 0.028011396289190582,
+     "better": 7,
+     "worse": 12,
+     "worst": 0.5615587752480193,
+     "line_over": 6,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.4,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.07746967047625519,
+     "days_that_clear": 54,
+     "total": 0.07746967047625519,
+     "ci": [
+      0.011301405396805214,
+      0.15719087707868612
+     ],
+     "mean": 0.06964525222765872,
+     "better": 6,
+     "worse": 21,
+     "worst": 1.3002283919777318,
+     "line_over": 7,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 1.4,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": 0.02342128882862693,
+     "days_that_clear": 54,
+     "total": 0.02342128882862693,
+     "ci": [
+      -0.009042507518805643,
+      0.06203414410824739
+     ],
+     "mean": 0.024857674364822557,
+     "better": 4,
+     "worse": 16,
+     "worst": 0.5425736920990649,
+     "line_over": 4,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 2.0,
+     "kp": 1.0,
+     "ki": 0.25,
+     "total_of_days_that_clear": 0.01277493655964701,
+     "days_that_clear": 54,
+     "total": 0.01277493655964701,
+     "ci": [
+      -0.006654040616186821,
+      0.03441745082803046
+     ],
+     "mean": 0.012255920763712291,
+     "better": 4,
+     "worse": 9,
+     "worst": 0.22956962386696156,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 2.0,
+     "kp": 2.0,
+     "ki": 0.5,
+     "total_of_days_that_clear": 0.05267884231407893,
+     "days_that_clear": 54,
+     "total": 0.05267884231407893,
+     "ci": [
+      -0.00027249551460811744,
+      0.14619309554437665
+     ],
+     "mean": 0.017100297634500494,
+     "better": 6,
+     "worse": 11,
+     "worst": 0.4550774866013292,
+     "line_over": 4,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "share": 2.0,
+     "kp": 0.5,
+     "ki": 0.1,
+     "total_of_days_that_clear": -0.005934843270673729,
+     "days_that_clear": 54,
+     "total": -0.005934843270673729,
+     "ci": [
+      -0.0874246499553906,
+      0.05607101501184073
+     ],
+     "mean": 0.012718996304856622,
+     "better": 6,
+     "worse": 11,
+     "worst": 0.4408999174387669,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    }
+   ],
+   "speed limits": [
+    {
+     "occupancy": 0.3,
+     "gain": 0.5,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.054930986598121345,
+     "days_that_clear": 54,
+     "total": 0.054930986598121345,
+     "ci": [
+      0.021289761637988774,
+      0.09616575474817506
+     ],
+     "mean": 0.04121479974462372,
+     "better": 4,
+     "worse": 18,
+     "worst": 0.40030969923763493,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.3,
+     "gain": 0.5,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.016405053621814325,
+     "days_that_clear": 54,
+     "total": 0.016405053621814325,
+     "ci": [
+      -0.007622322384544342,
+      0.04460413342658773
+     ],
+     "mean": 0.012966071161886639,
+     "better": 6,
+     "worse": 9,
+     "worst": 0.21869462871009504,
+     "line_over": 0,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.3,
+     "gain": 1.0,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.1178136564733332,
+     "days_that_clear": 54,
+     "total": 0.1178136564733332,
+     "ci": [
+      0.046836589411439165,
+      0.2041259130922365
+     ],
+     "mean": 0.08469603200330389,
+     "better": 4,
+     "worse": 29,
+     "worst": 0.729838385568305,
+     "line_over": 3,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.3,
+     "gain": 1.0,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.026948065584853298,
+     "days_that_clear": 54,
+     "total": 0.026948065584853298,
+     "ci": [
+      -0.009230655256916484,
+      0.06489200667991528
+     ],
+     "mean": 0.021114854299147057,
+     "better": 5,
+     "worse": 11,
+     "worst": 0.2605862863202544,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 0.5,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.07739875222837478,
+     "days_that_clear": 54,
+     "total": 0.07739875222837478,
+     "ci": [
+      0.009249480328444698,
+      0.18990175047562563
+     ],
+     "mean": 0.02859256893064477,
+     "better": 3,
+     "worse": 16,
+     "worst": 0.5385053248552292,
+     "line_over": 3,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 0.5,
+     "least": 30.0,
+     "total_of_days_that_clear": -0.002758317796696108,
+     "days_that_clear": 54,
+     "total": -0.002758317796696108,
+     "ci": [
+      -0.03748160506093713,
+      0.02756424053577055
+     ],
+     "mean": 0.002101487426596549,
+     "better": 4,
+     "worse": 9,
+     "worst": 0.11809320745379392,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 1.0,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.1068902762068269,
+     "days_that_clear": 54,
+     "total": 0.1068902762068269,
+     "ci": [
+      0.023307831531854527,
+      0.21553660930676655
+     ],
+     "mean": 0.04606900579053863,
+     "better": 2,
+     "worse": 19,
+     "worst": 0.5524204125256356,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.5,
+     "gain": 1.0,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.029794040196440053,
+     "days_that_clear": 54,
+     "total": 0.029794040196440053,
+     "ci": [
+      0.0017796703235365753,
+      0.06183731333499143
+     ],
+     "mean": 0.016262039775601034,
+     "better": 3,
+     "worse": 9,
+     "worst": 0.21229750522630275,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 0.5,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.00951192954212976,
+     "days_that_clear": 54,
+     "total": 0.00951192954212976,
+     "ci": [
+      -0.0015673777950930307,
+      0.023613833371819236
+     ],
+     "mean": 0.00617984412862338,
+     "better": 2,
+     "worse": 7,
+     "worst": 0.09521633517999417,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 0.5,
+     "least": 30.0,
+     "total_of_days_that_clear": -0.007727346205475438,
+     "days_that_clear": 54,
+     "total": -0.007727346205475438,
+     "ci": [
+      -0.04479143275148469,
+      0.019535942826069554
+     ],
+     "mean": 0.0009320106120691563,
+     "better": 2,
+     "worse": 4,
+     "worst": 0.09528231199934933,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 1.0,
+     "least": 20.0,
+     "total_of_days_that_clear": 0.015533244699475812,
+     "days_that_clear": 54,
+     "total": 0.015533244699475812,
+     "ci": [
+      -0.0008364107173856411,
+      0.031663366128151835
+     ],
+     "mean": 0.01184414878133877,
+     "better": 4,
+     "worse": 12,
+     "worst": 0.10366878514388334,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "occupancy": 0.7,
+     "gain": 1.0,
+     "least": 30.0,
+     "total_of_days_that_clear": 0.002503518285480011,
+     "days_that_clear": 54,
+     "total": 0.002503518285480011,
+     "ci": [
+      -0.020249718372274454,
+      0.02476802803937435
+     ],
+     "mean": 0.003796076186657338,
+     "better": 2,
+     "worse": 5,
+     "worst": 0.10651974792713004,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    }
+   ],
+   "guidance": [
+    {
+     "k": 0.5,
+     "smooth": 0.0,
+     "total_of_days_that_clear": -0.0332179894436756,
+     "days_that_clear": 54,
+     "total": -0.0332179894436756,
+     "ci": [
+      -0.11601567892982376,
+      0.02070171666009259
+     ],
+     "mean": -0.00731231183291825,
+     "better": 9,
+     "worse": 9,
+     "worst": 0.16186268487454525,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 0.5,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.009652167521818189,
+     "days_that_clear": 54,
+     "total": -0.009652167521818189,
+     "ci": [
+      -0.03503779741676743,
+      0.013808656963307587
+     ],
+     "mean": -0.00525637397698242,
+     "better": 8,
+     "worse": 7,
+     "worst": 0.17516420167273083,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 0.5,
+     "smooth": 0.8,
+     "total_of_days_that_clear": 0.09336464847019665,
+     "days_that_clear": 54,
+     "total": 0.09336464847019665,
+     "ci": [
+      -0.012127180081048966,
+      0.30594254175140595
+     ],
+     "mean": 0.02118262212412203,
+     "better": 7,
+     "worse": 10,
+     "worst": 0.9973903073003947,
+     "line_over": 1,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 1.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": -0.016466197121531967,
+     "days_that_clear": 54,
+     "total": -0.016466197121531967,
+     "ci": [
+      -0.0945868181695049,
+      0.057974679962023934
+     ],
+     "mean": 0.005022032327847148,
+     "better": 10,
+     "worse": 8,
+     "worst": 0.8069271842366399,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 1.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.0383966386739496,
+     "days_that_clear": 54,
+     "total": -0.0383966386739496,
+     "ci": [
+      -0.14193337492281088,
+      0.02657870615865585
+     ],
+     "mean": -0.0065852227054205015,
+     "better": 11,
+     "worse": 10,
+     "worst": 0.17726677164597127,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 1.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": -0.025100253868983957,
+     "days_that_clear": 54,
+     "total": -0.025100253868983957,
+     "ci": [
+      -0.0832090522104059,
+      0.01536432174191887
+     ],
+     "mean": -0.0060977117636590306,
+     "better": 10,
+     "worse": 10,
+     "worst": 0.18828687050359716,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 2.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": -0.02944150779483301,
+     "days_that_clear": 54,
+     "total": -0.02944150779483301,
+     "ci": [
+      -0.1381153385685627,
+      0.06830330497232603
+     ],
+     "mean": 0.004302745735300428,
+     "better": 13,
+     "worse": 14,
+     "worst": 0.8819874308935405,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 2.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.019724414013692515,
+     "days_that_clear": 54,
+     "total": -0.019724414013692515,
+     "ci": [
+      -0.07944708862861723,
+      0.031049339433155094
+     ],
+     "mean": -0.004170524509079732,
+     "better": 13,
+     "worse": 8,
+     "worst": 0.21226768585131905,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 2.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": -0.03263485120944998,
+     "days_that_clear": 54,
+     "total": -0.03263485120944998,
+     "ci": [
+      -0.10950070628972328,
+      0.021703517875616547
+     ],
+     "mean": -0.009898713595191011,
+     "better": 13,
+     "worse": 8,
+     "worst": 0.1845492949705998,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 4.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 0.01292739789649322,
+     "days_that_clear": 54,
+     "total": 0.01292739789649322,
+     "ci": [
+      -0.0687643860096817,
+      0.10656499776851751
+     ],
+     "mean": 0.027193341529325288,
+     "better": 14,
+     "worse": 14,
+     "worst": 0.959613796899367,
+     "line_over": 4,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 4.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.04054363679911266,
+     "days_that_clear": 54,
+     "total": -0.04054363679911266,
+     "ci": [
+      -0.14421570689346275,
+      0.03592919077538912
+     ],
+     "mean": -0.007963600605339294,
+     "better": 13,
+     "worse": 11,
+     "worst": 0.26272819007430503,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 4.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": -0.010609132706954516,
+     "days_that_clear": 54,
+     "total": -0.010609132706954516,
+     "ci": [
+      -0.07892478049120596,
+      0.051865523158530394
+     ],
+     "mean": 0.002426942851700531,
+     "better": 12,
+     "worse": 7,
+     "worst": 0.5237206445210982,
+     "line_over": 2,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 8.0,
+     "smooth": 0.0,
+     "total_of_days_that_clear": 0.034708798885158654,
+     "days_that_clear": 54,
+     "total": 0.034708798885158654,
+     "ci": [
+      -0.047901317899570556,
+      0.11194834195868852
+     ],
+     "mean": 0.04447502296338701,
+     "better": 8,
+     "worse": 20,
+     "worst": 0.5004852429068904,
+     "line_over": 4,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 8.0,
+     "smooth": 0.5,
+     "total_of_days_that_clear": -0.005993148919926972,
+     "days_that_clear": 54,
+     "total": -0.005993148919926972,
+     "ci": [
+      -0.14934163766006422,
+      0.1657828879289383
+     ],
+     "mean": 0.0190736953308297,
+     "better": 14,
+     "worse": 11,
+     "worst": 1.451789690015413,
+     "line_over": 2,
+     "more_left": 1,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    },
+    {
+     "k": 8.0,
+     "smooth": 0.8,
+     "total_of_days_that_clear": -0.041987788315555497,
+     "days_that_clear": 54,
+     "total": -0.041987788315555497,
+     "ci": [
+      -0.1502782702987915,
+      0.03500126384019365
+     ],
+     "mean": -0.005186632186434781,
+     "better": 9,
+     "worse": 10,
+     "worst": 0.2654109589041096,
+     "line_over": 1,
+     "more_left": 0,
+     "two_shut": 0,
+     "holds": 0,
+     "decisions": 0,
+     "days": 54
+    }
+   ]
+  }
+ }
+}

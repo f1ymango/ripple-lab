@@ -35,8 +35,8 @@ capacity drop, exactly as `Engine.run(drop="ltm")`.
 
 | | |
 |---|---|
-| Action | `Box(0, 1, (levers,))`, levers in order meters then speed limits. A meter releases that share of its ramp's capacity; a speed limit is 20 + a (free speed − 20) km/h, so 1 means no control. `act_to_levers` / `levers_to_act` convert. |
-| Observation | lane density (veh/km/lane) of every road piece; per meter, vehicles waiting and arriving demand (veh/h); elapsed share of the horizon. `env.observation` keeps the full `Observation` that the lab's controllers use. |
+| Action | `Box(0, 1, (levers,))`, levers in order meters, speed limits, signals. A meter releases that share of its ramp's capacity; a speed limit is 20 + a (free speed − 20) km/h, so 1 means no control. A signal is asked for stage `floor(a x stages)` and obeys through its own minimum green and intergreen. `act_to_levers` / `levers_to_act` convert. |
+| Observation | lane density (veh/km/lane) of every road piece; per meter, vehicles waiting and arriving demand (veh/h); per signal, the green stage (0 in the intergreen), seconds of green and vehicles queued on each approach; elapsed share of the horizon. `env.observation` keeps the full `Observation` that the lab's controllers use. |
 | Reward | minus (vehicle-hours in the period + speed-limit crossing delay the LTM does not simulate). |
 | End | `terminated` at the scenario's horizon (the task's end, not a time limit); `info["episode"]` then holds the totals and the guardrail. |
 | Noise | `reset(seed=s, options={"noise": {...}})` draws S4's multiplicative demand noise for that episode; without it the episode is deterministic. |
@@ -84,6 +84,11 @@ noisy: {seeds, noise, scores_veh_h, score_mean_veh_h, score_sd_veh_h, storage_ex
    `limit_delay_veh_h`, and the return is minus their sum.
 5. The same noise seed gives the same episode; another seed a different
    one; no noise returns to the deterministic demand.
+6. (24 Dec 2026, with the signal levers) Max-pressure through the
+   environment gives its own `Engine.run` time spent, on the isolated junction
+   and on the 2x2 grid; the API checks pass with signals. All pass
+   ([tests](../tests/test_env.py)). With signals the engine step is 1 s; use a
+   control period of 5-10 s.
 
 ## Results (1 Dec 2026)
 

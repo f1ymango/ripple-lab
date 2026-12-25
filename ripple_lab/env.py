@@ -13,11 +13,16 @@ known answers: docs/benchmark-format.md.
 
 Action: one value in [0, 1] per lever, in the order of ``levers``. A meter
 releases that share of its ramp's capacity; a speed limit is
-``min_speed + a (free speed - min_speed)`` km/h (1 = no limit).
+``min_speed + a (free speed - min_speed)`` km/h (1 = no limit). A signal is
+asked for the stage ``floor(a x stages)``; it obeys through its own minimum
+green and intergreen (:class:`~ripple_lab.signals.SignalState`).
 
 Observation (Gymnasium): lane density (veh/km/lane) of every road piece, then
-per meter the vehicles waiting and the arriving demand (veh/h), then the
-elapsed share of the horizon.
+per meter the vehicles waiting and the arriving demand (veh/h), then per
+signal the green stage (1 = the first; 0 in the intergreen), seconds of green
+so far and the vehicles queued on each approach, then the elapsed share of the
+horizon. With signals the step is 1 s and a control period of 5-10 s suits
+most controllers.
 
 Reward per period: minus the vehicle-hours spent in it (road, ramps and
 origin queues, as ``Run.metrics["total_time_spent_veh_h"]``) and minus the
@@ -44,6 +49,7 @@ except ImportError as exc:  # pragma: no cover
     raise ImportError("ripple_lab.env needs the 'env' extra: pip install gymnasium pettingzoo") from exc
 
 from .engine_unsim import RAMPS, Engine, Observation
+from .signals import SignalState
 
 MIN_SPEED = 20.0  # km/h, lowest speed limit an action can set
 
@@ -53,14 +59,17 @@ class RippleEnv(gym.Env):
 
     metadata = {"render_modes": []}
 
-    def __init__(self, sc: dict, control_period_s: float = 60.0, storage: bool = False, dt_s: float = 10.0,
+    def __init__(self, sc: dict, control_period_s: float = 60.0, storage: bool = False, dt_s: float | None = None,
                  horizon_s: float | None = None):
+        if dt_s is None:
+            dt_s = 1.0 if any(lv["type"] == "signal" for lv in sc.get("levers", [])) else 10.0
         self.base = Engine(sc, dt_s, horizon_s)
         self.period, self.storage = float(control_period_s), bool(storage)
         e = self.base
-        self.levers = list(e.meters) + list(e.speed_levers)
+        self.levers = list(e.meters) + list(e.speed_levers) + list(e.signals)
+        self.approaches = {lv: [l for st in sp.stages for l in st] for lv, sp in e.signals.items()}
         self.road_pieces = [pc.name for pc in e.all_pieces if pc.facility not in RAMPS]
-        n_obs = len(self.road_pieces) + 2 * len(e.meters) + 1
+        n_obs = len(self.road_pieces) + 2 * len(e.meters) + sum(2 + len(x) for x in self.approaches.values()) + 1
         self.observation_space = spaces.Box(0.0, np.inf, (n_obs,), np.float64)
         self.action_space = spaces.Box(0.0, 1.0, (len(self.levers),), np.float64)
         self.engine = e
@@ -73,7 +82,7 @@ class RippleEnv(gym.Env):
         return self._jm
 
     def act_to_levers(self, action) -> dict[str, float]:
-        """Action in [0, 1] per lever -> meter rates (veh/h) and limits (km/h)."""
+        """Action in [0, 1] per lever -> meter rates (veh/h), limits (km/h) and stages."""
         e = self.engine
         a = np.clip(np.asarray(action, float).reshape(-1), 0.0, 1.0)
         out = {}
@@ -81,6 +90,8 @@ class RippleEnv(gym.Env):
             if lv in e.meters:
                 pc = e.piece_of[e.meters[lv]]
                 out[lv] = float(x * pc.lanes * pc.lane_capacity)
+            elif lv in e.signals:
+                out[lv] = min(int(x * len(e.signals[lv].stages)), len(e.signals[lv].stages) - 1)
             else:
                 v_free = max(e.piece_of[n].free_speed for n in e.speed_levers[lv])
                 out[lv] = float(MIN_SPEED + x * (v_free - MIN_SPEED))
@@ -91,6 +102,9 @@ class RippleEnv(gym.Env):
         e = self.engine
         a = np.ones(len(self.levers))
         for j, lv in enumerate(self.levers):
+            if lv in e.signals:  # a signal not mentioned stays where it is
+                a[j] = (values.get(lv, self.signals[lv].target) + 0.5) / len(e.signals[lv].stages)
+                continue
             if lv not in values:
                 continue
             if lv in e.meters:
@@ -105,11 +119,17 @@ class RippleEnv(gym.Env):
         e = self.engine
         x = [obs.lane_density[n] for n in self.road_pieces]
         x += [obs.ramp_waiting[lv] for lv in e.meters] + [obs.ramp_demand[lv] for lv in e.meters]
+        for lv in e.signals:
+            x += self._signal_view(obs, lv)
         x.append(min(obs.t_s / (e.tsize * e.dt), 1.0))
         return np.maximum(np.asarray(x, np.float64), 0.0)
 
+    def _signal_view(self, obs: Observation, lv: str) -> list[float]:
+        stage, inter, green_s = obs.signals[lv]
+        return [0.0 if inter else stage + 1.0, green_s] + [obs.link_queue[l] for l in self.approaches[lv]]
+
     def _observe(self):
-        self.observation = self.engine._observe_carry(self.carry, self.k0, self._model(), self.dropped)
+        self.observation = self.engine._observe_carry(self.carry, self.k0, self._model(), self.dropped, self.signals)
         return self._vector(self.observation)
 
     # ---------------------------------------------------------------- API
@@ -130,6 +150,7 @@ class RippleEnv(gym.Env):
         self.k0 = 0
         self.meter = np.array([e.piece_of[x].lanes * e.piece_of[x].lane_capacity for x in e.meters.values()])
         self.limits = e.no_limits()
+        self.signals = {lv: SignalState.start(sp) for lv, sp in e.signals.items()}
         self._arr = np.zeros(n)  # cumulative arrivals and departures at the start of the next step
         self._dep = np.zeros(n)
         self._last_in = np.zeros(n)  # vehicles that entered each link in the previous step
@@ -146,10 +167,13 @@ class RippleEnv(gym.Env):
             self.meter[j] = values[lv]
         self.limits.update({lv: values[lv] for lv in e.speed_levers})
         n = min(jm.steps_per_period, e.tsize - self.k0)
+        green = np.ones(jm.config.n_links)
+        if e.signals:  # the signals' states do not depend on traffic: a period's greens at once
+            green = np.array([e.signal_step(self.signals, {lv: values[lv] for lv in e.signals})[0] for _ in range(n)], float)
         self.carry, self.dropped, outs, _ = jm.chunk(n)(self.carry, self.dropped, self.k0,
                                                         jnp.array(self.meter, dtype=jnp.float64),
                                                         jnp.array(e.limit_factors(self.limits)),
-                                                        jnp.ones(jm.config.n_links))
+                                                        jnp.array(green))
         tts, delay = self._account(np.array(outs.inflow_rates), np.array(outs.outflow_rates),
                                    np.array(outs.demand_queue)[:, np.array(jm.origin_nodes)])
         self.totals["total_time_spent_veh_h"] += tts
@@ -199,7 +223,8 @@ class RippleParallelEnv(ParallelEnv):
     Local observation: lane density of the lever's ``measure`` pieces (a meter
     without one measures the first road piece after its merge), then for a
     meter its waiting vehicles and arriving demand, for a speed limit the
-    lane density of its area pieces; then the elapsed share of the horizon.
+    lane density of its area pieces, for a signal its stage, seconds of green
+    and approach queues; then the elapsed share of the horizon.
     """
 
     metadata = {"name": "ripple_parallel_v0", "render_modes": []}
@@ -225,7 +250,8 @@ class RippleParallelEnv(ParallelEnv):
 
     def _local_names(self, lv):
         e = self.env.engine
-        extra = ["waiting", "demand"] if lv in e.meters else e.speed_levers[lv]
+        extra = (["waiting", "demand"] if lv in e.meters else ["stage", "green"] + self.env.approaches[lv] if lv in e.signals
+                 else e.speed_levers[lv])
         return self._measure[lv] + list(extra)
 
     def observation_space(self, agent):
@@ -242,6 +268,8 @@ class RippleParallelEnv(ParallelEnv):
             x = [o.lane_density[n] for n in self._measure[lv]]
             if lv in e.meters:
                 x += [o.ramp_waiting[lv], o.ramp_demand[lv]]
+            elif lv in e.signals:
+                x += self.env._signal_view(o, lv)
             else:
                 x += [o.lane_density[n] for n in e.speed_levers[lv]]
             out[lv] = np.maximum(np.asarray(x + [frac], np.float64), 0.0)

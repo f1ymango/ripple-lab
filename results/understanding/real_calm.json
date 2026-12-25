@@ -1,0 +1,6857 @@
+{
+ "code": {
+  "commit": "16985d5241b54834bfcb86d569ed8236a94abdbd",
+  "dirty": false,
+  "source_sha256": "9d43a6af0012bf32dbf08374795890da72b6a87fc54872474f5892f69d9f12b4"
+ },
+ "versions": {
+  "truth": "waiting counts, sure",
+  "usual belief": "waiting counts"
+ },
+ "verdict": {
+  "days": 200,
+  "truth against nothing": [
+   -0.044621044128672516,
+   [
+    -0.06397630098241461,
+    -0.02497078315247886
+   ]
+  ],
+  "truth against usual belief": [
+   -0.020445333980013136,
+   [
+    -0.032489253395914096,
+    -0.009984181650728374
+   ]
+  ],
+  "truth against reflex": [
+   -0.030031894145931215,
+   [
+    -0.04501702688344787,
+    -0.01623565658018016
+   ]
+  ],
+  "usual belief against nothing": [
+   -0.02468030727359738,
+   [
+    -0.04624974638168861,
+    -0.0035023340155881364
+   ]
+  ],
+  "reflex against nothing": [
+   -0.015040855358739225,
+   [
+    -0.03790185059755159,
+    0.007760686662394129
+   ]
+  ],
+  "days over 10% worse than nothing": {
+   "nothing": 0,
+   "reflex": 8,
+   "truth": 0,
+   "usual belief": 5
+  }
+ },
+ "rows": [
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110076,
+   "controller": "nothing",
+   "J": 501.97510337601835,
+   "foreseen_told": 501.26300048828125,
+   "foreseen_usual": 529.7442016601562
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110076,
+   "controller": "reflex",
+   "J": 423.3237636977885,
+   "foreseen_told": 423.2760314941406,
+   "foreseen_usual": 429.506103515625
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110076,
+   "controller": "truth",
+   "J": 421.4950009805845,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110076,
+   "controller": "usual belief",
+   "J": 423.06761702133184,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "nothing",
+   "J": 326.820635967862,
+   "foreseen_told": 327.1134948730469,
+   "foreseen_usual": 327.1134948730469
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "reflex",
+   "J": 327.4871438666525,
+   "foreseen_told": 327.78759765625,
+   "foreseen_usual": 328.45599365234375
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "truth",
+   "J": 326.820635967862,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "usual belief",
+   "J": 327.4871438666525,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "nothing",
+   "J": 412.11359990471396,
+   "foreseen_told": 412.408447265625,
+   "foreseen_usual": 424.3189392089844
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "reflex",
+   "J": 381.94809896108006,
+   "foreseen_told": 382.3800964355469,
+   "foreseen_usual": 385.47509765625
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "truth",
+   "J": 380.59069904345563,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "usual belief",
+   "J": 382.35767464728144,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "nothing",
+   "J": 252.82354165339234,
+   "foreseen_told": 253.062255859375,
+   "foreseen_usual": 253.062255859375
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "reflex",
+   "J": 253.2157497660156,
+   "foreseen_told": 253.5108642578125,
+   "foreseen_usual": 253.77867126464844
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "truth",
+   "J": 252.82354165339234,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "usual belief",
+   "J": 253.21649334566723,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110084,
+   "controller": "nothing",
+   "J": 294.46245601646604,
+   "foreseen_told": 294.7198791503906,
+   "foreseen_usual": 294.7198791503906
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110084,
+   "controller": "reflex",
+   "J": 295.13888247556866,
+   "foreseen_told": 295.42254638671875,
+   "foreseen_usual": 296.2217102050781
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110084,
+   "controller": "truth",
+   "J": 294.46245601646604,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110084,
+   "controller": "usual belief",
+   "J": 295.13888247556866,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "nothing",
+   "J": 349.3250285802727,
+   "foreseen_told": 349.80078125,
+   "foreseen_usual": 349.0862731933594
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "reflex",
+   "J": 336.5121224155935,
+   "foreseen_told": 336.85546875,
+   "foreseen_usual": 338.21783447265625
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "truth",
+   "J": 336.81511773253516,
+   "holds": 2
+  },
+  {
+   "city": "A",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "usual belief",
+   "J": 336.5121224155935,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110180,
+   "controller": "nothing",
+   "J": 420.5520381489245,
+   "foreseen_told": 420.97247314453125,
+   "foreseen_usual": 420.97247314453125
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110180,
+   "controller": "reflex",
+   "J": 407.02344959304634,
+   "foreseen_told": 407.50579833984375,
+   "foreseen_usual": 632.6790771484375
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110180,
+   "controller": "truth",
+   "J": 386.96867108044563,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110180,
+   "controller": "usual belief",
+   "J": 401.15453464345364,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "nothing",
+   "J": 165.32052466403766,
+   "foreseen_told": 165.41110229492188,
+   "foreseen_usual": 165.41110229492188
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "reflex",
+   "J": 165.4129874497304,
+   "foreseen_told": 165.53147888183594,
+   "foreseen_usual": 165.5761260986328
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "truth",
+   "J": 165.32052466403766,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "usual belief",
+   "J": 165.4129874497304,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110185,
+   "controller": "nothing",
+   "J": 256.5583642679322,
+   "foreseen_told": 256.8455505371094,
+   "foreseen_usual": 256.8455505371094
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110185,
+   "controller": "reflex",
+   "J": 251.7960771613674,
+   "foreseen_told": 252.14892578125,
+   "foreseen_usual": 258.6825256347656
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110185,
+   "controller": "truth",
+   "J": 249.79040611638214,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "barcelona-gracia",
+   "day": 110185,
+   "controller": "usual belief",
+   "J": 248.6399508603018,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110376,
+   "controller": "nothing",
+   "J": 446.4135808161425,
+   "foreseen_told": 446.7528076171875,
+   "foreseen_usual": 446.4541015625
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110376,
+   "controller": "reflex",
+   "J": 447.272240881878,
+   "foreseen_told": 449.4191589355469,
+   "foreseen_usual": 454.1045227050781
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110376,
+   "controller": "truth",
+   "J": 446.4135808161425,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110376,
+   "controller": "usual belief",
+   "J": 446.16373295930083,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110384,
+   "controller": "nothing",
+   "J": 319.97320006586574,
+   "foreseen_told": 320.16986083984375,
+   "foreseen_usual": 320.16986083984375
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110384,
+   "controller": "reflex",
+   "J": 320.7319317800561,
+   "foreseen_told": 321.59423828125,
+   "foreseen_usual": 323.8470764160156
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110384,
+   "controller": "truth",
+   "J": 319.97320006586574,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "paris-etoile",
+   "day": 110384,
+   "controller": "usual belief",
+   "J": 321.0003470086754,
+   "holds": 2
+  },
+  {
+   "city": "A",
+   "district": "paris-bastille",
+   "day": 110476,
+   "controller": "nothing",
+   "J": 601.3102409027464,
+   "foreseen_told": 603.9527587890625,
+   "foreseen_usual": 589.6728515625
+  },
+  {
+   "city": "A",
+   "district": "paris-bastille",
+   "day": 110476,
+   "controller": "reflex",
+   "J": 553.6496850753098,
+   "foreseen_told": 558.4827270507812,
+   "foreseen_usual": 504.9135437011719
+  },
+  {
+   "city": "A",
+   "district": "paris-bastille",
+   "day": 110476,
+   "controller": "truth",
+   "J": 528.5218529623494,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "paris-bastille",
+   "day": 110476,
+   "controller": "usual belief",
+   "J": 551.705100527071,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "paris-italie",
+   "day": 110581,
+   "controller": "nothing",
+   "J": 442.53676114648437,
+   "foreseen_told": 441.98760986328125,
+   "foreseen_usual": 459.2025146484375
+  },
+  {
+   "city": "A",
+   "district": "paris-italie",
+   "day": 110581,
+   "controller": "reflex",
+   "J": 443.46266047775595,
+   "foreseen_told": 444.02227783203125,
+   "foreseen_usual": 444.4934387207031
+  },
+  {
+   "city": "A",
+   "district": "paris-italie",
+   "day": 110581,
+   "controller": "truth",
+   "J": 447.1527139698221,
+   "holds": 3
+  },
+  {
+   "city": "A",
+   "district": "paris-italie",
+   "day": 110581,
+   "controller": "usual belief",
+   "J": 443.5216056752751,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110682,
+   "controller": "nothing",
+   "J": 301.58146887958446,
+   "foreseen_told": 301.57196044921875,
+   "foreseen_usual": 253.27285766601562
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110682,
+   "controller": "reflex",
+   "J": 201.60884993962472,
+   "foreseen_told": 201.65899658203125,
+   "foreseen_usual": 204.6434326171875
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110682,
+   "controller": "truth",
+   "J": 201.18628781253977,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110682,
+   "controller": "usual belief",
+   "J": 202.83502970528824,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110684,
+   "controller": "nothing",
+   "J": 160.74547260574911,
+   "foreseen_told": 160.79428100585938,
+   "foreseen_usual": 160.79428100585938
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110684,
+   "controller": "reflex",
+   "J": 161.55700859141248,
+   "foreseen_told": 161.58770751953125,
+   "foreseen_usual": 161.5643768310547
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110684,
+   "controller": "truth",
+   "J": 161.5076370519762,
+   "holds": 3
+  },
+  {
+   "city": "A",
+   "district": "tokyo-shibuya",
+   "day": 110684,
+   "controller": "usual belief",
+   "J": 161.5361949300892,
+   "holds": 2
+  },
+  {
+   "city": "A",
+   "district": "tokyo-asakusa",
+   "day": 110779,
+   "controller": "nothing",
+   "J": 359.85549257560797,
+   "foreseen_told": 360.4331970214844,
+   "foreseen_usual": 360.4331970214844
+  },
+  {
+   "city": "A",
+   "district": "tokyo-asakusa",
+   "day": 110779,
+   "controller": "reflex",
+   "J": 361.31029184626993,
+   "foreseen_told": 361.85186767578125,
+   "foreseen_usual": 362.4388427734375
+  },
+  {
+   "city": "A",
+   "district": "tokyo-asakusa",
+   "day": 110779,
+   "controller": "truth",
+   "J": 359.85549257560797,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "tokyo-asakusa",
+   "day": 110779,
+   "controller": "usual belief",
+   "J": 361.31029184626993,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "nothing",
+   "J": 491.1650432657335,
+   "foreseen_told": 491.63677978515625,
+   "foreseen_usual": 491.63677978515625
+  },
+  {
+   "city": "A",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "reflex",
+   "J": 493.63232089879733,
+   "foreseen_told": 493.9961242675781,
+   "foreseen_usual": 499.67303466796875
+  },
+  {
+   "city": "A",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "truth",
+   "J": 491.1650432657335,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "usual belief",
+   "J": 493.62655979606166,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "chicago-hydepark",
+   "day": 111179,
+   "controller": "nothing",
+   "J": 301.0078567985592,
+   "foreseen_told": 299.8805236816406,
+   "foreseen_usual": 298.57379150390625
+  },
+  {
+   "city": "A",
+   "district": "chicago-hydepark",
+   "day": 111179,
+   "controller": "reflex",
+   "J": 303.18677860378915,
+   "foreseen_told": 302.3606262207031,
+   "foreseen_usual": 298.9349365234375
+  },
+  {
+   "city": "A",
+   "district": "chicago-hydepark",
+   "day": 111179,
+   "controller": "truth",
+   "J": 297.94842825163664,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "chicago-hydepark",
+   "day": 111179,
+   "controller": "usual belief",
+   "J": 301.2903544052663,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111276,
+   "controller": "nothing",
+   "J": 259.2986286824098,
+   "foreseen_told": 259.5617980957031,
+   "foreseen_usual": 259.5617980957031
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111276,
+   "controller": "reflex",
+   "J": 261.34379246062343,
+   "foreseen_told": 261.50885009765625,
+   "foreseen_usual": 262.8667907714844
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111276,
+   "controller": "truth",
+   "J": 259.2986286824098,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111276,
+   "controller": "usual belief",
+   "J": 261.34379246062343,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "nothing",
+   "J": 366.0963652721372,
+   "foreseen_told": 366.53253173828125,
+   "foreseen_usual": 366.53253173828125
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "reflex",
+   "J": 368.5255273466917,
+   "foreseen_told": 368.916259765625,
+   "foreseen_usual": 406.4944152832031
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "truth",
+   "J": 360.71065398395274,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "usual belief",
+   "J": 365.5699500404882,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111283,
+   "controller": "nothing",
+   "J": 269.46112171775604,
+   "foreseen_told": 269.6912536621094,
+   "foreseen_usual": 269.6912536621094
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111283,
+   "controller": "reflex",
+   "J": 271.3269882913113,
+   "foreseen_told": 271.5543212890625,
+   "foreseen_usual": 286.47021484375
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111283,
+   "controller": "truth",
+   "J": 269.46112171775604,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "london-camden",
+   "day": 111283,
+   "controller": "usual belief",
+   "J": 269.4731393709588,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "london-city",
+   "day": 111381,
+   "controller": "nothing",
+   "J": 242.1496365480502,
+   "foreseen_told": 242.70791625976562,
+   "foreseen_usual": 242.70791625976562
+  },
+  {
+   "city": "A",
+   "district": "london-city",
+   "day": 111381,
+   "controller": "reflex",
+   "J": 244.68998450875645,
+   "foreseen_told": 244.91604614257812,
+   "foreseen_usual": 247.69639587402344
+  },
+  {
+   "city": "A",
+   "district": "london-city",
+   "day": 111381,
+   "controller": "truth",
+   "J": 242.1496365480502,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "london-city",
+   "day": 111381,
+   "controller": "usual belief",
+   "J": 244.2683855279673,
+   "holds": 13
+  },
+  {
+   "city": "A",
+   "district": "london-brixton",
+   "day": 111484,
+   "controller": "nothing",
+   "J": 251.8181186811117,
+   "foreseen_told": 251.94064331054688,
+   "foreseen_usual": 251.94064331054688
+  },
+  {
+   "city": "A",
+   "district": "london-brixton",
+   "day": 111484,
+   "controller": "reflex",
+   "J": 255.1024431914495,
+   "foreseen_told": 255.2300567626953,
+   "foreseen_usual": 256.531982421875
+  },
+  {
+   "city": "A",
+   "district": "london-brixton",
+   "day": 111484,
+   "controller": "truth",
+   "J": 255.0998687578432,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "london-brixton",
+   "day": 111484,
+   "controller": "usual belief",
+   "J": 254.86525725702015,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111580,
+   "controller": "nothing",
+   "J": 201.31173795622593,
+   "foreseen_told": 201.32847595214844,
+   "foreseen_usual": 201.32847595214844
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111580,
+   "controller": "reflex",
+   "J": 201.35470560598333,
+   "foreseen_told": 201.37063598632812,
+   "foreseen_usual": 201.42434692382812
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111580,
+   "controller": "truth",
+   "J": 201.31173795622593,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111580,
+   "controller": "usual belief",
+   "J": 201.40326440372863,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "nothing",
+   "J": 263.12835683770277,
+   "foreseen_told": 262.9308166503906,
+   "foreseen_usual": 262.9308166503906
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "reflex",
+   "J": 263.2404964428987,
+   "foreseen_told": 263.003662109375,
+   "foreseen_usual": 263.07373046875
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "truth",
+   "J": 261.01599682414684,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "usual belief",
+   "J": 263.12835683770277,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111678,
+   "controller": "nothing",
+   "J": 242.518633674808,
+   "foreseen_told": 242.63406372070312,
+   "foreseen_usual": 242.63406372070312
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111678,
+   "controller": "reflex",
+   "J": 247.8725583870394,
+   "foreseen_told": 247.60577392578125,
+   "foreseen_usual": 247.41064453125
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111678,
+   "controller": "truth",
+   "J": 242.518633674808,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111678,
+   "controller": "usual belief",
+   "J": 247.8725583870394,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "nothing",
+   "J": 210.3110292112737,
+   "foreseen_told": 210.3966827392578,
+   "foreseen_usual": 210.3966827392578
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "reflex",
+   "J": 212.32074939701064,
+   "foreseen_told": 212.4414825439453,
+   "foreseen_usual": 213.27699279785156
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "truth",
+   "J": 210.3110292112737,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "usual belief",
+   "J": 212.29859698931818,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "nothing",
+   "J": 173.783032533957,
+   "foreseen_told": 173.81114196777344,
+   "foreseen_usual": 173.81114196777344
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "reflex",
+   "J": 174.42129405768804,
+   "foreseen_told": 174.41726684570312,
+   "foreseen_usual": 175.00213623046875
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "truth",
+   "J": 174.42129405768804,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "usual belief",
+   "J": 174.40354648111423,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111779,
+   "controller": "nothing",
+   "J": 171.5010532011128,
+   "foreseen_told": 171.517333984375,
+   "foreseen_usual": 171.517333984375
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111779,
+   "controller": "reflex",
+   "J": 173.70787758015445,
+   "foreseen_told": 173.6464080810547,
+   "foreseen_usual": 178.58648681640625
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111779,
+   "controller": "truth",
+   "J": 172.8547475757247,
+   "holds": 3
+  },
+  {
+   "city": "A",
+   "district": "berlin-kreuzberg",
+   "day": 111779,
+   "controller": "usual belief",
+   "J": 174.15204342356063,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "nothing",
+   "J": 402.2187926279566,
+   "foreseen_told": 403.34405517578125,
+   "foreseen_usual": 392.3988037109375
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "reflex",
+   "J": 362.6142689637007,
+   "foreseen_told": 363.6965026855469,
+   "foreseen_usual": 366.6846923828125
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "truth",
+   "J": 363.48613667517964,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "usual belief",
+   "J": 371.5793178370032,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "nothing",
+   "J": 343.4670735573059,
+   "foreseen_told": 344.19140625,
+   "foreseen_usual": 351.051025390625
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "reflex",
+   "J": 331.42622251792454,
+   "foreseen_told": 332.2181396484375,
+   "foreseen_usual": 332.42242431640625
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "truth",
+   "J": 326.86763973462416,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "usual belief",
+   "J": 334.7686075230456,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "nothing",
+   "J": 126.1339558523253,
+   "foreseen_told": 126.11436462402344,
+   "foreseen_usual": 126.11436462402344
+  },
+  {
+   "city": "A",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "reflex",
+   "J": 126.14146608476027,
+   "foreseen_told": 126.1240005493164,
+   "foreseen_usual": 126.14015197753906
+  },
+  {
+   "city": "A",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "truth",
+   "J": 126.1339558523253,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "usual belief",
+   "J": 126.14071481253102,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112179,
+   "controller": "nothing",
+   "J": 421.3014910543328,
+   "foreseen_told": 421.50689697265625,
+   "foreseen_usual": 421.50689697265625
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112179,
+   "controller": "reflex",
+   "J": 421.3761140879741,
+   "foreseen_told": 421.5810546875,
+   "foreseen_usual": 421.6873779296875
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112179,
+   "controller": "truth",
+   "J": 421.3014910543328,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112179,
+   "controller": "usual belief",
+   "J": 421.3761140879741,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "nothing",
+   "J": 388.35125204905194,
+   "foreseen_told": 388.4731750488281,
+   "foreseen_usual": 388.4731750488281
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "reflex",
+   "J": 388.42077843774143,
+   "foreseen_told": 388.5316467285156,
+   "foreseen_usual": 388.68023681640625
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "truth",
+   "J": 388.35125204905194,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "usual belief",
+   "J": 388.42077843774143,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "nothing",
+   "J": 173.05289998759616,
+   "foreseen_told": 173.14105224609375,
+   "foreseen_usual": 173.14105224609375
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "reflex",
+   "J": 173.3277160547669,
+   "foreseen_told": 173.44290161132812,
+   "foreseen_usual": 173.74703979492188
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "truth",
+   "J": 173.05289998759616,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "usual belief",
+   "J": 173.33213063366915,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112286,
+   "controller": "nothing",
+   "J": 191.37947069042968,
+   "foreseen_told": 191.44444274902344,
+   "foreseen_usual": 191.44444274902344
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112286,
+   "controller": "reflex",
+   "J": 191.71195237472799,
+   "foreseen_told": 191.81825256347656,
+   "foreseen_usual": 192.2294158935547
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112286,
+   "controller": "truth",
+   "J": 191.37947069042968,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-palermo",
+   "day": 112286,
+   "controller": "usual belief",
+   "J": 191.37947069042968,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "nothing",
+   "J": 198.50118212534645,
+   "foreseen_told": 196.31613159179688,
+   "foreseen_usual": 181.21214294433594
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "reflex",
+   "J": 170.9529500782149,
+   "foreseen_told": 170.99807739257812,
+   "foreseen_usual": 158.0282440185547
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "truth",
+   "J": 145.36280348222877,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "usual belief",
+   "J": 181.163518171753,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "nothing",
+   "J": 87.56500834300648,
+   "foreseen_told": 87.60514831542969,
+   "foreseen_usual": 87.60514831542969
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "reflex",
+   "J": 87.82536534267291,
+   "foreseen_told": 87.8200912475586,
+   "foreseen_usual": 87.92893981933594
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "truth",
+   "J": 87.56500834300648,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "usual belief",
+   "J": 87.82536534267291,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112384,
+   "controller": "nothing",
+   "J": 87.23634406011105,
+   "foreseen_told": 87.269287109375,
+   "foreseen_usual": 87.269287109375
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112384,
+   "controller": "reflex",
+   "J": 87.56466791007948,
+   "foreseen_told": 87.56962585449219,
+   "foreseen_usual": 87.75723266601562
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112384,
+   "controller": "truth",
+   "J": 87.23634406011105,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "buenosaires-caballito",
+   "day": 112384,
+   "controller": "usual belief",
+   "J": 87.56466791007948,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-orchard",
+   "day": 112479,
+   "controller": "nothing",
+   "J": 506.08618322382176,
+   "foreseen_told": 505.6869812011719,
+   "foreseen_usual": 448.23114013671875
+  },
+  {
+   "city": "A",
+   "district": "singapore-orchard",
+   "day": 112479,
+   "controller": "reflex",
+   "J": 431.2066567280421,
+   "foreseen_told": 435.80535888671875,
+   "foreseen_usual": 508.73504638671875
+  },
+  {
+   "city": "A",
+   "district": "singapore-orchard",
+   "day": 112479,
+   "controller": "truth",
+   "J": 407.5076244364759,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-orchard",
+   "day": 112479,
+   "controller": "usual belief",
+   "J": 421.86016083240366,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112578,
+   "controller": "nothing",
+   "J": 124.15381516427166,
+   "foreseen_told": 123.93923950195312,
+   "foreseen_usual": 123.93923950195312
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112578,
+   "controller": "reflex",
+   "J": 124.19909603001027,
+   "foreseen_told": 123.99656677246094,
+   "foreseen_usual": 124.17745208740234
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112578,
+   "controller": "truth",
+   "J": 124.15381516427166,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112578,
+   "controller": "usual belief",
+   "J": 124.15381516427166,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112579,
+   "controller": "nothing",
+   "J": 158.00943949306367,
+   "foreseen_told": 157.75173950195312,
+   "foreseen_usual": 157.5816192626953
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112579,
+   "controller": "reflex",
+   "J": 157.2287471044598,
+   "foreseen_told": 157.00115966796875,
+   "foreseen_usual": 150.64859008789062
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112579,
+   "controller": "truth",
+   "J": 150.55999945290793,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112579,
+   "controller": "usual belief",
+   "J": 150.32547331948692,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112581,
+   "controller": "nothing",
+   "J": 143.3267255976861,
+   "foreseen_told": 143.02716064453125,
+   "foreseen_usual": 143.02716064453125
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112581,
+   "controller": "reflex",
+   "J": 143.388153525917,
+   "foreseen_told": 143.10926818847656,
+   "foreseen_usual": 143.33203125
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112581,
+   "controller": "truth",
+   "J": 143.3267255976861,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "singapore-toapayoh",
+   "day": 112581,
+   "controller": "usual belief",
+   "J": 143.41847461441205,
+   "holds": 2
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112676,
+   "controller": "nothing",
+   "J": 398.1519282959094,
+   "foreseen_told": 398.3810119628906,
+   "foreseen_usual": 398.3810119628906
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112676,
+   "controller": "reflex",
+   "J": 392.00957404588,
+   "foreseen_told": 392.29254150390625,
+   "foreseen_usual": 398.6948547363281
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112676,
+   "controller": "truth",
+   "J": 397.0616938365292,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112676,
+   "controller": "usual belief",
+   "J": 417.88397569387917,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112680,
+   "controller": "nothing",
+   "J": 319.4665024266517,
+   "foreseen_told": 319.7222900390625,
+   "foreseen_usual": 319.7222900390625
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112680,
+   "controller": "reflex",
+   "J": 319.55857545201525,
+   "foreseen_told": 319.8129577636719,
+   "foreseen_usual": 319.904541015625
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112680,
+   "controller": "truth",
+   "J": 319.48376593843886,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112680,
+   "controller": "usual belief",
+   "J": 319.55857545201525,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "nothing",
+   "J": 333.37966021912644,
+   "foreseen_told": 333.6739196777344,
+   "foreseen_usual": 333.6739196777344
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "reflex",
+   "J": 333.55150867059155,
+   "foreseen_told": 333.8193664550781,
+   "foreseen_usual": 334.02484130859375
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "truth",
+   "J": 333.41497016288133,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "usual belief",
+   "J": 333.55150867059155,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "toronto-downtown",
+   "day": 120079,
+   "controller": "nothing",
+   "J": 651.3113446392814,
+   "foreseen_told": 653.230712890625,
+   "foreseen_usual": 640.002685546875
+  },
+  {
+   "city": "A",
+   "district": "toronto-downtown",
+   "day": 120079,
+   "controller": "reflex",
+   "J": 609.9462147903012,
+   "foreseen_told": 611.690185546875,
+   "foreseen_usual": 612.0401000976562
+  },
+  {
+   "city": "A",
+   "district": "toronto-downtown",
+   "day": 120079,
+   "controller": "truth",
+   "J": 609.1873078310015,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "toronto-downtown",
+   "day": 120079,
+   "controller": "usual belief",
+   "J": 611.3239037727526,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "toronto-leslieville",
+   "day": 120285,
+   "controller": "nothing",
+   "J": 399.4402243127849,
+   "foreseen_told": 399.7339172363281,
+   "foreseen_usual": 399.7339172363281
+  },
+  {
+   "city": "A",
+   "district": "toronto-leslieville",
+   "day": 120285,
+   "controller": "reflex",
+   "J": 395.38608542629413,
+   "foreseen_told": 395.57373046875,
+   "foreseen_usual": 390.6341552734375
+  },
+  {
+   "city": "A",
+   "district": "toronto-leslieville",
+   "day": 120285,
+   "controller": "truth",
+   "J": 386.2175054305136,
+   "holds": 14
+  },
+  {
+   "city": "A",
+   "district": "toronto-leslieville",
+   "day": 120285,
+   "controller": "usual belief",
+   "J": 396.050347821893,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "nothing",
+   "J": 228.51314639752928,
+   "foreseen_told": 228.4784698486328,
+   "foreseen_usual": 228.4784698486328
+  },
+  {
+   "city": "A",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "reflex",
+   "J": 228.80955719914243,
+   "foreseen_told": 228.7842254638672,
+   "foreseen_usual": 228.72483825683594
+  },
+  {
+   "city": "A",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "truth",
+   "J": 228.51314639752928,
+   "holds": 17
+  },
+  {
+   "city": "A",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "usual belief",
+   "J": 229.04514187185973,
+   "holds": 1
+  },
+  {
+   "city": "A",
+   "district": "prague-vinohrady",
+   "day": 120576,
+   "controller": "nothing",
+   "J": 362.27332021669184,
+   "foreseen_told": 362.5357666015625,
+   "foreseen_usual": 386.1961669921875
+  },
+  {
+   "city": "A",
+   "district": "prague-vinohrady",
+   "day": 120576,
+   "controller": "reflex",
+   "J": 361.24028759655846,
+   "foreseen_told": 361.1241760253906,
+   "foreseen_usual": 354.5235595703125
+  },
+  {
+   "city": "A",
+   "district": "prague-vinohrady",
+   "day": 120576,
+   "controller": "truth",
+   "J": 334.4360561949612,
+   "holds": 0
+  },
+  {
+   "city": "A",
+   "district": "prague-vinohrady",
+   "day": 120576,
+   "controller": "usual belief",
+   "J": 331.931348823166,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110178,
+   "controller": "nothing",
+   "J": 198.65593906847735,
+   "foreseen_told": 198.76718139648438,
+   "foreseen_usual": 198.76718139648438
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110178,
+   "controller": "reflex",
+   "J": 198.80780016381613,
+   "foreseen_told": 198.9498291015625,
+   "foreseen_usual": 199.17697143554688
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110178,
+   "controller": "truth",
+   "J": 198.65593906847735,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110178,
+   "controller": "usual belief",
+   "J": 198.80780016381613,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "nothing",
+   "J": 242.38066753510194,
+   "foreseen_told": 242.47119140625,
+   "foreseen_usual": 242.47119140625
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "reflex",
+   "J": 241.35208446345308,
+   "foreseen_told": 241.46080017089844,
+   "foreseen_usual": 247.17398071289062
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "truth",
+   "J": 239.26941059237214,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "usual belief",
+   "J": 241.48277257348946,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "nothing",
+   "J": 165.32052466403766,
+   "foreseen_told": 165.41110229492188,
+   "foreseen_usual": 165.41110229492188
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "reflex",
+   "J": 165.37516865481444,
+   "foreseen_told": 165.48486328125,
+   "foreseen_usual": 165.5761260986328
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "truth",
+   "J": 165.32052466403766,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "usual belief",
+   "J": 165.37516865481444,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "nothing",
+   "J": 332.62590515379503,
+   "foreseen_told": 332.87042236328125,
+   "foreseen_usual": 332.87042236328125
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "reflex",
+   "J": 333.69367129434005,
+   "foreseen_told": 333.9928283691406,
+   "foreseen_usual": 335.7220458984375
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "truth",
+   "J": 332.62590515379503,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "usual belief",
+   "J": 333.69367129434005,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110285,
+   "controller": "nothing",
+   "J": 429.8698467158123,
+   "foreseen_told": 430.5985107421875,
+   "foreseen_usual": 430.5985107421875
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110285,
+   "controller": "reflex",
+   "J": 429.8738050264167,
+   "foreseen_told": 430.50103759765625,
+   "foreseen_usual": 430.4619140625
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110285,
+   "controller": "truth",
+   "J": 429.8698467158123,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "barcelona-santmarti",
+   "day": 110285,
+   "controller": "usual belief",
+   "J": 429.8774552812224,
+   "holds": 2
+  },
+  {
+   "city": "B",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "nothing",
+   "J": 281.2010024132404,
+   "foreseen_told": 281.37213134765625,
+   "foreseen_usual": 281.37213134765625
+  },
+  {
+   "city": "B",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "reflex",
+   "J": 282.00488636351304,
+   "foreseen_told": 282.2018737792969,
+   "foreseen_usual": 283.6536865234375
+  },
+  {
+   "city": "B",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "truth",
+   "J": 281.2010024132404,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "usual belief",
+   "J": 282.00488636351304,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-bastille",
+   "day": 110485,
+   "controller": "nothing",
+   "J": 472.5748733534052,
+   "foreseen_told": 473.861572265625,
+   "foreseen_usual": 473.861572265625
+  },
+  {
+   "city": "B",
+   "district": "paris-bastille",
+   "day": 110485,
+   "controller": "reflex",
+   "J": 453.1121001448647,
+   "foreseen_told": 459.8331298828125,
+   "foreseen_usual": 450.9786071777344
+  },
+  {
+   "city": "B",
+   "district": "paris-bastille",
+   "day": 110485,
+   "controller": "truth",
+   "J": 449.20360276053697,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-bastille",
+   "day": 110485,
+   "controller": "usual belief",
+   "J": 453.35243843287645,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110576,
+   "controller": "nothing",
+   "J": 468.8739428507915,
+   "foreseen_told": 465.831298828125,
+   "foreseen_usual": 465.831298828125
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110576,
+   "controller": "reflex",
+   "J": 457.48375876672026,
+   "foreseen_told": 456.044921875,
+   "foreseen_usual": 453.6418762207031
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110576,
+   "controller": "truth",
+   "J": 455.24362117460254,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110576,
+   "controller": "usual belief",
+   "J": 457.35223491642296,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110578,
+   "controller": "nothing",
+   "J": 505.694184992116,
+   "foreseen_told": 499.7854309082031,
+   "foreseen_usual": 499.7854309082031
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110578,
+   "controller": "reflex",
+   "J": 485.7263862686344,
+   "foreseen_told": 482.80657958984375,
+   "foreseen_usual": 478.30352783203125
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110578,
+   "controller": "truth",
+   "J": 485.96064544507306,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110578,
+   "controller": "usual belief",
+   "J": 484.5176443857143,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110579,
+   "controller": "nothing",
+   "J": 463.031789210614,
+   "foreseen_told": 459.79864501953125,
+   "foreseen_usual": 459.79864501953125
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110579,
+   "controller": "reflex",
+   "J": 458.93914199883636,
+   "foreseen_told": 457.01513671875,
+   "foreseen_usual": 451.3109130859375
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110579,
+   "controller": "truth",
+   "J": 464.36519775564483,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "paris-italie",
+   "day": 110579,
+   "controller": "usual belief",
+   "J": 458.99018875890863,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "tokyo-asakusa",
+   "day": 110785,
+   "controller": "nothing",
+   "J": 382.90144470672374,
+   "foreseen_told": 383.5533752441406,
+   "foreseen_usual": 383.5533752441406
+  },
+  {
+   "city": "B",
+   "district": "tokyo-asakusa",
+   "day": 110785,
+   "controller": "reflex",
+   "J": 384.16112173533537,
+   "foreseen_told": 384.7562255859375,
+   "foreseen_usual": 386.1248474121094
+  },
+  {
+   "city": "B",
+   "district": "tokyo-asakusa",
+   "day": 110785,
+   "controller": "truth",
+   "J": 382.90144470672374,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "tokyo-asakusa",
+   "day": 110785,
+   "controller": "usual belief",
+   "J": 384.16112173533537,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110976,
+   "controller": "nothing",
+   "J": 378.2149354542859,
+   "foreseen_told": 378.56072998046875,
+   "foreseen_usual": 378.56072998046875
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110976,
+   "controller": "reflex",
+   "J": 379.48687947011814,
+   "foreseen_told": 379.79766845703125,
+   "foreseen_usual": 380.8329772949219
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110976,
+   "controller": "truth",
+   "J": 378.2149354542859,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110976,
+   "controller": "usual belief",
+   "J": 379.4853309449414,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "nothing",
+   "J": 627.3398470597717,
+   "foreseen_told": 627.9197998046875,
+   "foreseen_usual": 627.9197998046875
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "reflex",
+   "J": 645.4635498153602,
+   "foreseen_told": 597.426513671875,
+   "foreseen_usual": 656.7992553710938
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "truth",
+   "J": 577.0235293637844,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "usual belief",
+   "J": 639.7820669431303,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "nothing",
+   "J": 271.2951063456421,
+   "foreseen_told": 271.3460693359375,
+   "foreseen_usual": 271.3460693359375
+  },
+  {
+   "city": "B",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "reflex",
+   "J": 238.74627026958024,
+   "foreseen_told": 239.0655517578125,
+   "foreseen_usual": 239.97933959960938
+  },
+  {
+   "city": "B",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "truth",
+   "J": 247.6929616388027,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "usual belief",
+   "J": 238.74627026958024,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "nothing",
+   "J": 220.32939516242445,
+   "foreseen_told": 217.04742431640625,
+   "foreseen_usual": 217.04742431640625
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "reflex",
+   "J": 220.3889630348025,
+   "foreseen_told": 217.11904907226562,
+   "foreseen_usual": 217.34765625
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "truth",
+   "J": 220.32939516242445,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "usual belief",
+   "J": 220.3889630348025,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "nothing",
+   "J": 164.18457839779964,
+   "foreseen_told": 164.27102661132812,
+   "foreseen_usual": 164.27102661132812
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "reflex",
+   "J": 164.1985234764751,
+   "foreseen_told": 164.28720092773438,
+   "foreseen_usual": 164.38714599609375
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "truth",
+   "J": 164.18457839779964,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "usual belief",
+   "J": 164.18457839779964,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "nothing",
+   "J": 366.0963652721372,
+   "foreseen_told": 366.53253173828125,
+   "foreseen_usual": 366.53253173828125
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "reflex",
+   "J": 367.50179605353014,
+   "foreseen_told": 367.84295654296875,
+   "foreseen_usual": 406.4944152832031
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "truth",
+   "J": 360.32409551593406,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111280,
+   "controller": "usual belief",
+   "J": 363.8620666179274,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111287,
+   "controller": "nothing",
+   "J": 298.89769610074103,
+   "foreseen_told": 299.1669006347656,
+   "foreseen_usual": 299.1669006347656
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111287,
+   "controller": "reflex",
+   "J": 300.0334720061407,
+   "foreseen_told": 300.35723876953125,
+   "foreseen_usual": 311.76129150390625
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111287,
+   "controller": "truth",
+   "J": 298.89769610074103,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "london-camden",
+   "day": 111287,
+   "controller": "usual belief",
+   "J": 300.0334720061407,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "london-brixton",
+   "day": 111477,
+   "controller": "nothing",
+   "J": 273.3951015097292,
+   "foreseen_told": 273.555419921875,
+   "foreseen_usual": 273.555419921875
+  },
+  {
+   "city": "B",
+   "district": "london-brixton",
+   "day": 111477,
+   "controller": "reflex",
+   "J": 274.7507617006649,
+   "foreseen_told": 274.7686767578125,
+   "foreseen_usual": 276.7427673339844
+  },
+  {
+   "city": "B",
+   "district": "london-brixton",
+   "day": 111477,
+   "controller": "truth",
+   "J": 275.02129800876855,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "london-brixton",
+   "day": 111477,
+   "controller": "usual belief",
+   "J": 274.7928073512071,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111578,
+   "controller": "nothing",
+   "J": 404.8619714939535,
+   "foreseen_told": 404.5816345214844,
+   "foreseen_usual": 404.5816345214844
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111578,
+   "controller": "reflex",
+   "J": 404.90207758480955,
+   "foreseen_told": 404.0234375,
+   "foreseen_usual": 402.4801940917969
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111578,
+   "controller": "truth",
+   "J": 400.6808572287869,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111578,
+   "controller": "usual belief",
+   "J": 401.604445448951,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111584,
+   "controller": "nothing",
+   "J": 197.99731763903625,
+   "foreseen_told": 197.97830200195312,
+   "foreseen_usual": 197.97830200195312
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111584,
+   "controller": "reflex",
+   "J": 198.0123845216535,
+   "foreseen_told": 197.9912109375,
+   "foreseen_usual": 198.31082153320312
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111584,
+   "controller": "truth",
+   "J": 197.99731763903625,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111584,
+   "controller": "usual belief",
+   "J": 197.99731763903625,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "nothing",
+   "J": 263.12835683770277,
+   "foreseen_told": 262.9308166503906,
+   "foreseen_usual": 262.9308166503906
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "reflex",
+   "J": 263.1483237064372,
+   "foreseen_told": 262.9416198730469,
+   "foreseen_usual": 263.07373046875
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "truth",
+   "J": 257.0602803420847,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "usual belief",
+   "J": 263.12835683770277,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "berlin-charlottenburg",
+   "day": 111679,
+   "controller": "nothing",
+   "J": 424.48416286817667,
+   "foreseen_told": 417.41876220703125,
+   "foreseen_usual": 417.41876220703125
+  },
+  {
+   "city": "B",
+   "district": "berlin-charlottenburg",
+   "day": 111679,
+   "controller": "reflex",
+   "J": 342.2913067944326,
+   "foreseen_told": 347.16973876953125,
+   "foreseen_usual": 362.506591796875
+  },
+  {
+   "city": "B",
+   "district": "berlin-charlottenburg",
+   "day": 111679,
+   "controller": "truth",
+   "J": 347.0320607131273,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-charlottenburg",
+   "day": 111679,
+   "controller": "usual belief",
+   "J": 339.4168894028687,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "nothing",
+   "J": 173.783032533957,
+   "foreseen_told": 173.81114196777344,
+   "foreseen_usual": 173.81114196777344
+  },
+  {
+   "city": "B",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "reflex",
+   "J": 174.38984329186155,
+   "foreseen_told": 174.42442321777344,
+   "foreseen_usual": 175.00213623046875
+  },
+  {
+   "city": "B",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "truth",
+   "J": 174.38984329186155,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "berlin-kreuzberg",
+   "day": 111778,
+   "controller": "usual belief",
+   "J": 173.783032533957,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111878,
+   "controller": "nothing",
+   "J": 340.17550776897457,
+   "foreseen_told": 339.927490234375,
+   "foreseen_usual": 339.927490234375
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111878,
+   "controller": "reflex",
+   "J": 326.59514508611824,
+   "foreseen_told": 326.60784912109375,
+   "foreseen_usual": 329.1920166015625
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111878,
+   "controller": "truth",
+   "J": 318.9157214343939,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111878,
+   "controller": "usual belief",
+   "J": 323.9028914936641,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "nothing",
+   "J": 351.28261946743726,
+   "foreseen_told": 344.82830810546875,
+   "foreseen_usual": 344.82830810546875
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "reflex",
+   "J": 323.4810533322752,
+   "foreseen_told": 325.9428405761719,
+   "foreseen_usual": 325.8572692871094
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "truth",
+   "J": 320.84177767456487,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "usual belief",
+   "J": 326.0495221696533,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "nothing",
+   "J": 101.96513203070275,
+   "foreseen_told": 101.97195434570312,
+   "foreseen_usual": 101.97195434570312
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "reflex",
+   "J": 101.96955605834198,
+   "foreseen_told": 101.97991943359375,
+   "foreseen_usual": 101.98350524902344
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "truth",
+   "J": 101.96513203070275,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "usual belief",
+   "J": 101.96955605834198,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "nothing",
+   "J": 105.62584347794113,
+   "foreseen_told": 105.63225555419922,
+   "foreseen_usual": 105.63225555419922
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "reflex",
+   "J": 105.62770776985629,
+   "foreseen_told": 105.63568878173828,
+   "foreseen_usual": 105.65017700195312
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "truth",
+   "J": 105.62584347794113,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "usual belief",
+   "J": 105.62584347794113,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112181,
+   "controller": "nothing",
+   "J": 292.8951019005182,
+   "foreseen_told": 293.05731201171875,
+   "foreseen_usual": 293.05731201171875
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112181,
+   "controller": "reflex",
+   "J": 292.9123304882211,
+   "foreseen_told": 293.07452392578125,
+   "foreseen_usual": 293.14569091796875
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112181,
+   "controller": "truth",
+   "J": 292.8951019005182,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112181,
+   "controller": "usual belief",
+   "J": 292.8951019005182,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "nothing",
+   "J": 469.77340917533036,
+   "foreseen_told": 470.027587890625,
+   "foreseen_usual": 470.027587890625
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "reflex",
+   "J": 469.8300107236541,
+   "foreseen_told": 470.0841064453125,
+   "foreseen_usual": 470.8966979980469
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "truth",
+   "J": 469.77340917533036,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "usual belief",
+   "J": 469.8128847591604,
+   "holds": 3
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-palermo",
+   "day": 112279,
+   "controller": "nothing",
+   "J": 204.91345310397728,
+   "foreseen_told": 205.0372314453125,
+   "foreseen_usual": 205.0372314453125
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-palermo",
+   "day": 112279,
+   "controller": "reflex",
+   "J": 202.45981761526178,
+   "foreseen_told": 202.73275756835938,
+   "foreseen_usual": 203.12559509277344
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-palermo",
+   "day": 112279,
+   "controller": "truth",
+   "J": 201.43972975761258,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-palermo",
+   "day": 112279,
+   "controller": "usual belief",
+   "J": 202.45981761526178,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "nothing",
+   "J": 186.7705270001517,
+   "foreseen_told": 181.21214294433594,
+   "foreseen_usual": 181.21214294433594
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "reflex",
+   "J": 152.2145566632571,
+   "foreseen_told": 156.70176696777344,
+   "foreseen_usual": 158.0282440185547
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "truth",
+   "J": 141.35746285279615,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112377,
+   "controller": "usual belief",
+   "J": 154.73653801352953,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "nothing",
+   "J": 76.22329107882965,
+   "foreseen_told": 76.25000762939453,
+   "foreseen_usual": 76.25000762939453
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "reflex",
+   "J": 76.38160464089205,
+   "foreseen_told": 76.35597229003906,
+   "foreseen_usual": 76.57797241210938
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "truth",
+   "J": 76.22329107882965,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "usual belief",
+   "J": 76.37578865035243,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "nothing",
+   "J": 148.6690468047791,
+   "foreseen_told": 147.68972778320312,
+   "foreseen_usual": 147.68972778320312
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "reflex",
+   "J": 126.23675194776617,
+   "foreseen_told": 124.89027404785156,
+   "foreseen_usual": 127.6339111328125
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "truth",
+   "J": 124.79967198419368,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "usual belief",
+   "J": 124.76225826785446,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112477,
+   "controller": "nothing",
+   "J": 348.62698684569654,
+   "foreseen_told": 348.30609130859375,
+   "foreseen_usual": 348.30609130859375
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112477,
+   "controller": "reflex",
+   "J": 341.33039379220713,
+   "foreseen_told": 341.9119873046875,
+   "foreseen_usual": 360.5575256347656
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112477,
+   "controller": "truth",
+   "J": 340.199048567962,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112477,
+   "controller": "usual belief",
+   "J": 341.42648059050885,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112480,
+   "controller": "nothing",
+   "J": 538.4504312632,
+   "foreseen_told": 532.33056640625,
+   "foreseen_usual": 532.33056640625
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112480,
+   "controller": "reflex",
+   "J": 521.7246964035155,
+   "foreseen_told": 524.7808227539062,
+   "foreseen_usual": 483.1466369628906
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112480,
+   "controller": "truth",
+   "J": 434.2034803768367,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112480,
+   "controller": "usual belief",
+   "J": 418.27347831945275,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112482,
+   "controller": "nothing",
+   "J": 449.244070296757,
+   "foreseen_told": 452.53753662109375,
+   "foreseen_usual": 452.53753662109375
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112482,
+   "controller": "reflex",
+   "J": 430.4566452548198,
+   "foreseen_told": 430.4216003417969,
+   "foreseen_usual": 484.89166259765625
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112482,
+   "controller": "truth",
+   "J": 405.0181373633287,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112482,
+   "controller": "usual belief",
+   "J": 405.46613338104925,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "nothing",
+   "J": 342.71451916697464,
+   "foreseen_told": 343.4959716796875,
+   "foreseen_usual": 343.4959716796875
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "reflex",
+   "J": 346.4362726866047,
+   "foreseen_told": 344.1138916015625,
+   "foreseen_usual": 356.43798828125
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "truth",
+   "J": 340.63839193717655,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "usual belief",
+   "J": 343.7510131031429,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-toapayoh",
+   "day": 112580,
+   "controller": "nothing",
+   "J": 159.2394592856473,
+   "foreseen_told": 158.994384765625,
+   "foreseen_usual": 158.994384765625
+  },
+  {
+   "city": "B",
+   "district": "singapore-toapayoh",
+   "day": 112580,
+   "controller": "reflex",
+   "J": 157.93745960257905,
+   "foreseen_told": 157.68771362304688,
+   "foreseen_usual": 157.78009033203125
+  },
+  {
+   "city": "B",
+   "district": "singapore-toapayoh",
+   "day": 112580,
+   "controller": "truth",
+   "J": 157.61552152834088,
+   "holds": 2
+  },
+  {
+   "city": "B",
+   "district": "singapore-toapayoh",
+   "day": 112580,
+   "controller": "usual belief",
+   "J": 158.42508147835434,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "nothing",
+   "J": 333.37966021912644,
+   "foreseen_told": 333.6739196777344,
+   "foreseen_usual": 333.6739196777344
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "reflex",
+   "J": 333.48096760486516,
+   "foreseen_told": 333.76953125,
+   "foreseen_usual": 334.02484130859375
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "truth",
+   "J": 335.0261556524473,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "usual belief",
+   "J": 333.48096760486516,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "nothing",
+   "J": 486.4479186453478,
+   "foreseen_told": 525.17919921875,
+   "foreseen_usual": 525.17919921875
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "reflex",
+   "J": 486.87341213495614,
+   "foreseen_told": 525.1708984375,
+   "foreseen_usual": 525.2337646484375
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "truth",
+   "J": 494.6922193840839,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "usual belief",
+   "J": 486.87341213495614,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "nothing",
+   "J": 459.2620315674728,
+   "foreseen_told": 460.4239501953125,
+   "foreseen_usual": 460.4239501953125
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "reflex",
+   "J": 461.99916575475874,
+   "foreseen_told": 462.9609680175781,
+   "foreseen_usual": 467.5258483886719
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "truth",
+   "J": 459.2620315674728,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "usual belief",
+   "J": 461.99916575475874,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120080,
+   "controller": "nothing",
+   "J": 538.1050605410118,
+   "foreseen_told": 539.4366455078125,
+   "foreseen_usual": 539.4366455078125
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120080,
+   "controller": "reflex",
+   "J": 553.312890950719,
+   "foreseen_told": 548.8798828125,
+   "foreseen_usual": 548.931396484375
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120080,
+   "controller": "truth",
+   "J": 538.8605451044725,
+   "holds": 2
+  },
+  {
+   "city": "B",
+   "district": "toronto-downtown",
+   "day": 120080,
+   "controller": "usual belief",
+   "J": 549.3387294100851,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-annex",
+   "day": 120187,
+   "controller": "nothing",
+   "J": 260.2763585238776,
+   "foreseen_told": 260.4241027832031,
+   "foreseen_usual": 260.4241027832031
+  },
+  {
+   "city": "B",
+   "district": "toronto-annex",
+   "day": 120187,
+   "controller": "reflex",
+   "J": 260.63076235640966,
+   "foreseen_told": 260.61566162109375,
+   "foreseen_usual": 262.2550048828125
+  },
+  {
+   "city": "B",
+   "district": "toronto-annex",
+   "day": 120187,
+   "controller": "truth",
+   "J": 260.2763585238776,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "toronto-annex",
+   "day": 120187,
+   "controller": "usual belief",
+   "J": 260.46381222060273,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-leslieville",
+   "day": 120282,
+   "controller": "nothing",
+   "J": 402.8064818964809,
+   "foreseen_told": 403.02587890625,
+   "foreseen_usual": 403.02587890625
+  },
+  {
+   "city": "B",
+   "district": "toronto-leslieville",
+   "day": 120282,
+   "controller": "reflex",
+   "J": 403.97244582001275,
+   "foreseen_told": 403.311767578125,
+   "foreseen_usual": 403.8345031738281
+  },
+  {
+   "city": "B",
+   "district": "toronto-leslieville",
+   "day": 120282,
+   "controller": "truth",
+   "J": 387.4377948144604,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "toronto-leslieville",
+   "day": 120282,
+   "controller": "usual belief",
+   "J": 400.94271113249664,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120381,
+   "controller": "nothing",
+   "J": 279.00469977815965,
+   "foreseen_told": 276.7784423828125,
+   "foreseen_usual": 276.7784423828125
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120381,
+   "controller": "reflex",
+   "J": 280.119721851752,
+   "foreseen_told": 277.6036071777344,
+   "foreseen_usual": 277.6967468261719
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120381,
+   "controller": "truth",
+   "J": 279.00469977815965,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120381,
+   "controller": "usual belief",
+   "J": 279.00469977815965,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "nothing",
+   "J": 228.51314639752928,
+   "foreseen_told": 228.4784698486328,
+   "foreseen_usual": 228.4784698486328
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "reflex",
+   "J": 228.71595483254526,
+   "foreseen_told": 228.63943481445312,
+   "foreseen_usual": 228.72483825683594
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "truth",
+   "J": 228.51314639752928,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "prague-novemesto",
+   "day": 120382,
+   "controller": "usual belief",
+   "J": 228.69985954425405,
+   "holds": 1
+  },
+  {
+   "city": "B",
+   "district": "prague-dejvice",
+   "day": 120481,
+   "controller": "nothing",
+   "J": 178.6350082007744,
+   "foreseen_told": 178.64187622070312,
+   "foreseen_usual": 178.64187622070312
+  },
+  {
+   "city": "B",
+   "district": "prague-dejvice",
+   "day": 120481,
+   "controller": "reflex",
+   "J": 178.70513969706138,
+   "foreseen_told": 178.72381591796875,
+   "foreseen_usual": 178.97584533691406
+  },
+  {
+   "city": "B",
+   "district": "prague-dejvice",
+   "day": 120481,
+   "controller": "truth",
+   "J": 185.07870065929603,
+   "holds": 2
+  },
+  {
+   "city": "B",
+   "district": "prague-dejvice",
+   "day": 120481,
+   "controller": "usual belief",
+   "J": 178.70513969706138,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120583,
+   "controller": "nothing",
+   "J": 211.66175847200577,
+   "foreseen_told": 211.77175903320312,
+   "foreseen_usual": 211.77175903320312
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120583,
+   "controller": "reflex",
+   "J": 215.7653438672421,
+   "foreseen_told": 212.46798706054688,
+   "foreseen_usual": 216.55087280273438
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120583,
+   "controller": "truth",
+   "J": 211.66175847200577,
+   "holds": 17
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120583,
+   "controller": "usual belief",
+   "J": 212.02587268305518,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120585,
+   "controller": "nothing",
+   "J": 234.8231746640694,
+   "foreseen_told": 235.6414794921875,
+   "foreseen_usual": 235.6414794921875
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120585,
+   "controller": "reflex",
+   "J": 255.0951365801662,
+   "foreseen_told": 250.1737060546875,
+   "foreseen_usual": 303.0244445800781
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120585,
+   "controller": "truth",
+   "J": 238.8153671398797,
+   "holds": 0
+  },
+  {
+   "city": "B",
+   "district": "prague-vinohrady",
+   "day": 120585,
+   "controller": "usual belief",
+   "J": 236.15875702535135,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "nothing",
+   "J": 526.342845994966,
+   "foreseen_told": 530.62255859375,
+   "foreseen_usual": 424.46746826171875
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "reflex",
+   "J": 387.14001319830743,
+   "foreseen_told": 392.3442687988281,
+   "foreseen_usual": 385.62091064453125
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "truth",
+   "J": 380.82525556391414,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110080,
+   "controller": "usual belief",
+   "J": 382.8508442746357,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "nothing",
+   "J": 252.88298463009346,
+   "foreseen_told": 253.12176513671875,
+   "foreseen_usual": 253.12176513671875
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "reflex",
+   "J": 253.61431407684225,
+   "foreseen_told": 253.8360595703125,
+   "foreseen_usual": 253.8360595703125
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "truth",
+   "J": 252.88298463009346,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110081,
+   "controller": "usual belief",
+   "J": 253.58048245666612,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "nothing",
+   "J": 416.85104423308337,
+   "foreseen_told": 418.4061279296875,
+   "foreseen_usual": 349.2018737792969
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "reflex",
+   "J": 340.9310156079288,
+   "foreseen_told": 340.70623779296875,
+   "foreseen_usual": 338.30902099609375
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "truth",
+   "J": 337.41298120199883,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-eixample",
+   "day": 110085,
+   "controller": "usual belief",
+   "J": 340.91894205768915,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "nothing",
+   "J": 244.64370506940116,
+   "foreseen_told": 244.70269775390625,
+   "foreseen_usual": 242.48153686523438
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "reflex",
+   "J": 305.13685513974286,
+   "foreseen_told": 257.16815185546875,
+   "foreseen_usual": 247.18553161621094
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "truth",
+   "J": 239.75037021068036,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "usual belief",
+   "J": 283.12259289615895,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110181,
+   "controller": "nothing",
+   "J": 183.95392339797658,
+   "foreseen_told": 184.05723571777344,
+   "foreseen_usual": 184.05723571777344
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110181,
+   "controller": "reflex",
+   "J": 184.18641847869233,
+   "foreseen_told": 184.28945922851562,
+   "foreseen_usual": 184.28945922851562
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110181,
+   "controller": "truth",
+   "J": 183.95392339797658,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110181,
+   "controller": "usual belief",
+   "J": 184.18641847869233,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "nothing",
+   "J": 165.32801027842626,
+   "foreseen_told": 165.4185333251953,
+   "foreseen_usual": 165.4185333251953
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "reflex",
+   "J": 165.49223903319583,
+   "foreseen_told": 165.58436584472656,
+   "foreseen_usual": 165.58436584472656
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "truth",
+   "J": 165.32801027842626,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-gracia",
+   "day": 110184,
+   "controller": "usual belief",
+   "J": 165.49223903319583,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110277,
+   "controller": "nothing",
+   "J": 278.76593625221426,
+   "foreseen_told": 278.946044921875,
+   "foreseen_usual": 278.946044921875
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110277,
+   "controller": "reflex",
+   "J": 297.02617402175525,
+   "foreseen_told": 297.193603515625,
+   "foreseen_usual": 279.70159912109375
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110277,
+   "controller": "truth",
+   "J": 283.8104601769107,
+   "holds": 15
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110277,
+   "controller": "usual belief",
+   "J": 278.76593625221426,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110284,
+   "controller": "nothing",
+   "J": 258.68912375792013,
+   "foreseen_told": 258.8604736328125,
+   "foreseen_usual": 258.8604736328125
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110284,
+   "controller": "reflex",
+   "J": 259.1357113768255,
+   "foreseen_told": 259.30450439453125,
+   "foreseen_usual": 259.30450439453125
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110284,
+   "controller": "truth",
+   "J": 258.68912375792013,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "barcelona-santmarti",
+   "day": 110284,
+   "controller": "usual belief",
+   "J": 258.68912375792013,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110379,
+   "controller": "nothing",
+   "J": 251.51098906349608,
+   "foreseen_told": 251.6969757080078,
+   "foreseen_usual": 246.0826416015625
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110379,
+   "controller": "reflex",
+   "J": 252.1452547671914,
+   "foreseen_told": 252.3594512939453,
+   "foreseen_usual": 246.73338317871094
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110379,
+   "controller": "truth",
+   "J": 256.7621745031384,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110379,
+   "controller": "usual belief",
+   "J": 251.51098906349608,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "nothing",
+   "J": 282.91178602961463,
+   "foreseen_told": 283.08428955078125,
+   "foreseen_usual": 283.08428955078125
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "reflex",
+   "J": 284.7936040057652,
+   "foreseen_told": 285.3094482421875,
+   "foreseen_usual": 285.2157287597656
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "truth",
+   "J": 282.91178602961463,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110383,
+   "controller": "usual belief",
+   "J": 282.9378359903483,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110386,
+   "controller": "nothing",
+   "J": 242.69055898797905,
+   "foreseen_told": 242.86737060546875,
+   "foreseen_usual": 242.86737060546875
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110386,
+   "controller": "reflex",
+   "J": 243.56954284813497,
+   "foreseen_told": 244.45492553710938,
+   "foreseen_usual": 244.45492553710938
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110386,
+   "controller": "truth",
+   "J": 242.69055898797905,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110386,
+   "controller": "usual belief",
+   "J": 242.69055898797905,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110387,
+   "controller": "nothing",
+   "J": 283.2373092598089,
+   "foreseen_told": 283.4146423339844,
+   "foreseen_usual": 283.4146423339844
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110387,
+   "controller": "reflex",
+   "J": 284.41443864265284,
+   "foreseen_told": 285.57940673828125,
+   "foreseen_usual": 285.2497863769531
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110387,
+   "controller": "truth",
+   "J": 283.2373092598089,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-etoile",
+   "day": 110387,
+   "controller": "usual belief",
+   "J": 284.99409921096566,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "paris-bastille",
+   "day": 110478,
+   "controller": "nothing",
+   "J": 605.5480475193513,
+   "foreseen_told": 599.8560180664062,
+   "foreseen_usual": 468.709716796875
+  },
+  {
+   "city": "C",
+   "district": "paris-bastille",
+   "day": 110478,
+   "controller": "reflex",
+   "J": 478.9701816100984,
+   "foreseen_told": 481.0464172363281,
+   "foreseen_usual": 443.0549621582031
+  },
+  {
+   "city": "C",
+   "district": "paris-bastille",
+   "day": 110478,
+   "controller": "truth",
+   "J": 441.76888477562835,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "paris-bastille",
+   "day": 110478,
+   "controller": "usual belief",
+   "J": 463.0696746039378,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "paris-italie",
+   "day": 110577,
+   "controller": "nothing",
+   "J": 322.19549584052237,
+   "foreseen_told": 322.3280029296875,
+   "foreseen_usual": 322.3280029296875
+  },
+  {
+   "city": "C",
+   "district": "paris-italie",
+   "day": 110577,
+   "controller": "reflex",
+   "J": 322.314455585684,
+   "foreseen_told": 322.44281005859375,
+   "foreseen_usual": 322.44281005859375
+  },
+  {
+   "city": "C",
+   "district": "paris-italie",
+   "day": 110577,
+   "controller": "truth",
+   "J": 322.19549584052237,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "paris-italie",
+   "day": 110577,
+   "controller": "usual belief",
+   "J": 322.314455585684,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110778,
+   "controller": "nothing",
+   "J": 369.931564496519,
+   "foreseen_told": 370.57080078125,
+   "foreseen_usual": 370.57080078125
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110778,
+   "controller": "reflex",
+   "J": 372.6695999493486,
+   "foreseen_told": 372.762451171875,
+   "foreseen_usual": 372.762451171875
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110778,
+   "controller": "truth",
+   "J": 369.931564496519,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110778,
+   "controller": "usual belief",
+   "J": 372.52227562363726,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110784,
+   "controller": "nothing",
+   "J": 314.8272483004251,
+   "foreseen_told": 315.3478698730469,
+   "foreseen_usual": 315.3478698730469
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110784,
+   "controller": "reflex",
+   "J": 316.3508328958971,
+   "foreseen_told": 316.6534729003906,
+   "foreseen_usual": 316.6534729003906
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110784,
+   "controller": "truth",
+   "J": 314.8272483004251,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "tokyo-asakusa",
+   "day": 110784,
+   "controller": "usual belief",
+   "J": 316.3508328958971,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "tokyo-ginza",
+   "day": 110879,
+   "controller": "nothing",
+   "J": 203.35068630363097,
+   "foreseen_told": 203.43055725097656,
+   "foreseen_usual": 203.43055725097656
+  },
+  {
+   "city": "C",
+   "district": "tokyo-ginza",
+   "day": 110879,
+   "controller": "reflex",
+   "J": 205.99496580446709,
+   "foreseen_told": 206.67300415039062,
+   "foreseen_usual": 206.45547485351562
+  },
+  {
+   "city": "C",
+   "district": "tokyo-ginza",
+   "day": 110879,
+   "controller": "truth",
+   "J": 203.35068630363097,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "tokyo-ginza",
+   "day": 110879,
+   "controller": "usual belief",
+   "J": 205.99496580446709,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "nothing",
+   "J": 491.1938415949869,
+   "foreseen_told": 491.6654968261719,
+   "foreseen_usual": 491.6654968261719
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "reflex",
+   "J": 498.78088667234937,
+   "foreseen_told": 512.9722900390625,
+   "foreseen_usual": 499.70184326171875
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "truth",
+   "J": 491.6448890516591,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110977,
+   "controller": "usual belief",
+   "J": 502.46357831930607,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "nothing",
+   "J": 524.2495290356866,
+   "foreseen_told": 524.7706909179688,
+   "foreseen_usual": 518.8103637695312
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "reflex",
+   "J": 642.2470702681192,
+   "foreseen_told": 640.9076538085938,
+   "foreseen_usual": 562.65771484375
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "truth",
+   "J": 518.4033147361332,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "usual belief",
+   "J": 644.1311869230052,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "nothing",
+   "J": 239.63522957316616,
+   "foreseen_told": 237.02285766601562,
+   "foreseen_usual": 217.04742431640625
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "reflex",
+   "J": 239.97878446651046,
+   "foreseen_told": 237.36293029785156,
+   "foreseen_usual": 217.34765625
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "truth",
+   "J": 239.63522957316616,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111182,
+   "controller": "usual belief",
+   "J": 239.97878446651046,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "nothing",
+   "J": 177.10431610881415,
+   "foreseen_told": 177.20858764648438,
+   "foreseen_usual": 177.20858764648438
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "reflex",
+   "J": 177.35574212784212,
+   "foreseen_told": 177.4583740234375,
+   "foreseen_usual": 177.4583740234375
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "truth",
+   "J": 180.63296595829337,
+   "holds": 4
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "usual belief",
+   "J": 177.35574212784212,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111184,
+   "controller": "nothing",
+   "J": 182.3417906067444,
+   "foreseen_told": 182.4433135986328,
+   "foreseen_usual": 182.4433135986328
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111184,
+   "controller": "reflex",
+   "J": 203.0594514354513,
+   "foreseen_told": 182.7000732421875,
+   "foreseen_usual": 182.7000732421875
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111184,
+   "controller": "truth",
+   "J": 190.9362195053799,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111184,
+   "controller": "usual belief",
+   "J": 182.3417906067444,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "nothing",
+   "J": 164.18457839779964,
+   "foreseen_told": 164.27102661132812,
+   "foreseen_usual": 164.27102661132812
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "reflex",
+   "J": 164.38155617986553,
+   "foreseen_told": 164.38714599609375,
+   "foreseen_usual": 164.38714599609375
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "truth",
+   "J": 164.18457839779964,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "chicago-hydepark",
+   "day": 111185,
+   "controller": "usual belief",
+   "J": 164.18457839779964,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "nothing",
+   "J": 203.1399655399132,
+   "foreseen_told": 203.5635986328125,
+   "foreseen_usual": 203.5635986328125
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "reflex",
+   "J": 206.0570978121865,
+   "foreseen_told": 205.64767456054688,
+   "foreseen_usual": 205.64767456054688
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "truth",
+   "J": 203.1399655399132,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "usual belief",
+   "J": 206.0570978121865,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111386,
+   "controller": "nothing",
+   "J": 262.098562786966,
+   "foreseen_told": 262.61669921875,
+   "foreseen_usual": 262.61669921875
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111386,
+   "controller": "reflex",
+   "J": 400.5769537179765,
+   "foreseen_told": 406.7171630859375,
+   "foreseen_usual": 278.40826416015625
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111386,
+   "controller": "truth",
+   "J": 264.243286885687,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "london-city",
+   "day": 111386,
+   "controller": "usual belief",
+   "J": 331.6538695196103,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "london-brixton",
+   "day": 111485,
+   "controller": "nothing",
+   "J": 243.326271499471,
+   "foreseen_told": 243.5487060546875,
+   "foreseen_usual": 243.5487060546875
+  },
+  {
+   "city": "C",
+   "district": "london-brixton",
+   "day": 111485,
+   "controller": "reflex",
+   "J": 245.80488253285043,
+   "foreseen_told": 245.74337768554688,
+   "foreseen_usual": 245.74337768554688
+  },
+  {
+   "city": "C",
+   "district": "london-brixton",
+   "day": 111485,
+   "controller": "truth",
+   "J": 243.326271499471,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "london-brixton",
+   "day": 111485,
+   "controller": "usual belief",
+   "J": 245.80488253285043,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "nothing",
+   "J": 211.2274465011976,
+   "foreseen_told": 211.31515502929688,
+   "foreseen_usual": 211.31515502929688
+  },
+  {
+   "city": "C",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "reflex",
+   "J": 213.97647062561933,
+   "foreseen_told": 214.1375274658203,
+   "foreseen_usual": 214.1375274658203
+  },
+  {
+   "city": "C",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "truth",
+   "J": 211.2274465011976,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "berlin-charlottenburg",
+   "day": 111686,
+   "controller": "usual belief",
+   "J": 214.01472818068189,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "berlin-kreuzberg",
+   "day": 111776,
+   "controller": "nothing",
+   "J": 154.8952332440807,
+   "foreseen_told": 154.89984130859375,
+   "foreseen_usual": 154.89984130859375
+  },
+  {
+   "city": "C",
+   "district": "berlin-kreuzberg",
+   "day": 111776,
+   "controller": "reflex",
+   "J": 155.85985793332895,
+   "foreseen_told": 156.03726196289062,
+   "foreseen_usual": 156.03726196289062
+  },
+  {
+   "city": "C",
+   "district": "berlin-kreuzberg",
+   "day": 111776,
+   "controller": "truth",
+   "J": 155.2277526413066,
+   "holds": 2
+  },
+  {
+   "city": "C",
+   "district": "berlin-kreuzberg",
+   "day": 111776,
+   "controller": "usual belief",
+   "J": 154.8952332440807,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "nothing",
+   "J": 433.57637814970184,
+   "foreseen_told": 425.9950256347656,
+   "foreseen_usual": 395.5008544921875
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "reflex",
+   "J": 401.01477087383125,
+   "foreseen_told": 435.06280517578125,
+   "foreseen_usual": 369.5926513671875
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "truth",
+   "J": 361.3307244110701,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "usual belief",
+   "J": 422.1565197418818,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "nothing",
+   "J": 373.7433616297713,
+   "foreseen_told": 370.891845703125,
+   "foreseen_usual": 352.4614562988281
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "reflex",
+   "J": 374.95040079796007,
+   "foreseen_told": 379.2795715332031,
+   "foreseen_usual": 333.5367431640625
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "truth",
+   "J": 332.68989889246353,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "usual belief",
+   "J": 373.15904593670825,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "nothing",
+   "J": 398.2402360045521,
+   "foreseen_told": 380.4928283691406,
+   "foreseen_usual": 346.67919921875
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "reflex",
+   "J": 344.80079581208287,
+   "foreseen_told": 347.9586181640625,
+   "foreseen_usual": 327.97930908203125
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "truth",
+   "J": 334.1680274818687,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-cbd",
+   "day": 111880,
+   "controller": "usual belief",
+   "J": 335.33309193973207,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-fitzroy",
+   "day": 111987,
+   "controller": "nothing",
+   "J": 325.49230187200607,
+   "foreseen_told": 326.0321044921875,
+   "foreseen_usual": 326.0321044921875
+  },
+  {
+   "city": "C",
+   "district": "melbourne-fitzroy",
+   "day": 111987,
+   "controller": "reflex",
+   "J": 328.49238428724243,
+   "foreseen_told": 328.1351013183594,
+   "foreseen_usual": 328.1351013183594
+  },
+  {
+   "city": "C",
+   "district": "melbourne-fitzroy",
+   "day": 111987,
+   "controller": "truth",
+   "J": 325.87976238226474,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-fitzroy",
+   "day": 111987,
+   "controller": "usual belief",
+   "J": 328.56061172957436,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "nothing",
+   "J": 101.96513203070275,
+   "foreseen_told": 101.97195434570312,
+   "foreseen_usual": 101.97195434570312
+  },
+  {
+   "city": "C",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "reflex",
+   "J": 101.97538825904333,
+   "foreseen_told": 101.98350524902344,
+   "foreseen_usual": 101.98350524902344
+  },
+  {
+   "city": "C",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "truth",
+   "J": 101.96513203070275,
+   "holds": 3
+  },
+  {
+   "city": "C",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "usual belief",
+   "J": 101.97538825904333,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "nothing",
+   "J": 482.0813400737,
+   "foreseen_told": 482.1968078613281,
+   "foreseen_usual": 388.4731750488281
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "reflex",
+   "J": 482.22977824899397,
+   "foreseen_told": 482.3316955566406,
+   "foreseen_usual": 388.68023681640625
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "truth",
+   "J": 393.1573504758484,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-microcentro",
+   "day": 112183,
+   "controller": "usual belief",
+   "J": 482.22977824899397,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "nothing",
+   "J": 173.05289998759608,
+   "foreseen_told": 173.14105224609375,
+   "foreseen_usual": 173.14105224609375
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "reflex",
+   "J": 173.69191242400362,
+   "foreseen_told": 173.74703979492188,
+   "foreseen_usual": 173.74703979492188
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "truth",
+   "J": 173.69191242400362,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-palermo",
+   "day": 112277,
+   "controller": "usual belief",
+   "J": 173.7016251642005,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "nothing",
+   "J": 87.56500834300648,
+   "foreseen_told": 87.60514831542969,
+   "foreseen_usual": 87.60514831542969
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "reflex",
+   "J": 87.86865280213327,
+   "foreseen_told": 87.92893981933594,
+   "foreseen_usual": 87.92893981933594
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "truth",
+   "J": 87.56500834300648,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112379,
+   "controller": "usual belief",
+   "J": 87.86865280213327,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "nothing",
+   "J": 185.5171846317663,
+   "foreseen_told": 180.6226043701172,
+   "foreseen_usual": 147.68972778320312
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "reflex",
+   "J": 170.08778608511588,
+   "foreseen_told": 148.3998260498047,
+   "foreseen_usual": 127.6339111328125
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "truth",
+   "J": 131.0739451815503,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112382,
+   "controller": "usual belief",
+   "J": 124.99030329903081,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "nothing",
+   "J": 108.3244120550395,
+   "foreseen_told": 108.3622055053711,
+   "foreseen_usual": 108.3622055053711
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "reflex",
+   "J": 110.12860747180189,
+   "foreseen_told": 110.2684326171875,
+   "foreseen_usual": 108.98822021484375
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "truth",
+   "J": 108.49510909165583,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "usual belief",
+   "J": 113.72151245656676,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112386,
+   "controller": "nothing",
+   "J": 91.29263789276047,
+   "foreseen_told": 91.33106994628906,
+   "foreseen_usual": 91.33106994628906
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112386,
+   "controller": "reflex",
+   "J": 92.91433944449352,
+   "foreseen_told": 91.90347290039062,
+   "foreseen_usual": 91.90347290039062
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112386,
+   "controller": "truth",
+   "J": 91.91688771843445,
+   "holds": 3
+  },
+  {
+   "city": "C",
+   "district": "buenosaires-caballito",
+   "day": 112386,
+   "controller": "usual belief",
+   "J": 92.91433944449352,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112483,
+   "controller": "nothing",
+   "J": 334.37377371696965,
+   "foreseen_told": 334.84197998046875,
+   "foreseen_usual": 334.84197998046875
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112483,
+   "controller": "reflex",
+   "J": 356.75062993981555,
+   "foreseen_told": 360.1723937988281,
+   "foreseen_usual": 349.1846008300781
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112483,
+   "controller": "truth",
+   "J": 335.06458740195177,
+   "holds": 3
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112483,
+   "controller": "usual belief",
+   "J": 356.92054673721054,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "nothing",
+   "J": 387.0640136852596,
+   "foreseen_told": 351.31634521484375,
+   "foreseen_usual": 343.4959716796875
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "reflex",
+   "J": 412.419879618111,
+   "foreseen_told": 384.6236572265625,
+   "foreseen_usual": 356.43798828125
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "truth",
+   "J": 342.70471418241414,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "singapore-orchard",
+   "day": 112485,
+   "controller": "usual belief",
+   "J": 391.19145242382876,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "nothing",
+   "J": 158.16930859059482,
+   "foreseen_told": 157.9243621826172,
+   "foreseen_usual": 157.9243621826172
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "reflex",
+   "J": 158.35100710280713,
+   "foreseen_told": 158.17678833007812,
+   "foreseen_usual": 158.17678833007812
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "truth",
+   "J": 158.35100710280713,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "usual belief",
+   "J": 158.16930859059482,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112584,
+   "controller": "nothing",
+   "J": 235.1393827830307,
+   "foreseen_told": 234.84823608398438,
+   "foreseen_usual": 190.3114471435547
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112584,
+   "controller": "reflex",
+   "J": 233.06630442680998,
+   "foreseen_told": 229.3028564453125,
+   "foreseen_usual": 186.01649475097656
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112584,
+   "controller": "truth",
+   "J": 197.06814270069063,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112584,
+   "controller": "usual belief",
+   "J": 224.34061214714322,
+   "holds": 2
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112587,
+   "controller": "nothing",
+   "J": 148.25446272456114,
+   "foreseen_told": 148.03152465820312,
+   "foreseen_usual": 148.03152465820312
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112587,
+   "controller": "reflex",
+   "J": 148.46698841218588,
+   "foreseen_told": 148.28472900390625,
+   "foreseen_usual": 148.28472900390625
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112587,
+   "controller": "truth",
+   "J": 149.64704063711858,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-toapayoh",
+   "day": 112587,
+   "controller": "usual belief",
+   "J": 149.80630865412377,
+   "holds": 1
+  },
+  {
+   "city": "C",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "nothing",
+   "J": 333.37966021912644,
+   "foreseen_told": 333.6739196777344,
+   "foreseen_usual": 333.6739196777344
+  },
+  {
+   "city": "C",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "reflex",
+   "J": 333.7957674517436,
+   "foreseen_told": 334.02484130859375,
+   "foreseen_usual": 334.02484130859375
+  },
+  {
+   "city": "C",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "truth",
+   "J": 335.0261556524473,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "usual belief",
+   "J": 333.7957674517436,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "nothing",
+   "J": 460.4452495498313,
+   "foreseen_told": 461.5933837890625,
+   "foreseen_usual": 461.5933837890625
+  },
+  {
+   "city": "C",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "reflex",
+   "J": 467.3374586616508,
+   "foreseen_told": 468.6456604003906,
+   "foreseen_usual": 468.6456604003906
+  },
+  {
+   "city": "C",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "truth",
+   "J": 460.4452495498313,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "toronto-downtown",
+   "day": 120076,
+   "controller": "usual belief",
+   "J": 467.3374586616508,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "nothing",
+   "J": 339.17576375402905,
+   "foreseen_told": 339.333740234375,
+   "foreseen_usual": 318.2631530761719
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "reflex",
+   "J": 352.72042548084977,
+   "foreseen_told": 348.0229797363281,
+   "foreseen_usual": 320.44818115234375
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "truth",
+   "J": 343.9836084931904,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "usual belief",
+   "J": 348.21481938584583,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120286,
+   "controller": "nothing",
+   "J": 308.31486278247723,
+   "foreseen_told": 308.5226745605469,
+   "foreseen_usual": 308.5226745605469
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120286,
+   "controller": "reflex",
+   "J": 309.7161218767613,
+   "foreseen_told": 309.9025573730469,
+   "foreseen_usual": 309.9025573730469
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120286,
+   "controller": "truth",
+   "J": 309.5469716288776,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "toronto-leslieville",
+   "day": 120286,
+   "controller": "usual belief",
+   "J": 315.05650675149764,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "prague-novemesto",
+   "day": 120376,
+   "controller": "nothing",
+   "J": 226.231760075689,
+   "foreseen_told": 226.2127685546875,
+   "foreseen_usual": 226.2127685546875
+  },
+  {
+   "city": "C",
+   "district": "prague-novemesto",
+   "day": 120376,
+   "controller": "reflex",
+   "J": 226.44352200389278,
+   "foreseen_told": 226.3826904296875,
+   "foreseen_usual": 226.3826904296875
+  },
+  {
+   "city": "C",
+   "district": "prague-novemesto",
+   "day": 120376,
+   "controller": "truth",
+   "J": 226.231760075689,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "prague-novemesto",
+   "day": 120376,
+   "controller": "usual belief",
+   "J": 226.44352200389278,
+   "holds": 0
+  },
+  {
+   "city": "C",
+   "district": "prague-dejvice",
+   "day": 120477,
+   "controller": "nothing",
+   "J": 128.28416916292406,
+   "foreseen_told": 128.29278564453125,
+   "foreseen_usual": 128.29278564453125
+  },
+  {
+   "city": "C",
+   "district": "prague-dejvice",
+   "day": 120477,
+   "controller": "reflex",
+   "J": 128.3633942018219,
+   "foreseen_told": 128.4334716796875,
+   "foreseen_usual": 128.4334716796875
+  },
+  {
+   "city": "C",
+   "district": "prague-dejvice",
+   "day": 120477,
+   "controller": "truth",
+   "J": 128.28416916292406,
+   "holds": 17
+  },
+  {
+   "city": "C",
+   "district": "prague-dejvice",
+   "day": 120477,
+   "controller": "usual belief",
+   "J": 128.3633942018219,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "nothing",
+   "J": 326.82063596786196,
+   "foreseen_told": 327.1134948730469,
+   "foreseen_usual": 327.1134948730469
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "reflex",
+   "J": 328.1504316940184,
+   "foreseen_told": 328.45599365234375,
+   "foreseen_usual": 328.45599365234375
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "truth",
+   "J": 328.1357021460109,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110077,
+   "controller": "usual belief",
+   "J": 328.1504316940184,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110079,
+   "controller": "nothing",
+   "J": 345.8262767477726,
+   "foreseen_told": 346.1393127441406,
+   "foreseen_usual": 346.1393127441406
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110079,
+   "controller": "reflex",
+   "J": 347.40247627164365,
+   "foreseen_told": 347.58587646484375,
+   "foreseen_usual": 347.58587646484375
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110079,
+   "controller": "truth",
+   "J": 345.98122051002645,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110079,
+   "controller": "usual belief",
+   "J": 347.39608596361285,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110086,
+   "controller": "nothing",
+   "J": 636.1781159479577,
+   "foreseen_told": 638.8688354492188,
+   "foreseen_usual": 621.6859130859375
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110086,
+   "controller": "reflex",
+   "J": 437.2670625096778,
+   "foreseen_told": 436.9305725097656,
+   "foreseen_usual": 432.10211181640625
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110086,
+   "controller": "truth",
+   "J": 415.8704174896499,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-eixample",
+   "day": 110086,
+   "controller": "usual belief",
+   "J": 418.78856061046326,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "nothing",
+   "J": 242.3556434648602,
+   "foreseen_told": 242.44610595703125,
+   "foreseen_usual": 242.47119140625
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "reflex",
+   "J": 258.26368105006276,
+   "foreseen_told": 247.1507110595703,
+   "foreseen_usual": 247.17398071289062
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "truth",
+   "J": 239.73998019328073,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110179,
+   "controller": "usual belief",
+   "J": 240.70939865149703,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110183,
+   "controller": "nothing",
+   "J": 262.6698596787409,
+   "foreseen_told": 262.80023193359375,
+   "foreseen_usual": 262.80023193359375
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110183,
+   "controller": "reflex",
+   "J": 297.7862875496435,
+   "foreseen_told": 280.65789794921875,
+   "foreseen_usual": 279.776123046875
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110183,
+   "controller": "truth",
+   "J": 252.314027164913,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-gracia",
+   "day": 110183,
+   "controller": "usual belief",
+   "J": 266.63588252768426,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "nothing",
+   "J": 332.62590515379486,
+   "foreseen_told": 332.87042236328125,
+   "foreseen_usual": 332.87042236328125
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "reflex",
+   "J": 335.3688949693127,
+   "foreseen_told": 335.71697998046875,
+   "foreseen_usual": 335.7220458984375
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "truth",
+   "J": 332.62590515379486,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110276,
+   "controller": "usual belief",
+   "J": 335.3688949693127,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110280,
+   "controller": "nothing",
+   "J": 320.37999872221263,
+   "foreseen_told": 320.93145751953125,
+   "foreseen_usual": 320.9415283203125
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110280,
+   "controller": "reflex",
+   "J": 322.9125973748408,
+   "foreseen_told": 323.1449279785156,
+   "foreseen_usual": 323.23846435546875
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110280,
+   "controller": "truth",
+   "J": 322.1480002905732,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "barcelona-santmarti",
+   "day": 110280,
+   "controller": "usual belief",
+   "J": 327.29018409291234,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "paris-etoile",
+   "day": 110378,
+   "controller": "nothing",
+   "J": 614.8267760544494,
+   "foreseen_told": 614.9957275390625,
+   "foreseen_usual": 630.4536743164062
+  },
+  {
+   "city": "D",
+   "district": "paris-etoile",
+   "day": 110378,
+   "controller": "reflex",
+   "J": 607.0431637401895,
+   "foreseen_told": 608.0795288085938,
+   "foreseen_usual": 628.9410400390625
+  },
+  {
+   "city": "D",
+   "district": "paris-etoile",
+   "day": 110378,
+   "controller": "truth",
+   "J": 610.4656131950211,
+   "holds": 4
+  },
+  {
+   "city": "D",
+   "district": "paris-etoile",
+   "day": 110378,
+   "controller": "usual belief",
+   "J": 606.2491376129096,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "paris-bastille",
+   "day": 110481,
+   "controller": "nothing",
+   "J": 606.5904838555629,
+   "foreseen_told": 605.4463500976562,
+   "foreseen_usual": 671.272705078125
+  },
+  {
+   "city": "D",
+   "district": "paris-bastille",
+   "day": 110481,
+   "controller": "reflex",
+   "J": 605.8940801174211,
+   "foreseen_told": 596.5096435546875,
+   "foreseen_usual": 603.4471435546875
+  },
+  {
+   "city": "D",
+   "district": "paris-bastille",
+   "day": 110481,
+   "controller": "truth",
+   "J": 516.5024714111497,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "paris-bastille",
+   "day": 110481,
+   "controller": "usual belief",
+   "J": 587.7510230755825,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110776,
+   "controller": "nothing",
+   "J": 662.585097075267,
+   "foreseen_told": 662.2340698242188,
+   "foreseen_usual": 1701.02734375
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110776,
+   "controller": "reflex",
+   "J": 533.2815657202508,
+   "foreseen_told": 534.48046875,
+   "foreseen_usual": 534.48046875
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110776,
+   "controller": "truth",
+   "J": 535.2554073639604,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110776,
+   "controller": "usual belief",
+   "J": 536.9657152240479,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110780,
+   "controller": "nothing",
+   "J": 627.3552480375151,
+   "foreseen_told": 629.0521240234375,
+   "foreseen_usual": 1544.31396484375
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110780,
+   "controller": "reflex",
+   "J": 529.2583322282393,
+   "foreseen_told": 531.68212890625,
+   "foreseen_usual": 531.9005126953125
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110780,
+   "controller": "truth",
+   "J": 521.4162310723782,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110780,
+   "controller": "usual belief",
+   "J": 529.9273520245549,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110787,
+   "controller": "nothing",
+   "J": 308.49136248895127,
+   "foreseen_told": 308.96600341796875,
+   "foreseen_usual": 308.96600341796875
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110787,
+   "controller": "reflex",
+   "J": 310.29935647797527,
+   "foreseen_told": 310.73309326171875,
+   "foreseen_usual": 310.73309326171875
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110787,
+   "controller": "truth",
+   "J": 308.49136248895127,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "tokyo-asakusa",
+   "day": 110787,
+   "controller": "usual belief",
+   "J": 310.29935647797527,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110886,
+   "controller": "nothing",
+   "J": 191.6681882165834,
+   "foreseen_told": 191.75369262695312,
+   "foreseen_usual": 191.75369262695312
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110886,
+   "controller": "reflex",
+   "J": 193.9487863922279,
+   "foreseen_told": 194.0546417236328,
+   "foreseen_usual": 194.0546417236328
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110886,
+   "controller": "truth",
+   "J": 191.6681882165834,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110886,
+   "controller": "usual belief",
+   "J": 193.9487863922279,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110887,
+   "controller": "nothing",
+   "J": 217.36916172633406,
+   "foreseen_told": 217.46560668945312,
+   "foreseen_usual": 217.46560668945312
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110887,
+   "controller": "reflex",
+   "J": 222.1936817171798,
+   "foreseen_told": 221.48300170898438,
+   "foreseen_usual": 221.4691925048828
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110887,
+   "controller": "truth",
+   "J": 217.36916172633406,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "tokyo-ginza",
+   "day": 110887,
+   "controller": "usual belief",
+   "J": 222.594424627572,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "nothing",
+   "J": 617.5569243756894,
+   "foreseen_told": 617.0646362304688,
+   "foreseen_usual": 627.9197998046875
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "reflex",
+   "J": 719.8896604593999,
+   "foreseen_told": 732.0849609375,
+   "foreseen_usual": 656.7992553710938
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "truth",
+   "J": 575.0562101364037,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110979,
+   "controller": "usual belief",
+   "J": 683.1445421300148,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "nothing",
+   "J": 518.2750679642756,
+   "foreseen_told": 518.7819213867188,
+   "foreseen_usual": 518.7819213867188
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "reflex",
+   "J": 593.9118116872017,
+   "foreseen_told": 577.6583251953125,
+   "foreseen_usual": 562.629150390625
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "truth",
+   "J": 517.5035615258878,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-loop",
+   "day": 110984,
+   "controller": "usual belief",
+   "J": 578.1877017880195,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111085,
+   "controller": "nothing",
+   "J": 179.75201927078595,
+   "foreseen_told": 179.77236938476562,
+   "foreseen_usual": 179.77236938476562
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111085,
+   "controller": "reflex",
+   "J": 180.0177370375283,
+   "foreseen_told": 180.05142211914062,
+   "foreseen_usual": 180.05142211914062
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111085,
+   "controller": "truth",
+   "J": 179.75201927078595,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111085,
+   "controller": "usual belief",
+   "J": 180.0587574466643,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "nothing",
+   "J": 279.6604989028115,
+   "foreseen_told": 279.65521240234375,
+   "foreseen_usual": 271.3460693359375
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "reflex",
+   "J": 239.6253272032941,
+   "foreseen_told": 242.80007934570312,
+   "foreseen_usual": 239.97933959960938
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "truth",
+   "J": 253.93642263650065,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-wickerpark",
+   "day": 111087,
+   "controller": "usual belief",
+   "J": 242.23970174136,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111176,
+   "controller": "nothing",
+   "J": 173.90694840996073,
+   "foreseen_told": 174.01547241210938,
+   "foreseen_usual": 174.01547241210938
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111176,
+   "controller": "reflex",
+   "J": 174.11498693514008,
+   "foreseen_told": 174.20053100585938,
+   "foreseen_usual": 174.20053100585938
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111176,
+   "controller": "truth",
+   "J": 173.90694840996073,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111176,
+   "controller": "usual belief",
+   "J": 173.90694840996073,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "nothing",
+   "J": 177.10431610881415,
+   "foreseen_told": 177.20858764648438,
+   "foreseen_usual": 177.20858764648438
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "reflex",
+   "J": 177.35574212784212,
+   "foreseen_told": 177.4583740234375,
+   "foreseen_usual": 177.4583740234375
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "truth",
+   "J": 177.10431610881415,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "chicago-hydepark",
+   "day": 111183,
+   "controller": "usual belief",
+   "J": 177.35574212784212,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111279,
+   "controller": "nothing",
+   "J": 272.25512663420915,
+   "foreseen_told": 272.4805908203125,
+   "foreseen_usual": 271.95208740234375
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111279,
+   "controller": "reflex",
+   "J": 275.3731406212553,
+   "foreseen_told": 287.8028869628906,
+   "foreseen_usual": 283.55914306640625
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111279,
+   "controller": "truth",
+   "J": 272.56449926422084,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "london-camden",
+   "day": 111279,
+   "controller": "usual belief",
+   "J": 272.25512663420915,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "nothing",
+   "J": 199.11943435268634,
+   "foreseen_told": 199.55503845214844,
+   "foreseen_usual": 199.55503845214844
+  },
+  {
+   "city": "D",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "reflex",
+   "J": 201.42795580695383,
+   "foreseen_told": 201.4958953857422,
+   "foreseen_usual": 201.4958953857422
+  },
+  {
+   "city": "D",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "truth",
+   "J": 199.11943435268634,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "london-city",
+   "day": 111383,
+   "controller": "usual belief",
+   "J": 201.42795580695383,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111480,
+   "controller": "nothing",
+   "J": 274.9030671853679,
+   "foreseen_told": 275.0933837890625,
+   "foreseen_usual": 275.0933837890625
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111480,
+   "controller": "reflex",
+   "J": 278.76596841779536,
+   "foreseen_told": 279.2119140625,
+   "foreseen_usual": 279.2119140625
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111480,
+   "controller": "truth",
+   "J": 275.17104697478896,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111480,
+   "controller": "usual belief",
+   "J": 279.85112905378446,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111482,
+   "controller": "nothing",
+   "J": 247.07004800793018,
+   "foreseen_told": 247.24607849121094,
+   "foreseen_usual": 247.24607849121094
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111482,
+   "controller": "reflex",
+   "J": 249.8747623090427,
+   "foreseen_told": 249.7207489013672,
+   "foreseen_usual": 249.7207489013672
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111482,
+   "controller": "truth",
+   "J": 247.07004800793018,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "london-brixton",
+   "day": 111482,
+   "controller": "usual belief",
+   "J": 249.69091830488796,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111581,
+   "controller": "nothing",
+   "J": 168.41970854310696,
+   "foreseen_told": 168.4351043701172,
+   "foreseen_usual": 168.4351043701172
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111581,
+   "controller": "reflex",
+   "J": 168.57998590623205,
+   "foreseen_told": 168.523193359375,
+   "foreseen_usual": 168.523193359375
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111581,
+   "controller": "truth",
+   "J": 168.41970854310696,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111581,
+   "controller": "usual belief",
+   "J": 168.41970854310696,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "nothing",
+   "J": 263.12835683770277,
+   "foreseen_told": 262.9308166503906,
+   "foreseen_usual": 262.9308166503906
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "reflex",
+   "J": 263.33038683932153,
+   "foreseen_told": 263.07373046875,
+   "foreseen_usual": 263.07373046875
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "truth",
+   "J": 257.06028034208464,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "berlin-mitte",
+   "day": 111585,
+   "controller": "usual belief",
+   "J": 263.12835683770277,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "nothing",
+   "J": 384.3862346154977,
+   "foreseen_told": 381.80780029296875,
+   "foreseen_usual": 392.3988037109375
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "reflex",
+   "J": 366.2125577798869,
+   "foreseen_told": 366.6836242675781,
+   "foreseen_usual": 366.6846923828125
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "truth",
+   "J": 357.73772459310766,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111876,
+   "controller": "usual belief",
+   "J": 362.99961284665943,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "nothing",
+   "J": 345.5204887685375,
+   "foreseen_told": 348.8765563964844,
+   "foreseen_usual": 351.051025390625
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "reflex",
+   "J": 330.5158239013216,
+   "foreseen_told": 332.4221496582031,
+   "foreseen_usual": 332.42242431640625
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "truth",
+   "J": 326.1240526118808,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111877,
+   "controller": "usual belief",
+   "J": 332.1944041752931,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111881,
+   "controller": "nothing",
+   "J": 256.49978700643703,
+   "foreseen_told": 257.1160888671875,
+   "foreseen_usual": 257.1160888671875
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111881,
+   "controller": "reflex",
+   "J": 259.4688670416854,
+   "foreseen_told": 260.263916015625,
+   "foreseen_usual": 260.263916015625
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111881,
+   "controller": "truth",
+   "J": 258.7609378773554,
+   "holds": 2
+  },
+  {
+   "city": "D",
+   "district": "melbourne-cbd",
+   "day": 111881,
+   "controller": "usual belief",
+   "J": 259.31585886351337,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "nothing",
+   "J": 126.1339558523253,
+   "foreseen_told": 126.1143569946289,
+   "foreseen_usual": 126.11436462402344
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "reflex",
+   "J": 126.15996751549396,
+   "foreseen_told": 126.14015197753906,
+   "foreseen_usual": 126.14015197753906
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "truth",
+   "J": 126.1339558523253,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112077,
+   "controller": "usual belief",
+   "J": 126.14892836690463,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "nothing",
+   "J": 101.96513203070276,
+   "foreseen_told": 101.97195434570312,
+   "foreseen_usual": 101.97195434570312
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "reflex",
+   "J": 101.97538825904334,
+   "foreseen_told": 101.98350524902344,
+   "foreseen_usual": 101.98350524902344
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "truth",
+   "J": 101.96513203070276,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112081,
+   "controller": "usual belief",
+   "J": 101.97538825904334,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "nothing",
+   "J": 105.62584347794112,
+   "foreseen_told": 105.63225555419922,
+   "foreseen_usual": 105.63225555419922
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "reflex",
+   "J": 105.64661289800836,
+   "foreseen_told": 105.65017700195312,
+   "foreseen_usual": 105.65017700195312
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "truth",
+   "J": 105.62584347794112,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "melbourne-stkilda",
+   "day": 112086,
+   "controller": "usual belief",
+   "J": 105.62584347794112,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "nothing",
+   "J": 469.77340917533013,
+   "foreseen_told": 470.0227355957031,
+   "foreseen_usual": 470.027587890625
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "reflex",
+   "J": 469.9191233725963,
+   "foreseen_told": 470.84979248046875,
+   "foreseen_usual": 470.8966979980469
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "truth",
+   "J": 469.77340917533013,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-microcentro",
+   "day": 112185,
+   "controller": "usual belief",
+   "J": 470.24446320288195,
+   "holds": 3
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "nothing",
+   "J": 76.22329107882963,
+   "foreseen_told": 76.25000762939453,
+   "foreseen_usual": 76.25000762939453
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "reflex",
+   "J": 76.6669590953909,
+   "foreseen_told": 76.57797241210938,
+   "foreseen_usual": 76.57797241210938
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "truth",
+   "J": 76.22329107882963,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112378,
+   "controller": "usual belief",
+   "J": 76.53976301044702,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112380,
+   "controller": "nothing",
+   "J": 100.39461895193126,
+   "foreseen_told": 100.43103790283203,
+   "foreseen_usual": 100.43103790283203
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112380,
+   "controller": "reflex",
+   "J": 101.52060694894095,
+   "foreseen_told": 101.12599182128906,
+   "foreseen_usual": 101.12599182128906
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112380,
+   "controller": "truth",
+   "J": 100.80251217958484,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112380,
+   "controller": "usual belief",
+   "J": 101.52060694894095,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "nothing",
+   "J": 108.32441205503949,
+   "foreseen_told": 108.3622055053711,
+   "foreseen_usual": 108.3622055053711
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "reflex",
+   "J": 108.96507212228596,
+   "foreseen_told": 109.04872131347656,
+   "foreseen_usual": 108.98822021484375
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "truth",
+   "J": 108.61607962104621,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "buenosaires-caballito",
+   "day": 112383,
+   "controller": "usual belief",
+   "J": 108.62896042498343,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112481,
+   "controller": "nothing",
+   "J": 291.1945095815265,
+   "foreseen_told": 291.51312255859375,
+   "foreseen_usual": 291.51312255859375
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112481,
+   "controller": "reflex",
+   "J": 320.1314168930241,
+   "foreseen_told": 318.146728515625,
+   "foreseen_usual": 298.7755432128906
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112481,
+   "controller": "truth",
+   "J": 291.1945095815265,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112481,
+   "controller": "usual belief",
+   "J": 320.1314168930241,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112484,
+   "controller": "nothing",
+   "J": 289.6835850814458,
+   "foreseen_told": 290.0080871582031,
+   "foreseen_usual": 290.0080871582031
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112484,
+   "controller": "reflex",
+   "J": 291.2318558096473,
+   "foreseen_told": 291.6143798828125,
+   "foreseen_usual": 291.6143798828125
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112484,
+   "controller": "truth",
+   "J": 289.6835850814458,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-orchard",
+   "day": 112484,
+   "controller": "usual belief",
+   "J": 291.2318558096473,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "nothing",
+   "J": 158.09930468098682,
+   "foreseen_told": 157.85504150390625,
+   "foreseen_usual": 157.85504150390625
+  },
+  {
+   "city": "D",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "reflex",
+   "J": 158.28100319319907,
+   "foreseen_told": 158.10745239257812,
+   "foreseen_usual": 158.10745239257812
+  },
+  {
+   "city": "D",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "truth",
+   "J": 158.09930468098682,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-toapayoh",
+   "day": 112583,
+   "controller": "usual belief",
+   "J": 158.09930468098682,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "nothing",
+   "J": 333.3796602191265,
+   "foreseen_told": 333.6739196777344,
+   "foreseen_usual": 333.6739196777344
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "reflex",
+   "J": 333.7957674517435,
+   "foreseen_told": 334.02484130859375,
+   "foreseen_usual": 334.02484130859375
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "truth",
+   "J": 333.3796602191265,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112685,
+   "controller": "usual belief",
+   "J": 333.7957674517435,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112686,
+   "controller": "nothing",
+   "J": 300.12529843722047,
+   "foreseen_told": 300.37060546875,
+   "foreseen_usual": 300.37060546875
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112686,
+   "controller": "reflex",
+   "J": 300.3972414350806,
+   "foreseen_told": 300.62115478515625,
+   "foreseen_usual": 300.62115478515625
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112686,
+   "controller": "truth",
+   "J": 300.12529843722047,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112686,
+   "controller": "usual belief",
+   "J": 300.3972414350806,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "nothing",
+   "J": 486.44791864534756,
+   "foreseen_told": 499.13104248046875,
+   "foreseen_usual": 525.17919921875
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "reflex",
+   "J": 487.392820346926,
+   "foreseen_told": 500.6976318359375,
+   "foreseen_usual": 525.2337646484375
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "truth",
+   "J": 486.44791864534756,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "singapore-bugis",
+   "day": 112687,
+   "controller": "usual belief",
+   "J": 487.392820346926,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120077,
+   "controller": "nothing",
+   "J": 592.6970223064434,
+   "foreseen_told": 594.3555297851562,
+   "foreseen_usual": 601.4788818359375
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120077,
+   "controller": "reflex",
+   "J": 593.6512888627718,
+   "foreseen_told": 594.7828369140625,
+   "foreseen_usual": 594.7828979492188
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120077,
+   "controller": "truth",
+   "J": 583.6579954850588,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120077,
+   "controller": "usual belief",
+   "J": 593.6512888627718,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120081,
+   "controller": "nothing",
+   "J": 691.487331600546,
+   "foreseen_told": 694.1715087890625,
+   "foreseen_usual": 687.07177734375
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120081,
+   "controller": "reflex",
+   "J": 660.1208448463146,
+   "foreseen_told": 646.854736328125,
+   "foreseen_usual": 647.422119140625
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120081,
+   "controller": "truth",
+   "J": 639.2791334040876,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-downtown",
+   "day": 120081,
+   "controller": "usual belief",
+   "J": 658.8756349178798,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120278,
+   "controller": "nothing",
+   "J": 300.8779078937569,
+   "foreseen_told": 301.0814208984375,
+   "foreseen_usual": 301.0814208984375
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120278,
+   "controller": "reflex",
+   "J": 301.68859152869265,
+   "foreseen_told": 301.99456787109375,
+   "foreseen_usual": 301.99456787109375
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120278,
+   "controller": "truth",
+   "J": 300.8779078937569,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120278,
+   "controller": "usual belief",
+   "J": 301.4991853187419,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120281,
+   "controller": "nothing",
+   "J": 384.94522162540324,
+   "foreseen_told": 385.2061767578125,
+   "foreseen_usual": 385.2061767578125
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120281,
+   "controller": "reflex",
+   "J": 347.54489573742694,
+   "foreseen_told": 347.5196838378906,
+   "foreseen_usual": 347.5196838378906
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120281,
+   "controller": "truth",
+   "J": 346.19503280119557,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120281,
+   "controller": "usual belief",
+   "J": 348.0713195598351,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "nothing",
+   "J": 318.0774381250421,
+   "foreseen_told": 318.2631530761719,
+   "foreseen_usual": 318.2631530761719
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "reflex",
+   "J": 324.22937584562567,
+   "foreseen_told": 320.44818115234375,
+   "foreseen_usual": 320.44818115234375
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "truth",
+   "J": 321.6979740482969,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120283,
+   "controller": "usual belief",
+   "J": 322.3182588783675,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120287,
+   "controller": "nothing",
+   "J": 374.38288852171206,
+   "foreseen_told": 374.65234375,
+   "foreseen_usual": 374.65234375
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120287,
+   "controller": "reflex",
+   "J": 343.53483805494903,
+   "foreseen_told": 343.925537109375,
+   "foreseen_usual": 343.925537109375
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120287,
+   "controller": "truth",
+   "J": 343.6862699644342,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "toronto-leslieville",
+   "day": 120287,
+   "controller": "usual belief",
+   "J": 344.2671623431931,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "prague-dejvice",
+   "day": 120485,
+   "controller": "nothing",
+   "J": 126.06737135628109,
+   "foreseen_told": 126.07717895507812,
+   "foreseen_usual": 126.07717895507812
+  },
+  {
+   "city": "D",
+   "district": "prague-dejvice",
+   "day": 120485,
+   "controller": "reflex",
+   "J": 126.14722929635067,
+   "foreseen_told": 126.1731948852539,
+   "foreseen_usual": 126.1731948852539
+  },
+  {
+   "city": "D",
+   "district": "prague-dejvice",
+   "day": 120485,
+   "controller": "truth",
+   "J": 126.06737135628109,
+   "holds": 17
+  },
+  {
+   "city": "D",
+   "district": "prague-dejvice",
+   "day": 120485,
+   "controller": "usual belief",
+   "J": 126.20102771783289,
+   "holds": 1
+  },
+  {
+   "city": "D",
+   "district": "prague-vinohrady",
+   "day": 120586,
+   "controller": "nothing",
+   "J": 253.8479314703982,
+   "foreseen_told": 253.98902893066406,
+   "foreseen_usual": 253.6922607421875
+  },
+  {
+   "city": "D",
+   "district": "prague-vinohrady",
+   "day": 120586,
+   "controller": "reflex",
+   "J": 319.5815432804954,
+   "foreseen_told": 303.962890625,
+   "foreseen_usual": 300.4471435546875
+  },
+  {
+   "city": "D",
+   "district": "prague-vinohrady",
+   "day": 120586,
+   "controller": "truth",
+   "J": 250.48415924274263,
+   "holds": 0
+  },
+  {
+   "city": "D",
+   "district": "prague-vinohrady",
+   "day": 120586,
+   "controller": "usual belief",
+   "J": 266.3407847203996,
+   "holds": 0
+  }
+ ]
+}

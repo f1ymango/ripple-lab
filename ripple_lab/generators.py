@@ -266,6 +266,15 @@ def free_flow_tts_veh_h(sc: dict) -> float:
 
 
 # --------------------------------------------------------------------------- the step a network allows
+def fastest_kmh(u: float, qc: float, kj: float, d: float, share: float = COASTING_SHARE) -> float:
+    """The faster of a link's free speed and its fastest backward wave under
+    drop="moving" (van der Gun et al., 2017, eq. 25), per lane, km/h."""
+    kc, qd = qc / u, (1 - d) * qc
+    wd = qd / (kj - qd / u)
+    ks = kc + share * (kj - kc)
+    return max(u, (qc - wd * (kj - ks)) / (ks - kc), qc / (kj - kc), wd)
+
+
 def step_s(sc: dict) -> float:
     """The longest step in 10, 5, 2, 1 s that every road link allows: L >= u dt
     (UNsim) and L >= |w| dt (drop="moving", van der Gun et al. eq. 31), with
@@ -279,14 +288,8 @@ def step_s(sc: dict) -> float:
     for l in sc["link"]:
         if l.get("facility_type", "road") in ("on_ramp", "off_ramp"):
             continue
-        u, qc, kj = l["free_speed"], l["capacity"], l.get("rpl_jam_density", 150.0)
-        kc = qc / u
-        qd = (1 - d) * qc
-        wd = qd / (kj - qd / u)
-        ks = kc + share * (kj - kc)
-        qs = wd * (kj - ks)
-        w = max((qc - qs) / (ks - kc), qc / (kj - kc), wd)
-        limit = min(limit, l["length"] * 3600 / max(u, w))  # s
+        v = fastest_kmh(l["free_speed"], l["capacity"], l.get("rpl_jam_density", 150.0), d, share)
+        limit = min(limit, l["length"] * 3600 / v)  # s
     times = [lv[k] for lv in sc.get("levers", []) if lv["type"] == "signal"
              for k in ("intergreen_s", "min_green_s", "max_green_s", "cycle_s") if k in lv]
     for s in STEPS_S:

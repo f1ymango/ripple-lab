@@ -3,6 +3,11 @@
 Ripple Lab: research code for network-wide, behaviour-aware traffic control.
 Everything here is simulation; it makes no claim about real roads.
 
+**What it is for:** improving traffic *because* the system understands how it
+flows. Learning is judged by the flow it improves, not by prediction error
+alone, and a gain that comes from a reflex rule is reported as one
+([roadmap](docs/roadmap.md#what-the-learning-is-for-24-dec-2026)).
+
 Before choosing a next step, read [COMPASS.md](COMPASS.md): it holds the
 current phase, its checklist, and the rules before every step. Scope, method
 and roadmap: [docs/roadmap.md](docs/roadmap.md). Experiments in order:

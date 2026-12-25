@@ -2,6 +2,8 @@
 
 **Status:** working direction for Phase 0, agreed 28 Nov 2026 after discussion
 (decisions in section 10). Revise as the Phase 0 experiments report.
+**Refined 24 Dec 2026** after E3, E4 and the rule study: what the learning is
+for ([section 3](#what-the-learning-is-for-24-dec-2026)). Passages changed for it are dated.
 **Phase:** this describes a possible *next* Ripple phase. It does not change any
 claim made by the [2026 alpha](https://github.com/f1ymango/ripple/blob/main/PROJECT_STATUS.md) or its
 [judge-facing snapshot](https://github.com/f1ymango/ripple/tree/judge-facing-2026-10-18).
@@ -13,6 +15,12 @@ on it and widens the aim back to the original initiative.
 ---
 
 ## Summary
+
+> **What Ripple is for** (project lead, 24 Dec 2026). Ripple should improve
+> traffic *because it understands* traffic: if you know how it flows, you have a
+> better chance of improving the flow. Predicting traffic is a means. A
+> model that predicts well and improves nothing is not Ripple, and neither is a
+> controller that works by reflex without knowing why.
 
 Ripple started from one question: *if you change a road — close it, slow it,
 retime its lights — what happens to the whole network?* Sometimes the obvious
@@ -34,7 +42,7 @@ The proposal in one paragraph:
 > and control, and then bridged to real data (starting with Hong Kong) by
 > relaxing those assumptions one at a time.
 
-Five ideas carry most of the weight:
+Six ideas carry most of the weight (the sixth added 24 Dec 2026):
 
 1. **Traffic is not unmodellable; it is unpredictable at fine scale and lawful
    at coarse scale.** Control should lean on the lawful layer (conservation,
@@ -54,6 +62,11 @@ Five ideas carry most of the weight:
    test on unseen ones, and publish the benchmark.
 5. **Generative AI is a tool at the edges** (reading incident notices,
    explaining decisions, answering what-if questions), not the engine.
+6. **Understanding is judged by the flow it improves.** Physics states the rules
+   we are sure of. Learning finds what they leave open, by watching. Whether it
+   has understood is measured by giving the same controller the learned
+   understanding, a wrong one, and the truth, and comparing the traffic that
+   results. Prediction error alone never settles it.
 
 ---
 
@@ -241,6 +254,49 @@ Two design rules follow:
   networks, and testing on unseen ones, is how "general" becomes a measured
   property.
 
+### What the learning is for (24 Dec 2026)
+
+Agreed with the project lead after the first world model and supervisor had
+run. It sharpens the plan above and does not replace it.
+
+**What happened.** E3's world model met its accuracy tests with no learned
+part ([results](e3-world-model.md#6-results-24-dec-2026-held-out-cities-run-once)).
+Its truth was UNsim, whose rules the physics core shares; the median error in J was
+0.07%, so there was next to nothing left to learn. That says nothing against
+learning. It says the test hid nothing. The learning that did pay, E4's local
+rule, is a reflex: it turns eight measurements into route advice and holds no
+picture of what follows. And plans, which do use such a picture, added no clear gain
+to it ([E4](e4-supervisor.md), [rule study](rule-study.md)).
+
+**The principle.** Understanding here means a working belief about how *this*
+city reacts (who re-routes, who follows advice, what a jam does to a road)
+that is good enough to foresee what an action will do. Three demands follow:
+
+1. **It is learned by watching.** What we are sure of (vehicles are conserved,
+   queues take space) stays built in. What differs from city to city and day
+   to day is inferred from its traffic, and nobody hands it over.
+2. **It must change what the controller does, for the better.** The proof is
+   better flow than the same controller gets with a wrong belief, and better
+   flow than the reflex gets.
+3. **It must have been able to fail.** The worlds it learns from differ in
+   things it is not told. Where everything is already written into the physics,
+   a good score is not evidence of learning.
+
+**An analogy, and its limits.** A language model is trained to predict the next
+word, and over enough varied text that exercise builds far more than guessing.
+Three things carry over: *variety* is what builds understanding (many worlds
+that behave differently, not only many street maps); a trained model then
+infers from recent context which kind of world it is in, without retraining;
+and training towards a goal comes on top of prediction. Two do not. Passive
+records seldom show what an intervention does, so interventions have to come from
+the simulator (section 2.2, point 5). And that this works for language does not
+show that it works for traffic, so it is a hypothesis to be tested.
+
+**Order of work.** First show that the method works. Breadth (other simulators,
+measured traffic, adapting on duty) follows once the right form of model is
+known. One piece of breadth stays in the proof from the start: cities the model
+has never seen, because without them learning cannot be told from memorising.
+
 **Where generative AI fits.** The 2026 brief required GenAI, and the alpha used
 it as the plan generator. That made the plan space small (three hand-shaped
 plans) and the planning step hard to validate. In the next phase:
@@ -251,6 +307,39 @@ plans) and the planning step hard to validate. In the next phase:
 - **Replace:** plan generation by optimisation over levers.
 - **Keep the rule:** the language model never produces a number the engine can
   compute.
+
+### The final shape: a base others adapt (25 Dec 2026)
+
+Set by the project lead: Ripple should end as something any system builder can
+take and adapt to their own city and system, so that nobody starts from zero.
+"Universal" then does not mean one fixed answer for every city. It means one
+way of learning any city.
+
+| The same everywhere | Different in each city |
+|---|---|
+| The physics we are sure of, the way of learning by watching, the planner, the checks | The road map, the measurements, the levers that exist, and the belief learned from them |
+
+**Why it has to adapt.** In the rehearsal of E7's step 3, a planner acting on
+what it had learned in the *wrong* city saved 3.9% against no control. With what
+it had learned in the right city it saved 31.9%, and with the usual belief 20.8%
+([section 15](understanding-plan.md#15-step-3-rehearsed-on-used-days-an-exploration);
+used days, one simulator, no pass claimed).
+
+**What this asks for, and is not shown yet:**
+
+1. **Little and ordinary data.** Today the learner watches 24 whole days, sees the
+   vehicles on every link, and those days contain random trials of advice, gates
+   and speed limits. A real city measures fewer roads and may not allow trials.
+   E6 asks which data matter. Learning from ordinary days alone, without trials, is
+   what the project lead would most like to see; whether that is enough is open.
+2. **Rules we did not write.** So far the watched cities follow the same basic
+   rules as Ripple's own physics. Another simulator comes first, then measured
+   traffic (E5).
+3. **Parts that can be swapped.** Map, measurements and levers need documented
+   formats, and a builder must be able to replace one part without touching the
+   others.
+4. **A real saving in effort.** That adapting Ripple is quicker than building a
+   system for one city is the claim, not a finding. E8 (section 5) tests it.
 
 ---
 
@@ -317,6 +406,11 @@ incidents and lever settings. Outputs include uncertainty (ensemble or
 distributional heads). Its job is speed: evaluate thousands of candidate
 settings per decision and provide gradients for the ripple map.
 
+*Refined 24 Dec 2026:* speed and accuracy are what it needs, not what it is for. Its
+physics core exists and is not learned. Its learned part should carry the
+**belief about this city's behaviour**, inferred from what has been seen so
+far, and is judged by the control it makes possible (E7).
+
 ### L3 — Ripple map
 
 For each lever *i*, perturb it and measure:
@@ -353,6 +447,10 @@ speed-limit ranges, metering rates, lane designations, closures, advice shares.
 - **Contender:** reinforcement-learning policies trained in simulation, and
   policies distilled from MPC for speed. They compete on the benchmark; neither
   is assumed to win.
+
+*Refined 24 Dec 2026:* a policy that wins by reflex is a rival to beat and a safe
+fallback, not the aim. Reports say which part of a gain comes from the reflex
+and which from planning on an understanding of the city.
 
 ### L5 — Verify and decide
 
@@ -400,9 +498,36 @@ Each experiment has a result that would change the plan.
 | **E4** | Does the network supervisor beat the best single-lever controller? | Benchmark, held-out networks, oracle and realistic observability | Ship the ripple map and local controllers; drop network-level claims until fixed |
 | **E5** | Do ripple predictions match reality? | Natural experiments: Hong Kong roadworks, closures and incidents with detector data before and after | Calibrate behaviour models; report the gap honestly |
 | **E6** | What is the value of information? | Same controllers, oracle vs realistic observations, with sensor sets added one at a time | Reveals what data a city must collect for Ripple to help |
+| **E7** (*steps 1 and 1b, 24 and 25 Dec 2026: not passed; with the planner repaired, near a jam: passed; step 2, learning by watching: not passed, 3 of 4 conditions; step 3: explored on used days only*) | Does understanding a city's behaviour, learned by watching it, improve its flow? | The same planner with the truth, a learned belief and a wrong one, and the reflex, in worlds that differ in what is hidden ([plan](understanding-plan.md)) | If the truth does not help, rework the planner first. If only the learned belief fails, rework the model |
+| **E8** (*added 25 Dec 2026, not designed in detail, not run*) | How close does an adapted Ripple come to a model specialists tuned for one city, and at what share of the effort? | [Outline below](#e8-against-a-model-tuned-for-one-city) | Drop the claim that Ripple saves effort. Offer it as a starting point for specialists' own calibration, or for cities that have no model |
 
 E0 and E1 are cheap and should come first. If E1 shows little headroom, the
 project learns that early and focuses accordingly.
+
+### E8: against a model tuned for one city
+
+Requested by the project lead on 25 Dec 2026. It asks whether a general model
+that adapts itself is worth having next to the bespoke systems of large
+engineering firms.
+
+- **Compared, for the same city:** (a) a model with textbook settings, not
+  calibrated; (b) Ripple, adapted by its own learning; (c) a model calibrated for
+  that city by specialists with established methods. The same days, the same
+  levers and the same planner act on each, so that only the understanding differs.
+- **Measured:** how well each foresees traffic on days nobody used; the total time
+  the planner saves with it; the days it makes worse; and the effort: working
+  hours, days of data, sensors and computing time.
+- **A fair opponent.** We must not build a weak one ourselves. Preferred: a
+  published, calibrated model, or one calibrated by someone outside the project
+  who is given enough time. If neither can be had, that limits the result and
+  has to be stated with it.
+- **What counts as close, and as little effort,** is fixed in a write-up before
+  anything runs, after a review of how such models are calibrated and what it costs.
+- **When:** after E7 has passed, after learning has worked in a simulator whose rules
+  we did not write, and after E5. A rehearsal in simulation may come earlier, but
+  does not answer the question.
+- **What it cannot show:** that Ripple replaces a firm. Installing sensors, running
+  a control room, support and liability are outside it.
 
 ---
 
@@ -693,6 +818,8 @@ guardrail violations, within a stated latency budget.
   replay, live shadow mode).
 - Approach potential partners (Transport Department, universities, fleet
   operators) only with E5 evidence in hand.
+- After E5, run **E8**: an adapted Ripple against a model specialists tuned for
+  one city. It is not part of this phase's exit.
 
 **Exit:** a published, reproducible comparison of predicted and observed
 ripples on held-out real events.
@@ -744,6 +871,14 @@ of E0/E1 early would be a useful first signal to collaborators.
    adapter module, with our NumPy cell transmission model kept as the
    reference engine for tests. Ripple Lab moves from PyTorch to JAX. Evidence:
    the S1 spike ([`lab/docs/engine-spike-s1.md`](engine-spike-s1.md)).
+7. **What the learning is for (24 Dec 2026):** understanding that improves the
+   flow, not prediction for its own sake and not reflex alone; prove the method
+   first, generalise after
+   ([section 3](#what-the-learning-is-for-24-dec-2026)).
+8. **The final shape (25 Dec 2026):** an adaptable base that system builders fit
+   to their own city, not one fixed model for all
+   ([section 3](#the-final-shape-a-base-others-adapt-25-dec-2026)); E8 compares it
+   with a model tuned for one city.
 
 ---
 

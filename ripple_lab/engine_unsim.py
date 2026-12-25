@@ -374,6 +374,23 @@ class Engine:
             _keep_route_trees(W, self.route_update_steps)
         return W
 
+    def check_route_depth(self) -> None:
+        """UNsim's own route search stops after sqrt(nodes) + 10 links. Refuse
+        the Python mode where even a free-flow trip needs more; the JAX step
+        searches to the end (:meth:`JaxModel._trees`)."""
+        from .generators import free_flow_paths
+
+        limit, worst = int(len(self.sc["node"]) ** 0.5) + 10, 0
+        paths = free_flow_paths(self.sc)
+        for o, d, _ in self.origins:
+            via, node, hops = paths[o][1], d, 0
+            while node in via and via[node] is not None:
+                node, hops = self.links[via[node]]["from_node_id"], hops + 1
+            worst = max(worst, hops)
+        if worst > limit:
+            raise ScenarioError(f"a trip crosses {worst} links but UNsim's route search stops at {limit}; "
+                                "use drop='ltm' or 'moving' (the JAX step)")
+
     def advance(self, W, n_steps: int = 1) -> None:
         """Simulate ``n_steps`` steps of a world from :meth:`world`."""
         if self.route_choice == "fix":
@@ -518,6 +535,8 @@ class Engine:
             raise ValueError(f"drop must be None, 'ltm', 'moving' or 'ctm', not {drop!r}")
         if storage:
             raise ValueError("storage limits need drop='ltm' or 'moving' (the JAX step)")
+        if self.route_choice != "fix":
+            self.check_route_depth()
         ctm_drop = self.capacity_drop if drop == "ctm" else 0.0
         W = self.world()
         L = W.LINKS
@@ -908,6 +927,7 @@ class JaxModel:
         n, T = self.config.n_links, self.config.tsize
         # route choice (R2): UNsim's DUO step with our drop rules around its node models
         self.duo = engine.route_choice != "fix"
+        self.mix = None  # (share of drivers who choose anew, turning shares of the others)
         if self.duo:
             if self.config.node_fifo != "strict":
                 raise ScenarioError("route choice with the drop needs UNsim's strict node FIFO")
@@ -1360,11 +1380,14 @@ class JaxModel:
         link_cost = link_tt + toll
         bf_dists, bf_preds, route_cost = jax.lax.cond(
             (k % cfg.route_update_interval) == 0,
-            lambda _: ud.bellman_ford_all_dests(link_cost, cfg) + (link_cost,),
+            lambda _: self._trees(link_cost) + (link_cost,),
             lambda _: (carry.prev_dists, carry.prev_next_link_ids, carry.prev_link_cost),
             None)
         dists = bf_dists if cfg.use_logit else jax.lax.stop_gradient(bf_dists)
         route_match = ud._duo_route_match(bf_preds, dists, route_cost, p, cfg)
+        if self.mix is not None:  # only a share of the drivers looks again (rollout.Batch)
+            w, old = self.mix
+            route_match = w * route_match + (1 - w) * old
 
         if need is not None and fraction_k is not None:
             d = D[self.meter_rows]
@@ -1432,6 +1455,39 @@ class JaxModel:
         held_veh = dt * jnp.sum(jnp.where(self.has_next, jnp.maximum(wanted - outflows, 0.0), 0.0))
         return carry, dropped, out, held_veh
 
+    def _trees(self, link_cost):
+        """Distances and next links to every destination, as UNsim's
+        ``bellman_ford_all_dests``, but searched to the end. UNsim stops after
+        sqrt(nodes) + 10 links, enough for compact networks; on real districts
+        the fastest way can be longer, and trips then took a slower way or
+        none (docs/overnight-2026-12-24.md, finding 1). Logit route choice
+        keeps UNsim's version, whose distances are differentiable."""
+        ud, jnp, jax, cfg = self.ud, self.jnp, self.jax, self.config
+        if cfg.use_logit:
+            return ud.bellman_ford_all_dests(link_cost, cfg)
+        cost = jax.lax.stop_gradient(link_cost)
+        far = 1e15
+        a, b, n = cfg.link_start_node, cfg.link_end_node, cfg.n_nodes
+        ids = jnp.arange(cfg.n_links, dtype=jnp.int32)
+
+        def best_from(dist):  # (dests, nodes) -> (dests, links), (dests, nodes)
+            via = dist[:, b] + cost[None, :]
+            return via, jnp.full(dist.shape, far, dtype=cfg.dtype).at[:, a].min(via)
+
+        def relax(c):
+            dist, _, k = c
+            return jnp.minimum(dist, best_from(dist)[1]), dist, k + 1
+
+        d0 = jnp.full((cfg.n_dests, n), far, dtype=cfg.dtype).at[
+            jnp.arange(cfg.n_dests), jnp.asarray(cfg.dest_node_ids)].set(0.0)
+        dist, _, _ = jax.lax.while_loop(lambda c: jnp.any(c[0] < c[1]) & (c[2] <= n), relax,
+                                        (d0, jnp.full_like(d0, 2 * far), 0))
+        via, best = best_from(dist)
+        good = (via <= best[:, a] + 1e-12) & (via < far)
+        nxt = jnp.full(dist.shape, cfg.n_links, dtype=jnp.int32).at[:, a].min(jnp.where(good, ids[None, :], cfg.n_links))
+        home = dist <= 0.0  # nowhere to go on to at the destination itself
+        return dist, jnp.where(home | (nxt >= cfg.n_links), -1, nxt)
+
     def _directed(self, D, k, dep_cur, carry, route_match):
         """Demand (veh/s) each link's upstream links direct at it this step."""
         ud, jnp, cfg = self.ud, self.jnp, self.config
@@ -1453,7 +1509,7 @@ class JaxModel:
         """Jitted: run n_steps from step k0 with fixed meter rates (veh/h),
         per-link speed-limit capacity factors (c(v) / capacity; 1 = no limit)
         and a per-link green mask (0 closes a red signal approach; all ones
-        without signals).
+        without signals), one for all steps or one per step.
         Returns (carry, dropped, StepOutput stacked, dropped per step)."""
         if n_steps not in self._chunks:
             import jax
@@ -1468,7 +1524,7 @@ class JaxModel:
                     cap = jnp.where(lim, jnp.minimum(self.cap_out[:, k], self.full_cap) * factors, self.cap_out[:, k])
                     cap_in = jnp.where(lim, jnp.minimum(self.cap_in[:, k], self.full_cap) * factors, self.cap_in[:, k])
                     cap = cap.at[self.meter_rows].set(jnp.minimum(cap[self.meter_rows], rates / 3600))
-                    cap = jnp.where(green > 0.5, cap, 0.0)
+                    cap = jnp.where((green if green.ndim == 1 else green[k - k0]) > 0.5, cap, 0.0)
                     carry, dropped, out, _ = self.step(carry, dropped, k, cap, cap_in_k=cap_in)
                     return (carry, dropped), (out, self.flags(dropped))
 

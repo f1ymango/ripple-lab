@@ -1,0 +1,12 @@
+{
+ "floor_J": 0.02,
+ "q_J": 1.350632475408123,
+ "floor_count": 0.02,
+ "q_count": 5.421262445092205,
+ "members": [
+  "models/spread_0.npz",
+  "models/spread_1.npz",
+  "models/spread_2.npz",
+  "models/spread_3.npz"
+ ]
+}

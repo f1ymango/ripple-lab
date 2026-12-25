@@ -1,7 +1,7 @@
 """Code provenance for experiment outputs.
 
 Records the git commit, whether the lab tree had uncommitted changes, and a
-SHA-256 over the lab's Python sources, so a result can be matched to the exact
+SHA-256 over the lab's Python and C sources, so a result can be matched to the exact
 code that produced it even when it was generated from an uncommitted tree.
 """
 
@@ -25,7 +25,7 @@ def _git(*args: str) -> str:
 
 def source_hash() -> str:
     digest = hashlib.sha256()
-    for path in sorted(LAB.glob("ripple_lab/**/*.py")) + sorted(LAB.glob("experiments/*.py")):
+    for path in sorted(LAB.glob("ripple_lab/**/*.py")) + sorted(LAB.glob("ripple_lab/**/*.c")) + sorted(LAB.glob("experiments/*.py")):
         digest.update(path.relative_to(LAB).as_posix().encode())
         digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
