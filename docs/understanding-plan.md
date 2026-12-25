@@ -650,7 +650,12 @@ the usual belief in 100 of 108. The neural networks are not needed for it (they 
 where rights are equal), but not *how firmly*; a mild priority, below 0.6, looks like none (0.02). The reading was still
 improving with every day watched: 0.19, 0.45, 0.54, 0.64 after 4, 8, 16 and 24 days. (Looked at after the exam.)
 
-By section 4 and the conditions above, step 2 is not passed, and step 3 does not get its exam on this. Whether to repeat step 2 with more days watched, or to accept a belief
+By section 4 and the conditions above, step 2 is not passed, and step 3 does not get its exam on this. *Two things to know, added after the exam.* Incidents (a road that loses capacity) are seen, on the watched days and on the others, by every candidate
+alike. And a city with a strong capacity drop has its very shortest links made a little longer, because the engine's step needs it; the learner works with
+the lengths of the city as it is, and nothing points it to them. Apart from that, what the learner is given is identical whether a city hides something or
+not (tested).
+
+Whether to repeat step 2 with more days watched, or to accept a belief
 that foresees well but reads one of four behaviours only coarsely, is the project lead's decision.
 
 **For that decision** (looked at afterwards, 48 new cities on the validation districts, not the exam's): rank correlation of the right of way after 12, 24, 48 and

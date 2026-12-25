@@ -125,3 +125,8 @@ step found, in order.
     seven; on the other day even the truth ends anywhere between 999 and 3,098 veh-h. A weakness of the planner on knife-edge days, left open.
 24. **The open question of decision 16, tried** (10:30): a network that gets the better junction evidence, day by day and one group at a time.
     An exploration on imagined and stored validation cities; nothing in the repository depends on it.
+    Result (10:52): **a tie.** Vehicles misplaced on the 48 stored cities: rule 29.0%, three networks 28.5, 28.7 and 28.7%. Shown the better evidence, the
+    networks find more of the real priorities (about 790 instead of 503 of 1,537) and believe in more that do not exist (about 750 instead of 470). So
+    the networks of the exam lost by worse evidence, not because they are networks. The trial's script is not kept.
+25. **Leak audit** (10:55). What the learner is given is identical for a city that hides its share, advice or right of way and for one that does not; a test
+    now guards it. A strong capacity drop lengthens one very short link of 78, which the engine needs; written into the plan.

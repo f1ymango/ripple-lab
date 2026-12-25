@@ -52,6 +52,16 @@ def test_the_share_misplaced_is_known_for_a_simple_case(d, monkeypatch):
     assert wa.ahead({}, rec, on, (2, 4)) == pytest.approx(0.2)
 
 
+def test_nothing_hidden_reaches_the_learner():
+    """What a belief is built on is the same for a city that hides something and for one that does not."""
+    plain, hides = wa.city_of(NAME, wa.Hidden(1.0, 1.0, wc.DROP, 0.5)), wa.city_of(NAME, wa.Hidden(0.2, 0.3, wc.DROP, 0.9))
+    right = np.where(np.arange(plain.n) % 3 == 0, 2.0, 1.0)
+    a, b = (wa.believed(x, 0.5, 0.6, 0.17, right) for x in (plain, hides))
+    assert a.keys() == b.keys()
+    for k in a:
+        np.testing.assert_array_equal(np.asarray(a[k]), np.asarray(b[k]), err_msg=k)
+
+
 def test_roads_that_compete_share_a_way_out(d):
     number, group = wa.rivals(d.g)
     ways = [set(np.asarray(d.g.mj)[np.asarray(d.g.mi) == i]) for i in range(d.n)]
