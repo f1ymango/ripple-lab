@@ -137,3 +137,23 @@ step found, in order.
     passed here. They now run on a small grid; the three that need a real district and the one that trains a network are skipped where those are missing.
     Result (11:15): 96 days. Learned against the usual belief −10.0% [−18.7, −2.9], 90% of the way to the truth; one day ruined instead of three. Plan, end of
     section 15.
+
+## Where things stand (25 Dec 2026, 11:20)
+
+| | |
+|---|---|
+| The planner *told* the truth, 680 unused days near a jam | **passed**, −15.3% total time against the usual belief; both checks on it met |
+| Step 2, learning a city by watching it, 108 unseen cities | **not passed**, three of four conditions |
+| Step 3, acting on what was learned | explored on used days (−14.0%), on calm days (no harm) and in cities that hide several things (−10.0%); **no exam, no pass** |
+| Sealed and untouched | Rotterdam, Lisbon, Taipei; the second half of the screened days (dates 88 to 99) |
+| Tests | full suite 377 passed, 5 expected failures (11:18) |
+
+**For the project lead:**
+
+1. Step 2 failed on reading *how firmly* the largest road goes first. Either repeat it with 48 days watched on new cities, or accept the coarse reading,
+   because the flow does not seem to need more (city D in section 15 of the plan). Both are changes to the plan, so not mine to make.
+2. Then: open step 3's exam on the sealed cities?
+3. The planner still has bad luck on knife-edge days (decision 23). Worth repairing before that exam, on used days only?
+
+Left on this computer and not in the repository: practice data in `data/watching` (610 MB). `v4` holds what the networks in `models/learned_belief.npz` were trained on;
+the rest is from trials and can go.
